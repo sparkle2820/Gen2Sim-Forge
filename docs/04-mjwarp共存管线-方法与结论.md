@@ -242,8 +242,44 @@ coacd_promote_as_default         = false
 两种观测**配对**后：5 个 MJWarp-only success、2 个 CPU-only success。
 CPU renderer 既没有恢复成功率，还把端到端速度降到 **`0.232x`**。
 
-→ **差距不是单一 renderer 替换问题，而是渲染域、闭环控制和动力学误差耦合。
-不能为了接近 CPU 画面把主路径退回 CPU rendering。**
+→ 曾据此得出「差距不是单一 renderer 替换问题」。**这条结论已于 2026-07-27 撤回**，
+见下方 6.3.1。速度结论（CPU rendering 把端到端降到 `0.232x`）不受影响，仍然成立。
+
+### 6.3.1 ⚠️ 上述归因结论已撤回：两个臂都是 FRESH
+
+纯 CPU 复核（`audit_observation_parity.py`，10 个初态 × 20 控制步）发现：
+
+MuJoCo 的 `mj_step` = `mj_step1` + `mj_step2`。返回后 `qpos/qvel` 是新状态，但
+`xpos`/`xquat`/`site_xpos` 及一切渲染结果仍描述**积分前**的状态，要到下次
+`mj_forward` 才追上。于是存在两种观测约定：
+
+- **STALE** = `env.step()` 返回值。LIBERO 演示这么录的，官方评估这么喂策略，
+  **cp800 的 86% 是在这个约定下拿到的**。
+- **FRESH** = 任何 `sim.forward()` 刷新之后，**包括 `CpuMujocoFlowImages` 用的
+  `set_init_state([time, qpos, qvel])` 往返**。
+
+实测（状态零变化，`max|qpos delta| = 0.000e+00`；往返与裸 `forward()` 逐字节相同，
+差值 `0`，故无状态丢失）：
+
+| 分量 | STALE→FRESH 差 |
+|---|---|
+| agentview 图像 | max `35` / mean `25.6` uint8 级，变化像素 `0.10%` |
+| wrist 图像 | max `48` / mean `44.9` uint8 级，变化像素 `1.95%` |
+| proprio 位置 | max `1.47e-05` m |
+| proprio 轴角 | max `8.70e-05` rad |
+
+**因此 6.3 的实验是 FRESH 对 FRESH**，两边都不在 checkpoint 训练和官方评估的分布上；
+它从未测过官方 STALE 分布，**不能用来排除渲染域偏移**。
+
+两条附带结论：
+
+1. **proprio 被干净排除**：相位误差比动作分辨率小几个数量级，不可能解释 36 个百分点。
+   我们适配层解析的帧（`gripper0_grip_site` / `robot0_right_hand` /
+   `gripper0_finger_joint1,2`）与 robosuite 一致。
+2. **不要夸大 STALE/FRESH 本身**：变化只集中在抗锯齿边缘（0.1%–2% 像素），
+   单独一项大概率不足以造成 86%→54%。它的价值是推翻了此前的排除结论，把怀疑面重新打开。
+
+定量归因需要配对梯子实验，见笔记库 `MuJoCo_Warp集成操作记录_20260705.md §48`。
 
 ### 6.4 吞吐参考值（RTX 3090）
 
