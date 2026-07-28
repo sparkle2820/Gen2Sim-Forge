@@ -58,9 +58,6 @@ docs/
   02-coacd-参数与验证.md                  CoACD 工具链、参数口径、首轮验证
   03-coacd-41资产成果与停止线.md          41 资产完整成果表 + 三张原始测点图 + 冻结决定
   04-mjwarp共存管线-方法与结论.md         ⭐ 共存管线的方法、门禁定义、全部实测结论
-  ROADMAP.md                             ⭐ 纵横两条路线 + 六阶段排期 + 论文产物
-  ACCEPTANCE_SPEC.md                     ⭐ 资产/机器人/数采的验收标准 + 工期估算基线
-  TRAINING-ECOSYSTEM-SURVEY.md           ⭐ 训练仓库与开源基模调研（采纳/对照/不采纳）
 
 results/
   coacd_41assets/curve_sweep_287pts/     41×7=287 点统一 sweep、Hausdorff、人工检查
@@ -79,8 +76,21 @@ pipeline/
   requirements-pure-torch.txt            无 tf/dlimp/tfds 的训练依赖
 ```
 
-**建议阅读顺序**：`README` → `docs/04`（技术全貌）→ `docs/ACCEPTANCE_SPEC`（标准）
-→ `docs/ROADMAP`（下一步）。
+**建议阅读顺序**：`README` → `docs/04`（技术全貌）→ 规划文档（见下）。
+
+### 规划文档不在本仓库
+
+三份**活文档**维护在私有笔记库 `~/Desktop/notes/OpenVLA-OFT LIBERO暑研/`，会随进展持续
+修改，因此不放进这个**冻结归档**仓库：
+
+| 文件 | 内容 |
+|---|---|
+| `ROADMAP.md` | 纵横两条路线 + 六阶段排期 + 论文 claim 与差异化叙事 |
+| `ACCEPTANCE_SPEC.md` | 环境资产 / 机器人资产 / 数采的验收标准 + 工期估算基线 |
+| `TRAINING-ECOSYSTEM-SURVEY.md` | 训练仓库与开源基模调研（采纳 / 只做对照 / 不采纳） |
+
+本仓库负责**证据**（可复核、带哈希、不再变），笔记库负责**决策**（会变）。
+两边通过本 README 与各文档顶部的互指说明关联。
 
 ---
 
@@ -166,7 +176,7 @@ cp ../pipeline/scripts/* scripts/
 
 ## 下一步
 
-见 [`docs/ROADMAP.md §4`](docs/ROADMAP.md)。本周最高性价比的四件事：
+详见笔记库 `ROADMAP.md §4`。本周最高性价比的四件事：
 
 1. **定死 LeRobot v3.0 作为唯一数采格式**（一句话决定，影响后面全部工作）
 2. **解 `white_yellow_mug` 的 margin/CCD blocker**（挡着两个阶段，且必然在别的场景重现）

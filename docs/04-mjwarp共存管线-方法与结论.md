@@ -146,7 +146,7 @@ actuator 已经是 `kp=1000` 的 position servo**；v4 把夹爪刚度降成 `kp
 LIBERO 原有的抓取控制语义。
 
 修复后 helper 默认**只转换尚非 position servo 的 actuator**，保留模型已有 servo 的
-gain/bias。这条已写入 `docs/ACCEPTANCE_SPEC.md` 的机器人资产验收标准。
+gain/bias。这条已写入笔记库 `ACCEPTANCE_SPEC.md` 的机器人资产验收标准（C2 红线）。
 
 ---
 
