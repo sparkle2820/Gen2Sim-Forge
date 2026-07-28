@@ -1,0 +1,38 @@
+{
+  "asset": "glazed_rim_porcelain_ramekin",
+  "format_version": 1,
+  "reviewed_at_utc": "2026-07-26T18:59:53+00:00",
+  "scope": "gross three-view collision geometry check; not visual identity or dynamic equivalence",
+  "inspections": [
+    {
+      "actual_part_count": 10,
+      "configured_max_convex_hull": 10,
+      "evidence": "rank1_t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0/render/original_candidate_collision_overlay_grid.png",
+      "reason": "The open cavity, rim, outer wall, base, and coordinate orientation are preserved. No closed mouth, gross protrusion, large crack, or axis change is visible.",
+      "result": "pass_gross_geometry",
+      "sampled_symmetric_hausdorff_mm": 6.548030317014148,
+      "slug": "t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "throughput_env_steps_per_second": 248412.0
+    },
+    {
+      "actual_part_count": 12,
+      "configured_max_convex_hull": 12,
+      "evidence": "rank2_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/render/original_candidate_collision_overlay_grid.png",
+      "reason": "The open cavity, rim, outer wall, base, and coordinate orientation are preserved. No closed mouth, gross protrusion, large crack, or axis change is visible.",
+      "result": "pass_gross_geometry",
+      "sampled_symmetric_hausdorff_mm": 4.212324279010919,
+      "slug": "t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "throughput_env_steps_per_second": 248353.0
+    },
+    {
+      "actual_part_count": 13,
+      "configured_max_convex_hull": 13,
+      "evidence": "rank3_t0.07157_h13_d5_n40_i250_p1_pr50_r2000_v64_s0/render/original_candidate_collision_overlay_grid.png",
+      "reason": "The open cavity, rim, outer wall, base, and coordinate orientation are preserved. No closed mouth, gross protrusion, large crack, or axis change is visible.",
+      "result": "pass_gross_geometry",
+      "sampled_symmetric_hausdorff_mm": 4.0151383072637685,
+      "slug": "t0.07157_h13_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "throughput_env_steps_per_second": 247444.0
+    }
+  ]
+}

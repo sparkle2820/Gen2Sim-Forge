@@ -1,0 +1,38 @@
+{
+  "asset": "red_bowl",
+  "bounds": [
+    [
+      -0.0424525,
+      -0.0415755,
+      -1.65e-05
+    ],
+    [
+      0.042428,
+      0.041587,
+      0.0353455
+    ]
+  ],
+  "canonical_input": "inputs/red_bowl.obj",
+  "canonical_sha256": "1bf6491f1b165bf00cf31d31b73d72ab3d3cbbef77638f91b54f74c74b80bc2d",
+  "category": "stable_scanned_objects",
+  "faces": 14030,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/red_bowl/model.obj",
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "sha256": "c85568f9daa9fed2cf196f1f7d8be52feb79250ead240cf09b488b065c0b0293"
+    }
+  ],
+  "vertices": 7221,
+  "watertight": false,
+  "xml": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/red_bowl/red_bowl.xml",
+  "xml_sha256": "98962cec001321da77b1def7cf89c35862b7398231c0a63eda00a6df3f23b309"
+}

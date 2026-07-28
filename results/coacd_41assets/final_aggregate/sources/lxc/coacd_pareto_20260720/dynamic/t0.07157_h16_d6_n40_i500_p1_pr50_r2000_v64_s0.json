@@ -1,0 +1,151 @@
+{
+  "artifact": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/coacd/t0.07157_h16_d6_n40_i500_p1_pr50_r2000_v64_s0",
+  "config": {
+    "depth": 6,
+    "hulls": 16,
+    "iterations": 500,
+    "max_vertex": 64,
+    "nodes": 40,
+    "pca": true,
+    "prep_resolution": 50,
+    "resolution": 2000,
+    "seed": 0,
+    "slug": "t0.07157_h16_d6_n40_i500_p1_pr50_r2000_v64_s0",
+    "threshold": 0.071570370225
+  },
+  "created_at_utc": "2026-07-20T17:31:57.331426+00:00",
+  "eligible": true,
+  "graph": {
+    "log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/dynamic_logs/t0.07157_h16_d6_n40_i500_p1_pr50_r2000_v64_s0.graph_repair1.log",
+    "pass": true,
+    "returncode": 0
+  },
+  "graph_history": [
+    {
+      "log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/dynamic_logs/t0.07157_h16_d6_n40_i500_p1_pr50_r2000_v64_s0.graph.log",
+      "pass": false,
+      "returncode": 2
+    }
+  ],
+  "index_sha256": "bac53ea99ff22ac83d58747ea9cae1a4350b911e1dd313e82a243a3f35d96a61",
+  "static": {
+    "artifact": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/coacd/t0.07157_h16_d6_n40_i500_p1_pr50_r2000_v64_s0",
+    "asset": "akita_black_bowl-026d7a302a",
+    "bounds_max": [
+      0.05610778085430876,
+      0.055958338032856686,
+      0.052879276381694706
+    ],
+    "bounds_min": [
+      -0.05607024500762124,
+      -0.055914917541852405,
+      -0.0004587655927758248
+    ],
+    "config": {
+      "depth": 6,
+      "hulls": 16,
+      "iterations": 500,
+      "max_vertex": 64,
+      "nodes": 40,
+      "pca": true,
+      "prep_resolution": 50,
+      "resolution": 2000,
+      "seed": 0,
+      "slug": "t0.07157_h16_d6_n40_i500_p1_pr50_r2000_v64_s0",
+      "threshold": 0.071570370225
+    },
+    "created_at_utc": "2026-07-20T10:17:52.246498+00:00",
+    "extents": [
+      0.11217802586193,
+      0.11187325557470909,
+      0.053338041974470535
+    ],
+    "generation_log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/logs/t0.07157_h16_d6_n40_i500_p1_pr50_r2000_v64_s0.generate.log",
+    "generation_seconds": 193.4893976780586,
+    "index_sha256": "bac53ea99ff22ac83d58747ea9cae1a4350b911e1dd313e82a243a3f35d96a61",
+    "max_concavity_observed": 0.09889281349746802,
+    "max_concavity_upper_bound": 0.09889281349746802,
+    "max_part_vertices": 64,
+    "part_count": 16,
+    "total_faces": 1976,
+    "total_vertices": 1020
+  },
+  "translations": [
+    {
+      "bench_env_steps_per_second": 232078.0,
+      "bench_log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/dynamic_logs/t0.07157_h16_d6_n40_i500_p1_pr50_r2000_v64_s0.bench_t0.log",
+      "bench_returncode": 0,
+      "graph_captured": true,
+      "log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/dynamic_logs/t0.07157_h16_d6_n40_i500_p1_pr50_r2000_v64_s0.expert_t0.log",
+      "returncode": 0,
+      "success_worlds": 40,
+      "translation": [
+        0.0,
+        0.0,
+        0.0015942
+      ],
+      "world_trials": 40
+    },
+    {
+      "bench_env_steps_per_second": 231912.0,
+      "bench_log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/dynamic_logs/t0.07157_h16_d6_n40_i500_p1_pr50_r2000_v64_s0.bench_t1.log",
+      "bench_returncode": 0,
+      "graph_captured": true,
+      "log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/dynamic_logs/t0.07157_h16_d6_n40_i500_p1_pr50_r2000_v64_s0.expert_t1.log",
+      "returncode": 0,
+      "success_worlds": 40,
+      "translation": [
+        0.0,
+        0.0,
+        0.002052966
+      ],
+      "world_trials": 40
+    },
+    {
+      "bench_env_steps_per_second": 224949.0,
+      "bench_log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/dynamic_logs/t0.07157_h16_d6_n40_i500_p1_pr50_r2000_v64_s0.bench_t2.log",
+      "bench_returncode": 0,
+      "graph_captured": true,
+      "log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/dynamic_logs/t0.07157_h16_d6_n40_i500_p1_pr50_r2000_v64_s0.expert_t2.log",
+      "returncode": 0,
+      "success_worlds": 40,
+      "translation": [
+        0.0,
+        0.0,
+        0.001823583
+      ],
+      "world_trials": 40
+    },
+    {
+      "bench_env_steps_per_second": 229508.0,
+      "bench_log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/dynamic_logs/t0.07157_h16_d6_n40_i500_p1_pr50_r2000_v64_s0.bench_t3.log",
+      "bench_returncode": 0,
+      "graph_captured": true,
+      "log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/dynamic_logs/t0.07157_h16_d6_n40_i500_p1_pr50_r2000_v64_s0.expert_t3.log",
+      "returncode": 0,
+      "success_worlds": 40,
+      "translation": [
+        0.0,
+        0.0,
+        0.001702966
+      ],
+      "world_trials": 40
+    },
+    {
+      "bench_env_steps_per_second": 225017.0,
+      "bench_log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/dynamic_logs/t0.07157_h16_d6_n40_i500_p1_pr50_r2000_v64_s0.bench_t4.log",
+      "bench_returncode": 0,
+      "graph_captured": true,
+      "log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/dynamic_logs/t0.07157_h16_d6_n40_i500_p1_pr50_r2000_v64_s0.expert_t4.log",
+      "returncode": 0,
+      "success_worlds": 40,
+      "translation": [
+        0.0,
+        0.0,
+        0.002402966
+      ],
+      "world_trials": 40
+    }
+  ],
+  "updated_at_utc": "2026-07-21T07:46:31.533406+00:00"
+}

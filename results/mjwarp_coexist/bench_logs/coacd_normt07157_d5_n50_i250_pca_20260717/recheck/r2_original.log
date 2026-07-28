@@ -1,0 +1,69 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /root/miniconda3/envs/flowmatch-qwen/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/root/openvla-oft/LIBERO/libero/libero/benchmark/__init__.py:164: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  init_states = torch.load(init_states_path)
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+task: pick up the black bowl between the plate and the ramekin and place it on the plate
+model: nq=48 nv=43 nu=9
+
+CPU mujoco reference (1 world, mj_step only, UNSIMPLIFIED): 630 steps/s
+
+Warp 1.14.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.3
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 3090" (24 GiB, sm_86, mempool enabled)
+   Kernel cache:
+     /root/.cache/warp/1.14.0
+Module mujoco_warp._src.smooth 45fbfc9 load on device 'cuda:0' took 7.34 ms  (cached)
+Module _nxn_broadphase__locals__kernel_a09fd5ac a09fd5a load on device 'cuda:0' took 0.45 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_5b9e18da 5b9e18d load on device 'cuda:0' took 1.33 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_5b9e18da 0ee4e97 load on device 'cuda:0' took 1.25 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_a762e9d9 a762e9d load on device 'cuda:0' took 1.51 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_a762e9d9 3180cb1 load on device 'cuda:0' took 1.24 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_aadca091 aadca09 load on device 'cuda:0' took 1.91 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_aadca091 ed00261 load on device 'cuda:0' took 2.50 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_05a0420c 05a0420 load on device 'cuda:0' took 2.28 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_05a0420c 37f46bc load on device 'cuda:0' took 1.70 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_c9cbfbc1 c9cbfbc load on device 'cuda:0' took 2.11 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_c9cbfbc1 7802d3b load on device 'cuda:0' took 1.79 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_3ea11a94 3ea11a9 load on device 'cuda:0' took 0.85 ms  (cached)
+Module mujoco_warp._src.constraint 880bd7f load on device 'cuda:0' took 0.41 ms  (cached)
+Module _friction_dof__locals__kernel_4f1ff0d0 4f1ff0d load on device 'cuda:0' took 0.54 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_d30fc7c9 d30fc7c load on device 'cuda:0' took 0.50 ms  (cached)
+Module _efc_contact_init__locals__kernel_295193cd 295193c load on device 'cuda:0' took 0.45 ms  (cached)
+Module _efc_contact_jac_sparse__locals__kernel_2f211978 2f21197 load on device 'cuda:0' took 0.44 ms  (cached)
+Module _efc_contact_update__locals__kernel_1649bec3 1649bec load on device 'cuda:0' took 0.48 ms  (cached)
+Module mujoco_warp._src.forward f799adf load on device 'cuda:0' took 1.05 ms  (cached)
+Module mujoco_warp._src.passive 8ff6993 load on device 'cuda:0' took 1.70 ms  (cached)
+Module mujoco_warp._src.support d1e71d9 load on device 'cuda:0' took 0.43 ms  (cached)
+Module mujoco_warp._src.forward 6666a5d load on device 'cuda:0' took 0.95 ms  (cached)
+Module _qfrc_smooth__locals__kernel_412ce125 412ce12 load on device 'cuda:0' took 0.39 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_b02d2d9b 079f5a7 load on device 'cuda:0' took 32.12 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_3f40ca7b c5ae26b load on device 'cuda:0' took 33.66 ms  (cached)
+Module mujoco_warp._src.solver b68e9aa load on device 'cuda:0' took 1.56 ms  (cached)
+Module _solve_init_jaref_kernel__locals__kernel_cee13509 cee1350 load on device 'cuda:0' took 0.44 ms  (cached)
+Module mul_m_kernel__locals___mul_m_60e7d061 60e7d06 load on device 'cuda:0' took 0.46 ms  (cached)
+Module _update_constraint_efc__locals__kernel_5d0c511e 5d0c511 load on device 'cuda:0' took 0.42 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_sparse__locals__kernel_c227470e c227470 load on device 'cuda:0' took 0.39 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_98f45e51 98f45e5 load on device 'cuda:0' took 0.37 ms  (cached)
+Module _update_gradient_grad__locals__kernel_9aa8c0ee 9aa8c0e load on device 'cuda:0' took 0.40 ms  (cached)
+Module _update_gradient_init_h_sparse__locals__kernel_03120698 0312069 load on device 'cuda:0' took 0.40 ms  (cached)
+Module _JTDAJ_sparse__locals__kernel_fcefa3df fcefa3d load on device 'cuda:0' took 0.43 ms  (cached)
+Module _JTDAJ_sparse__locals__kernel_fcefa3df 1026f6a load on device 'cuda:0' took 0.42 ms  (cached)
+Module _update_gradient_cholesky_blocked__locals__kernel_9a84f6f2 d2829d8 load on device 'cuda:0' took 68.50 ms  (cached)
+Module _linesearch_jv_fused_kernel__locals__kernel_30ddc3d1 30ddc3d load on device 'cuda:0' took 0.53 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_25d7ec60 da41afc load on device 'cuda:0' took 0.80 ms  (cached)
+Module _solve_zero_search_dot__locals__kernel_49e57139 49e5713 load on device 'cuda:0' took 0.45 ms  (cached)
+Module _solve_search_update__locals__kernel_6ae5efb3 6ae5efb load on device 'cuda:0' took 0.42 ms  (cached)
+Module mujoco_warp._src.sensor 42e0a24 load on device 'cuda:0' took 1.80 ms  (cached)
+Module _next_time_builder__locals___next_time_1f10e805 1f10e80 load on device 'cuda:0' took 0.46 ms  (cached)
+determinism (same init+ctrl => same state across worlds): PASS
+
+ worlds   ms/iter   env-steps/s   vs CPU   GPU MiB   (contacts=on)
+   1024      4.95       206,785   328.3x     12464

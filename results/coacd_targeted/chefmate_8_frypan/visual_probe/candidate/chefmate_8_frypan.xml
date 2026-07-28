@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="chefmate_8_frypan">
+  <asset>
+    <texture file="texture.png" name="tex-chefmate_8_frypan" type="2d" />
+    <material name="chefmate_8_frypan" reflectance="0.5" texrepeat="1 1" texture="tex-chefmate_8_frypan" texuniform="false" />
+    <mesh file="visual/chefmate_8_frypan_vis.msh" name="chefmate_8_frypan_vis" scale="1.0 1.0 1.0" />
+    <mesh name="coacd_chefmate_8_frypan-a6eb0516cd_000" file="coacd_collision/chefmate_8_frypan-a6eb0516cd/part_000.obj" />
+    <mesh name="coacd_chefmate_8_frypan-a6eb0516cd_001" file="coacd_collision/chefmate_8_frypan-a6eb0516cd/part_001.obj" />
+    <mesh name="coacd_chefmate_8_frypan-a6eb0516cd_002" file="coacd_collision/chefmate_8_frypan-a6eb0516cd/part_002.obj" />
+    <mesh name="coacd_chefmate_8_frypan-a6eb0516cd_003" file="coacd_collision/chefmate_8_frypan-a6eb0516cd/part_003.obj" />
+    <mesh name="coacd_chefmate_8_frypan-a6eb0516cd_004" file="coacd_collision/chefmate_8_frypan-a6eb0516cd/part_004.obj" />
+    <mesh name="coacd_chefmate_8_frypan-a6eb0516cd_005" file="coacd_collision/chefmate_8_frypan-a6eb0516cd/part_005.obj" />
+    <mesh name="coacd_chefmate_8_frypan-a6eb0516cd_006" file="coacd_collision/chefmate_8_frypan-a6eb0516cd/part_006.obj" />
+    <mesh name="coacd_chefmate_8_frypan-a6eb0516cd_007" file="coacd_collision/chefmate_8_frypan-a6eb0516cd/part_007.obj" />
+    <mesh name="coacd_chefmate_8_frypan-a6eb0516cd_008" file="coacd_collision/chefmate_8_frypan-a6eb0516cd/part_008.obj" />
+    <mesh name="coacd_chefmate_8_frypan-a6eb0516cd_009" file="coacd_collision/chefmate_8_frypan-a6eb0516cd/part_009.obj" />
+  </asset>
+  <worldbody>
+    <body>
+      <body name="object">
+        <inertial mass="0.2031955889125433" pos="0.019713919574503552 -2.904498731871769e-05 0.01968522249858342" quat="-0.001834045899567649 0.68230418823873151 -0.00017460975754018948 0.73106607122678113" diaginertia="0.0012911214319705677 0.00089324745366893695 0.00044079721890827024" />
+        <geom solimp="0.998 0.998 0.001" solref="0.001 1" density="100" friction="0.95 0.3 0.1" type="mesh" mesh="chefmate_8_frypan_vis" conaffinity="0" contype="0" group="1" material="chefmate_8_frypan" />
+        <geom name="coacd_chefmate_8_frypan-a6eb0516cd_000_collision" type="mesh" mesh="coacd_chefmate_8_frypan-a6eb0516cd_000" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.002346075" />
+        <geom name="coacd_chefmate_8_frypan-a6eb0516cd_001_collision" type="mesh" mesh="coacd_chefmate_8_frypan-a6eb0516cd_001" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.002346075" />
+        <geom name="coacd_chefmate_8_frypan-a6eb0516cd_002_collision" type="mesh" mesh="coacd_chefmate_8_frypan-a6eb0516cd_002" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.002346075" />
+        <geom name="coacd_chefmate_8_frypan-a6eb0516cd_003_collision" type="mesh" mesh="coacd_chefmate_8_frypan-a6eb0516cd_003" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.002346075" />
+        <geom name="coacd_chefmate_8_frypan-a6eb0516cd_004_collision" type="mesh" mesh="coacd_chefmate_8_frypan-a6eb0516cd_004" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.002346075" />
+        <geom name="coacd_chefmate_8_frypan-a6eb0516cd_005_collision" type="mesh" mesh="coacd_chefmate_8_frypan-a6eb0516cd_005" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.002346075" />
+        <geom name="coacd_chefmate_8_frypan-a6eb0516cd_006_collision" type="mesh" mesh="coacd_chefmate_8_frypan-a6eb0516cd_006" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.002346075" />
+        <geom name="coacd_chefmate_8_frypan-a6eb0516cd_007_collision" type="mesh" mesh="coacd_chefmate_8_frypan-a6eb0516cd_007" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.002346075" />
+        <geom name="coacd_chefmate_8_frypan-a6eb0516cd_008_collision" type="mesh" mesh="coacd_chefmate_8_frypan-a6eb0516cd_008" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.002346075" />
+        <geom name="coacd_chefmate_8_frypan-a6eb0516cd_009_collision" type="mesh" mesh="coacd_chefmate_8_frypan-a6eb0516cd_009" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.002346075" />
+      </body>
+      <site rgba="0 0 0 0" size="0.005" pos="0 0 -0.06" name="bottom_site" />
+      <site rgba="0 0 0 0" size="0.005" pos="0 0 0.04" name="top_site" />
+      <site rgba="0 0 0 0" size="0.005" pos="0.025 0.025 0" name="horizontal_radius_site" />
+    </body>
+  </worldbody>
+</mujoco>

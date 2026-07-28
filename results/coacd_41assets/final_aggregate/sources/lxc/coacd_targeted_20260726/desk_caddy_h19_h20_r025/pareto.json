@@ -1,0 +1,13 @@
+{
+  "created_at_utc": "2026-07-26T12:22:22.061174+00:00",
+  "eligible": 0,
+  "format_version": 2,
+  "frontier": [],
+  "quality_metric": {
+    "algorithm": "sampled_symmetric_surface_hausdorff_v2",
+    "seed": 0,
+    "surface_samples_per_direction": 20000,
+    "units": "model coordinates, millimetres, and bbox-normalized",
+    "vertex_sample_cap_per_direction": 10000
+  }
+}

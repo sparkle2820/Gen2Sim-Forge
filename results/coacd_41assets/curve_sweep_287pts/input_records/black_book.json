@@ -1,0 +1,38 @@
+{
+  "asset": "black_book",
+  "bounds": [
+    [
+      -0.0155436,
+      -0.0687068,
+      0.0
+    ],
+    [
+      0.014648000000000001,
+      0.044620400000000005,
+      0.13819840000000003
+    ]
+  ],
+  "canonical_input": "inputs/black_book.obj",
+  "canonical_sha256": "da36b32a90b2a791c650bb920c703a4846b30261cee5e3dda79e09818fe7d74b",
+  "category": "turbosquid_objects",
+  "faces": 7160,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/black_book/black_book.obj",
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "sha256": "affcdf1de967906914c37d819def2b16f00b8ca4c63002e6fdc32a636cf77e25"
+    }
+  ],
+  "vertices": 4698,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/black_book/black_book.xml",
+  "xml_sha256": "dd50260bf3fe93abd3d4694403082b4025409ab0ee1590d8a73bd00c8a804b83"
+}

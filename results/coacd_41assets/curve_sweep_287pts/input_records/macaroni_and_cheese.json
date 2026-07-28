@@ -1,0 +1,38 @@
+{
+  "asset": "macaroni_and_cheese",
+  "bounds": [
+    [
+      -0.043228178,
+      -0.058156427000000004,
+      -0.013971888
+    ],
+    [
+      0.043228178,
+      0.058222969000000006,
+      0.014154707
+    ]
+  ],
+  "canonical_input": "inputs/macaroni_and_cheese.obj",
+  "canonical_sha256": "5ea822776507bc58abc28fbf4ba596b5e7a03f6679a5f910ad1f5242d132257a",
+  "category": "stable_hope_objects",
+  "faces": 20178,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/macaroni_and_cheese/textured.obj",
+      "scale": [
+        0.007,
+        0.007,
+        0.007
+      ],
+      "sha256": "e6465b0611c7fb364c3bc83a961ae35c928e73e64ae1f27f0fb88b87b5e99e74"
+    }
+  ],
+  "vertices": 60534,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/macaroni_and_cheese/macaroni_and_cheese.xml",
+  "xml_sha256": "53d12d072c167ffc26a072bca10f89ab5ca7c6b05b1038dc41d5428122e72440"
+}

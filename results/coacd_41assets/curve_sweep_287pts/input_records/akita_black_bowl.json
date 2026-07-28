@@ -1,0 +1,38 @@
+{
+  "asset": "akita_black_bowl",
+  "bounds": [
+    [
+      -0.0558943,
+      -0.0556423,
+      -4.2e-06
+    ],
+    [
+      0.0558838,
+      0.055617799999999995,
+      0.052645599999999994
+    ]
+  ],
+  "canonical_input": "inputs/akita_black_bowl.obj",
+  "canonical_sha256": "832d526d3bab625e96697e99e6e7dff5d895b57d6b0ea0d1a9b063d86f531aed",
+  "category": "stable_scanned_objects",
+  "faces": 42522,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/akita_black_bowl.obj",
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "sha256": "026d7a302a831a595cf011580ff8fbe6f4c0234c478af96d6f42344822bc18a5"
+    }
+  ],
+  "vertices": 37426,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/akita_black_bowl.xml",
+  "xml_sha256": "18c1074cfa09baea739bb75928f9bd2bd80e22ac18655f6a27f005dbf77ccfda"
+}

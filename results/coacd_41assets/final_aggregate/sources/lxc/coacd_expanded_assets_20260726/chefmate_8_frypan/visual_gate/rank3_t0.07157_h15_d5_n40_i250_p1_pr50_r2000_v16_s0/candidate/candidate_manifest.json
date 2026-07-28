@@ -1,0 +1,133 @@
+{
+  "added_collision_mesh_geoms": 14,
+  "body": "object",
+  "body_inertial_max_delta": 0.0,
+  "candidate_body_inertial": {
+    "diaginertia": [
+      0.0012911214319705677,
+      0.000893247453668937,
+      0.00044079721890827024
+    ],
+    "mass": 0.2031955889125433,
+    "pos": [
+      0.019713919574503552,
+      -2.904498731871769e-05,
+      0.01968522249858342
+    ],
+    "quat": [
+      -0.001834045899567649,
+      0.6823041882387315,
+      -0.00017460975754018948,
+      0.7310660712267811
+    ]
+  },
+  "candidate_mjcf": "chefmate_8_frypan.xml",
+  "candidate_mjcf_sha256": "f02cdaa8eb0161fbf6e0a096298f234aabf6aef8bd9accc9bd0b3d601031f78c",
+  "coacd_asset": "chefmate_8_frypan-a6eb0516cd",
+  "coacd_index": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/chefmate_8_frypan/coacd/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v16_s0/index.json",
+  "coacd_index_sha256": "29b624b322a65ba7a7094f4ebae2efc325caa11af622cd0b33d1b912e60e7cc4",
+  "collision_group": 0,
+  "compiled_inertia_frozen": true,
+  "created_at_utc": "2026-07-26T15:48:51.077664+00:00",
+  "part_translation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "parts": [
+    {
+      "file": "coacd_collision/chefmate_8_frypan-a6eb0516cd/part_000.obj",
+      "mesh": "coacd_chefmate_8_frypan-a6eb0516cd_000",
+      "sha256": "3098bb5205c1fe5dcbdd5418c925a8a3c5b15fb039ce70ea6e2cdbf18bedb4e9"
+    },
+    {
+      "file": "coacd_collision/chefmate_8_frypan-a6eb0516cd/part_001.obj",
+      "mesh": "coacd_chefmate_8_frypan-a6eb0516cd_001",
+      "sha256": "6b9e1462a765ce17746d212893949137c9fa480819755073385f3407e57eacd0"
+    },
+    {
+      "file": "coacd_collision/chefmate_8_frypan-a6eb0516cd/part_002.obj",
+      "mesh": "coacd_chefmate_8_frypan-a6eb0516cd_002",
+      "sha256": "fdadd0b58ef2855e4f7279bcd75104402b05eb0142774bb47343ba99e01723e8"
+    },
+    {
+      "file": "coacd_collision/chefmate_8_frypan-a6eb0516cd/part_003.obj",
+      "mesh": "coacd_chefmate_8_frypan-a6eb0516cd_003",
+      "sha256": "8d289f9bf24b397195adbf1639b0c662c123b3ff69a8ab9e1e7ddf503829d795"
+    },
+    {
+      "file": "coacd_collision/chefmate_8_frypan-a6eb0516cd/part_004.obj",
+      "mesh": "coacd_chefmate_8_frypan-a6eb0516cd_004",
+      "sha256": "e6f50d68ae258a41f78d8b2ec110f9ddc2c7b0f9b652f887ac4e410a41b9cc9d"
+    },
+    {
+      "file": "coacd_collision/chefmate_8_frypan-a6eb0516cd/part_005.obj",
+      "mesh": "coacd_chefmate_8_frypan-a6eb0516cd_005",
+      "sha256": "c86feebe40290f66dd5a0bf18cdff15a7b9d5eeb8fb2c8a8a79f3e76dcdd66ac"
+    },
+    {
+      "file": "coacd_collision/chefmate_8_frypan-a6eb0516cd/part_006.obj",
+      "mesh": "coacd_chefmate_8_frypan-a6eb0516cd_006",
+      "sha256": "d5868d48cd2759022f2501703fd3d67e572b5bc33ea3205241cc3fb97a3313a4"
+    },
+    {
+      "file": "coacd_collision/chefmate_8_frypan-a6eb0516cd/part_007.obj",
+      "mesh": "coacd_chefmate_8_frypan-a6eb0516cd_007",
+      "sha256": "ce4fd219eb1a8aa15ae73008e8552aa502f79f3c4fe89225bbf7d7b197df9c6d"
+    },
+    {
+      "file": "coacd_collision/chefmate_8_frypan-a6eb0516cd/part_008.obj",
+      "mesh": "coacd_chefmate_8_frypan-a6eb0516cd_008",
+      "sha256": "7da6986d25d78467f431a429e9028f369884c2f5ba8a246379b3d140811266de"
+    },
+    {
+      "file": "coacd_collision/chefmate_8_frypan-a6eb0516cd/part_009.obj",
+      "mesh": "coacd_chefmate_8_frypan-a6eb0516cd_009",
+      "sha256": "6c72a2f35fc248f1ff96c3f6ad980648721708e7e3062622559b59231e3d59e2"
+    },
+    {
+      "file": "coacd_collision/chefmate_8_frypan-a6eb0516cd/part_010.obj",
+      "mesh": "coacd_chefmate_8_frypan-a6eb0516cd_010",
+      "sha256": "9eaec8789562e79efa9b0608d7d233813c8e22552c34b26e339f554c2c4df2d9"
+    },
+    {
+      "file": "coacd_collision/chefmate_8_frypan-a6eb0516cd/part_011.obj",
+      "mesh": "coacd_chefmate_8_frypan-a6eb0516cd_011",
+      "sha256": "e012d7bd478b0302a3e6d77f0672880a37eb1776b404094b963bd7fad627da32"
+    },
+    {
+      "file": "coacd_collision/chefmate_8_frypan-a6eb0516cd/part_012.obj",
+      "mesh": "coacd_chefmate_8_frypan-a6eb0516cd_012",
+      "sha256": "68c3b4c9ab335b864c70cb19eb1240689cd954ad04a4d96380cbed5e82e5eca8"
+    },
+    {
+      "file": "coacd_collision/chefmate_8_frypan-a6eb0516cd/part_013.obj",
+      "mesh": "coacd_chefmate_8_frypan-a6eb0516cd_013",
+      "sha256": "c6127b572fbe86a7e34ca601b87bc468b51a9f64d87bd6f37bc52ee3ca29b5a3"
+    }
+  ],
+  "removed_collision_geoms": 25,
+  "schema_version": 1,
+  "source_body_inertial": {
+    "diaginertia": [
+      0.0012911214319705677,
+      0.000893247453668937,
+      0.00044079721890827024
+    ],
+    "mass": 0.2031955889125433,
+    "pos": [
+      0.019713919574503552,
+      -2.904498731871769e-05,
+      0.01968522249858342
+    ],
+    "quat": [
+      -0.001834045899567649,
+      0.6823041882387315,
+      -0.00017460975754018948,
+      0.7310660712267811
+    ]
+  },
+  "source_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/chefmate_8_frypan/chefmate_8_frypan.xml",
+  "source_mjcf_sha256": "8ba227a630dfb2f25f4b4285659460f5eddb59d8b7c90013a0c5ea0812da2376",
+  "tool": "mjcf_coacd_candidate.py"
+}

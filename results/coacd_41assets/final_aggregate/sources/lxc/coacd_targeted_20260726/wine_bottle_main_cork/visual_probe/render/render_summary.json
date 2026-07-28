@@ -1,0 +1,63 @@
+{
+  "camera_center": [
+    7.063306384225143e-09,
+    -0.0005214980044656731,
+    0.05193925055657976
+  ],
+  "camera_distance": 0.5397153539484025,
+  "candidate_grid": "/root/mujoco_warp_artifacts/coacd_targeted_20260726/wine_bottle_main_cork/visual_probe/render/candidate_collision_visual_overlay_grid.png",
+  "candidate_mjcf": "/root/mujoco_warp_artifacts/coacd_targeted_20260726/wine_bottle_main_cork/visual_probe/candidate/wine_bottle.xml",
+  "candidate_mjcf_sha256": "621642f03dc7c4623d2974981ccce213e09e42d5649a20d032ab8a9415e01ed9",
+  "collision_groups": [
+    0
+  ],
+  "comparison_grid": "/root/mujoco_warp_artifacts/coacd_targeted_20260726/wine_bottle_main_cork/visual_probe/render/original_candidate_collision_overlay_grid.png",
+  "format_version": 1,
+  "gl_backend": "osmesa",
+  "max_visual_mean_abs_diff": 0.5,
+  "mujoco_version": "3.9.0",
+  "original_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle.xml",
+  "original_mjcf_sha256": "9bdae6cb59f9260544cb802d4babe32c23b9dd66e0a5fb2bdb4662b468ce1a17",
+  "resolution": [
+    384,
+    384
+  ],
+  "views": {
+    "oblique": [
+      45.0,
+      -25.0
+    ],
+    "side": [
+      90.0,
+      0.0
+    ],
+    "top": [
+      90.0,
+      -89.0
+    ]
+  },
+  "visual_groups": [
+    1
+  ],
+  "visual_identity_pass": true,
+  "visual_pixel_diffs": {
+    "oblique": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_targeted_20260726/wine_bottle_main_cork/visual_probe/render/visual_diff.oblique.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    },
+    "side": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_targeted_20260726/wine_bottle_main_cork/visual_probe/render/visual_diff.side.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    },
+    "top": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_targeted_20260726/wine_bottle_main_cork/visual_probe/render/visual_diff.top.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    }
+  }
+}

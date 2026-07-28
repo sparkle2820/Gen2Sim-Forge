@@ -1,0 +1,42 @@
+[28/287] archived failed attempt at /root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/retry_history/basin_faucet_base/t0.12/20260725T160451661659Z
+[61/287] archived failed attempt at /root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/retry_history/bowl_drainer/t0.085/20260725T160451664273Z
+[246/287] archived failed attempt at /root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/retry_history/wine_rack_stand/t0.04/20260725T160451674402Z
+[247/287] archived failed attempt at /root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/retry_history/wine_rack_stand/t0.05/20260725T160451675502Z
+[248/287] archived failed attempt at /root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/retry_history/wine_rack_stand/t0.06/20260725T160451676331Z
+[253/287] archived failed attempt at /root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/retry_history/wooden_cabinet_base/t0.04/20260725T160451677327Z
+[260/287] archived failed attempt at /root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/retry_history/wooden_shelf/t0.04/20260725T160451678432Z
+[269/287] archived failed attempt at /root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/retry_history/wooden_tray/t0.06/20260725T160451679657Z
+[270/287] archived failed attempt at /root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/retry_history/wooden_tray/t0.07157037/20260725T160451680406Z
+[281/287] archived failed attempt at /root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/retry_history/yellow_book/t0.04/20260725T160451681705Z
+[282/287] archived failed attempt at /root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/retry_history/yellow_book/t0.05/20260725T160451682473Z
+[283/287] archived failed attempt at /root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/retry_history/yellow_book/t0.06/20260725T160451683235Z
+[284/287] archived failed attempt at /root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/retry_history/yellow_book/t0.07157037/20260725T160451683976Z
+[285/287] archived failed attempt at /root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/retry_history/yellow_book/t0.085/20260725T160451684724Z
+[28/287] running basin_faucet_base t0.12 on CPU 0-3
+  status=success threshold=0.12 cap_warning=None faces=2030
+[61/287] running bowl_drainer t0.085 on CPU 0-3
+  status=failed threshold=0.085 cap_warning=0.094188520919252 faces=None
+[246/287] running wine_rack_stand t0.04 on CPU 0-3
+  status=success threshold=0.04 cap_warning=None faces=1042
+[247/287] running wine_rack_stand t0.05 on CPU 0-3
+  status=success threshold=0.05 cap_warning=None faces=1042
+[248/287] running wine_rack_stand t0.06 on CPU 0-3
+  status=success threshold=0.06 cap_warning=None faces=946
+[253/287] running wooden_cabinet_base t0.04 on CPU 0-3
+  status=success threshold=0.04 cap_warning=None faces=2038
+[260/287] running wooden_shelf t0.04 on CPU 0-3
+  status=success threshold=0.04 cap_warning=None faces=2038
+[269/287] running wooden_tray t0.06 on CPU 0-3
+  status=success threshold=0.06 cap_warning=None faces=1940
+[270/287] running wooden_tray t0.07157037 on CPU 0-3
+  status=success threshold=0.071570370225 cap_warning=None faces=1818
+[281/287] running yellow_book t0.04 on CPU 0-3
+  status=success threshold=0.04 cap_warning=None faces=1704
+[282/287] running yellow_book t0.05 on CPU 0-3
+  status=success threshold=0.05 cap_warning=None faces=1594
+[283/287] running yellow_book t0.06 on CPU 0-3
+  status=success threshold=0.06 cap_warning=None faces=1232
+[284/287] running yellow_book t0.07157037 on CPU 0-3
+  status=success threshold=0.071570370225 cap_warning=None faces=868
+[285/287] running yellow_book t0.085 on CPU 0-3
+  status=success threshold=0.085 cap_warning=None faces=514

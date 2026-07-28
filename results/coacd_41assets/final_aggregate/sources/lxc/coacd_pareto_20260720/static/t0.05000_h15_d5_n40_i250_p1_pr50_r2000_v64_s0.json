@@ -1,0 +1,42 @@
+{
+  "artifact": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/coacd/t0.05000_h15_d5_n40_i250_p1_pr50_r2000_v64_s0",
+  "asset": "akita_black_bowl-026d7a302a",
+  "bounds_max": [
+    0.05595902345572232,
+    0.055774846648880855,
+    0.05269874505831125
+  ],
+  "bounds_min": [
+    -0.056124588545821655,
+    -0.055911482036105326,
+    -0.0005385854851747245
+  ],
+  "config": {
+    "depth": 5,
+    "hulls": 15,
+    "iterations": 250,
+    "max_vertex": 64,
+    "nodes": 40,
+    "pca": true,
+    "prep_resolution": 50,
+    "resolution": 2000,
+    "seed": 0,
+    "slug": "t0.05000_h15_d5_n40_i250_p1_pr50_r2000_v64_s0",
+    "threshold": 0.05
+  },
+  "created_at_utc": "2026-07-20T08:58:46.295723+00:00",
+  "extents": [
+    0.11208361200154397,
+    0.11168632868498618,
+    0.05323733054348598
+  ],
+  "generation_log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/logs/t0.05000_h15_d5_n40_i250_p1_pr50_r2000_v64_s0.generate.log",
+  "generation_seconds": 92.438163444167,
+  "index_sha256": "a63e3efec6d733a1caa500639fdde599937886fa030d414f7b46bde50f97e585",
+  "max_concavity_observed": 0.13031175311803153,
+  "max_concavity_upper_bound": 0.13031175311803153,
+  "max_part_vertices": 64,
+  "part_count": 15,
+  "total_faces": 1844,
+  "total_vertices": 952
+}

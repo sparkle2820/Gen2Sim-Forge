@@ -1,0 +1,1620 @@
+{
+  "asset_count": 41,
+  "assets": [
+    {
+      "asset": "akita_black_bowl",
+      "bounds": [
+        [
+          -0.0558943,
+          -0.0556423,
+          -4.2e-06
+        ],
+        [
+          0.0558838,
+          0.055617799999999995,
+          0.052645599999999994
+        ]
+      ],
+      "canonical_input": "inputs/akita_black_bowl.obj",
+      "canonical_sha256": "832d526d3bab625e96697e99e6e7dff5d895b57d6b0ea0d1a9b063d86f531aed",
+      "category": "stable_scanned_objects",
+      "faces": 42522,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/akita_black_bowl.obj",
+          "scale": [
+            0.7,
+            0.7,
+            0.7
+          ],
+          "sha256": "026d7a302a831a595cf011580ff8fbe6f4c0234c478af96d6f42344822bc18a5"
+        }
+      ],
+      "vertices": 37426,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/akita_black_bowl.xml",
+      "xml_sha256": "18c1074cfa09baea739bb75928f9bd2bd80e22ac18655f6a27f005dbf77ccfda"
+    },
+    {
+      "asset": "alphabet_soup",
+      "bounds": [
+        [
+          -0.033027860000000006,
+          -0.04195488,
+          -0.035721949999999995
+        ],
+        [
+          0.033027860000000006,
+          0.04159973,
+          0.03539859
+        ]
+      ],
+      "canonical_input": "inputs/alphabet_soup.obj",
+      "canonical_sha256": "c9cca7566cc8f7b6d7be935279eb6ddafc57a92165f0951ed6719545cc2f1c7d",
+      "category": "stable_hope_objects",
+      "faces": 13859,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/alphabet_soup/textured.obj",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "sha256": "9f83394a8b6d243b2133be244b3de83e9318401e53a5768063031795bc6919a0"
+        }
+      ],
+      "vertices": 41577,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/alphabet_soup/alphabet_soup.xml",
+      "xml_sha256": "09a230f3cc5cbb437190adb9d2212ad20edfb5904bda8094a5db7acb2595afc3"
+    },
+    {
+      "asset": "basin_faucet_base",
+      "bounds": [
+        [
+          -0.05671568,
+          -0.02125984,
+          -0.054488180000000004
+        ],
+        [
+          0.05669618,
+          0.02125984,
+          0.0386323
+        ]
+      ],
+      "canonical_input": "inputs/basin_faucet_base.obj",
+      "canonical_sha256": "3a299abb76e005764221f41a2089128c125746ea86a394bf64543ff01b21968e",
+      "category": "stable_scanned_objects",
+      "faces": 1006,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basin_faucet_base/basin_faucet_base.obj",
+          "scale": [
+            0.02,
+            0.02,
+            0.02
+          ],
+          "sha256": "350f37c1a575a0976fb9f8a1ca9671ef26ab6d00f9bbc6248dbbd23bb5a6474c"
+        }
+      ],
+      "vertices": 1266,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basin_faucet_base/basin_faucet_base.xml",
+      "xml_sha256": "222415a2bf02d69c5983c29fb4d6bf4ecd0b73da46318cdf0115ba00740b713a"
+    },
+    {
+      "asset": "basin_faucet_movable",
+      "bounds": [
+        [
+          -0.028331059999999998,
+          -0.01653544,
+          0.028836560000000004
+        ],
+        [
+          0.05197176,
+          0.01653544,
+          0.054488180000000004
+        ]
+      ],
+      "canonical_input": "inputs/basin_faucet_movable.obj",
+      "canonical_sha256": "e4e907d5fa23978adf9554925c6bc0c7b09223a254126ac49447af96d4ffee12",
+      "category": "stable_scanned_objects",
+      "faces": 432,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basin_faucet_movable/basin_faucet_movable.obj",
+          "scale": [
+            0.02,
+            0.02,
+            0.02
+          ],
+          "sha256": "d9a6a0d44fc2c86b77f05ab3405948bccfebaca09bd5c4fd69eb85212200b9d5"
+        }
+      ],
+      "vertices": 496,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basin_faucet_movable/basin_faucet_movable.xml",
+      "xml_sha256": "69b216384753495ba02f15fdb0eb41ef773277847027013c4cf2426c86151de9"
+    },
+    {
+      "asset": "basket",
+      "bounds": [
+        [
+          -0.086666,
+          -0.080868,
+          -2.2e-05
+        ],
+        [
+          0.086746,
+          0.081326,
+          0.147591
+        ]
+      ],
+      "canonical_input": "inputs/basket.obj",
+      "canonical_sha256": "51eb801cd76651fbab9fd9e4fd873f686ce7ab65e3d1f5e74fdd9b297339392b",
+      "category": "stable_scanned_objects",
+      "faces": 66390,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basket/basket.obj",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "sha256": "54a789babe3d15e9ac55b837e0cc2dafb9413ae035be6af6d5847f4b14b3d144"
+        }
+      ],
+      "vertices": 71385,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basket/basket.xml",
+      "xml_sha256": "9c1a8263944d17f5265de9cb5aec3cee934979dee19361d21f15e2128f22d253"
+    },
+    {
+      "asset": "bbq_sauce",
+      "bounds": [
+        [
+          -0.0248833739,
+          -0.0167394997,
+          -0.0571066496
+        ],
+        [
+          0.0248833739,
+          0.0167395151,
+          0.0571066419
+        ]
+      ],
+      "canonical_input": "inputs/bbq_sauce.obj",
+      "canonical_sha256": "2518521d73f0c7d51045013a139ba49a7d7b630348d054c99785fe1afea7968d",
+      "category": "stable_hope_objects",
+      "faces": 16090,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/bbq_sauce/bbq_sauce.obj",
+          "scale": [
+            0.0077,
+            0.0077,
+            0.0077
+          ],
+          "sha256": "69030e437ba6d8970e925f1b5344b80d2a67511658c2625dfbeb508f53e34417"
+        }
+      ],
+      "vertices": 33494,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/bbq_sauce/bbq_sauce.xml",
+      "xml_sha256": "2ec3d7d89ce3dbbe600dd5714a568efcd326104a8f786fdf0a6d1def19ae56e0"
+    },
+    {
+      "asset": "black_book",
+      "bounds": [
+        [
+          -0.0155436,
+          -0.0687068,
+          0.0
+        ],
+        [
+          0.014648000000000001,
+          0.044620400000000005,
+          0.13819840000000003
+        ]
+      ],
+      "canonical_input": "inputs/black_book.obj",
+      "canonical_sha256": "da36b32a90b2a791c650bb920c703a4846b30261cee5e3dda79e09818fe7d74b",
+      "category": "turbosquid_objects",
+      "faces": 7160,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/black_book/black_book.obj",
+          "scale": [
+            0.4,
+            0.4,
+            0.4
+          ],
+          "sha256": "affcdf1de967906914c37d819def2b16f00b8ca4c63002e6fdc32a636cf77e25"
+        }
+      ],
+      "vertices": 4698,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/black_book/black_book.xml",
+      "xml_sha256": "dd50260bf3fe93abd3d4694403082b4025409ab0ee1590d8a73bd00c8a804b83"
+    },
+    {
+      "asset": "bowl_drainer",
+      "bounds": [
+        [
+          -0.100742552,
+          -0.110780896,
+          0.00023448
+        ],
+        [
+          0.106658872,
+          0.12163816799999999,
+          0.136234496
+        ]
+      ],
+      "canonical_input": "inputs/bowl_drainer.obj",
+      "canonical_sha256": "cb0dbb1c034937ba3386dc5ddf9587cddcc4c7325b8c7642ebedd16617e3b7cc",
+      "category": "turbosquid_objects",
+      "faces": 14796,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/bowl_drainer/bowl_drainer.obj",
+          "scale": [
+            0.008,
+            0.008,
+            0.008
+          ],
+          "sha256": "268352df18388a1daa4f3f4b072b4ad3843fa02ad891ce3484349b85b056d0c2"
+        }
+      ],
+      "vertices": 11493,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/bowl_drainer/bowl_drainer.xml",
+      "xml_sha256": "b73fea1507c47cd797b4f5a133a7efca7542f1776fc8632fb7a636de20335e9a"
+    },
+    {
+      "asset": "butter",
+      "bounds": [
+        [
+          -0.038741175,
+          -0.019563374999999997,
+          -0.008976105
+        ],
+        [
+          0.038734845000000004,
+          0.02005641,
+          0.008976105
+        ]
+      ],
+      "canonical_input": "inputs/butter.obj",
+      "canonical_sha256": "8b43b4038f4f10e7f9e22b1ff265f314db0e577890f17e83e5ccf6eb3cce504b",
+      "category": "stable_hope_objects",
+      "faces": 14395,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/butter/butter.obj",
+          "scale": [
+            0.0075,
+            0.0075,
+            0.0075
+          ],
+          "sha256": "4d32a23384f059ee79cc6c9d4d18d2d12c171c13bd89aaa4829a332123a1bd4a"
+        }
+      ],
+      "vertices": 43185,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/butter/butter.xml",
+      "xml_sha256": "2d0d3ffd627243007e8bd8106140f9b5abbf6115a30a59c21405e8c26ffb8aa9"
+    },
+    {
+      "asset": "chefmate_8_frypan",
+      "bounds": [
+        [
+          -0.094215,
+          -0.101865,
+          -0.000101
+        ],
+        [
+          0.261664,
+          0.10248,
+          0.054919
+        ]
+      ],
+      "canonical_input": "inputs/chefmate_8_frypan.obj",
+      "canonical_sha256": "b0eaa2858fb1b8478802bc92765b2072ea336902fadfdd891ab6c8df019ff40a",
+      "category": "stable_scanned_objects",
+      "faces": 9320,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/chefmate_8_frypan/chefmate_8_frypan.obj",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "sha256": "a6eb0516cdba45471ee325ccc88d92685063431941ff386f124a195d8369726e"
+        }
+      ],
+      "vertices": 27950,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/chefmate_8_frypan/chefmate_8_frypan.xml",
+      "xml_sha256": "8ba227a630dfb2f25f4b4285659460f5eddb59d8b7c90013a0c5ea0812da2376"
+    },
+    {
+      "asset": "chocolate_pudding",
+      "bounds": [
+        [
+          -0.0417488,
+          -0.024706600000000002,
+          -0.014916259999999999
+        ],
+        [
+          0.0417488,
+          0.02476515,
+          0.01500705
+        ]
+      ],
+      "canonical_input": "inputs/chocolate_pudding.obj",
+      "canonical_sha256": "68d7e23e71107fefd3b91550b9270289a79c9e335b2962a4ae1ac4a723fc694d",
+      "category": "stable_hope_objects",
+      "faces": 18054,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/chocolate_pudding/textured.obj",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "sha256": "08ea9b9106f9595db3b8544f0c1c4b55e3b62303191f2cf8a75aa677abc8b237"
+        }
+      ],
+      "vertices": 54162,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/chocolate_pudding/chocolate_pudding.xml",
+      "xml_sha256": "f2ec3318aeed8feb6b16d234149ce52127050e81c65f7d43aaa6384cdd26ecf2"
+    },
+    {
+      "asset": "cookies",
+      "bounds": [
+        [
+          -0.01007303036749363,
+          -0.03096856363117695,
+          -0.04165725037455559
+        ],
+        [
+          0.009944023564457893,
+          0.03077729605138302,
+          0.04265233874320984
+        ]
+      ],
+      "canonical_input": "inputs/cookies.obj",
+      "canonical_sha256": "a87133b6d2bf8d533af8a0f79277cb23a627a2ea6782cbb05d936f5a49f4e96d",
+      "category": "stable_hope_objects",
+      "faces": 17854,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": true,
+          "path": "visual/cookies_vis.msh",
+          "scale": [
+            0.005,
+            0.005,
+            0.005
+          ],
+          "sha256": "bd2f87872eb6ac780525ec5bd710d690d520f7d6725b10625f8ee403115308df"
+        }
+      ],
+      "vertices": 53562,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cookies/cookies.xml",
+      "xml_sha256": "f79f4e6274a286b10ea8f8799690c56c7ddbb2ca2c63703c06c92febb966bf70"
+    },
+    {
+      "asset": "cream_cheese",
+      "bounds": [
+        [
+          -0.041251592000000004,
+          -0.021353768,
+          -0.009711576000000001
+        ],
+        [
+          0.041620656,
+          0.021210864000000003,
+          0.009673344
+        ]
+      ],
+      "canonical_input": "inputs/cream_cheese.obj",
+      "canonical_sha256": "c250c74a507163493ba458a0d9c97b32372a0091295988b4251891d90161a68b",
+      "category": "stable_hope_objects",
+      "faces": 16237,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.obj",
+          "scale": [
+            0.008,
+            0.008,
+            0.008
+          ],
+          "sha256": "79ca603fd960a95643cf7532b702343c1b389af5cd86b84dfeb931a2cc23a4b3"
+        }
+      ],
+      "vertices": 22560,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.xml",
+      "xml_sha256": "a1bbeb0321d9d20d723aca62baa54f6012bf74c0af5d4f767a58ca0cdde50d95"
+    },
+    {
+      "asset": "desk_caddy",
+      "bounds": [
+        [
+          -0.078606,
+          -0.219645,
+          -2.1e-05
+        ],
+        [
+          0.0791925,
+          0.22037099999999998,
+          0.1693875
+        ]
+      ],
+      "canonical_input": "inputs/desk_caddy.obj",
+      "canonical_sha256": "071963c39b02c8436c50b4bd5ecccd3154ee2aea9d0bd9a0b32bdaf688c349ad",
+      "category": "turbosquid_objects",
+      "faces": 24970,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/desk_caddy/desk_caddy.obj",
+          "scale": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "sha256": "cb126aac17b6dcfa5e494f5ae4d5251cf9ae1acd080a6d29311edcabf7cd49ba"
+        }
+      ],
+      "vertices": 21939,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/desk_caddy/desk_caddy.xml",
+      "xml_sha256": "267de04e2191517700fced70d9f434958ba88d5e8d449e9def43aeaedd82dd85"
+    },
+    {
+      "asset": "dining_set_group",
+      "bounds": [
+        [
+          -0.11825318,
+          -0.05080158,
+          -0.00028652
+        ],
+        [
+          0.11829065999999999,
+          0.07314126,
+          0.01452074
+        ]
+      ],
+      "canonical_input": "inputs/dining_set_group.obj",
+      "canonical_sha256": "a5999120aac2d988a267eabf63b8c686f27c38fc00f1b427cea59d94c0bbf458",
+      "category": "turbosquid_objects",
+      "faces": 2428,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/dining_set_group/dining_set_utensils.obj",
+          "scale": [
+            0.02,
+            0.02,
+            0.02
+          ],
+          "sha256": "55cba4149375097a7a0a832f5d48e842820c79158890d6e33d01fbe6a1646364"
+        }
+      ],
+      "vertices": 1444,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/dining_set_group/dining_set_group.xml",
+      "xml_sha256": "a80770ab226c5dcaeb2c9b436e13f646fcfe4d8e3e3d38dc1c117ddc89203e92"
+    },
+    {
+      "asset": "glazed_rim_porcelain_ramekin",
+      "bounds": [
+        [
+          -0.04438,
+          -0.044361,
+          3e-06
+        ],
+        [
+          0.044299,
+          0.044292,
+          0.043333
+        ]
+      ],
+      "canonical_input": "inputs/glazed_rim_porcelain_ramekin.obj",
+      "canonical_sha256": "e203a6447c8fddb56da7a1b9a8f522145f5805686cf12aa26b8ddb56f6291842",
+      "category": "stable_scanned_objects",
+      "faces": 16274,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/glazed_rim_porcelain_ramekin.obj",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "sha256": "d85490ca8132d4ff403ca974814f966ea9a81a824914683adafa4d3130f88be2"
+        }
+      ],
+      "vertices": 48820,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/glazed_rim_porcelain_ramekin.xml",
+      "xml_sha256": "61cf1b665e52faf68a98b044da3fc2b42f2303485b6445743741fbf99d3f9bcf"
+    },
+    {
+      "asset": "ketchup",
+      "bounds": [
+        [
+          -0.03225295,
+          -0.07430389,
+          -0.021692230000000003
+        ],
+        [
+          0.03226081,
+          0.07430388,
+          0.02167596
+        ]
+      ],
+      "canonical_input": "inputs/ketchup.obj",
+      "canonical_sha256": "3182d140ab93d16daa32ac8e50c4b99915c9b6639d7026c25c697202a9c612b0",
+      "category": "stable_hope_objects",
+      "faces": 15535,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/ketchup/textured.obj",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "sha256": "dd07788b2fc0ece118cd97d544cea0fa6e87f56440f69d9bc13b876143490414"
+        }
+      ],
+      "vertices": 46605,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/ketchup/ketchup.xml",
+      "xml_sha256": "9007c9658863067a55dcea588d2000c9779e9edb1ba9d816312a840cb190064b"
+    },
+    {
+      "asset": "macaroni_and_cheese",
+      "bounds": [
+        [
+          -0.043228178,
+          -0.058156427000000004,
+          -0.013971888
+        ],
+        [
+          0.043228178,
+          0.058222969000000006,
+          0.014154707
+        ]
+      ],
+      "canonical_input": "inputs/macaroni_and_cheese.obj",
+      "canonical_sha256": "5ea822776507bc58abc28fbf4ba596b5e7a03f6679a5f910ad1f5242d132257a",
+      "category": "stable_hope_objects",
+      "faces": 20178,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/macaroni_and_cheese/textured.obj",
+          "scale": [
+            0.007,
+            0.007,
+            0.007
+          ],
+          "sha256": "e6465b0611c7fb364c3bc83a961ae35c928e73e64ae1f27f0fb88b87b5e99e74"
+        }
+      ],
+      "vertices": 60534,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/macaroni_and_cheese/macaroni_and_cheese.xml",
+      "xml_sha256": "53d12d072c167ffc26a072bca10f89ab5ca7c6b05b1038dc41d5428122e72440"
+    },
+    {
+      "asset": "milk",
+      "bounds": [
+        [
+          -0.027108149999999998,
+          -0.071398965,
+          -0.0272034975
+        ],
+        [
+          0.0270078,
+          0.071369385,
+          0.0277431075
+        ]
+      ],
+      "canonical_input": "inputs/milk.obj",
+      "canonical_sha256": "4e629889a7e9b0da2236c5ed155ba05cca4d81ce8983b4655d80ae4f1108b437",
+      "category": "stable_hope_objects",
+      "faces": 14614,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/milk/textured.obj",
+          "scale": [
+            0.0075,
+            0.0075,
+            0.0075
+          ],
+          "sha256": "caff7624f6aa1183166344350f3491587c53ed42ca7a57058b6e52796cf42e1f"
+        }
+      ],
+      "vertices": 43842,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/milk/milk.xml",
+      "xml_sha256": "41febcc4121fae47a42f2e667a6b18f722b3feb863241b4533613672c36ad160"
+    },
+    {
+      "asset": "moka_pot",
+      "bounds": [
+        [
+          -0.039595475000000005,
+          -0.0607243,
+          -0.06712797499999999
+        ],
+        [
+          0.039595475000000005,
+          0.08449187500000001,
+          0.0870684
+        ]
+      ],
+      "canonical_input": "inputs/moka_pot.obj",
+      "canonical_sha256": "287306cecedded441f79845f156dd79051ab9ec00c92d5f78939094b8fc2916d",
+      "category": "turbosquid_objects",
+      "faces": 2194,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/moka_pot/moka_pot_body.obj",
+          "scale": [
+            0.025,
+            0.025,
+            0.025
+          ],
+          "sha256": "13b6afb8e53da8163cd75d3736b1361542eb098896ef08502a2040a19aeac4eb"
+        },
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/moka_pot/moka_pot_handle.obj",
+          "scale": [
+            0.025,
+            0.025,
+            0.025
+          ],
+          "sha256": "e0dea1b737eef50b56442aaad69579a97ffa6a4c8ddf84018e355e418608bd2b"
+        }
+      ],
+      "vertices": 2025,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/moka_pot/moka_pot.xml",
+      "xml_sha256": "b42223663280e10a755a65b395f3d6ef4f2e2ac476024a50c1e66cff9bfe5215"
+    },
+    {
+      "asset": "new_salad_dressing",
+      "bounds": [
+        [
+          -0.03269872,
+          -0.07369633,
+          -0.021847810000000002
+        ],
+        [
+          0.0313403,
+          0.0737443,
+          0.021847810000000002
+        ]
+      ],
+      "canonical_input": "inputs/new_salad_dressing.obj",
+      "canonical_sha256": "128620ed6dc79faa66a746beaefbfbe881f637f45f173c246114dbb4b5e1fce1",
+      "category": "stable_hope_objects",
+      "faces": 19610,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/new_salad_dressing/textured.obj",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "sha256": "0045f55b86068e26888bcff4ea8a0eaebe2f3ec791349cae0d593066d68b9ba7"
+        }
+      ],
+      "vertices": 58830,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/new_salad_dressing/new_salad_dressing.xml",
+      "xml_sha256": "daa4f363607329fcc4d4c0edccce9f9584db074d00eef2f14291803b0accfeb3"
+    },
+    {
+      "asset": "orange_juice",
+      "bounds": [
+        [
+          -0.026904465,
+          -0.0721810875,
+          -0.027332062499999997
+        ],
+        [
+          0.026783084999999998,
+          0.07218108,
+          0.0272540625
+        ]
+      ],
+      "canonical_input": "inputs/orange_juice.obj",
+      "canonical_sha256": "67c8d57329599b8f1068f45b1bf88ec87d3c0fce5425f5326be7b375f9f0a409",
+      "category": "stable_hope_objects",
+      "faces": 19932,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/orange_juice/textured.obj",
+          "scale": [
+            0.0075,
+            0.0075,
+            0.0075
+          ],
+          "sha256": "8f2296913bd1a82160fa1291ddb72f4eeb3703437513481c8b840d1933c460f1"
+        }
+      ],
+      "vertices": 59796,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/orange_juice/orange_juice.xml",
+      "xml_sha256": "c0c9ac0596d8978fe3aceec05dde0fab3e9f5eda4fedbda6ceb5d5276806618e"
+    },
+    {
+      "asset": "plate",
+      "bounds": [
+        [
+          -0.0686215,
+          -0.068486,
+          -1.8e-05
+        ],
+        [
+          0.0686245,
+          0.068501,
+          0.016631
+        ]
+      ],
+      "canonical_input": "inputs/plate.obj",
+      "canonical_sha256": "78302889fdac5cb9fcb42f6ff2cb9bd3b73536a9b0d192f15591038dc3615a35",
+      "category": "stable_scanned_objects",
+      "faces": 3464,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/plate/model.obj",
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "sha256": "5ec42f48b0b6805d3803860b932cb8013e069fda208117c17d7f09aaeb6790d4"
+        }
+      ],
+      "vertices": 2087,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/plate/plate.xml",
+      "xml_sha256": "72b4de23b2daa3169843b784998c0c3c30a6559c6c85917c6b86e3d39fa241e6"
+    },
+    {
+      "asset": "popcorn",
+      "bounds": [
+        [
+          -0.03162298,
+          -0.021219225,
+          -0.009661135
+        ],
+        [
+          0.03162298,
+          0.02126932,
+          0.009465075
+        ]
+      ],
+      "canonical_input": "inputs/popcorn.obj",
+      "canonical_sha256": "d50e886abe3089d2f76cc499edcf644d81743ecf05ddb7dcb21dcb9ae7f9e1aa",
+      "category": "stable_hope_objects",
+      "faces": 17982,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/popcorn/popcorn.obj",
+          "scale": [
+            0.005,
+            0.005,
+            0.005
+          ],
+          "sha256": "8e20b0da3bacf999ef1aac8ad9f6f1358496e1ea5f1f2bf343a555444cb3af73"
+        }
+      ],
+      "vertices": 53946,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/popcorn/popcorn.xml",
+      "xml_sha256": "79b3a7f8d48b6ce592228789b934bf37fffb5991412b66d376f0aff8b0f57f43"
+    },
+    {
+      "asset": "porcelain_mug",
+      "bounds": [
+        [
+          -0.065627,
+          -0.04999,
+          -5e-06
+        ],
+        [
+          0.065113,
+          0.046532,
+          0.114619
+        ]
+      ],
+      "canonical_input": "inputs/porcelain_mug.obj",
+      "canonical_sha256": "0238f2a148a0bc1a3a15a8d7d58d6c8800080f8b94e4eaee0e71227ee538b5c3",
+      "category": "turbosquid_objects",
+      "faces": 16644,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug.obj",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "sha256": "d89266fb988c320dce57a411a4ba68682e9d86a6785fa0cc1c5b2b4461167cf5"
+        }
+      ],
+      "vertices": 14000,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug.xml",
+      "xml_sha256": "cd72828fc40d20ccd8d3fb08ae37fbc87cb9957309eb4e3d04244554491f753e"
+    },
+    {
+      "asset": "red_bowl",
+      "bounds": [
+        [
+          -0.0424525,
+          -0.0415755,
+          -1.65e-05
+        ],
+        [
+          0.042428,
+          0.041587,
+          0.0353455
+        ]
+      ],
+      "canonical_input": "inputs/red_bowl.obj",
+      "canonical_sha256": "1bf6491f1b165bf00cf31d31b73d72ab3d3cbbef77638f91b54f74c74b80bc2d",
+      "category": "stable_scanned_objects",
+      "faces": 14030,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/red_bowl/model.obj",
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "sha256": "c85568f9daa9fed2cf196f1f7d8be52feb79250ead240cf09b488b065c0b0293"
+        }
+      ],
+      "vertices": 7221,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/red_bowl/red_bowl.xml",
+      "xml_sha256": "98962cec001321da77b1def7cf89c35862b7398231c0a63eda00a6df3f23b309"
+    },
+    {
+      "asset": "red_coffee_mug",
+      "bounds": [
+        [
+          -0.063069,
+          -0.046454,
+          -2.8e-05
+        ],
+        [
+          0.063253,
+          0.04417,
+          0.134908
+        ]
+      ],
+      "canonical_input": "inputs/red_coffee_mug.obj",
+      "canonical_sha256": "7945891b93316ec2ccbb20ecf0f1d06eb1c057f5cf9765ed4b1701afe79c3f5f",
+      "category": "turbosquid_objects",
+      "faces": 11224,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/red_coffee_mug/red_coffee_mug.obj",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "sha256": "085067c96929154028d61356e5bd985cc47c5c7a15c46aea2c20608564f5f4fd"
+        }
+      ],
+      "vertices": 9412,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/red_coffee_mug/red_coffee_mug.xml",
+      "xml_sha256": "53ea9985fcbcb6ead587056a801e795967ac2bd5329ceedc2aed006467dc5f80"
+    },
+    {
+      "asset": "salad_dressing",
+      "bounds": [
+        [
+          -0.03269872,
+          -0.07369633,
+          -0.021847810000000002
+        ],
+        [
+          0.0313403,
+          0.0737443,
+          0.021847810000000002
+        ]
+      ],
+      "canonical_input": "inputs/salad_dressing.obj",
+      "canonical_sha256": "128620ed6dc79faa66a746beaefbfbe881f637f45f173c246114dbb4b5e1fce1",
+      "category": "stable_hope_objects",
+      "faces": 19610,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/salad_dressing/textured.obj",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "sha256": "0045f55b86068e26888bcff4ea8a0eaebe2f3ec791349cae0d593066d68b9ba7"
+        }
+      ],
+      "vertices": 58830,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/salad_dressing/salad_dressing.xml",
+      "xml_sha256": "dfc46d9f59fce1f814a80d1bd476d93216e8b16489e1761e8f5506e5f30980c8"
+    },
+    {
+      "asset": "simple_rack",
+      "bounds": [
+        [
+          -0.07,
+          -0.13904135,
+          -0.01733928
+        ],
+        [
+          0.07,
+          0.13904135,
+          0.10355646
+        ]
+      ],
+      "canonical_input": "inputs/simple_rack.obj",
+      "canonical_sha256": "d3b932789ed84301b7b6ae72b3df232dd486e1af69ae235c17e8f51efd130dae",
+      "category": "stable_scanned_objects",
+      "faces": 1804,
+      "preprocess": {
+        "engine": "manifold",
+        "input_solids": 15,
+        "method": "provided_boolean_union",
+        "union_path": "/tmp/simple_rack_boolean_union.obj",
+        "union_sha256": "5eaea4dda78b3a200cf66786fb9ece73ad6fdf5af2d6c4fdeba685221752cd5d"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/simple_rack/simple_rack.obj",
+          "scale": [
+            0.07,
+            0.07,
+            0.07
+          ],
+          "sha256": "a4d4e3a51f716d299e478ff8aa192dcf2771682a5e65c50c6b984a65ad711e2b"
+        }
+      ],
+      "vertices": 904,
+      "watertight": true,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/simple_rack/simple_rack.xml",
+      "xml_sha256": "b983fb05d2d777d5042a732ac8c0ecb5d02b64cb6a8aefdc4d3ea00c5f783542"
+    },
+    {
+      "asset": "tomato_sauce",
+      "bounds": [
+        [
+          -0.0332349,
+          -0.041423560000000005,
+          -0.03513995
+        ],
+        [
+          0.0332349,
+          0.04142315,
+          0.03505826
+        ]
+      ],
+      "canonical_input": "inputs/tomato_sauce.obj",
+      "canonical_sha256": "475b0a3960372063da94683d94d56abb46bda1d902f10fabef9ad5f4d227769a",
+      "category": "stable_hope_objects",
+      "faces": 28588,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/textured.obj",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "sha256": "b75cd4063af13da2c3c95f4ed6cc2fbdc00f51730b49b704feb6f1ef362204bf"
+        }
+      ],
+      "vertices": 85764,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/tomato_sauce.xml",
+      "xml_sha256": "b13d88bc065d04481150832581812bd0cbc9e4c0efcabccda2dc8d58654ee32b"
+    },
+    {
+      "asset": "white_bowl",
+      "bounds": [
+        [
+          -0.0424525,
+          -0.0415755,
+          -1.65e-05
+        ],
+        [
+          0.042428,
+          0.041587,
+          0.0353455
+        ]
+      ],
+      "canonical_input": "inputs/white_bowl.obj",
+      "canonical_sha256": "1bf6491f1b165bf00cf31d31b73d72ab3d3cbbef77638f91b54f74c74b80bc2d",
+      "category": "stable_scanned_objects",
+      "faces": 14030,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/white_bowl/model.obj",
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "sha256": "c85568f9daa9fed2cf196f1f7d8be52feb79250ead240cf09b488b065c0b0293"
+        }
+      ],
+      "vertices": 7221,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/white_bowl/white_bowl.xml",
+      "xml_sha256": "70d21ae151c9f67461ac6819c794b1539605418a3aca0f8f4345673dc7cd450b"
+    },
+    {
+      "asset": "white_storage_box",
+      "bounds": [
+        [
+          -0.06962201,
+          -0.059052759999999996,
+          -0.00017606
+        ],
+        [
+          0.06965600000000001,
+          0.05950872000000001,
+          0.14193132
+        ]
+      ],
+      "canonical_input": "inputs/white_storage_box.obj",
+      "canonical_sha256": "5d774b79e8dfcc03a06538925b2079a14fea386e79b7e7f26eb4b93ee64f66b3",
+      "category": "turbosquid_objects",
+      "faces": 448,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/white_storage_box/white_storage_box.obj",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "sha256": "cc706200ae053a7fcd0ef71923f7ab1c42a3eb68c9ee8ed93b867030084277c7"
+        }
+      ],
+      "vertices": 348,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/white_storage_box/white_storage_box.xml",
+      "xml_sha256": "db7b4ef7ef60d3a28bac7e6311601d33c42bc96a02da41e408188be8fc0ff544"
+    },
+    {
+      "asset": "white_yellow_mug",
+      "bounds": [
+        [
+          -0.0691,
+          -0.052177,
+          -1.1e-05
+        ],
+        [
+          0.06913,
+          0.050311,
+          0.104783
+        ]
+      ],
+      "canonical_input": "inputs/white_yellow_mug.obj",
+      "canonical_sha256": "bea0cc8457001517e6f94fe2e3de24e230582ebb9c3472e0e2ef36553b97c9d4",
+      "category": "turbosquid_objects",
+      "faces": 8454,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/white_yellow_mug/white_yellow_mug.obj",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "sha256": "3eacf25a70e2496af09b35b3f813b3a245cd49c6cf1b35f28cb0f79becc68467"
+        }
+      ],
+      "vertices": 7107,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/white_yellow_mug/white_yellow_mug.xml",
+      "xml_sha256": "134bfdb2e605b60609b63c4bae60d833ad027902973dfb6b912768e0870b435e"
+    },
+    {
+      "asset": "wine_bottle",
+      "bounds": [
+        [
+          -0.02156,
+          -0.0218261,
+          -0.0
+        ],
+        [
+          0.02156,
+          0.02156,
+          0.1587665
+        ]
+      ],
+      "canonical_input": "inputs/wine_bottle.obj",
+      "canonical_sha256": "255933fc5c1442c80e4b26fdeaeb31d668607f75324c6245617f280dd63a9a01",
+      "category": "turbosquid_objects",
+      "faces": 5434,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle_red_main.obj",
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "sha256": "2bf2c1ff42873ccf923c8eeacff782839ca2383d4b866f486f51ee28d4a6fdc6"
+        },
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle_red_cork.obj",
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "sha256": "15bee8cd7d34ac18c24ed4463e167120a5cea18d85977539645d22839394ca0c"
+        },
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle_red_logo.obj",
+          "scale": [
+            0.505,
+            0.505,
+            0.505
+          ],
+          "sha256": "52637c8f1247ab63414a5d8238f3f160dccab55d4890f5fa54177a4bd106a2aa"
+        }
+      ],
+      "vertices": 2945,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle.xml",
+      "xml_sha256": "9bdae6cb59f9260544cb802d4babe32c23b9dd66e0a5fb2bdb4662b468ce1a17"
+    },
+    {
+      "asset": "wine_rack",
+      "bounds": [
+        [
+          -0.13499999999999998,
+          -0.13147560449999998,
+          -4.5e-09
+        ],
+        [
+          0.13500000899999998,
+          0.1341486045,
+          0.3235769595
+        ]
+      ],
+      "canonical_input": "inputs/wine_rack.obj",
+      "canonical_sha256": "781c465d53e475b47f48b4adf6d14924023054373400d570bc6b19e527e5c6a5",
+      "category": "turbosquid_objects",
+      "faces": 1179,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack/wine_rack_planes.obj",
+          "scale": [
+            0.0045,
+            0.0045,
+            0.0045
+          ],
+          "sha256": "7036695e41b2217c478947fd2255a3c0319668ff25dc36de757ce3fe60610678"
+        },
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack/wine_rack_stoppers.obj",
+          "scale": [
+            0.0045,
+            0.0045,
+            0.0045
+          ],
+          "sha256": "426683bd92d0782c89aab0cab2194e235f35fe9fed9cbab6f9c93fc67b167779"
+        },
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack/wine_rack_stand.obj",
+          "scale": [
+            0.0045,
+            0.0045,
+            0.0045
+          ],
+          "sha256": "7dc7631e3a266e808b45c57429eae08187ccff9c21232377d43ed4a0da289412"
+        }
+      ],
+      "vertices": 1255,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack/wine_rack.xml",
+      "xml_sha256": "18f97cd8bb76ed18b2f11d047c5abbe0a2d9490d53ac167e0657c596dd450c3e"
+    },
+    {
+      "asset": "wine_rack_stand",
+      "bounds": [
+        [
+          -0.049432005,
+          -0.07304200250000001,
+          -2.5e-09
+        ],
+        [
+          0.0505680025,
+          0.07452700250000001,
+          0.24497474749999998
+        ]
+      ],
+      "canonical_input": "inputs/wine_rack_stand.obj",
+      "canonical_sha256": "0a5baec0ee7b93c33bca50ebdf11e84b47f981abb41f363b0b8f82ee941ca62e",
+      "category": "turbosquid_objects",
+      "faces": 384,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack_stand/wine_rack_stand.obj",
+          "scale": [
+            0.0025,
+            0.0025,
+            0.0025
+          ],
+          "sha256": "fc3e55ca293586c590385430abbec4fd44a16c852e35461f3ca96e0524ff7458"
+        }
+      ],
+      "vertices": 292,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack_stand/wine_rack_stand.xml",
+      "xml_sha256": "2980daf707602148bc6778f0fefe4c67bea1d4dfe7c7f97c2ee19480c0bdd6b1"
+    },
+    {
+      "asset": "wooden_cabinet_base",
+      "bounds": [
+        [
+          -0.1246551,
+          -0.07898335000000001,
+          0.0045908
+        ],
+        [
+          0.13177175000000002,
+          0.1116828,
+          0.2216236
+        ]
+      ],
+      "canonical_input": "inputs/wooden_cabinet_base.obj",
+      "canonical_sha256": "b4c6c1f7bd3c6dfea2563ff26e071f1129276536e1d12607f62b89487b1b17c4",
+      "category": "turbosquid_objects",
+      "faces": 198,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_cabinet_base/wooden_cabinet_base.obj",
+          "scale": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "sha256": "0fd52cce4d177223e4c4a725de619f05ea284ef808a7718a8cf830110d03f696"
+        }
+      ],
+      "vertices": 288,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_cabinet_base/wooden_cabinet_base.xml",
+      "xml_sha256": "4d4ffea0612fe4b7e8e2dd5bdd9aad753fbc50d894538d80752288b877cc20d5"
+    },
+    {
+      "asset": "wooden_shelf",
+      "bounds": [
+        [
+          -0.1246551,
+          -0.07898335000000001,
+          0.0045908
+        ],
+        [
+          0.13177175000000002,
+          0.1116828,
+          0.2216236
+        ]
+      ],
+      "canonical_input": "inputs/wooden_shelf.obj",
+      "canonical_sha256": "5e7eee03e4a949f1b8efa5e7095f75b52aa2526742afcfd5c1ac68cd7615e0a5",
+      "category": "turbosquid_objects",
+      "faces": 198,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_shelf/wooden_shelf.obj",
+          "scale": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "sha256": "975c42c519f25ab2fbd0580bc3b073a130b97dfc6c2988bff6cc75222d563da0"
+        }
+      ],
+      "vertices": 288,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_shelf/wooden_shelf.xml",
+      "xml_sha256": "a5f5662d2873cacd639064bef3802d6e1e763a94c15efd351844a5d855c9c22c"
+    },
+    {
+      "asset": "wooden_tray",
+      "bounds": [
+        [
+          -0.1412785,
+          -0.087857,
+          -0.000679
+        ],
+        [
+          0.156138,
+          0.077387,
+          0.081447
+        ]
+      ],
+      "canonical_input": "inputs/wooden_tray.obj",
+      "canonical_sha256": "4efde61ee2ad5c12bde8b77e7bbca851d7075ccd742edb3ef6aa1e8bfa19ad59",
+      "category": "turbosquid_objects",
+      "faces": 180,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_tray/wooden_tray.obj",
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "sha256": "d9ca21da52da07bd9cd3ca24ae7367b109f9e555911aa2996a8297b3cbbfaea4"
+        }
+      ],
+      "vertices": 372,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_tray/wooden_tray.xml",
+      "xml_sha256": "d275a3ac94f12c633194f79248df724fe544ac053eaca7b3ee91e75685ec5dc3"
+    },
+    {
+      "asset": "wooden_two_layer_shelf",
+      "bounds": [
+        [
+          -0.1702438,
+          -0.0791754,
+          0.00020600000000000002
+        ],
+        [
+          0.1803359,
+          0.11174305000000001,
+          0.20931825000000004
+        ]
+      ],
+      "canonical_input": "inputs/wooden_two_layer_shelf.obj",
+      "canonical_sha256": "8f9dea30162b8adf8d7ae9e7ffb8e6b7fd28fea8ba3c16c0cb5f48eb2330b6de",
+      "category": "turbosquid_objects",
+      "faces": 110,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_two_layer_shelf/wooden_two_layer_shelf.obj",
+          "scale": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "sha256": "4ecb142d9ff5abf5a04ca03d3610d3b3eae269bd0ba208c656f7e97cbf5a2cba"
+        }
+      ],
+      "vertices": 180,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_two_layer_shelf/wooden_two_layer_shelf.xml",
+      "xml_sha256": "f05e448de7985640152d7405f8a9bca65105d065268613ede321b02cb513fb28"
+    },
+    {
+      "asset": "yellow_book",
+      "bounds": [
+        [
+          -0.010726,
+          -0.0513556,
+          0.0
+        ],
+        [
+          0.0162448,
+          0.049882,
+          0.1234556
+        ]
+      ],
+      "canonical_input": "inputs/yellow_book.obj",
+      "canonical_sha256": "6886699c16d1bb15c08f9d2df0b2f3e8b57c8b2f7a2cf11ffb5e8bd47dd0bcc9",
+      "category": "turbosquid_objects",
+      "faces": 7160,
+      "preprocess": {
+        "method": "concatenate_visual_sources"
+      },
+      "sources": [
+        {
+          "extracted_from_msh": false,
+          "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/yellow_book/yellow_book.obj",
+          "scale": [
+            0.4,
+            0.4,
+            0.4
+          ],
+          "sha256": "44c0ce7858ee27bf831d72885c34e8f2947d7e0c4fc76504f219725226cee077"
+        }
+      ],
+      "vertices": 4692,
+      "watertight": false,
+      "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/yellow_book/yellow_book.xml",
+      "xml_sha256": "d50e17f35728e7ccec4dd6bfa56316f27eed3cac3f5446fad11f2f3369c73acc"
+    }
+  ],
+  "created_at_utc": "2026-07-25T13:43:18.147859+00:00",
+  "format_version": 1,
+  "scope": "LIBERO object asset directories in stable-scanned, HOPE, and TurboSquid collections"
+}

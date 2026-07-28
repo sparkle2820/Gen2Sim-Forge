@@ -1,0 +1,44 @@
+{
+  "algorithm": "sampled_symmetric_surface_hausdorff_v1",
+  "artifact": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/plate/coacd/t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0",
+  "artifact_index_sha256": "7be14a45840b277d625d32106c713d3e3cf8d3d7d32c9e2c3ef5f8c48375734f",
+  "candidate_exterior": {
+    "all_part_faces": 1218,
+    "exterior_faces": 1212,
+    "filter": "face_centroid_inside_or_on_another_convex_part",
+    "internal_or_shared_faces_removed": 6,
+    "tolerance": 1.9462551704748278e-09
+  },
+  "candidate_query_points": 4000,
+  "candidate_to_source": {
+    "max": 0.006265104033941927,
+    "mean": 0.0012116036911323607,
+    "p95": 0.003620636073641115,
+    "p99": 0.005630137755824683
+  },
+  "coacd_index_format_version": 1,
+  "coacd_part_count": 10,
+  "format_version": 1,
+  "sampled_symmetric_hausdorff": 0.006265104033941927,
+  "sampled_symmetric_hausdorff_mm": 6.265104033941927,
+  "sampled_symmetric_hausdorff_normalized": 0.03219055820112956,
+  "scale": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "seed": 0,
+  "semantics": "maximum of deterministic surface samples to exact nearest target triangle in both directions; a sampled estimate of continuous Hausdorff",
+  "source": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/plate/model.obj",
+  "source_bbox_diagonal": 0.19462551704748277,
+  "source_query_points": 4000,
+  "source_sha256": "5ec42f48b0b6805d3803860b932cb8013e069fda208117c17d7f09aaeb6790d4",
+  "source_to_candidate": {
+    "max": 0.005208547853728913,
+    "mean": 0.001306749743809092,
+    "p95": 0.0034460046491021474,
+    "p99": 0.004494190135849517
+  },
+  "surface_samples_per_direction": 2000,
+  "vertex_sample_cap_per_direction": 2000
+}

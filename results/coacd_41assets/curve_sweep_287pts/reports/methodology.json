@@ -1,0 +1,27 @@
+{
+  "created_at_utc": "2026-07-25T16:23:53.046241+00:00",
+  "format_version": 1,
+  "hausdorff_resolution": 2000,
+  "max_ch_vertex": 64,
+  "max_convex_hull": 20,
+  "mcts_iterations": 250,
+  "mcts_max_depth": 5,
+  "mcts_nodes": 40,
+  "numerical_convexity_repair": "Default-off exact convex-hull repair may be used only for watertight near-convex parts that pass the fixed fail-closed limits recorded in each CoACD asset manifest",
+  "pca": true,
+  "preprocess_resolution": 50,
+  "seed": 0,
+  "thresholds": [
+    0.04,
+    0.05,
+    0.06,
+    0.071570370225,
+    0.085,
+    0.1,
+    0.12
+  ],
+  "visual_assessment_semantics": "Red x markers are manually rejected collision geometries with reproducible multi-view evidence under visual_checks",
+  "warning_semantics": "coacd_next_merge_concavity_warning is parsed from CoACD's hull-cap warning and is not an achieved-output metric",
+  "x_axis": "configured_normalized_threshold",
+  "x_axis_semantics": "Exact threshold passed to CoACD 1.0.11 with real_metric=False; CoACD does not expose achieved final concavity through its public API."
+}

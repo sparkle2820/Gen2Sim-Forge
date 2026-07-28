@@ -1,0 +1,38 @@
+{
+  "asset": "glazed_rim_porcelain_ramekin",
+  "bounds": [
+    [
+      -0.04438,
+      -0.044361,
+      3e-06
+    ],
+    [
+      0.044299,
+      0.044292,
+      0.043333
+    ]
+  ],
+  "canonical_input": "inputs/glazed_rim_porcelain_ramekin.obj",
+  "canonical_sha256": "e203a6447c8fddb56da7a1b9a8f522145f5805686cf12aa26b8ddb56f6291842",
+  "category": "stable_scanned_objects",
+  "faces": 16274,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/glazed_rim_porcelain_ramekin.obj",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "d85490ca8132d4ff403ca974814f966ea9a81a824914683adafa4d3130f88be2"
+    }
+  ],
+  "vertices": 48820,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/glazed_rim_porcelain_ramekin.xml",
+  "xml_sha256": "61cf1b665e52faf68a98b044da3fc2b42f2303485b6445743741fbf99d3f9bcf"
+}

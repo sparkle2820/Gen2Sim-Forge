@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="porcelain_mug">
+  <asset>
+    <texture file="porcelain_mug_texture.png" name="tex-porcelain_mug" type="2d" />
+    <material name="porcelain_mug" reflectance="0.5" texrepeat="1 1" texture="tex-porcelain_mug" texuniform="false" />
+    <mesh file="visual/porcelain_mug_vis.msh" name="porcelain_mug_vis" scale="1.0 1.0 1.0" />
+    <mesh name="coacd_porcelain_mug-d89266fb98_000" file="coacd_collision/porcelain_mug-d89266fb98/part_000.obj" />
+    <mesh name="coacd_porcelain_mug-d89266fb98_001" file="coacd_collision/porcelain_mug-d89266fb98/part_001.obj" />
+    <mesh name="coacd_porcelain_mug-d89266fb98_002" file="coacd_collision/porcelain_mug-d89266fb98/part_002.obj" />
+    <mesh name="coacd_porcelain_mug-d89266fb98_003" file="coacd_collision/porcelain_mug-d89266fb98/part_003.obj" />
+    <mesh name="coacd_porcelain_mug-d89266fb98_004" file="coacd_collision/porcelain_mug-d89266fb98/part_004.obj" />
+    <mesh name="coacd_porcelain_mug-d89266fb98_005" file="coacd_collision/porcelain_mug-d89266fb98/part_005.obj" />
+    <mesh name="coacd_porcelain_mug-d89266fb98_006" file="coacd_collision/porcelain_mug-d89266fb98/part_006.obj" />
+    <mesh name="coacd_porcelain_mug-d89266fb98_007" file="coacd_collision/porcelain_mug-d89266fb98/part_007.obj" />
+    <mesh name="coacd_porcelain_mug-d89266fb98_008" file="coacd_collision/porcelain_mug-d89266fb98/part_008.obj" />
+    <mesh name="coacd_porcelain_mug-d89266fb98_009" file="coacd_collision/porcelain_mug-d89266fb98/part_009.obj" />
+  </asset>
+  <worldbody>
+    <body>
+      <body name="object">
+        <inertial mass="0.12060507841733388" pos="0.013095179271084605 -0.0018339373389405825 0.056099346703077771" quat="0.57324067063962847 0.42054302386580539 0.42933129751482352 0.55696798433722805" diaginertia="0.00017205394570661865 0.00014896719999424134 0.00014621739460066407" />
+        <geom solimp="0.998 0.998 0.001" solref="0.001 1" density="100" friction="0.95 0.3 0.1" type="mesh" mesh="porcelain_mug_vis" conaffinity="0" contype="0" group="1" material="porcelain_mug" />
+        <geom name="coacd_porcelain_mug-d89266fb98_000_collision" type="mesh" mesh="coacd_porcelain_mug-d89266fb98_000" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.003012083" />
+        <geom name="coacd_porcelain_mug-d89266fb98_001_collision" type="mesh" mesh="coacd_porcelain_mug-d89266fb98_001" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.003012083" />
+        <geom name="coacd_porcelain_mug-d89266fb98_002_collision" type="mesh" mesh="coacd_porcelain_mug-d89266fb98_002" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.003012083" />
+        <geom name="coacd_porcelain_mug-d89266fb98_003_collision" type="mesh" mesh="coacd_porcelain_mug-d89266fb98_003" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.003012083" />
+        <geom name="coacd_porcelain_mug-d89266fb98_004_collision" type="mesh" mesh="coacd_porcelain_mug-d89266fb98_004" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.003012083" />
+        <geom name="coacd_porcelain_mug-d89266fb98_005_collision" type="mesh" mesh="coacd_porcelain_mug-d89266fb98_005" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.003012083" />
+        <geom name="coacd_porcelain_mug-d89266fb98_006_collision" type="mesh" mesh="coacd_porcelain_mug-d89266fb98_006" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.003012083" />
+        <geom name="coacd_porcelain_mug-d89266fb98_007_collision" type="mesh" mesh="coacd_porcelain_mug-d89266fb98_007" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.003012083" />
+        <geom name="coacd_porcelain_mug-d89266fb98_008_collision" type="mesh" mesh="coacd_porcelain_mug-d89266fb98_008" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.003012083" />
+        <geom name="coacd_porcelain_mug-d89266fb98_009_collision" type="mesh" mesh="coacd_porcelain_mug-d89266fb98_009" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.003012083" />
+      </body>
+      <site rgba="0 0 0 0" size="0.005" pos="0 0 -0.06" name="bottom_site" />
+      <site rgba="0 0 0 0" size="0.005" pos="0 0 0.04" name="top_site" />
+      <site rgba="0 0 0 0" size="0.005" pos="0.025 0.025 0" name="horizontal_radius_site" />
+    </body>
+  </worldbody>
+</mujoco>

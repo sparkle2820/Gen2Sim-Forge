@@ -1,0 +1,38 @@
+{
+  "asset": "salad_dressing",
+  "bounds": [
+    [
+      -0.03269872,
+      -0.07369633,
+      -0.021847810000000002
+    ],
+    [
+      0.0313403,
+      0.0737443,
+      0.021847810000000002
+    ]
+  ],
+  "canonical_input": "inputs/salad_dressing.obj",
+  "canonical_sha256": "128620ed6dc79faa66a746beaefbfbe881f637f45f173c246114dbb4b5e1fce1",
+  "category": "stable_hope_objects",
+  "faces": 19610,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/salad_dressing/textured.obj",
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "sha256": "0045f55b86068e26888bcff4ea8a0eaebe2f3ec791349cae0d593066d68b9ba7"
+    }
+  ],
+  "vertices": 58830,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/salad_dressing/salad_dressing.xml",
+  "xml_sha256": "dfc46d9f59fce1f814a80d1bd476d93216e8b16489e1761e8f5506e5f30980c8"
+}

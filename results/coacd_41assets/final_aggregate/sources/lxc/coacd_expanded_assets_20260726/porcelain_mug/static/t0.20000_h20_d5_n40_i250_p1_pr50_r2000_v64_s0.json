@@ -1,0 +1,43 @@
+{
+  "artifact": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/porcelain_mug/coacd/t0.20000_h20_d5_n40_i250_p1_pr50_r2000_v64_s0",
+  "asset": "porcelain_mug-d89266fb98",
+  "bounds_max": [
+    0.06563302544813401,
+    0.046934656731895986,
+    0.1149598450978722
+  ],
+  "bounds_min": [
+    -0.06612155827806512,
+    -0.0504997544651842,
+    -0.0006298340090579307
+  ],
+  "coacd_next_merge_concavity_warning": null,
+  "config": {
+    "depth": 5,
+    "hulls": 20,
+    "iterations": 250,
+    "max_vertex": 64,
+    "nodes": 40,
+    "pca": true,
+    "prep_resolution": 50,
+    "resolution": 2000,
+    "seed": 0,
+    "slug": "t0.20000_h20_d5_n40_i250_p1_pr50_r2000_v64_s0",
+    "threshold": 0.2
+  },
+  "configured_normalized_threshold": 0.2,
+  "created_at_utc": "2026-07-26T13:25:52.999761+00:00",
+  "extents": [
+    0.13175458372619914,
+    0.09743441119708018,
+    0.11558967910693013
+  ],
+  "generation_log": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/porcelain_mug/logs/t0.20000_h20_d5_n40_i250_p1_pr50_r2000_v64_s0.generate.log",
+  "generation_seconds": 77.06788781890646,
+  "index_sha256": "1b29a6bfec325419a0420c863c2229b38f4b597f0a2f64afe3d4a2469910b0e9",
+  "max_part_vertices": 64,
+  "part_count": 14,
+  "real_metric": false,
+  "total_faces": 1736,
+  "total_vertices": 896
+}

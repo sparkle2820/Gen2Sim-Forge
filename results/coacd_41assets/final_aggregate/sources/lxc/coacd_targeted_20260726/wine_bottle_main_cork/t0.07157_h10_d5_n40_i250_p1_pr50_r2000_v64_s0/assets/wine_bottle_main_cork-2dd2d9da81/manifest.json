@@ -1,0 +1,128 @@
+{
+  "convex_repair_count": 0,
+  "elapsed_seconds": 11.223782354965806,
+  "output_faces": 248,
+  "output_vertices": 128,
+  "parameters": {
+    "apx_mode": "ch",
+    "decimate": true,
+    "extrude": false,
+    "extrude_margin": 0.01,
+    "max_ch_vertex": 64,
+    "max_convex_hull": 10,
+    "mcts_iterations": 250,
+    "mcts_max_depth": 5,
+    "mcts_nodes": 40,
+    "merge": true,
+    "pca": true,
+    "preprocess_mode": "auto",
+    "preprocess_resolution": 50,
+    "real_metric": false,
+    "resolution": 2000,
+    "seed": 0,
+    "threshold": 0.071570370225
+  },
+  "part_count": 2,
+  "parts": [
+    {
+      "bounds": [
+        [
+          -0.009885620239847044,
+          -0.009903522064729742,
+          0.10476511887966863
+        ],
+        [
+          0.009906502144353948,
+          0.009903965535536645,
+          0.15963494027901695
+        ]
+      ],
+      "convex": true,
+      "convex_repair": null,
+      "extents": [
+        0.019792122384200993,
+        0.019807487600266387,
+        0.05486982139934832
+      ],
+      "faces": 124,
+      "file": "part_000.obj",
+      "index": 0,
+      "raw_convex": true,
+      "raw_faces": 124,
+      "raw_vertices": 64,
+      "sha256": "26c21fda3846c69c4cd6a86b0656b448db8554182c0fee2b346d6246f2433713",
+      "vertices": 64,
+      "watertight": true
+    },
+    {
+      "bounds": [
+        [
+          -0.02233046399460225,
+          -0.02200584497994739,
+          0.002071620086592188
+        ],
+        [
+          0.02209885283564308,
+          0.02202403727895665,
+          0.10476215316597165
+        ]
+      ],
+      "convex": true,
+      "convex_repair": null,
+      "extents": [
+        0.04442931683024533,
+        0.04402988225890404,
+        0.10269053307937946
+      ],
+      "faces": 124,
+      "file": "part_001.obj",
+      "index": 1,
+      "raw_convex": true,
+      "raw_faces": 124,
+      "raw_vertices": 64,
+      "sha256": "344c4009ebf1ef8ed4d7b8a8252a9f0b1b20ad1f51e29f7d1ee56082c5465628",
+      "vertices": 64,
+      "watertight": true
+    }
+  ],
+  "raw_output_faces": 248,
+  "raw_output_vertices": 128,
+  "scale_applied": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "source": "/root/mujoco_warp_artifacts/coacd_targeted_20260726/wine_bottle_main_cork/input/wine_bottle_main_cork.obj",
+  "source_mesh": {
+    "bounds": [
+      [
+        -0.02156,
+        -0.02161,
+        -0.0
+      ],
+      [
+        0.02156,
+        0.02156,
+        0.1587665
+      ]
+    ],
+    "extents": [
+      0.04312,
+      0.04317,
+      0.1587665
+    ],
+    "faces": 5402,
+    "vertices": 2918,
+    "watertight": false
+  },
+  "source_sha256": "2dd2d9da81b14335a3a86ff7430079e4c4a3f08f275c510685bec645b06a14c1",
+  "validation": {
+    "convex_repair_limits": {
+      "relative_area_gap": 0.0001,
+      "relative_volume_gap": 1e-06,
+      "surface_gap_over_scale": 0.005,
+      "surface_subdivisions": 8
+    },
+    "repair_numerical_convexity": false
+  }
+}

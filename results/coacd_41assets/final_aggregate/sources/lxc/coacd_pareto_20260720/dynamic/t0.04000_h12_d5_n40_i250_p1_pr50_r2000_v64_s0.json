@@ -1,0 +1,134 @@
+{
+  "artifact": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/coacd/t0.04000_h12_d5_n40_i250_p1_pr50_r2000_v64_s0",
+  "config": {
+    "depth": 5,
+    "hulls": 12,
+    "iterations": 250,
+    "max_vertex": 64,
+    "nodes": 40,
+    "pca": true,
+    "prep_resolution": 50,
+    "resolution": 2000,
+    "seed": 0,
+    "slug": "t0.04000_h12_d5_n40_i250_p1_pr50_r2000_v64_s0",
+    "threshold": 0.04
+  },
+  "created_at_utc": "2026-07-20T12:02:49.044562+00:00",
+  "eligible": false,
+  "graph": {},
+  "index_sha256": "cfc6e4fed8eff7fe6a9ec309691efb524b259a17ba33ec846a25bcbd01e05818",
+  "static": {
+    "artifact": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/coacd/t0.04000_h12_d5_n40_i250_p1_pr50_r2000_v64_s0",
+    "asset": "akita_black_bowl-026d7a302a",
+    "bounds_max": [
+      0.05605181733066893,
+      0.05593264430567521,
+      0.052937437667003116
+    ],
+    "bounds_min": [
+      -0.056124588545821655,
+      -0.055720059083131365,
+      -0.0005386036218680938
+    ],
+    "config": {
+      "depth": 5,
+      "hulls": 12,
+      "iterations": 250,
+      "max_vertex": 64,
+      "nodes": 40,
+      "pca": true,
+      "prep_resolution": 50,
+      "resolution": 2000,
+      "seed": 0,
+      "slug": "t0.04000_h12_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "threshold": 0.04
+    },
+    "created_at_utc": "2026-07-20T08:47:06.457450+00:00",
+    "extents": [
+      0.11217640587649058,
+      0.11165270338880658,
+      0.05347604128887121
+    ],
+    "generation_log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/logs/t0.04000_h12_d5_n40_i250_p1_pr50_r2000_v64_s0.generate.log",
+    "generation_seconds": 103.54806033312343,
+    "index_sha256": "cfc6e4fed8eff7fe6a9ec309691efb524b259a17ba33ec846a25bcbd01e05818",
+    "max_concavity_observed": 0.13840271080464706,
+    "max_concavity_upper_bound": 0.13840271080464706,
+    "max_part_vertices": 64,
+    "part_count": 12,
+    "total_faces": 1482,
+    "total_vertices": 765
+  },
+  "translations": [
+    {
+      "bench_env_steps_per_second": null,
+      "bench_log": null,
+      "graph_captured": true,
+      "log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/dynamic_logs/t0.04000_h12_d5_n40_i250_p1_pr50_r2000_v64_s0.expert_t0.log",
+      "returncode": 1,
+      "success_worlds": 38,
+      "translation": [
+        0.0,
+        0.0,
+        0.0015942
+      ],
+      "world_trials": 40
+    },
+    {
+      "bench_env_steps_per_second": null,
+      "bench_log": null,
+      "graph_captured": true,
+      "log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/dynamic_logs/t0.04000_h12_d5_n40_i250_p1_pr50_r2000_v64_s0.expert_t1.log",
+      "returncode": 1,
+      "success_worlds": 39,
+      "translation": [
+        0.0,
+        0.0,
+        0.002132804
+      ],
+      "world_trials": 40
+    },
+    {
+      "bench_env_steps_per_second": null,
+      "bench_log": null,
+      "graph_captured": true,
+      "log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/dynamic_logs/t0.04000_h12_d5_n40_i250_p1_pr50_r2000_v64_s0.expert_t2.log",
+      "returncode": 1,
+      "success_worlds": 38,
+      "translation": [
+        0.0,
+        0.0,
+        0.001863502
+      ],
+      "world_trials": 40
+    },
+    {
+      "bench_env_steps_per_second": null,
+      "bench_log": null,
+      "graph_captured": true,
+      "log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/dynamic_logs/t0.04000_h12_d5_n40_i250_p1_pr50_r2000_v64_s0.expert_t3.log",
+      "returncode": 1,
+      "success_worlds": 39,
+      "translation": [
+        0.0,
+        0.0,
+        0.001782804
+      ],
+      "world_trials": 40
+    },
+    {
+      "bench_env_steps_per_second": null,
+      "bench_log": null,
+      "graph_captured": true,
+      "log": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/dynamic_logs/t0.04000_h12_d5_n40_i250_p1_pr50_r2000_v64_s0.expert_t4.log",
+      "returncode": 1,
+      "success_worlds": 39,
+      "translation": [
+        0.0,
+        0.0,
+        0.002482804
+      ],
+      "world_trials": 40
+    }
+  ]
+}

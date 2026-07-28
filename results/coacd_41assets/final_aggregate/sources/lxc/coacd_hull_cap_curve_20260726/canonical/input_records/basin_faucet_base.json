@@ -1,0 +1,38 @@
+{
+  "asset": "basin_faucet_base",
+  "bounds": [
+    [
+      -0.05671568,
+      -0.02125984,
+      -0.054488180000000004
+    ],
+    [
+      0.05669618,
+      0.02125984,
+      0.0386323
+    ]
+  ],
+  "canonical_input": "inputs/basin_faucet_base.obj",
+  "canonical_sha256": "3a299abb76e005764221f41a2089128c125746ea86a394bf64543ff01b21968e",
+  "category": "stable_scanned_objects",
+  "faces": 1006,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basin_faucet_base/basin_faucet_base.obj",
+      "scale": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "sha256": "350f37c1a575a0976fb9f8a1ca9671ef26ab6d00f9bbc6248dbbd23bb5a6474c"
+    }
+  ],
+  "vertices": 1266,
+  "watertight": false,
+  "xml": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basin_faucet_base/basin_faucet_base.xml",
+  "xml_sha256": "222415a2bf02d69c5983c29fb4d6bf4ecd0b73da46318cdf0115ba00740b713a"
+}

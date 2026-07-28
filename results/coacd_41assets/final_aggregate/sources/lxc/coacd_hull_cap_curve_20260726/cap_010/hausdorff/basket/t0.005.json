@@ -1,0 +1,44 @@
+{
+  "algorithm": "sampled_symmetric_surface_hausdorff_v2",
+  "artifact": "/root/mujoco_warp_artifacts/coacd_hull_cap_curve_20260726/cap_010/coacd/basket/t0.005",
+  "artifact_index_sha256": "1b717074a10e52749bb4db5c2dae73f056b2a828d6f5e54de94fea246a6fc13c",
+  "candidate_exterior": {
+    "all_part_faces": 564,
+    "exterior_faces": 194,
+    "filter": "face_centroid_inside_or_on_another_convex_part",
+    "internal_or_shared_faces_removed": 370,
+    "tolerance": 2.795857885318923e-09
+  },
+  "candidate_query_points": 5582,
+  "candidate_to_source": {
+    "max": 0.06356922754236927,
+    "mean": 0.005295177580570813,
+    "p95": 0.025695248752314156,
+    "p99": 0.05006002527880332
+  },
+  "coacd_index_format_version": 1,
+  "coacd_part_count": 10,
+  "format_version": 1,
+  "sampled_symmetric_hausdorff": 0.06356922754236927,
+  "sampled_symmetric_hausdorff_mm": 63.56922754236927,
+  "sampled_symmetric_hausdorff_normalized": 0.22736930899160468,
+  "scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "seed": 0,
+  "semantics": "maximum of deterministic surface samples to exact nearest target triangle in both directions; a sampled estimate of continuous Hausdorff",
+  "source": "/root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/inputs/basket.obj",
+  "source_bbox_diagonal": 0.2795857885318923,
+  "source_query_points": 10000,
+  "source_sha256": "51eb801cd76651fbab9fd9e4fd873f686ce7ab65e3d1f5e74fdd9b297339392b",
+  "source_to_candidate": {
+    "max": 0.04219069908461615,
+    "mean": 0.008041428609940875,
+    "p95": 0.025942924321282826,
+    "p99": 0.03374956641196935
+  },
+  "surface_samples_per_direction": 5000,
+  "vertex_sample_cap_per_direction": 5000
+}

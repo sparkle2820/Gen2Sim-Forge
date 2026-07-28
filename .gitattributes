@@ -1,0 +1,3 @@
+# 本仓库的 CSV/JSON/log 是带 SHA256 记录的证据文件。
+# 禁止任何行尾转换，否则会破坏 SHA256SUMS / source_manifest.json 的可核验链条。
+* -text

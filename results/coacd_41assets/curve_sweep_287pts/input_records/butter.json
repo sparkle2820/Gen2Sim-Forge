@@ -1,0 +1,38 @@
+{
+  "asset": "butter",
+  "bounds": [
+    [
+      -0.038741175,
+      -0.019563374999999997,
+      -0.008976105
+    ],
+    [
+      0.038734845000000004,
+      0.02005641,
+      0.008976105
+    ]
+  ],
+  "canonical_input": "inputs/butter.obj",
+  "canonical_sha256": "8b43b4038f4f10e7f9e22b1ff265f314db0e577890f17e83e5ccf6eb3cce504b",
+  "category": "stable_hope_objects",
+  "faces": 14395,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/butter/butter.obj",
+      "scale": [
+        0.0075,
+        0.0075,
+        0.0075
+      ],
+      "sha256": "4d32a23384f059ee79cc6c9d4d18d2d12c171c13bd89aaa4829a332123a1bd4a"
+    }
+  ],
+  "vertices": 43185,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/butter/butter.xml",
+  "xml_sha256": "2d0d3ffd627243007e8bd8106140f9b5abbf6115a30a59c21405e8c26ffb8aa9"
+}

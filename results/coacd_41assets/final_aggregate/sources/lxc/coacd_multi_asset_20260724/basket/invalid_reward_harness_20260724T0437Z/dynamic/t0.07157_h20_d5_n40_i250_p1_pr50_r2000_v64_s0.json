@@ -1,0 +1,134 @@
+{
+  "artifact": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/basket/coacd/t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0",
+  "config": {
+    "depth": 5,
+    "hulls": 20,
+    "iterations": 250,
+    "max_vertex": 64,
+    "nodes": 40,
+    "pca": true,
+    "prep_resolution": 50,
+    "resolution": 2000,
+    "seed": 0,
+    "slug": "t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0",
+    "threshold": 0.071570370225
+  },
+  "created_at_utc": "2026-07-24T03:55:29.730958+00:00",
+  "eligible": false,
+  "graph": {},
+  "index_sha256": "653857423c2d28ff83062cbb954ccea8a50c89d2a5e8599e7200ef0afc7e3d48",
+  "static": {
+    "artifact": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/basket/coacd/t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0",
+    "asset": "basket-54a789babe",
+    "bounds_max": [
+      0.08742268215426661,
+      0.08214475549159,
+      0.14822025837116454
+    ],
+    "bounds_min": [
+      -0.08752174021502539,
+      -0.08166680626498315,
+      -0.0008709760752231704
+    ],
+    "config": {
+      "depth": 5,
+      "hulls": 20,
+      "iterations": 250,
+      "max_vertex": 64,
+      "nodes": 40,
+      "pca": true,
+      "prep_resolution": 50,
+      "resolution": 2000,
+      "seed": 0,
+      "slug": "t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "threshold": 0.071570370225
+    },
+    "created_at_utc": "2026-07-24T03:48:13.906187+00:00",
+    "extents": [
+      0.174944422369292,
+      0.16381156175657316,
+      0.14909123444638772
+    ],
+    "generation_log": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/basket/logs/t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0.generate.log",
+    "generation_seconds": 208.52995481621474,
+    "index_sha256": "653857423c2d28ff83062cbb954ccea8a50c89d2a5e8599e7200ef0afc7e3d48",
+    "max_concavity_observed": 0.1827695648104441,
+    "max_concavity_upper_bound": 0.1827695648104441,
+    "max_part_vertices": 64,
+    "part_count": 20,
+    "total_faces": 2468,
+    "total_vertices": 1274
+  },
+  "translations": [
+    {
+      "bench_env_steps_per_second": null,
+      "bench_log": null,
+      "graph_captured": false,
+      "log": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/basket/dynamic_logs/t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0.expert_t0.log",
+      "returncode": 1,
+      "success_worlds": null,
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_trials": null
+    },
+    {
+      "bench_env_steps_per_second": null,
+      "bench_log": null,
+      "graph_captured": false,
+      "log": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/basket/dynamic_logs/t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0.expert_t1.log",
+      "returncode": 1,
+      "success_worlds": null,
+      "translation": [
+        0.0,
+        0.0,
+        0.005083936
+      ],
+      "world_trials": null
+    },
+    {
+      "bench_env_steps_per_second": null,
+      "bench_log": null,
+      "graph_captured": false,
+      "log": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/basket/dynamic_logs/t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0.expert_t2.log",
+      "returncode": 1,
+      "success_worlds": null,
+      "translation": [
+        0.0,
+        0.0,
+        0.002541968
+      ],
+      "world_trials": null
+    },
+    {
+      "bench_env_steps_per_second": null,
+      "bench_log": null,
+      "graph_captured": false,
+      "log": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/basket/dynamic_logs/t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0.expert_t3.log",
+      "returncode": 1,
+      "success_worlds": null,
+      "translation": [
+        0.0,
+        0.0,
+        0.004333936
+      ],
+      "world_trials": null
+    },
+    {
+      "bench_env_steps_per_second": null,
+      "bench_log": null,
+      "graph_captured": false,
+      "log": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/basket/dynamic_logs/t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0.expert_t4.log",
+      "returncode": 1,
+      "success_worlds": null,
+      "translation": [
+        0.0,
+        0.0,
+        0.005833936
+      ],
+      "world_trials": null
+    }
+  ]
+}

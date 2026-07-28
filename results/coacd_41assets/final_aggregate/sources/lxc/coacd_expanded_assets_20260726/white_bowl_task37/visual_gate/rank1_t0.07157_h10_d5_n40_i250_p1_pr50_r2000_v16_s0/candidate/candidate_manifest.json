@@ -1,0 +1,113 @@
+{
+  "added_collision_mesh_geoms": 10,
+  "body": "object",
+  "body_inertial_max_delta": 0.0,
+  "candidate_body_inertial": {
+    "diaginertia": [
+      1.7813756640947536e-05,
+      1.0358213389511197e-05,
+      1.0099071090797241e-05
+    ],
+    "mass": 0.022332054912306054,
+    "pos": [
+      4.238263346854409e-05,
+      0.0002338784718170368,
+      0.0180594739861544
+    ],
+    "quat": [
+      -0.002388099670421029,
+      0.7105370767131343,
+      -0.007384483087837901,
+      0.7036169618517214
+    ]
+  },
+  "candidate_mjcf": "white_bowl.xml",
+  "candidate_mjcf_sha256": "492257d1c540d1c36a6bde5477199f137c3f92803ebb5ee4dccc382458dffd0b",
+  "coacd_asset": "model-c85568f9da",
+  "coacd_index": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/white_bowl/coacd/t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v16_s0/index.json",
+  "coacd_index_sha256": "a524b46037da0d9449fc11e0b2423a1a670ff20d715f174e828022a2473a7829",
+  "collision_group": 0,
+  "compiled_inertia_frozen": true,
+  "created_at_utc": "2026-07-26T16:22:19.831365+00:00",
+  "part_translation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "parts": [
+    {
+      "file": "coacd_collision/model-c85568f9da/part_000.obj",
+      "mesh": "coacd_model-c85568f9da_000",
+      "sha256": "735c789481c8c3820922c9c35071ed32163cc8cbe4154f0763b66e00034dc971"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_001.obj",
+      "mesh": "coacd_model-c85568f9da_001",
+      "sha256": "6bef87aafefb33ac62531cae27d2027ca7f26f5674b7ba8508b0411c22d43891"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_002.obj",
+      "mesh": "coacd_model-c85568f9da_002",
+      "sha256": "1a7acfec8e699859e734cda0689ec1b02d528e582521ab4302ffc8d432a19615"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_003.obj",
+      "mesh": "coacd_model-c85568f9da_003",
+      "sha256": "5a21acbd2214bd30f84e688f59a35b2ba5ffbf15a12ba147a4c1b515469e2a8f"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_004.obj",
+      "mesh": "coacd_model-c85568f9da_004",
+      "sha256": "7aaedb963d8acc73c47b1406b9ee14b4f388972a0aca43afe3ce2cec74ecdc71"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_005.obj",
+      "mesh": "coacd_model-c85568f9da_005",
+      "sha256": "3ccab260058938a868aa9e1489839aadf38849a634fcb2663b3c95f544f18c69"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_006.obj",
+      "mesh": "coacd_model-c85568f9da_006",
+      "sha256": "38b35bce0f6301a7bfaec64a3f48f901a86b3726afa0fd3df3a7b4a7558466c0"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_007.obj",
+      "mesh": "coacd_model-c85568f9da_007",
+      "sha256": "368716213bc164bc8295dfafaaeaf13e13adefd04ae9f00c0710af59b85cb875"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_008.obj",
+      "mesh": "coacd_model-c85568f9da_008",
+      "sha256": "4de5e9a0cfb8a67e5308a2b816aa215c49561e33a0c488b7fa9d6e615a72d0a5"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_009.obj",
+      "mesh": "coacd_model-c85568f9da_009",
+      "sha256": "11e1cb5d819badc3b3b48ac75e7753a277afd352b1c63cae8e98142e03b71e59"
+    }
+  ],
+  "removed_collision_geoms": 36,
+  "schema_version": 1,
+  "source_body_inertial": {
+    "diaginertia": [
+      1.7813756640947536e-05,
+      1.0358213389511197e-05,
+      1.0099071090797241e-05
+    ],
+    "mass": 0.022332054912306054,
+    "pos": [
+      4.238263346854409e-05,
+      0.0002338784718170368,
+      0.0180594739861544
+    ],
+    "quat": [
+      -0.002388099670421029,
+      0.7105370767131343,
+      -0.007384483087837901,
+      0.7036169618517214
+    ]
+  },
+  "source_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/white_bowl/white_bowl.xml",
+  "source_mjcf_sha256": "70d21ae151c9f67461ac6819c794b1539605418a3aca0f8f4345673dc7cd450b",
+  "tool": "mjcf_coacd_candidate.py"
+}

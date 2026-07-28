@@ -1,0 +1,58 @@
+{
+  "asset": "wine_rack",
+  "bounds": [
+    [
+      -0.13499999999999998,
+      -0.13147560449999998,
+      -4.5e-09
+    ],
+    [
+      0.13500000899999998,
+      0.1341486045,
+      0.3235769595
+    ]
+  ],
+  "canonical_input": "inputs/wine_rack.obj",
+  "canonical_sha256": "781c465d53e475b47f48b4adf6d14924023054373400d570bc6b19e527e5c6a5",
+  "category": "turbosquid_objects",
+  "faces": 1179,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack/wine_rack_planes.obj",
+      "scale": [
+        0.0045,
+        0.0045,
+        0.0045
+      ],
+      "sha256": "7036695e41b2217c478947fd2255a3c0319668ff25dc36de757ce3fe60610678"
+    },
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack/wine_rack_stoppers.obj",
+      "scale": [
+        0.0045,
+        0.0045,
+        0.0045
+      ],
+      "sha256": "426683bd92d0782c89aab0cab2194e235f35fe9fed9cbab6f9c93fc67b167779"
+    },
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack/wine_rack_stand.obj",
+      "scale": [
+        0.0045,
+        0.0045,
+        0.0045
+      ],
+      "sha256": "7dc7631e3a266e808b45c57429eae08187ccff9c21232377d43ed4a0da289412"
+    }
+  ],
+  "vertices": 1255,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack/wine_rack.xml",
+  "xml_sha256": "18f97cd8bb76ed18b2f11d047c5abbe0a2d9490d53ac167e0657c596dd450c3e"
+}

@@ -1,0 +1,7 @@
+diff --git a/prismatic/vla/datasets/__init__.py b/prismatic/vla/datasets/__init__.py
+index dd62079..b5ed0cb 100644
+--- a/prismatic/vla/datasets/__init__.py
++++ b/prismatic/vla/datasets/__init__.py
+@@ -1 +1,2 @@
+ from .datasets import DummyDataset, EpisodicRLDSDataset, RLDSBatchTransform, RLDSDataset
++from .torch_libero import TorchLIBERODataset

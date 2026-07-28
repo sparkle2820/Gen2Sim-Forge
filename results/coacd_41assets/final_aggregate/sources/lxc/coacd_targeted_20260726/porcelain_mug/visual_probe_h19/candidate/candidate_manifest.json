@@ -1,0 +1,158 @@
+{
+  "added_collision_mesh_geoms": 19,
+  "body": "object",
+  "body_inertial_max_delta": 0.0,
+  "candidate_body_inertial": {
+    "diaginertia": [
+      0.00017205394570661865,
+      0.00014896719999424134,
+      0.00014621739460066407
+    ],
+    "mass": 0.12060507841733388,
+    "pos": [
+      0.013095179271084605,
+      -0.0018339373389405825,
+      0.05609934670307777
+    ],
+    "quat": [
+      0.5732406706396285,
+      0.4205430238658054,
+      0.4293312975148235,
+      0.556967984337228
+    ]
+  },
+  "candidate_mjcf": "porcelain_mug.xml",
+  "candidate_mjcf_sha256": "f9d9940944f02b854f6eee5b70add1876236d36969b983eb01fa668f9f6c8d15",
+  "coacd_asset": "porcelain_mug-d89266fb98",
+  "coacd_index": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/porcelain_mug/coacd/t0.07157_h19_d5_n40_i250_p1_pr50_r2000_v64_s0/index.json",
+  "coacd_index_sha256": "79769f681f60e2c71b6d625ceb09bae49f07a086a31eabfb1975bcd3de55b226",
+  "collision_group": 0,
+  "compiled_inertia_frozen": true,
+  "created_at_utc": "2026-07-26T12:41:44.011981+00:00",
+  "part_translation": [
+    0.0,
+    0.0,
+    0.003017295
+  ],
+  "parts": [
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_000.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_000",
+      "sha256": "a0b89063995f8c14a740f8fc9b3f80dc60e4635d361c3f6257e9ba5d8150820f"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_001.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_001",
+      "sha256": "076439a641e1839c30447eda810012cbf683a7a89cf9d704e3dd72ed9c73dfdb"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_002.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_002",
+      "sha256": "d7356567b80858e85d067a7d7d26a8441c7fa88ceace01d215beb1ddf0b9116e"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_003.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_003",
+      "sha256": "49a387dcba066a400c987dc78763ff33b6caa3688e027bad13b0f188b0498b7d"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_004.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_004",
+      "sha256": "c5eee068fc2fa4d15ab1b34946c319c57cdae355244f7e63fed08c8ab8fa19c5"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_005.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_005",
+      "sha256": "bd95551ea6c69a61a671d2d3c9655079410ca0ccdb92b6d4d9ea48567ee706dd"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_006.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_006",
+      "sha256": "8d553c71a6a4eb259866f42b6a2d9d6912006c5f1f03e2a1ef60111caa3a61cf"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_007.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_007",
+      "sha256": "63c44c4c03f64a13957b86ebdbdd7c038f7604c7f7de235f0256ff54e62860ac"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_008.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_008",
+      "sha256": "7c9de6530cffc549acb6fa40f33b55b6005e49f4740a73351c3ac44489352b7a"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_009.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_009",
+      "sha256": "a9afdba1de2dba80321c357dcd809384ada774f92b663d4278f6384244f6b9d2"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_010.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_010",
+      "sha256": "198de23a7bf3fac78fd029244579557093c3d1748e5f646f1fa6b5757292e6d4"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_011.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_011",
+      "sha256": "0e64d8f34265f455e3be10a19b0e54b2ea0b432d53cafe5bd8872b45a18f4e93"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_012.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_012",
+      "sha256": "ee1665c8a75e5fd164edc8a66c35fb456012d36edb6a8264a2bc8c952acdeca3"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_013.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_013",
+      "sha256": "220c6aae593efc29c05da78e087873aec476debf47f5713329e57a2e2128bbed"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_014.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_014",
+      "sha256": "48a7c9dda88d03c16b3bec5cb501722c01902b9f02bafc56c391658e4ed0933a"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_015.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_015",
+      "sha256": "dd5b5b00dd180a3a78ed2292491e037a8ec0ccfbc78c0ad542d138cad0ffb359"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_016.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_016",
+      "sha256": "01e4ee62e9973e4657fa79d6ba7e208570b59c25f10d4b551e2050158318a378"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_017.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_017",
+      "sha256": "7cf39bad1531f02f5516ed4c68aa9303731546cdc3c05ceb39bc5d5fe5f98d20"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_018.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_018",
+      "sha256": "27860f9cefada169194e86986826779ea0398499bf2cd5a70c81f7150c8427cb"
+    }
+  ],
+  "removed_collision_geoms": 22,
+  "schema_version": 1,
+  "source_body_inertial": {
+    "diaginertia": [
+      0.00017205394570661865,
+      0.00014896719999424134,
+      0.00014621739460066407
+    ],
+    "mass": 0.12060507841733388,
+    "pos": [
+      0.013095179271084605,
+      -0.0018339373389405825,
+      0.05609934670307777
+    ],
+    "quat": [
+      0.5732406706396285,
+      0.4205430238658054,
+      0.4293312975148235,
+      0.556967984337228
+    ]
+  },
+  "source_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug.xml",
+  "source_mjcf_sha256": "cd72828fc40d20ccd8d3fb08ae37fbc87cb9957309eb4e3d04244554491f753e",
+  "tool": "mjcf_coacd_candidate.py"
+}

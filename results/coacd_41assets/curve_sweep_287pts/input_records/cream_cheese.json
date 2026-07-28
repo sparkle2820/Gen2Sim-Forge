@@ -1,0 +1,38 @@
+{
+  "asset": "cream_cheese",
+  "bounds": [
+    [
+      -0.041251592000000004,
+      -0.021353768,
+      -0.009711576000000001
+    ],
+    [
+      0.041620656,
+      0.021210864000000003,
+      0.009673344
+    ]
+  ],
+  "canonical_input": "inputs/cream_cheese.obj",
+  "canonical_sha256": "c250c74a507163493ba458a0d9c97b32372a0091295988b4251891d90161a68b",
+  "category": "stable_hope_objects",
+  "faces": 16237,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.obj",
+      "scale": [
+        0.008,
+        0.008,
+        0.008
+      ],
+      "sha256": "79ca603fd960a95643cf7532b702343c1b389af5cd86b84dfeb931a2cc23a4b3"
+    }
+  ],
+  "vertices": 22560,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.xml",
+  "xml_sha256": "a1bbeb0321d9d20d723aca62baa54f6012bf74c0af5d4f767a58ca0cdde50d95"
+}

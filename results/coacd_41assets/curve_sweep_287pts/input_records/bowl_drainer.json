@@ -1,0 +1,38 @@
+{
+  "asset": "bowl_drainer",
+  "bounds": [
+    [
+      -0.100742552,
+      -0.110780896,
+      0.00023448
+    ],
+    [
+      0.106658872,
+      0.12163816799999999,
+      0.136234496
+    ]
+  ],
+  "canonical_input": "inputs/bowl_drainer.obj",
+  "canonical_sha256": "cb0dbb1c034937ba3386dc5ddf9587cddcc4c7325b8c7642ebedd16617e3b7cc",
+  "category": "turbosquid_objects",
+  "faces": 14796,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/bowl_drainer/bowl_drainer.obj",
+      "scale": [
+        0.008,
+        0.008,
+        0.008
+      ],
+      "sha256": "268352df18388a1daa4f3f4b072b4ad3843fa02ad891ce3484349b85b056d0c2"
+    }
+  ],
+  "vertices": 11493,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/bowl_drainer/bowl_drainer.xml",
+  "xml_sha256": "b73fea1507c47cd797b4f5a133a7efca7542f1776fc8632fb7a636de20335e9a"
+}

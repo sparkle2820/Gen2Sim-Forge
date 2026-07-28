@@ -1,0 +1,38 @@
+{
+  "asset": "ketchup",
+  "bounds": [
+    [
+      -0.03225295,
+      -0.07430389,
+      -0.021692230000000003
+    ],
+    [
+      0.03226081,
+      0.07430388,
+      0.02167596
+    ]
+  ],
+  "canonical_input": "inputs/ketchup.obj",
+  "canonical_sha256": "3182d140ab93d16daa32ac8e50c4b99915c9b6639d7026c25c697202a9c612b0",
+  "category": "stable_hope_objects",
+  "faces": 15535,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/ketchup/textured.obj",
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "sha256": "dd07788b2fc0ece118cd97d544cea0fa6e87f56440f69d9bc13b876143490414"
+    }
+  ],
+  "vertices": 46605,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/ketchup/ketchup.xml",
+  "xml_sha256": "9007c9658863067a55dcea588d2000c9779e9edb1ba9d816312a840cb190064b"
+}

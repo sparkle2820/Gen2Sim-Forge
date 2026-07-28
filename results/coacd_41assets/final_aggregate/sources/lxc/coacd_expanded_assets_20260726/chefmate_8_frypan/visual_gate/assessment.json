@@ -1,0 +1,28 @@
+{
+  "asset": "chefmate_8_frypan",
+  "format_version": 1,
+  "inspections": [
+    {
+      "evidence": "rank1_t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v16_s0/render/original_candidate_collision_overlay_grid.png",
+      "reason": "The pan cavity, rim, base, handle, and coordinate orientation are preserved. No wall-like closure, gross protrusion, or large crack is visible. Low-vertex hull faceting remains a quality caveat.",
+      "result": "pass_gross_geometry",
+      "slug": "t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v16_s0"
+    },
+    {
+      "evidence": "rank2_t0.03000_h18_d5_n40_i250_p1_pr50_r2000_v64_s0/render/original_candidate_collision_overlay_grid.png",
+      "reason": "The pan cavity, rim, base, handle, and coordinate orientation are preserved. No wall-like closure, gross protrusion, or large crack is visible.",
+      "result": "pass_gross_geometry",
+      "slug": "t0.03000_h18_d5_n40_i250_p1_pr50_r2000_v64_s0"
+    },
+    {
+      "evidence": "rank3_t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v16_s0/render/original_candidate_collision_overlay_grid.png",
+      "reason": "The pan cavity, rim, base, handle, and coordinate orientation are preserved. No wall-like closure, gross protrusion, or large crack is visible. Low-vertex hull faceting remains a quality caveat.",
+      "result": "pass_gross_geometry",
+      "slug": "t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v16_s0"
+    }
+  ],
+  "reviewed_at_utc": "2026-07-26T18:05:44Z",
+  "scope": "gross three-view collision geometry check; not visual identity or dynamic equivalence",
+  "suite": "libero_90",
+  "task_id": 40
+}

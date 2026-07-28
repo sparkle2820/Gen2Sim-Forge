@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="akita_black_bowl">
+  <asset>
+    <texture file="texture.png" name="tex-akita_black_bowl" type="2d" />
+    <material name="akita_black_bowl" reflectance="0.5" texrepeat="1 1" texture="tex-akita_black_bowl" texuniform="false" />
+    <mesh file="visual/akita_black_bowl_vis.msh" name="akita_black_bowl_vis" scale="0.7 0.7 0.7" />
+    <mesh name="coacd_akita_black_bowl-026d7a302a_000" file="coacd_collision/akita_black_bowl-026d7a302a/part_000.obj" />
+    <mesh name="coacd_akita_black_bowl-026d7a302a_001" file="coacd_collision/akita_black_bowl-026d7a302a/part_001.obj" />
+    <mesh name="coacd_akita_black_bowl-026d7a302a_002" file="coacd_collision/akita_black_bowl-026d7a302a/part_002.obj" />
+    <mesh name="coacd_akita_black_bowl-026d7a302a_003" file="coacd_collision/akita_black_bowl-026d7a302a/part_003.obj" />
+    <mesh name="coacd_akita_black_bowl-026d7a302a_004" file="coacd_collision/akita_black_bowl-026d7a302a/part_004.obj" />
+    <mesh name="coacd_akita_black_bowl-026d7a302a_005" file="coacd_collision/akita_black_bowl-026d7a302a/part_005.obj" />
+    <mesh name="coacd_akita_black_bowl-026d7a302a_006" file="coacd_collision/akita_black_bowl-026d7a302a/part_006.obj" />
+    <mesh name="coacd_akita_black_bowl-026d7a302a_007" file="coacd_collision/akita_black_bowl-026d7a302a/part_007.obj" />
+    <mesh name="coacd_akita_black_bowl-026d7a302a_008" file="coacd_collision/akita_black_bowl-026d7a302a/part_008.obj" />
+    <mesh name="coacd_akita_black_bowl-026d7a302a_009" file="coacd_collision/akita_black_bowl-026d7a302a/part_009.obj" />
+    <mesh name="coacd_akita_black_bowl-026d7a302a_010" file="coacd_collision/akita_black_bowl-026d7a302a/part_010.obj" />
+    <mesh name="coacd_akita_black_bowl-026d7a302a_011" file="coacd_collision/akita_black_bowl-026d7a302a/part_011.obj" />
+    <mesh name="coacd_akita_black_bowl-026d7a302a_012" file="coacd_collision/akita_black_bowl-026d7a302a/part_012.obj" />
+    <mesh name="coacd_akita_black_bowl-026d7a302a_013" file="coacd_collision/akita_black_bowl-026d7a302a/part_013.obj" />
+    <mesh name="coacd_akita_black_bowl-026d7a302a_014" file="coacd_collision/akita_black_bowl-026d7a302a/part_014.obj" />
+  </asset>
+  <worldbody>
+    <body>
+      <body name="object" pos="0 -0.1 0">
+        <inertial mass="0.045899781661916564" pos="0.00066729608333516966 -0.00018921234633669683 0.027746833102936342" quat="0.036437995579977178 0.70208236443378857 -0.03639281146586798 0.71023108162258619" diaginertia="5.4930690894099294e-05 3.3967847759922641e-05 3.3598064211562871e-05" />
+        <geom solimp="0.998 0.998 0.001" solref="0.001 1" density="100" friction="0.95 0.3 0.1" type="mesh" mesh="akita_black_bowl_vis" conaffinity="0" contype="0" group="1" material="akita_black_bowl" />
+        <geom name="coacd_akita_black_bowl-026d7a302a_000_collision" type="mesh" mesh="coacd_akita_black_bowl-026d7a302a_000" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.0015942" />
+        <geom name="coacd_akita_black_bowl-026d7a302a_001_collision" type="mesh" mesh="coacd_akita_black_bowl-026d7a302a_001" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.0015942" />
+        <geom name="coacd_akita_black_bowl-026d7a302a_002_collision" type="mesh" mesh="coacd_akita_black_bowl-026d7a302a_002" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.0015942" />
+        <geom name="coacd_akita_black_bowl-026d7a302a_003_collision" type="mesh" mesh="coacd_akita_black_bowl-026d7a302a_003" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.0015942" />
+        <geom name="coacd_akita_black_bowl-026d7a302a_004_collision" type="mesh" mesh="coacd_akita_black_bowl-026d7a302a_004" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.0015942" />
+        <geom name="coacd_akita_black_bowl-026d7a302a_005_collision" type="mesh" mesh="coacd_akita_black_bowl-026d7a302a_005" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.0015942" />
+        <geom name="coacd_akita_black_bowl-026d7a302a_006_collision" type="mesh" mesh="coacd_akita_black_bowl-026d7a302a_006" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.0015942" />
+        <geom name="coacd_akita_black_bowl-026d7a302a_007_collision" type="mesh" mesh="coacd_akita_black_bowl-026d7a302a_007" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.0015942" />
+        <geom name="coacd_akita_black_bowl-026d7a302a_008_collision" type="mesh" mesh="coacd_akita_black_bowl-026d7a302a_008" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.0015942" />
+        <geom name="coacd_akita_black_bowl-026d7a302a_009_collision" type="mesh" mesh="coacd_akita_black_bowl-026d7a302a_009" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.0015942" />
+        <geom name="coacd_akita_black_bowl-026d7a302a_010_collision" type="mesh" mesh="coacd_akita_black_bowl-026d7a302a_010" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.0015942" />
+        <geom name="coacd_akita_black_bowl-026d7a302a_011_collision" type="mesh" mesh="coacd_akita_black_bowl-026d7a302a_011" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.0015942" />
+        <geom name="coacd_akita_black_bowl-026d7a302a_012_collision" type="mesh" mesh="coacd_akita_black_bowl-026d7a302a_012" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.0015942" />
+        <geom name="coacd_akita_black_bowl-026d7a302a_013_collision" type="mesh" mesh="coacd_akita_black_bowl-026d7a302a_013" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.0015942" />
+        <geom name="coacd_akita_black_bowl-026d7a302a_014_collision" type="mesh" mesh="coacd_akita_black_bowl-026d7a302a_014" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.0015942" />
+      </body>
+      <site rgba="0 0 0 0" size="0.005" pos="0 0 -0.06" name="bottom_site" />
+      <site rgba="0 0 0 0" size="0.005" pos="0 0 0.04" name="top_site" />
+      <site rgba="0 0 0 0" size="0.005" pos="0.025 0.025 0" name="horizontal_radius_site" />
+    </body>
+  </worldbody>
+</mujoco>

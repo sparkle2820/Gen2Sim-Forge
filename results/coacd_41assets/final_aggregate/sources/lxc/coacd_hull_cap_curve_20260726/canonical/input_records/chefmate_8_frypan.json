@@ -1,0 +1,38 @@
+{
+  "asset": "chefmate_8_frypan",
+  "bounds": [
+    [
+      -0.094215,
+      -0.101865,
+      -0.000101
+    ],
+    [
+      0.261664,
+      0.10248,
+      0.054919
+    ]
+  ],
+  "canonical_input": "inputs/chefmate_8_frypan.obj",
+  "canonical_sha256": "b0eaa2858fb1b8478802bc92765b2072ea336902fadfdd891ab6c8df019ff40a",
+  "category": "stable_scanned_objects",
+  "faces": 9320,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/chefmate_8_frypan/chefmate_8_frypan.obj",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "a6eb0516cdba45471ee325ccc88d92685063431941ff386f124a195d8369726e"
+    }
+  ],
+  "vertices": 27950,
+  "watertight": false,
+  "xml": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/chefmate_8_frypan/chefmate_8_frypan.xml",
+  "xml_sha256": "8ba227a630dfb2f25f4b4285659460f5eddb59d8b7c90013a0c5ea0812da2376"
+}

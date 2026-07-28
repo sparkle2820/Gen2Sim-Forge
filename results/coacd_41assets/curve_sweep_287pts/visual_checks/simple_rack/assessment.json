@@ -1,0 +1,45 @@
+{
+  "asset": "simple_rack",
+  "canonical_input_sha256": "d3b932789ed84301b7b6ae72b3df232dd486e1af69ae235c17e8f51efd130dae",
+  "conclusion": "The boolean-union input is valid for the threshold sweep, but none of the inspected CoACD results should replace LIBERO's native 15-box collision model. Thresholds 0.04 and 0.071570370225 preserve the shape but produce 1820 faces; thresholds 0.1 and 0.12 visibly merge the thin posts into wall-like hulls.",
+  "created_at_utc": "2026-07-25T14:16:00+00:00",
+  "format_version": 1,
+  "inspections": [
+    {
+      "evidence": "t0.04/renders/original_candidate_collision_overlay_grid.png",
+      "output_faces": 1820,
+      "part_count": 15,
+      "result": "pass_geometry_only",
+      "threshold": 0.04
+    },
+    {
+      "evidence": "t0.07157037/renders/original_candidate_collision_overlay_grid.png",
+      "output_faces": 1820,
+      "part_count": 15,
+      "result": "pass_geometry_only",
+      "threshold": 0.071570370225
+    },
+    {
+      "evidence": "t0.1/renders/original_candidate_collision_overlay_grid.png",
+      "output_faces": 578,
+      "part_count": 5,
+      "reason": "Thin posts are merged into four wall-like collision hulls.",
+      "result": "fail_obvious_geometry_loss",
+      "threshold": 0.1
+    },
+    {
+      "evidence": "t0.12/renders/original_candidate_collision_overlay_grid.png",
+      "output_faces": 326,
+      "part_count": 3,
+      "reason": "Thin posts are merged into two wall-like collision hulls.",
+      "result": "fail_obvious_geometry_loss",
+      "threshold": 0.12
+    }
+  ],
+  "preprocess": {
+    "engine": "manifold3d 3.4.1",
+    "method": "merge_texture_seams_then_manifold_boolean_union",
+    "watertight": true
+  },
+  "visual_identity": "pass; mean and maximum visual-only pixel difference are zero in every rendered view"
+}

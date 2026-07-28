@@ -1,0 +1,78 @@
+{
+  "added_collision_mesh_geoms": 3,
+  "body": "object",
+  "body_inertial_max_delta": 0.0,
+  "candidate_body_inertial": {
+    "diaginertia": [
+      5.7746172190139215e-05,
+      5.7376313115936697e-05,
+      9.436322065897611e-06
+    ],
+    "mass": 0.05091629364805363,
+    "pos": [
+      5.818209539870475e-05,
+      -0.0004680989167789466,
+      0.05030889212038344
+    ],
+    "quat": [
+      0.9999107558595008,
+      -0.002797821639998199,
+      -0.00016797418317853643,
+      -0.013062323500285985
+    ]
+  },
+  "candidate_mjcf": "wine_bottle.xml",
+  "candidate_mjcf_sha256": "3fafa331e9946710e098c5c915099b2d19f828bf920bf0f5a9f6d0865f5177d6",
+  "coacd_asset": "wine_bottle_red_main-2bf2c1ff42",
+  "coacd_index": "/root/mujoco_warp_artifacts/coacd_targeted_20260726/wine_bottle_main/t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0/index.json",
+  "coacd_index_sha256": "7101f86def6548c0090cf6af98c5012086d31140f2925af4a38198a82b120b3a",
+  "collision_group": 0,
+  "compiled_inertia_frozen": true,
+  "created_at_utc": "2026-07-26T06:35:34.503736+00:00",
+  "part_translation": [
+    0.0,
+    0.0,
+    0.001214099
+  ],
+  "parts": [
+    {
+      "file": "coacd_collision/wine_bottle_red_main-2bf2c1ff42/part_000.obj",
+      "mesh": "coacd_wine_bottle_red_main-2bf2c1ff42_000",
+      "sha256": "63c3fa6143baaa0a80cb30e63dab08862dd8cfb49459981b1ccd15ddf8ed9b87"
+    },
+    {
+      "file": "coacd_collision/wine_bottle_red_main-2bf2c1ff42/part_001.obj",
+      "mesh": "coacd_wine_bottle_red_main-2bf2c1ff42_001",
+      "sha256": "04ee1a66742d83c0b677d90a9e93d5154b990e6ca1638ea6a1933459f07f03e8"
+    },
+    {
+      "file": "coacd_collision/wine_bottle_red_main-2bf2c1ff42/part_002.obj",
+      "mesh": "coacd_wine_bottle_red_main-2bf2c1ff42_002",
+      "sha256": "c5ac1bfb56144476e78cec2a8607fab124f4d6e5ec4a71a8a4df3742d6ec2001"
+    }
+  ],
+  "removed_collision_geoms": 21,
+  "schema_version": 1,
+  "source_body_inertial": {
+    "diaginertia": [
+      5.7746172190139215e-05,
+      5.7376313115936697e-05,
+      9.436322065897611e-06
+    ],
+    "mass": 0.05091629364805363,
+    "pos": [
+      5.818209539870475e-05,
+      -0.0004680989167789466,
+      0.05030889212038344
+    ],
+    "quat": [
+      0.9999107558595008,
+      -0.002797821639998199,
+      -0.00016797418317853643,
+      -0.013062323500285985
+    ]
+  },
+  "source_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle.xml",
+  "source_mjcf_sha256": "9bdae6cb59f9260544cb802d4babe32c23b9dd66e0a5fb2bdb4662b468ce1a17",
+  "tool": "mjcf_coacd_candidate.py"
+}

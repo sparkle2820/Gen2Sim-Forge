@@ -1,0 +1,138 @@
+{
+  "added_collision_mesh_geoms": 15,
+  "body": "object",
+  "body_inertial_max_delta": 0.0,
+  "candidate_body_inertial": {
+    "diaginertia": [
+      5.4930690894099294e-05,
+      3.396784775992264e-05,
+      3.359806421156287e-05
+    ],
+    "mass": 0.045899781661916564,
+    "pos": [
+      0.0006672960833351697,
+      -0.00018921234633669683,
+      0.027746833102936342
+    ],
+    "quat": [
+      0.03643799557997718,
+      0.7020823644337886,
+      -0.03639281146586798,
+      0.7102310816225862
+    ]
+  },
+  "candidate_mjcf": "akita_black_bowl.xml",
+  "candidate_mjcf_sha256": "beb7ad3515c5a81e55602bb0b3c729a436c0e8c4d894d0031750ac194c55cb43",
+  "coacd_asset": "akita_black_bowl-026d7a302a",
+  "coacd_index": "/root/mujoco_warp_artifacts/coacd/akita_black_bowl_normt07157_h15_d5_n40_i250_pca_seed0_20260717/index.json",
+  "coacd_index_sha256": "91e61ae67bc18d2c4a0855dd8454fbd1ee26d4bcc1ab45d4bb40dc71eb297957",
+  "collision_group": 0,
+  "compiled_inertia_frozen": true,
+  "created_at_utc": "2026-07-17T05:32:29.315306+00:00",
+  "part_translation": [
+    0.0,
+    0.0,
+    0.0015942
+  ],
+  "parts": [
+    {
+      "file": "coacd_collision/akita_black_bowl-026d7a302a/part_000.obj",
+      "mesh": "coacd_akita_black_bowl-026d7a302a_000",
+      "sha256": "055b2cf357ca4266f9001c7b125da4b3310eb12b2482c4ea73679e12f5e1814e"
+    },
+    {
+      "file": "coacd_collision/akita_black_bowl-026d7a302a/part_001.obj",
+      "mesh": "coacd_akita_black_bowl-026d7a302a_001",
+      "sha256": "7cc9959474ad09d8fead5e725ae2fe10011e04de962802de710caf69447f8879"
+    },
+    {
+      "file": "coacd_collision/akita_black_bowl-026d7a302a/part_002.obj",
+      "mesh": "coacd_akita_black_bowl-026d7a302a_002",
+      "sha256": "c3c47934c54b9b80d419602705d034dc0e3cffbcea0b3906ee920e263f6b858a"
+    },
+    {
+      "file": "coacd_collision/akita_black_bowl-026d7a302a/part_003.obj",
+      "mesh": "coacd_akita_black_bowl-026d7a302a_003",
+      "sha256": "e2736712ac73753b2172d63531fcdbd9082d478ebb2fad513153cd48a8a52490"
+    },
+    {
+      "file": "coacd_collision/akita_black_bowl-026d7a302a/part_004.obj",
+      "mesh": "coacd_akita_black_bowl-026d7a302a_004",
+      "sha256": "1ac969a64c63b34b44cdd150e88530c2b16e319cf355d68477b5dfe6b71edc93"
+    },
+    {
+      "file": "coacd_collision/akita_black_bowl-026d7a302a/part_005.obj",
+      "mesh": "coacd_akita_black_bowl-026d7a302a_005",
+      "sha256": "eb970247994c47b16b3c99b2038a0eff19de319a341c935cab392fb5c3887004"
+    },
+    {
+      "file": "coacd_collision/akita_black_bowl-026d7a302a/part_006.obj",
+      "mesh": "coacd_akita_black_bowl-026d7a302a_006",
+      "sha256": "e9c5b721d7bdeaac3ba938ab0767282b8c705ff54e992a371f89dfe40039b6c8"
+    },
+    {
+      "file": "coacd_collision/akita_black_bowl-026d7a302a/part_007.obj",
+      "mesh": "coacd_akita_black_bowl-026d7a302a_007",
+      "sha256": "c910ad8db19d3dbbe9f923ca6c66f473b492e349d906ac1f65fd6ef72db0b352"
+    },
+    {
+      "file": "coacd_collision/akita_black_bowl-026d7a302a/part_008.obj",
+      "mesh": "coacd_akita_black_bowl-026d7a302a_008",
+      "sha256": "df419a60507c2c7c541d57ddda7325a50e58253dcc120b08405bf25b0a4634cb"
+    },
+    {
+      "file": "coacd_collision/akita_black_bowl-026d7a302a/part_009.obj",
+      "mesh": "coacd_akita_black_bowl-026d7a302a_009",
+      "sha256": "807504e2ae510281f84beb91ea31dd723dfccb77cc79898fde6bd11734e9d6dc"
+    },
+    {
+      "file": "coacd_collision/akita_black_bowl-026d7a302a/part_010.obj",
+      "mesh": "coacd_akita_black_bowl-026d7a302a_010",
+      "sha256": "9acd60165218967ec67abd930ad4a531f90cb869eedd236447814a4e4bb10fd9"
+    },
+    {
+      "file": "coacd_collision/akita_black_bowl-026d7a302a/part_011.obj",
+      "mesh": "coacd_akita_black_bowl-026d7a302a_011",
+      "sha256": "e1ac63e86aed5a3541ed3b6c550b8d47372652633c28cca9744bef92e3ef4ba2"
+    },
+    {
+      "file": "coacd_collision/akita_black_bowl-026d7a302a/part_012.obj",
+      "mesh": "coacd_akita_black_bowl-026d7a302a_012",
+      "sha256": "2c64443fc44c7640b8da2693d00e01e0d4db3b067dc23c3e21796ae36f2bddf7"
+    },
+    {
+      "file": "coacd_collision/akita_black_bowl-026d7a302a/part_013.obj",
+      "mesh": "coacd_akita_black_bowl-026d7a302a_013",
+      "sha256": "df1886de94089611a5adebe7da983a0ceebf2ffaa31f4be737a89f528ca9c4f6"
+    },
+    {
+      "file": "coacd_collision/akita_black_bowl-026d7a302a/part_014.obj",
+      "mesh": "coacd_akita_black_bowl-026d7a302a_014",
+      "sha256": "688434b9354ec94c7b4064a0ce4e9c6705431a314891b0a7b4e34e65b567be45"
+    }
+  ],
+  "removed_collision_geoms": 40,
+  "schema_version": 1,
+  "source_body_inertial": {
+    "diaginertia": [
+      5.4930690894099294e-05,
+      3.396784775992264e-05,
+      3.359806421156287e-05
+    ],
+    "mass": 0.045899781661916564,
+    "pos": [
+      0.0006672960833351697,
+      -0.00018921234633669683,
+      0.027746833102936342
+    ],
+    "quat": [
+      0.03643799557997718,
+      0.7020823644337886,
+      -0.03639281146586798,
+      0.7102310816225862
+    ]
+  },
+  "source_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/akita_black_bowl.xml",
+  "source_mjcf_sha256": "18c1074cfa09baea739bb75928f9bd2bd80e22ac18655f6a27f005dbf77ccfda",
+  "tool": "mjcf_coacd_candidate.py"
+}

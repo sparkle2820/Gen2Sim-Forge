@@ -1,0 +1,77 @@
+{
+  "created_at_utc": "2026-07-24T06:06:28.489950+00:00",
+  "frontier": [
+    {
+      "config": {
+        "depth": 5,
+        "hulls": 10,
+        "iterations": 250,
+        "max_vertex": 64,
+        "nodes": 40,
+        "pca": true,
+        "prep_resolution": 50,
+        "resolution": 2000,
+        "seed": 0,
+        "slug": "t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0",
+        "threshold": 0.071570370225
+      },
+      "faces": 1230,
+      "generation_seconds": 68.71921316115186,
+      "index_sha256": "03f818c1a68093fdb26d4b032bee4e231b33e3dbd5bab47e4fb519e292ac8286",
+      "max_concavity": 0.11615982072692799,
+      "parts": 10,
+      "slug": "t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "throughput": 248412.0,
+      "translation_z": 0.0,
+      "vertices": 635
+    },
+    {
+      "config": {
+        "depth": 5,
+        "hulls": 12,
+        "iterations": 250,
+        "max_vertex": 64,
+        "nodes": 40,
+        "pca": true,
+        "prep_resolution": 50,
+        "resolution": 2000,
+        "seed": 0,
+        "slug": "t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0",
+        "threshold": 0.071570370225
+      },
+      "faces": 1480,
+      "generation_seconds": 67.1340223569423,
+      "index_sha256": "8e1f34b46db1cfeea29bba3217ac51dce29179b1832f297bea0ba3bafa4081f7",
+      "max_concavity": 0.071570370225,
+      "parts": 12,
+      "slug": "t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "throughput": 248353.0,
+      "translation_z": 0.0,
+      "vertices": 764
+    },
+    {
+      "config": {
+        "depth": 5,
+        "hulls": 11,
+        "iterations": 250,
+        "max_vertex": 64,
+        "nodes": 40,
+        "pca": true,
+        "prep_resolution": 50,
+        "resolution": 2000,
+        "seed": 0,
+        "slug": "t0.07157_h11_d5_n40_i250_p1_pr50_r2000_v64_s0",
+        "threshold": 0.071570370225
+      },
+      "faces": 1354,
+      "generation_seconds": 65.11904633976519,
+      "index_sha256": "bf65412921ecafee848555a55af3a3e7f244205f865a786bf848118a4e06d69b",
+      "max_concavity": 0.11324490462035541,
+      "parts": 11,
+      "slug": "t0.07157_h11_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "throughput": 246449.0,
+      "translation_z": 0.0,
+      "vertices": 699
+    }
+  ]
+}

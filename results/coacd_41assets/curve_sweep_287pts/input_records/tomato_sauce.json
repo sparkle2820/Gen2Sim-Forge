@@ -1,0 +1,38 @@
+{
+  "asset": "tomato_sauce",
+  "bounds": [
+    [
+      -0.0332349,
+      -0.041423560000000005,
+      -0.03513995
+    ],
+    [
+      0.0332349,
+      0.04142315,
+      0.03505826
+    ]
+  ],
+  "canonical_input": "inputs/tomato_sauce.obj",
+  "canonical_sha256": "475b0a3960372063da94683d94d56abb46bda1d902f10fabef9ad5f4d227769a",
+  "category": "stable_hope_objects",
+  "faces": 28588,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/textured.obj",
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "sha256": "b75cd4063af13da2c3c95f4ed6cc2fbdc00f51730b49b704feb6f1ef362204bf"
+    }
+  ],
+  "vertices": 85764,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/tomato_sauce.xml",
+  "xml_sha256": "b13d88bc065d04481150832581812bd0cbc9e4c0efcabccda2dc8d58654ee32b"
+}

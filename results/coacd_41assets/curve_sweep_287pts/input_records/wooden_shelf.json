@@ -1,0 +1,38 @@
+{
+  "asset": "wooden_shelf",
+  "bounds": [
+    [
+      -0.1246551,
+      -0.07898335000000001,
+      0.0045908
+    ],
+    [
+      0.13177175000000002,
+      0.1116828,
+      0.2216236
+    ]
+  ],
+  "canonical_input": "inputs/wooden_shelf.obj",
+  "canonical_sha256": "5e7eee03e4a949f1b8efa5e7095f75b52aa2526742afcfd5c1ac68cd7615e0a5",
+  "category": "turbosquid_objects",
+  "faces": 198,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_shelf/wooden_shelf.obj",
+      "scale": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "sha256": "975c42c519f25ab2fbd0580bc3b073a130b97dfc6c2988bff6cc75222d563da0"
+    }
+  ],
+  "vertices": 288,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_shelf/wooden_shelf.xml",
+  "xml_sha256": "a5f5662d2873cacd639064bef3802d6e1e763a94c15efd351844a5d855c9c22c"
+}

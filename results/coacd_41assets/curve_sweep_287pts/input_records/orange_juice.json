@@ -1,0 +1,38 @@
+{
+  "asset": "orange_juice",
+  "bounds": [
+    [
+      -0.026904465,
+      -0.0721810875,
+      -0.027332062499999997
+    ],
+    [
+      0.026783084999999998,
+      0.07218108,
+      0.0272540625
+    ]
+  ],
+  "canonical_input": "inputs/orange_juice.obj",
+  "canonical_sha256": "67c8d57329599b8f1068f45b1bf88ec87d3c0fce5425f5326be7b375f9f0a409",
+  "category": "stable_hope_objects",
+  "faces": 19932,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/orange_juice/textured.obj",
+      "scale": [
+        0.0075,
+        0.0075,
+        0.0075
+      ],
+      "sha256": "8f2296913bd1a82160fa1291ddb72f4eeb3703437513481c8b840d1933c460f1"
+    }
+  ],
+  "vertices": 59796,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/orange_juice/orange_juice.xml",
+  "xml_sha256": "c0c9ac0596d8978fe3aceec05dde0fab3e9f5eda4fedbda6ceb5d5276806618e"
+}

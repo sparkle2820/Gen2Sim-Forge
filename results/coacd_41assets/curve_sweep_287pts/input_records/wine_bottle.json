@@ -1,0 +1,58 @@
+{
+  "asset": "wine_bottle",
+  "bounds": [
+    [
+      -0.02156,
+      -0.0218261,
+      -0.0
+    ],
+    [
+      0.02156,
+      0.02156,
+      0.1587665
+    ]
+  ],
+  "canonical_input": "inputs/wine_bottle.obj",
+  "canonical_sha256": "255933fc5c1442c80e4b26fdeaeb31d668607f75324c6245617f280dd63a9a01",
+  "category": "turbosquid_objects",
+  "faces": 5434,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle_red_main.obj",
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "sha256": "2bf2c1ff42873ccf923c8eeacff782839ca2383d4b866f486f51ee28d4a6fdc6"
+    },
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle_red_cork.obj",
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "sha256": "15bee8cd7d34ac18c24ed4463e167120a5cea18d85977539645d22839394ca0c"
+    },
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle_red_logo.obj",
+      "scale": [
+        0.505,
+        0.505,
+        0.505
+      ],
+      "sha256": "52637c8f1247ab63414a5d8238f3f160dccab55d4890f5fa54177a4bd106a2aa"
+    }
+  ],
+  "vertices": 2945,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle.xml",
+  "xml_sha256": "9bdae6cb59f9260544cb802d4babe32c23b9dd66e0a5fb2bdb4662b468ce1a17"
+}

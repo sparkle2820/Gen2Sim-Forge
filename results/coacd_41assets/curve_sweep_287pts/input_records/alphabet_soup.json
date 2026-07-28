@@ -1,0 +1,38 @@
+{
+  "asset": "alphabet_soup",
+  "bounds": [
+    [
+      -0.033027860000000006,
+      -0.04195488,
+      -0.035721949999999995
+    ],
+    [
+      0.033027860000000006,
+      0.04159973,
+      0.03539859
+    ]
+  ],
+  "canonical_input": "inputs/alphabet_soup.obj",
+  "canonical_sha256": "c9cca7566cc8f7b6d7be935279eb6ddafc57a92165f0951ed6719545cc2f1c7d",
+  "category": "stable_hope_objects",
+  "faces": 13859,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/alphabet_soup/textured.obj",
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "sha256": "9f83394a8b6d243b2133be244b3de83e9318401e53a5768063031795bc6919a0"
+    }
+  ],
+  "vertices": 41577,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/alphabet_soup/alphabet_soup.xml",
+  "xml_sha256": "09a230f3cc5cbb437190adb9d2212ad20edfb5904bda8094a5db7acb2595afc3"
+}

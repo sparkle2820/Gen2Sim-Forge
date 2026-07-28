@@ -1,0 +1,63 @@
+{
+  "camera_center": [
+    -0.0001280888951242648,
+    0.00022106813182774798,
+    0.010249162476677044
+  ],
+  "camera_distance": 0.3371959798880498,
+  "candidate_grid": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/white_bowl_task37/visual_gate/rank3_t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v16_s0/render/candidate_collision_visual_overlay_grid.png",
+  "candidate_mjcf": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/white_bowl_task37/visual_gate/rank3_t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v16_s0/candidate/white_bowl.xml",
+  "candidate_mjcf_sha256": "27edb72b28434bdd3f006616bd77ea3e1d0eb9f8381bfbe6b24f7da80f82feb7",
+  "collision_groups": [
+    0
+  ],
+  "comparison_grid": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/white_bowl_task37/visual_gate/rank3_t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v16_s0/render/original_candidate_collision_overlay_grid.png",
+  "format_version": 1,
+  "gl_backend": "egl",
+  "max_visual_mean_abs_diff": 0.5,
+  "mujoco_version": "3.9.0",
+  "original_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/white_bowl/white_bowl.xml",
+  "original_mjcf_sha256": "70d21ae151c9f67461ac6819c794b1539605418a3aca0f8f4345673dc7cd450b",
+  "resolution": [
+    384,
+    384
+  ],
+  "views": {
+    "oblique": [
+      45.0,
+      -25.0
+    ],
+    "side": [
+      90.0,
+      0.0
+    ],
+    "top": [
+      90.0,
+      -89.0
+    ]
+  },
+  "visual_groups": [
+    1
+  ],
+  "visual_identity_pass": true,
+  "visual_pixel_diffs": {
+    "oblique": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/white_bowl_task37/visual_gate/rank3_t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v16_s0/render/visual_diff.oblique.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    },
+    "side": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/white_bowl_task37/visual_gate/rank3_t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v16_s0/render/visual_diff.side.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    },
+    "top": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/white_bowl_task37/visual_gate/rank3_t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v16_s0/render/visual_diff.top.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    }
+  }
+}

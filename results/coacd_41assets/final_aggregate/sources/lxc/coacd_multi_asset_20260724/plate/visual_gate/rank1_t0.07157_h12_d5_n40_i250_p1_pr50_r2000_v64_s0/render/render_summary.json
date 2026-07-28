@@ -1,0 +1,63 @@
+{
+  "camera_center": [
+    0.00011449642790628545,
+    -0.00011513698945389561,
+    0.008255237869856963
+  ],
+  "camera_distance": 0.46742973724234743,
+  "candidate_grid": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/plate/visual_gate/rank1_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/render/candidate_collision_visual_overlay_grid.png",
+  "candidate_mjcf": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/plate/visual_gate/rank1_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/candidate/plate.xml",
+  "candidate_mjcf_sha256": "cb4fe243359e234874bcd2c6efb787986442187039b7c3d2af916e1d2e916ece",
+  "collision_groups": [
+    0
+  ],
+  "comparison_grid": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/plate/visual_gate/rank1_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/render/original_candidate_collision_overlay_grid.png",
+  "format_version": 1,
+  "gl_backend": "egl",
+  "max_visual_mean_abs_diff": 0.5,
+  "mujoco_version": "3.9.0",
+  "original_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/plate/plate.xml",
+  "original_mjcf_sha256": "72b4de23b2daa3169843b784998c0c3c30a6559c6c85917c6b86e3d39fa241e6",
+  "resolution": [
+    384,
+    384
+  ],
+  "views": {
+    "oblique": [
+      45.0,
+      -25.0
+    ],
+    "side": [
+      90.0,
+      0.0
+    ],
+    "top": [
+      90.0,
+      -89.0
+    ]
+  },
+  "visual_groups": [
+    1
+  ],
+  "visual_identity_pass": true,
+  "visual_pixel_diffs": {
+    "oblique": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/plate/visual_gate/rank1_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.oblique.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    },
+    "side": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/plate/visual_gate/rank1_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.side.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    },
+    "top": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/plate/visual_gate/rank1_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.top.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    }
+  }
+}

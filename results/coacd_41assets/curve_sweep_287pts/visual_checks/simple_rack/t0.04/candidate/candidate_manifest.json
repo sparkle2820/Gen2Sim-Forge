@@ -1,0 +1,138 @@
+{
+  "added_collision_mesh_geoms": 15,
+  "body": "object",
+  "body_inertial_max_delta": 0.0,
+  "candidate_body_inertial": {
+    "diaginertia": [
+      0.0024605506603057807,
+      0.0021494752271397567,
+      0.0006931634273246574
+    ],
+    "mass": 0.3343437186869635,
+    "pos": [
+      -0.0011307335817434979,
+      -0.0008332181565075474,
+      0.009623073774369164
+    ],
+    "quat": [
+      0.5143383030800777,
+      0.5106743399104029,
+      -0.4858559945375574,
+      0.48847904879708404
+    ]
+  },
+  "candidate_mjcf": "simple_rack.xml",
+  "candidate_mjcf_sha256": "28cb5e64bf4c31896f139d57e1ef1e65893a490b973daac0490fe864e8b295e8",
+  "coacd_asset": "simple_rack-d3b932789e",
+  "coacd_index": "/root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/coacd/simple_rack/t0.04/index.json",
+  "coacd_index_sha256": "1a678cbc25bf91912e9163e91c5598f91911c1f8c645f34bd7f761891dbfced3",
+  "collision_group": 0,
+  "compiled_inertia_frozen": true,
+  "created_at_utc": "2026-07-25T14:11:56.197732+00:00",
+  "part_translation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "parts": [
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_000.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_000",
+      "sha256": "b76a3d21db51dfe7e3f01f2eb85956896cc731c523f182d307b0290213878443"
+    },
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_001.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_001",
+      "sha256": "7b4761b1a6656e776262b1b5c1a3e77f5cbb0e2b87efec9f4c95d35d039f057d"
+    },
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_002.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_002",
+      "sha256": "f7a0e75546abc456521330d3a989b8864b59f4d8a93fef9a397afdff0313c9ad"
+    },
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_003.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_003",
+      "sha256": "ad5cab6250d5e7ffb72bbc417d97dd60da9eff663740abb51e361376d82e699a"
+    },
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_004.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_004",
+      "sha256": "e27e1e0a331ddcdfcb0e81ff634fec48dc07b5796f776124f5192153f7b0dda9"
+    },
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_005.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_005",
+      "sha256": "af4b61c271ac4ec88922dcbeae2161be000c2302d99b3e8e3d05d633bccf36f5"
+    },
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_006.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_006",
+      "sha256": "1758816f64a5b5031e459c61f46b7177846db4f3403acf5b29c26ee4920c8d08"
+    },
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_007.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_007",
+      "sha256": "a371ddc2a6fd482fe496c4e99b5cf85e62a19d91c00f3e1b41b0ba37616b01e1"
+    },
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_008.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_008",
+      "sha256": "a2e2bdfa6e78195691bd8c69886fe088fef785f6f37cd420b394f6449731ee31"
+    },
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_009.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_009",
+      "sha256": "7e57567b4fd223ade2db255cfca288e90f981fb6f94795576eb8918b845345c7"
+    },
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_010.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_010",
+      "sha256": "dbd8dff846007576ae83bad2190c7749764ba2f53c236f70c8c9584509107818"
+    },
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_011.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_011",
+      "sha256": "1ebcd08677c81c0d1111a914defd01db73130d39268e05c2262b053e99a373fc"
+    },
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_012.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_012",
+      "sha256": "aa5db6b7589e612706b8e3cf626760b7431f0f7eed173fadfe6b2ba7a7fc07cd"
+    },
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_013.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_013",
+      "sha256": "054f127e9a5ac6a390ae08e1bb896f8cd6e7fad3eec2540c8ed1840408c7acb8"
+    },
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_014.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_014",
+      "sha256": "bfcb2aed6b4bd2fd67c6439a4118d13088a79feaee08f029768dcc7c42163025"
+    }
+  ],
+  "removed_collision_geoms": 15,
+  "schema_version": 1,
+  "source_body_inertial": {
+    "diaginertia": [
+      0.0024605506603057807,
+      0.0021494752271397567,
+      0.0006931634273246574
+    ],
+    "mass": 0.3343437186869635,
+    "pos": [
+      -0.0011307335817434979,
+      -0.0008332181565075474,
+      0.009623073774369164
+    ],
+    "quat": [
+      0.5143383030800777,
+      0.5106743399104029,
+      -0.4858559945375574,
+      0.48847904879708404
+    ]
+  },
+  "source_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/simple_rack/simple_rack.xml",
+  "source_mjcf_sha256": "b983fb05d2d777d5042a732ac8c0ecb5d02b64cb6a8aefdc4d3ea00c5f783542",
+  "tool": "mjcf_coacd_candidate.py"
+}

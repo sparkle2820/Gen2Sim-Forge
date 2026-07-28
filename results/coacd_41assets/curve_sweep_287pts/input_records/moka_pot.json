@@ -1,0 +1,48 @@
+{
+  "asset": "moka_pot",
+  "bounds": [
+    [
+      -0.039595475000000005,
+      -0.0607243,
+      -0.06712797499999999
+    ],
+    [
+      0.039595475000000005,
+      0.08449187500000001,
+      0.0870684
+    ]
+  ],
+  "canonical_input": "inputs/moka_pot.obj",
+  "canonical_sha256": "287306cecedded441f79845f156dd79051ab9ec00c92d5f78939094b8fc2916d",
+  "category": "turbosquid_objects",
+  "faces": 2194,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/moka_pot/moka_pot_body.obj",
+      "scale": [
+        0.025,
+        0.025,
+        0.025
+      ],
+      "sha256": "13b6afb8e53da8163cd75d3736b1361542eb098896ef08502a2040a19aeac4eb"
+    },
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/moka_pot/moka_pot_handle.obj",
+      "scale": [
+        0.025,
+        0.025,
+        0.025
+      ],
+      "sha256": "e0dea1b737eef50b56442aaad69579a97ffa6a4c8ddf84018e355e418608bd2b"
+    }
+  ],
+  "vertices": 2025,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/moka_pot/moka_pot.xml",
+  "xml_sha256": "b42223663280e10a755a65b395f3d6ef4f2e2ac476024a50c1e66cff9bfe5215"
+}

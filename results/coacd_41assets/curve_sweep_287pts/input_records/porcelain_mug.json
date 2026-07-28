@@ -1,0 +1,38 @@
+{
+  "asset": "porcelain_mug",
+  "bounds": [
+    [
+      -0.065627,
+      -0.04999,
+      -5e-06
+    ],
+    [
+      0.065113,
+      0.046532,
+      0.114619
+    ]
+  ],
+  "canonical_input": "inputs/porcelain_mug.obj",
+  "canonical_sha256": "0238f2a148a0bc1a3a15a8d7d58d6c8800080f8b94e4eaee0e71227ee538b5c3",
+  "category": "turbosquid_objects",
+  "faces": 16644,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug.obj",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "d89266fb988c320dce57a411a4ba68682e9d86a6785fa0cc1c5b2b4461167cf5"
+    }
+  ],
+  "vertices": 14000,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug.xml",
+  "xml_sha256": "cd72828fc40d20ccd8d3fb08ae37fbc87cb9957309eb4e3d04244554491f753e"
+}

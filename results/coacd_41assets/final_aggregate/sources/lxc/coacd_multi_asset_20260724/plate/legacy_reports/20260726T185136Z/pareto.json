@@ -1,0 +1,29 @@
+{
+  "created_at_utc": "2026-07-24T04:36:08.268488+00:00",
+  "frontier": [
+    {
+      "config": {
+        "depth": 5,
+        "hulls": 12,
+        "iterations": 250,
+        "max_vertex": 64,
+        "nodes": 40,
+        "pca": true,
+        "prep_resolution": 50,
+        "resolution": 2000,
+        "seed": 0,
+        "slug": "t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0",
+        "threshold": 0.071570370225
+      },
+      "faces": 1416,
+      "generation_seconds": 36.02932215016335,
+      "index_sha256": "e2f68b2030f95fa541034edd4f3052622a2214e0f19dd237e708e92be201ad29",
+      "max_concavity": 0.071570370225,
+      "parts": 12,
+      "slug": "t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "throughput": 382537.0,
+      "translation_z": -0.001847837,
+      "vertices": 732
+    }
+  ]
+}

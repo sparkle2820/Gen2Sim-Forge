@@ -1,0 +1,139 @@
+{
+  "artifact": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/coacd/t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0",
+  "config": {
+    "depth": 5,
+    "hulls": 14,
+    "iterations": 250,
+    "max_vertex": 64,
+    "nodes": 40,
+    "pca": true,
+    "prep_resolution": 50,
+    "resolution": 2000,
+    "seed": 0,
+    "slug": "t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0",
+    "threshold": 0.071570370225
+  },
+  "created_at_utc": "2026-07-24T05:45:48.298078+00:00",
+  "eligible": true,
+  "graph": {
+    "log": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/dynamic_logs/t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0.graph.log",
+    "pass": true,
+    "returncode": 0
+  },
+  "index_sha256": "7c1c2b4fcdd267f9aa1c5cb9e1010b66e566002afad31282b4d699c57e8d711d",
+  "static": {
+    "artifact": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/coacd/t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0",
+    "asset": "glazed_rim_porcelain_ramekin-d85490ca81",
+    "bounds_max": [
+      0.04467914298693888,
+      0.04470037742902714,
+      0.04369189872265601
+    ],
+    "bounds_min": [
+      -0.04479796980278562,
+      -0.044706984038945075,
+      -6.71521159233239e-05
+    ],
+    "config": {
+      "depth": 5,
+      "hulls": 14,
+      "iterations": 250,
+      "max_vertex": 64,
+      "nodes": 40,
+      "pca": true,
+      "prep_resolution": 50,
+      "resolution": 2000,
+      "seed": 0,
+      "slug": "t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "threshold": 0.071570370225
+    },
+    "created_at_utc": "2026-07-24T04:00:40.713711+00:00",
+    "extents": [
+      0.0894771127897245,
+      0.08940736146797221,
+      0.04375905083857934
+    ],
+    "generation_log": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/logs/t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0.generate.log",
+    "generation_seconds": 64.87156025134027,
+    "index_sha256": "7c1c2b4fcdd267f9aa1c5cb9e1010b66e566002afad31282b4d699c57e8d711d",
+    "max_concavity_observed": null,
+    "max_concavity_upper_bound": 0.071570370225,
+    "max_part_vertices": 64,
+    "part_count": 14,
+    "total_faces": 1726,
+    "total_vertices": 891
+  },
+  "translations": [
+    {
+      "bench_env_steps_per_second": 246763.0,
+      "bench_log": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/dynamic_logs/t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0.bench_t0.log",
+      "bench_returncode": 0,
+      "graph_captured": true,
+      "log": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/dynamic_logs/t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0.expert_t0.log",
+      "returncode": 0,
+      "success_worlds": 39,
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_trials": 40
+    },
+    {
+      "bench_env_steps_per_second": null,
+      "bench_log": null,
+      "graph_captured": true,
+      "log": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/dynamic_logs/t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0.expert_t1.log",
+      "returncode": 0,
+      "success_worlds": 40,
+      "translation": [
+        0.0,
+        0.0,
+        0.000722201
+      ],
+      "world_trials": 40
+    },
+    {
+      "bench_env_steps_per_second": null,
+      "bench_log": null,
+      "graph_captured": true,
+      "log": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/dynamic_logs/t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0.expert_t2.log",
+      "returncode": 0,
+      "success_worlds": 40,
+      "translation": [
+        0.0,
+        0.0,
+        0.000361101
+      ],
+      "world_trials": 40
+    },
+    {
+      "bench_env_steps_per_second": null,
+      "bench_log": null,
+      "graph_captured": false,
+      "log": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/dynamic_logs/t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0.expert_t3.log",
+      "returncode": 2,
+      "success_worlds": null,
+      "translation": [
+        0.0,
+        0.0,
+        -2.7799e-05
+      ],
+      "world_trials": null
+    },
+    {
+      "bench_env_steps_per_second": null,
+      "bench_log": null,
+      "graph_captured": true,
+      "log": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/dynamic_logs/t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0.expert_t4.log",
+      "returncode": 0,
+      "success_worlds": 37,
+      "translation": [
+        0.0,
+        0.0,
+        0.001472201
+      ],
+      "world_trials": 40
+    }
+  ]
+}

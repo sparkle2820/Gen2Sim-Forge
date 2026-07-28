@@ -1,0 +1,97 @@
+{
+  "contract": {
+    "con": 1024,
+    "cuda_graph": true,
+    "jac": 1600,
+    "repeats": 5,
+    "rounds": 3,
+    "steps": 100,
+    "worlds": 1024
+  },
+  "created_at_utc": "2026-07-21T08:01:13.408670+00:00",
+  "variants": [
+    {
+      "label": "original",
+      "median": 206864.0,
+      "rates": [
+        206864.0,
+        207326.0,
+        206702.0
+      ],
+      "relative_to_original": 1.0,
+      "translation_z": 0.0
+    },
+    {
+      "artifact": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/coacd/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "faces": 1854,
+      "graph_pass": true,
+      "index_sha256": "b273b066629e624b2a5ecdaba5a92921cc82fd27042cc58c9e0126800a62b302",
+      "label": "h15_v64",
+      "max_concavity": 0.08442546532313383,
+      "median": 241595.0,
+      "parts": 15,
+      "rates": [
+        242255.0,
+        241595.0,
+        241423.0
+      ],
+      "relative_to_original": 1.167892915151984,
+      "slug": "t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "translation_z": 0.0015942
+    },
+    {
+      "artifact": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/coacd/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v48_s0",
+      "faces": 1378,
+      "graph_pass": true,
+      "index_sha256": "25c24d53ed8d5bf9f9099cc6ffc01a11ac0827440b3ff376366ac8c1ee21ef83",
+      "label": "h15_v48",
+      "max_concavity": 0.08374125167709612,
+      "median": 258301.0,
+      "parts": 15,
+      "rates": [
+        258741.0,
+        258301.0,
+        257590.0
+      ],
+      "relative_to_original": 1.2486512878026144,
+      "slug": "t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v48_s0",
+      "translation_z": 0.0015942
+    },
+    {
+      "artifact": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/coacd/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v24_s0",
+      "faces": 660,
+      "graph_pass": true,
+      "index_sha256": "dead86be20e3225cfb6bb6d441655e31a0939f55bbc1aaf535b0c4cab20bd0a7",
+      "label": "h15_v24",
+      "max_concavity": 0.08300875729205881,
+      "median": 247240.0,
+      "parts": 15,
+      "rates": [
+        247789.0,
+        247240.0,
+        246013.0
+      ],
+      "relative_to_original": 1.195181375203032,
+      "slug": "t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v24_s0",
+      "translation_z": 0.0015942
+    },
+    {
+      "artifact": "/root/mujoco_warp_artifacts/coacd_pareto_20260720/coacd/t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v24_s0",
+      "faces": 528,
+      "graph_pass": true,
+      "index_sha256": "84c2153789f4fa3a8dad5896e3ccd777e35ce6f695bf880fde2bb507173cff3f",
+      "label": "h12_v24",
+      "max_concavity": 0.12777856677468372,
+      "median": 247043.0,
+      "parts": 12,
+      "rates": [
+        248069.0,
+        247043.0,
+        246100.0
+      ],
+      "relative_to_original": 1.1942290587052362,
+      "slug": "t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v24_s0",
+      "translation_z": 0.001414275
+    }
+  ]
+}

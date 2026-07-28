@@ -1,0 +1,42 @@
+{
+  "artifact": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/coacd/t0.07157_h18_d5_n40_i250_p1_pr50_r2000_v64_s0",
+  "asset": "glazed_rim_porcelain_ramekin-d85490ca81",
+  "bounds_max": [
+    0.04467914298693888,
+    0.04472848224935617,
+    0.04369189872265601
+  ],
+  "bounds_min": [
+    -0.04479796980278562,
+    -0.044706984038945075,
+    -0.0003897257453561141
+  ],
+  "config": {
+    "depth": 5,
+    "hulls": 18,
+    "iterations": 250,
+    "max_vertex": 64,
+    "nodes": 40,
+    "pca": true,
+    "prep_resolution": 50,
+    "resolution": 2000,
+    "seed": 0,
+    "slug": "t0.07157_h18_d5_n40_i250_p1_pr50_r2000_v64_s0",
+    "threshold": 0.071570370225
+  },
+  "created_at_utc": "2026-07-24T04:05:00.100607+00:00",
+  "extents": [
+    0.0894771127897245,
+    0.08943546628830124,
+    0.04408162446801213
+  ],
+  "generation_log": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/logs/t0.07157_h18_d5_n40_i250_p1_pr50_r2000_v64_s0.generate.log",
+  "generation_seconds": 62.4523663953878,
+  "index_sha256": "83b3bac72e27909d2df10abfe8714066c81a2c2faeec0ac900fd6cf67facfd81",
+  "max_concavity_observed": null,
+  "max_concavity_upper_bound": 0.071570370225,
+  "max_part_vertices": 64,
+  "part_count": 17,
+  "total_faces": 2094,
+  "total_vertices": 1081
+}

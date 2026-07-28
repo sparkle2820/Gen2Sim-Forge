@@ -1,0 +1,38 @@
+{
+  "asset": "simple_rack",
+  "bounds": [
+    [
+      -0.07,
+      -0.13904135,
+      -0.01733928
+    ],
+    [
+      0.07,
+      0.13904135,
+      0.10355646
+    ]
+  ],
+  "canonical_input": "inputs/simple_rack.obj",
+  "canonical_sha256": "d3b932789ed84301b7b6ae72b3df232dd486e1af69ae235c17e8f51efd130dae",
+  "category": "stable_scanned_objects",
+  "faces": 1804,
+  "preprocess": {
+    "method": "provided_boolean_union"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/tmp/simple_rack_boolean_union.obj",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "5eaea4dda78b3a200cf66786fb9ece73ad6fdf5af2d6c4fdeba685221752cd5d"
+    }
+  ],
+  "vertices": 904,
+  "watertight": true,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/simple_rack/simple_rack.xml",
+  "xml_sha256": "b983fb05d2d777d5042a732ac8c0ecb5d02b64cb6a8aefdc4d3ea00c5f783542"
+}

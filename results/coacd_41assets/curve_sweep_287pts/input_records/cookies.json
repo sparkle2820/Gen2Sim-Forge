@@ -1,0 +1,38 @@
+{
+  "asset": "cookies",
+  "bounds": [
+    [
+      -0.01007303036749363,
+      -0.03096856363117695,
+      -0.04165725037455559
+    ],
+    [
+      0.009944023564457893,
+      0.03077729605138302,
+      0.04265233874320984
+    ]
+  ],
+  "canonical_input": "inputs/cookies.obj",
+  "canonical_sha256": "a87133b6d2bf8d533af8a0f79277cb23a627a2ea6782cbb05d936f5a49f4e96d",
+  "category": "stable_hope_objects",
+  "faces": 17854,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": true,
+      "path": "visual/cookies_vis.msh",
+      "scale": [
+        0.005,
+        0.005,
+        0.005
+      ],
+      "sha256": "bd2f87872eb6ac780525ec5bd710d690d520f7d6725b10625f8ee403115308df"
+    }
+  ],
+  "vertices": 53562,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cookies/cookies.xml",
+  "xml_sha256": "f79f4e6274a286b10ea8f8799690c56c7ddbb2ca2c63703c06c92febb966bf70"
+}

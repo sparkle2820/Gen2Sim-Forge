@@ -1,0 +1,63 @@
+{
+  "camera_center": [
+    0.013559422045619558,
+    -0.0019602471165244967,
+    0.05545750035020376
+  ],
+  "camera_distance": 0.554196001680978,
+  "candidate_grid": "/root/mujoco_warp_artifacts/coacd_targeted_20260726/porcelain_mug/visual_probe_h15/render/candidate_collision_visual_overlay_grid.png",
+  "candidate_mjcf": "/root/mujoco_warp_artifacts/coacd_targeted_20260726/porcelain_mug/visual_probe_h15/candidate/porcelain_mug.xml",
+  "candidate_mjcf_sha256": "44dcdd1b68953418082b4d8c148c88ca41e739d6272c0eb6d4aa0757e2cb975a",
+  "collision_groups": [
+    0
+  ],
+  "comparison_grid": "/root/mujoco_warp_artifacts/coacd_targeted_20260726/porcelain_mug/visual_probe_h15/render/original_candidate_collision_overlay_grid.png",
+  "format_version": 1,
+  "gl_backend": "egl",
+  "max_visual_mean_abs_diff": 0.5,
+  "mujoco_version": "3.9.0",
+  "original_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug.xml",
+  "original_mjcf_sha256": "cd72828fc40d20ccd8d3fb08ae37fbc87cb9957309eb4e3d04244554491f753e",
+  "resolution": [
+    384,
+    384
+  ],
+  "views": {
+    "oblique": [
+      45.0,
+      -25.0
+    ],
+    "side": [
+      90.0,
+      0.0
+    ],
+    "top": [
+      90.0,
+      -89.0
+    ]
+  },
+  "visual_groups": [
+    1
+  ],
+  "visual_identity_pass": true,
+  "visual_pixel_diffs": {
+    "oblique": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_targeted_20260726/porcelain_mug/visual_probe_h15/render/visual_diff.oblique.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    },
+    "side": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_targeted_20260726/porcelain_mug/visual_probe_h15/render/visual_diff.side.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    },
+    "top": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_targeted_20260726/porcelain_mug/visual_probe_h15/render/visual_diff.top.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    }
+  }
+}

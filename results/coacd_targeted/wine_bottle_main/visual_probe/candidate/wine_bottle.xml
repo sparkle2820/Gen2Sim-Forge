@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="wine_bottle_red_main">
+  <asset>
+    <texture file="label_wine.png" name="tex-wine_bottle_red_logo" type="2d" />
+    <material name="wine_bottle_red_logo" reflectance="0.5" texrepeat="1 1" texture="tex-wine_bottle_red_logo" texuniform="false" />
+    <mesh file="visual/wine_bottle_red_logo_vis.msh" name="wine_bottle_red_logo_vis" scale="0.505 0.505 0.505" />
+    <texture file="cork_texture.png" name="tex-wine_bottle_red_cork" type="2d" />
+    <material name="wine_bottle_red_cork" reflectance="0.5" texrepeat="1 1" texture="tex-wine_bottle_red_cork" texuniform="false" />
+    <mesh file="visual/wine_bottle_red_cork_vis.msh" name="wine_bottle_red_cork_vis" scale="0.5 0.5 0.5" />
+    <material name="wine_bottle_red_main" reflectance="0.5" texrepeat="1 1" rgba="0.004 0.036 0.002 1" specular="0.5" />
+    <mesh file="visual/wine_bottle_red_main_vis.msh" name="wine_bottle_red_main_vis" scale="0.5 0.5 0.5" />
+    <mesh name="coacd_wine_bottle_red_main-2bf2c1ff42_000" file="coacd_collision/wine_bottle_red_main-2bf2c1ff42/part_000.obj" />
+    <mesh name="coacd_wine_bottle_red_main-2bf2c1ff42_001" file="coacd_collision/wine_bottle_red_main-2bf2c1ff42/part_001.obj" />
+    <mesh name="coacd_wine_bottle_red_main-2bf2c1ff42_002" file="coacd_collision/wine_bottle_red_main-2bf2c1ff42/part_002.obj" />
+  </asset>
+  <worldbody>
+    <body>
+      <body name="object">
+        <inertial mass="0.050916293648053633" pos="5.818209539870475e-05 -0.00046809891677894661 0.05030889212038344" quat="0.99991075585950084 -0.0027978216399981988 -0.00016797418317853643 -0.013062323500285985" diaginertia="5.7746172190139215e-05 5.7376313115936697e-05 9.4363220658976115e-06" />
+        <geom solimp="0.998 0.998 0.001" solref="0.001 1" density="100" friction="0.95 0.3 0.1" type="mesh" mesh="wine_bottle_red_main_vis" conaffinity="0" contype="0" group="1" material="wine_bottle_red_main" />
+        <geom solimp="0.998 0.998 0.001" solref="0.001 1" density="100" friction="0.95 0.3 0.1" type="mesh" mesh="wine_bottle_red_cork_vis" conaffinity="0" contype="0" group="1" material="wine_bottle_red_cork" />
+        <geom solimp="0.998 0.998 0.001" solref="0.001 1" density="100" friction="0.95 0.3 0.1" type="mesh" mesh="wine_bottle_red_logo_vis" conaffinity="0" contype="0" group="1" material="wine_bottle_red_logo" />
+        <geom name="coacd_wine_bottle_red_main-2bf2c1ff42_000_collision" type="mesh" mesh="coacd_wine_bottle_red_main-2bf2c1ff42_000" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.001214099" />
+        <geom name="coacd_wine_bottle_red_main-2bf2c1ff42_001_collision" type="mesh" mesh="coacd_wine_bottle_red_main-2bf2c1ff42_001" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.001214099" />
+        <geom name="coacd_wine_bottle_red_main-2bf2c1ff42_002_collision" type="mesh" mesh="coacd_wine_bottle_red_main-2bf2c1ff42_002" group="0" friction="0.95 0.3 0.1" solref="0.001 1" solimp="0.998 0.998 0.001" density="100" rgba="0.8 0.8 0.8 0.3" pos="0 0 0.001214099" />
+      </body>
+      <site rgba="0 0 0 0" size="0.005" pos="0 0 -0.06" name="bottom_site" />
+      <site rgba="0 0 0 0" size="0.005" pos="0 0 0.04" name="top_site" />
+      <site rgba="0 0 0 0" size="0.005" pos="0.025 0.025 0" name="horizontal_radius_site" />
+    </body>
+  </worldbody>
+</mujoco>

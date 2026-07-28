@@ -1,0 +1,38 @@
+{
+  "asset": "red_coffee_mug",
+  "bounds": [
+    [
+      -0.063069,
+      -0.046454,
+      -2.8e-05
+    ],
+    [
+      0.063253,
+      0.04417,
+      0.134908
+    ]
+  ],
+  "canonical_input": "inputs/red_coffee_mug.obj",
+  "canonical_sha256": "7945891b93316ec2ccbb20ecf0f1d06eb1c057f5cf9765ed4b1701afe79c3f5f",
+  "category": "turbosquid_objects",
+  "faces": 11224,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/red_coffee_mug/red_coffee_mug.obj",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "085067c96929154028d61356e5bd985cc47c5c7a15c46aea2c20608564f5f4fd"
+    }
+  ],
+  "vertices": 9412,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/red_coffee_mug/red_coffee_mug.xml",
+  "xml_sha256": "53ea9985fcbcb6ead587056a801e795967ac2bd5329ceedc2aed006467dc5f80"
+}

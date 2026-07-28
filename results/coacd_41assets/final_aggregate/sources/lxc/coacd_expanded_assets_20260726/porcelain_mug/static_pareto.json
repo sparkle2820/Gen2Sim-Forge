@@ -1,0 +1,95 @@
+{
+  "created_at_utc": "2026-07-26T14:49:33.136278+00:00",
+  "dynamic_selection_limit": 24,
+  "dynamic_selection_slugs": [
+    "t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v16_s0",
+    "t0.07157_h10_d5_n40_i250_p0_pr50_r2000_v64_s0",
+    "t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v16_s0"
+  ],
+  "format_version": 1,
+  "frontier": [
+    {
+      "config": {
+        "depth": 5,
+        "hulls": 15,
+        "iterations": 250,
+        "max_vertex": 16,
+        "nodes": 40,
+        "pca": true,
+        "prep_resolution": 50,
+        "resolution": 2000,
+        "seed": 0,
+        "slug": "t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v16_s0",
+        "threshold": 0.071570370225
+      },
+      "faces": 420,
+      "generation_seconds": 115.90649621607736,
+      "hausdorff_artifact": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/porcelain_mug/hausdorff/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v16_s0.json",
+      "index_sha256": "74360ff3161fee76e53236e3be9faa3e1375b37b23a7b5907d955a0e73caac6c",
+      "parts": 15,
+      "sampled_symmetric_hausdorff": 0.010163725890313863,
+      "sampled_symmetric_hausdorff_mm": 10.163725890313863,
+      "sampled_symmetric_hausdorff_normalized": 0.05110814309451917,
+      "slug": "t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v16_s0",
+      "vertices": 240
+    },
+    {
+      "config": {
+        "depth": 5,
+        "hulls": 10,
+        "iterations": 250,
+        "max_vertex": 64,
+        "nodes": 40,
+        "pca": false,
+        "prep_resolution": 50,
+        "resolution": 2000,
+        "seed": 0,
+        "slug": "t0.07157_h10_d5_n40_i250_p0_pr50_r2000_v64_s0",
+        "threshold": 0.071570370225
+      },
+      "faces": 1230,
+      "generation_seconds": 116.80748946825042,
+      "hausdorff_artifact": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/porcelain_mug/hausdorff/t0.07157_h10_d5_n40_i250_p0_pr50_r2000_v64_s0.json",
+      "index_sha256": "9059b51fc6e8f0279fc33468e9fb78aa2398ed06fcff29a3df3e5717c6d93374",
+      "parts": 10,
+      "sampled_symmetric_hausdorff": 0.01282913370323127,
+      "sampled_symmetric_hausdorff_mm": 12.82913370323127,
+      "sampled_symmetric_hausdorff_normalized": 0.0645111062773078,
+      "slug": "t0.07157_h10_d5_n40_i250_p0_pr50_r2000_v64_s0",
+      "vertices": 635
+    },
+    {
+      "config": {
+        "depth": 5,
+        "hulls": 10,
+        "iterations": 250,
+        "max_vertex": 16,
+        "nodes": 40,
+        "pca": true,
+        "prep_resolution": 50,
+        "resolution": 2000,
+        "seed": 0,
+        "slug": "t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v16_s0",
+        "threshold": 0.071570370225
+      },
+      "faces": 280,
+      "generation_seconds": 122.08122808625922,
+      "hausdorff_artifact": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/porcelain_mug/hausdorff/t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v16_s0.json",
+      "index_sha256": "a220e0fbb7ee7e29f016507d5bac6738e4db54fbe3dc3820a644170c92c2bb09",
+      "parts": 10,
+      "sampled_symmetric_hausdorff": 0.01346426656355622,
+      "sampled_symmetric_hausdorff_mm": 13.46426656355622,
+      "sampled_symmetric_hausdorff_normalized": 0.06770486233289505,
+      "slug": "t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v16_s0",
+      "vertices": 160
+    }
+  ],
+  "frontier_count": 3,
+  "quality_metric": {
+    "algorithm": "sampled_symmetric_surface_hausdorff_v2",
+    "seed": 0,
+    "surface_samples_per_direction": 20000,
+    "vertex_sample_cap_per_direction": 10000
+  },
+  "static_candidates": 87
+}

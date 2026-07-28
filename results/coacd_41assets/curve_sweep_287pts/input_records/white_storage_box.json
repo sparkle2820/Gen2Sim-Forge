@@ -1,0 +1,38 @@
+{
+  "asset": "white_storage_box",
+  "bounds": [
+    [
+      -0.06962201,
+      -0.059052759999999996,
+      -0.00017606
+    ],
+    [
+      0.06965600000000001,
+      0.05950872000000001,
+      0.14193132
+    ]
+  ],
+  "canonical_input": "inputs/white_storage_box.obj",
+  "canonical_sha256": "5d774b79e8dfcc03a06538925b2079a14fea386e79b7e7f26eb4b93ee64f66b3",
+  "category": "turbosquid_objects",
+  "faces": 448,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/white_storage_box/white_storage_box.obj",
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "sha256": "cc706200ae053a7fcd0ef71923f7ab1c42a3eb68c9ee8ed93b867030084277c7"
+    }
+  ],
+  "vertices": 348,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/white_storage_box/white_storage_box.xml",
+  "xml_sha256": "db7b4ef7ef60d3a28bac7e6311601d33c42bc96a02da41e408188be8fc0ff544"
+}

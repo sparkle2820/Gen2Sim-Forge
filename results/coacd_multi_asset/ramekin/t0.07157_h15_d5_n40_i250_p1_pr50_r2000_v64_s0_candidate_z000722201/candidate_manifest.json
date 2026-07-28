@@ -1,0 +1,138 @@
+{
+  "added_collision_mesh_geoms": 15,
+  "body": "object",
+  "body_inertial_max_delta": 0.0,
+  "candidate_body_inertial": {
+    "diaginertia": [
+      3.675551693920637e-05,
+      2.3239151233387537e-05,
+      2.2557413100125384e-05
+    ],
+    "mass": 0.038049944060593734,
+    "pos": [
+      -0.0005940018194809522,
+      -0.00010528830930084078,
+      0.019304277083297246
+    ],
+    "quat": [
+      -0.019318714593517416,
+      0.7032387238945355,
+      0.021813375221471587,
+      0.7103564324640772
+    ]
+  },
+  "candidate_mjcf": "glazed_rim_porcelain_ramekin.xml",
+  "candidate_mjcf_sha256": "01068eb41967cb821c76e6dddac66b64739a1385a4aebf6de81a8ea9d037c5a0",
+  "coacd_asset": "glazed_rim_porcelain_ramekin-d85490ca81",
+  "coacd_index": "/home/sparkle1128/Desktop/notes/OpenVLA-OFT LIBERO\u6691\u7814/assets/mujoco_warp/coacd_multi_asset_20260724/ramekin/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0/index.json",
+  "coacd_index_sha256": "0309890c579e7acd18c98212a9f067b35ebc4c8a0615a0180ae9e529c47461b4",
+  "collision_group": 0,
+  "compiled_inertia_frozen": true,
+  "created_at_utc": "2026-07-24T04:08:49.516257+00:00",
+  "part_translation": [
+    0.0,
+    0.0,
+    0.00072220148
+  ],
+  "parts": [
+    {
+      "file": "coacd_collision/glazed_rim_porcelain_ramekin-d85490ca81/part_000.obj",
+      "mesh": "coacd_glazed_rim_porcelain_ramekin-d85490ca81_000",
+      "sha256": "f7cc7e4398713e2fca24afc9a78757d3853e57f815c84b22bebf61a791bbc301"
+    },
+    {
+      "file": "coacd_collision/glazed_rim_porcelain_ramekin-d85490ca81/part_001.obj",
+      "mesh": "coacd_glazed_rim_porcelain_ramekin-d85490ca81_001",
+      "sha256": "71ee99fc2f305791f87670b6fd5f274079f9da0e77455c80766b5367d4e32106"
+    },
+    {
+      "file": "coacd_collision/glazed_rim_porcelain_ramekin-d85490ca81/part_002.obj",
+      "mesh": "coacd_glazed_rim_porcelain_ramekin-d85490ca81_002",
+      "sha256": "8af88eedd8c2fe079232f3ca4318b7228c36ad1f8ee826b47cedf40215e605cf"
+    },
+    {
+      "file": "coacd_collision/glazed_rim_porcelain_ramekin-d85490ca81/part_003.obj",
+      "mesh": "coacd_glazed_rim_porcelain_ramekin-d85490ca81_003",
+      "sha256": "94af894c49bf6264c3328d326b14e4c3b2b8767cd5c434225ae90a6dd123db21"
+    },
+    {
+      "file": "coacd_collision/glazed_rim_porcelain_ramekin-d85490ca81/part_004.obj",
+      "mesh": "coacd_glazed_rim_porcelain_ramekin-d85490ca81_004",
+      "sha256": "d70b4c2f512349daa069964a4f17e1c71a5d403bc1ecbee8fcdead7aeeaa7358"
+    },
+    {
+      "file": "coacd_collision/glazed_rim_porcelain_ramekin-d85490ca81/part_005.obj",
+      "mesh": "coacd_glazed_rim_porcelain_ramekin-d85490ca81_005",
+      "sha256": "dd97f254732bac996101c240f393d8777c811e48a4bce65fdd8947eca619467a"
+    },
+    {
+      "file": "coacd_collision/glazed_rim_porcelain_ramekin-d85490ca81/part_006.obj",
+      "mesh": "coacd_glazed_rim_porcelain_ramekin-d85490ca81_006",
+      "sha256": "fd76cd96189add52f0d05623a3e0e1f199ad88a40353d712d753768df7d89913"
+    },
+    {
+      "file": "coacd_collision/glazed_rim_porcelain_ramekin-d85490ca81/part_007.obj",
+      "mesh": "coacd_glazed_rim_porcelain_ramekin-d85490ca81_007",
+      "sha256": "9cccaf13fb8a4d9dde41f09aae2999311d77467b63c29ab1cc69bc461d6acdf9"
+    },
+    {
+      "file": "coacd_collision/glazed_rim_porcelain_ramekin-d85490ca81/part_008.obj",
+      "mesh": "coacd_glazed_rim_porcelain_ramekin-d85490ca81_008",
+      "sha256": "3db58ea9645fa395f275e0d7619159551927c8b05fa2745def583a30c34d8934"
+    },
+    {
+      "file": "coacd_collision/glazed_rim_porcelain_ramekin-d85490ca81/part_009.obj",
+      "mesh": "coacd_glazed_rim_porcelain_ramekin-d85490ca81_009",
+      "sha256": "7219d1f7222dec86ac31167d86170bb7541682d8cc2cae5681bc5fc03e3bec9f"
+    },
+    {
+      "file": "coacd_collision/glazed_rim_porcelain_ramekin-d85490ca81/part_010.obj",
+      "mesh": "coacd_glazed_rim_porcelain_ramekin-d85490ca81_010",
+      "sha256": "b0258054f499c357cae2279e54f964bc9d42ea431fc180a5d0aa7bb7f56b54af"
+    },
+    {
+      "file": "coacd_collision/glazed_rim_porcelain_ramekin-d85490ca81/part_011.obj",
+      "mesh": "coacd_glazed_rim_porcelain_ramekin-d85490ca81_011",
+      "sha256": "8a391d0a98c36c1c44eae0655756fe06f8b22e23bc2ebd3231db9fbe38b7a925"
+    },
+    {
+      "file": "coacd_collision/glazed_rim_porcelain_ramekin-d85490ca81/part_012.obj",
+      "mesh": "coacd_glazed_rim_porcelain_ramekin-d85490ca81_012",
+      "sha256": "a68e11aafc26f4e323409e04ca5732d1c4bcf8eb36619665fde63dde94f6b465"
+    },
+    {
+      "file": "coacd_collision/glazed_rim_porcelain_ramekin-d85490ca81/part_013.obj",
+      "mesh": "coacd_glazed_rim_porcelain_ramekin-d85490ca81_013",
+      "sha256": "304050ceea570ed76905dd57aa9c1b1967c9380a171277bc799cbaf0e51f9d62"
+    },
+    {
+      "file": "coacd_collision/glazed_rim_porcelain_ramekin-d85490ca81/part_014.obj",
+      "mesh": "coacd_glazed_rim_porcelain_ramekin-d85490ca81_014",
+      "sha256": "cdf2e30700fff9fd2a1512ac249d0a2347eaf46e3a5e50685c16b01b49ca1989"
+    }
+  ],
+  "removed_collision_geoms": 25,
+  "schema_version": 1,
+  "source_body_inertial": {
+    "diaginertia": [
+      3.675551693920637e-05,
+      2.3239151233387537e-05,
+      2.2557413100125384e-05
+    ],
+    "mass": 0.038049944060593734,
+    "pos": [
+      -0.0005940018194809522,
+      -0.00010528830930084078,
+      0.019304277083297246
+    ],
+    "quat": [
+      -0.019318714593517416,
+      0.7032387238945355,
+      0.021813375221471587,
+      0.7103564324640772
+    ]
+  },
+  "source_mjcf": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/glazed_rim_porcelain_ramekin.xml",
+  "source_mjcf_sha256": "61cf1b665e52faf68a98b044da3fc2b42f2303485b6445743741fbf99d3f9bcf",
+  "tool": "mjcf_coacd_candidate.py"
+}

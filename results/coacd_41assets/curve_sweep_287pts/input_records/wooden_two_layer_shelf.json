@@ -1,0 +1,38 @@
+{
+  "asset": "wooden_two_layer_shelf",
+  "bounds": [
+    [
+      -0.1702438,
+      -0.0791754,
+      0.00020600000000000002
+    ],
+    [
+      0.1803359,
+      0.11174305000000001,
+      0.20931825000000004
+    ]
+  ],
+  "canonical_input": "inputs/wooden_two_layer_shelf.obj",
+  "canonical_sha256": "8f9dea30162b8adf8d7ae9e7ffb8e6b7fd28fea8ba3c16c0cb5f48eb2330b6de",
+  "category": "turbosquid_objects",
+  "faces": 110,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_two_layer_shelf/wooden_two_layer_shelf.obj",
+      "scale": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "sha256": "4ecb142d9ff5abf5a04ca03d3610d3b3eae269bd0ba208c656f7e97cbf5a2cba"
+    }
+  ],
+  "vertices": 180,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_two_layer_shelf/wooden_two_layer_shelf.xml",
+  "xml_sha256": "f05e448de7985640152d7405f8a9bca65105d065268613ede321b02cb513fb28"
+}

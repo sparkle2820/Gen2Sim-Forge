@@ -1,0 +1,678 @@
+{
+  "assets": [
+    {
+      "asset": "model-c85568f9da",
+      "convex_repair_count": 0,
+      "elapsed_seconds": 75.18277516402304,
+      "output_faces": 1200,
+      "output_vertices": 640,
+      "parameters": {
+        "apx_mode": "ch",
+        "decimate": true,
+        "extrude": false,
+        "extrude_margin": 0.01,
+        "max_ch_vertex": 32,
+        "max_convex_hull": 20,
+        "mcts_iterations": 250,
+        "mcts_max_depth": 5,
+        "mcts_nodes": 40,
+        "merge": true,
+        "pca": true,
+        "preprocess_mode": "auto",
+        "preprocess_resolution": 50,
+        "real_metric": false,
+        "resolution": 2000,
+        "seed": 0,
+        "threshold": 0.071570370225
+      },
+      "part_count": 20,
+      "parts": [
+        {
+          "bounds": [
+            [
+              0.004212997612132585,
+              -0.035334477404128206,
+              -0.0003399579919817451
+            ],
+            [
+              0.03515896673191228,
+              0.00036531953496899734,
+              0.01151868890212836
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.030945969119779697,
+            0.0356997969390972,
+            0.011858646894110106
+          ],
+          "faces": 60,
+          "file": "part_000.obj",
+          "index": 0,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "e7d62e9162aa3732b1a1fadd546125e161d7b485f8203af6b255ca1736c7cde5",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              -0.03657554582901249,
+              -0.03673369792458832,
+              -0.0002835505560603996
+            ],
+            [
+              0.004957465295599817,
+              0.0010302819154808462,
+              0.012734445241985245
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.04153301112461231,
+            0.03776397984006916,
+            0.013017995798045644
+          ],
+          "faces": 60,
+          "file": "part_001.obj",
+          "index": 1,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "0541fbf799fe5939c270a0beece3bc6e04bd76249c4e392fe5c7468f3cd8d05b",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              -0.027702098416510723,
+              -6.500659086590604e-05,
+              -0.00021886791056091245
+            ],
+            [
+              0.028689926278962607,
+              0.028694751074388326,
+              0.006747546966159762
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.05639202469547333,
+            0.028759757665254234,
+            0.006966414876720674
+          ],
+          "faces": 60,
+          "file": "part_002.obj",
+          "index": 2,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "3ec184886197dd06d255311a99196765ffa25d9aa7af78418fd0e04a9cc9c21f",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              -0.035604302324445995,
+              0.022406122398141128,
+              0.016988665942744344
+            ],
+            [
+              -0.01645511073026186,
+              0.038591953580161216,
+              0.0348963949286374
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.019149191594184135,
+            0.016185831182020088,
+            0.017907728985893056
+          ],
+          "faces": 60,
+          "file": "part_003.obj",
+          "index": 3,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "b31bf9480b2ae9bbb906ac48a5d3f4d6e6deb0bd779eec38caafb59c9a71109d",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              0.02194965966760125,
+              -0.02319829129685981,
+              0.011310924809429159
+            ],
+            [
+              0.042726404877777596,
+              -0.00047900153305379344,
+              0.03329313757623123
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.020776745210176348,
+            0.02271928976380602,
+            0.02198221276680207
+          ],
+          "faces": 60,
+          "file": "part_004.obj",
+          "index": 4,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "0ea14d5f6867981a5177ba5bcef9cb29baf1c8abaf4caef2d67a1768b3723a62",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              -0.042606122788545656,
+              -0.015525567745696932,
+              0.012744883730484428
+            ],
+            [
+              -0.028905836882505843,
+              0.0012581343995036096,
+              0.033786698413258445
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.013700285906039812,
+            0.01678370214520054,
+            0.021041814682774017
+          ],
+          "faces": 60,
+          "file": "part_005.obj",
+          "index": 5,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "302bc06f2d5295fa3b51cae48bbe7865b2d9f73771b2776f4970a71249673348",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              -0.016686439239021474,
+              0.03190957094836767,
+              0.01685806871140148
+            ],
+            [
+              0.0009464184793072212,
+              0.04188318232672662,
+              0.03522983101676967
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.017632857718328693,
+            0.009973611378358956,
+            0.018371762305368192
+          ],
+          "faces": 60,
+          "file": "part_006.obj",
+          "index": 6,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "f8ff8901f74cfe60754c68a5254460097ba78839e6dac8b28621c8c5d1b2f40c",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              0.00018270603685638023,
+              0.015694082130724915,
+              0.0064426689256424155
+            ],
+            [
+              0.033075414685812134,
+              0.03947403599592072,
+              0.01779923925421743
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.03289270864895576,
+            0.023779953865195803,
+            0.011356570328575014
+          ],
+          "faces": 60,
+          "file": "part_007.obj",
+          "index": 7,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "ce793abef6ba6d23de716b30bbf9bc852546cb73afcb0d05809289162dc75dc4",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              0.01631107510860151,
+              0.02168210874937359,
+              0.017275982931486526
+            ],
+            [
+              0.036704267110595434,
+              0.038456139061995326,
+              0.03495185308243501
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.020393192001993923,
+            0.016774030312621736,
+            0.017675870150948483
+          ],
+          "faces": 60,
+          "file": "part_008.obj",
+          "index": 8,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "7cdb365266bd89c8325c6453bf6fa1ff0438fd6a0f51224f354917365a11718b",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              -0.011122714737594113,
+              -0.041945803090850484,
+              0.012132041930106443
+            ],
+            [
+              0.004194607913077988,
+              -0.030319593193856163,
+              0.03420691673586494
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.0153173226506721,
+            0.011626209896994321,
+            0.0220748748057585
+          ],
+          "faces": 60,
+          "file": "part_009.obj",
+          "index": 9,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "2c1e80e1f65f91a8e039121603f65548dbe7626053f9ecd1e36b1693896d0b70",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              -0.032716485595989386,
+              0.022412872957676005,
+              0.011440478961873576
+            ],
+            [
+              0.0007186872886338464,
+              0.03944538350039004,
+              0.016988704854562938
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.033435172884623235,
+            0.017032510542714038,
+            0.005548225892689362
+          ],
+          "faces": 60,
+          "file": "part_010.obj",
+          "index": 10,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "d665f83223249f23488b84561fd1a210028385ea3574eba8a640113f7264b4b2",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              -0.01533297811211745,
+              0.00898720657481996,
+              0.005855305215879732
+            ],
+            [
+              0.0005134301449021727,
+              0.03596310881228329,
+              0.01164300014061651
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.015846408257019624,
+            0.02697590223746333,
+            0.005787694924736778
+          ],
+          "faces": 60,
+          "file": "part_011.obj",
+          "index": 11,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "32c8731bd037283551178ac03671d7aa1d691469efe4e01503e3924a108de6ca",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              -0.036077117128608484,
+              0.0009419639972787774,
+              0.005814079709015249
+            ],
+            [
+              -0.01478194956131655,
+              0.03217381958755046,
+              0.01166134078978
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.021295167567291932,
+            0.03123185559027168,
+            0.00584726108076475
+          ],
+          "faces": 60,
+          "file": "part_012.obj",
+          "index": 12,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "07c37068be236ec8b997ec90481c96883ba08dd982371cc4fc38ccb1244b8574",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              0.0007424281312444752,
+              0.03236763455517096,
+              0.017570119968616897
+            ],
+            [
+              0.01660870254784923,
+              0.041823454884867585,
+              0.03524480494360718
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.015866274416604757,
+            0.009455820329696628,
+            0.017674684974990286
+          ],
+          "faces": 60,
+          "file": "part_013.obj",
+          "index": 13,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "32d0687f8a1a8c2876fd7ad1c1cc29cb3799bf8f663928e4f4c931e6c8a10c6a",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              0.011459307479955546,
+              -0.0004976186405548338,
+              0.006011316868963357
+            ],
+            [
+              0.036850364169506475,
+              0.016223488253687572,
+              0.01206346193461598
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.02539105668955093,
+            0.016721106894242405,
+            0.006052145065652622
+          ],
+          "faces": 60,
+          "file": "part_014.obj",
+          "index": 14,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "21be20587302850ed283a9c91e763d9b33072c46c9cf96b98413950a3603d02b",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              0.004151044000371476,
+              -0.041494336984122825,
+              0.011308707492257064
+            ],
+            [
+              0.03537940448496938,
+              -0.022603987111055202,
+              0.0334516863583884
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.031228360484597904,
+            0.018890349873067622,
+            0.022142978866131334
+          ],
+          "faces": 60,
+          "file": "part_015.obj",
+          "index": 15,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "e2dae63e594cfb952c34745507c32cb351283fca9e718e0c574fad611af39bfe",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              -0.042698505869089104,
+              0.0011575855958006018,
+              0.01865153111608674
+            ],
+            [
+              -0.02947842725959115,
+              0.02252686670869157,
+              0.035248660954431826
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.013220078609497955,
+            0.021369281112890968,
+            0.016597129838345086
+          ],
+          "faces": 60,
+          "file": "part_016.obj",
+          "index": 16,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "a464c91b540a0356e098c25ae97bdce2334a4a9c4dd164ea86e3ee68246516c7",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              -0.041010580715146294,
+              0.0012295793861252634,
+              0.011368325153599038
+            ],
+            [
+              -0.021283137034752198,
+              0.022647335516168796,
+              0.018902464841957126
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.019727443680394096,
+            0.021417756130043535,
+            0.007534139688358088
+          ],
+          "faces": 60,
+          "file": "part_017.obj",
+          "index": 17,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "6bf942ec2c72830436f0d46f5e49253791ee90a21d4eba9f97485165e6969d55",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              -0.038239264602840745,
+              -0.039836153616853734,
+              0.012331126814293927
+            ],
+            [
+              -0.011078144883152433,
+              -0.015440827466429056,
+              0.03375091346131384
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.027161119719688313,
+            0.024395326150424678,
+            0.021419786647019913
+          ],
+          "faces": 60,
+          "file": "part_018.obj",
+          "index": 18,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "bbd0af6d53f2c1aba49b679be8f1318bbe787a7fd14ab17bf45805744fd95dac",
+          "vertices": 32,
+          "watertight": true
+        },
+        {
+          "bounds": [
+            [
+              0.02325447654947417,
+              -0.0007056932952083007,
+              0.01187297569031992
+            ],
+            [
+              0.04262097069934836,
+              0.022174317097688693,
+              0.03395395606932057
+            ]
+          ],
+          "convex": true,
+          "convex_repair": null,
+          "extents": [
+            0.019366494149874187,
+            0.022880010392896992,
+            0.02208098037900065
+          ],
+          "faces": 60,
+          "file": "part_019.obj",
+          "index": 19,
+          "raw_convex": true,
+          "raw_faces": 60,
+          "raw_vertices": 32,
+          "sha256": "a77ee151844058ebb3eb1bdfaa4718af40790bb18bb12e6071cddd2d2225128d",
+          "vertices": 32,
+          "watertight": true
+        }
+      ],
+      "raw_output_faces": 1200,
+      "raw_output_vertices": 640,
+      "scale_applied": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "source": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/white_bowl/model.obj",
+      "source_mesh": {
+        "bounds": [
+          [
+            -0.0424525,
+            -0.0415755,
+            -1.65e-05
+          ],
+          [
+            0.042428,
+            0.041587,
+            0.0353455
+          ]
+        ],
+        "extents": [
+          0.0848805,
+          0.0831625,
+          0.035362000000000005
+        ],
+        "faces": 14030,
+        "vertices": 7221,
+        "watertight": false
+      },
+      "source_sha256": "c85568f9daa9fed2cf196f1f7d8be52feb79250ead240cf09b488b065c0b0293",
+      "validation": {
+        "convex_repair_limits": {
+          "relative_area_gap": 0.0001,
+          "relative_volume_gap": 1e-06,
+          "surface_gap_over_scale": 0.005,
+          "surface_subdivisions": 8
+        },
+        "repair_numerical_convexity": false
+      }
+    }
+  ],
+  "coacd_version": "1.0.11",
+  "created_at_utc": "2026-07-26T08:45:00.771289+00:00",
+  "schema_version": 1,
+  "tool": "coacd_asset_pipeline.py",
+  "trimesh_version": "4.12.2"
+}

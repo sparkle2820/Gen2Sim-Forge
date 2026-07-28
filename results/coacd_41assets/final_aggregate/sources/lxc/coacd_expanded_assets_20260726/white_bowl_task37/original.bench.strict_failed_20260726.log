@@ -1,0 +1,33 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /root/miniconda3/envs/flowmatch-qwen/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/root/openvla-oft/LIBERO/libero/libero/benchmark/__init__.py:164: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  init_states = torch.load(init_states_path)
+task: put the white bowl to the right of the plate
+model: nq=24 nv=22 nu=9
+
+CPU mujoco reference (1 world, mj_step only, UNSIMPLIFIED): 18,165 steps/s
+
+Warp 1.14.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.3
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 3090" (24 GiB, sm_86, mempool enabled)
+   Kernel cache:
+     /root/.cache/warp/1.14.0
+Traceback (most recent call last):
+  File "/root/openvla-oft/scripts/warp_vec_bench.py", line 286, in <module>
+    main()
+  File "/root/openvla-oft/scripts/warp_vec_bench.py", line 219, in main
+    envc = WarpVecEnv(
+  File "/root/openvla-oft/scripts/warp_vec_env.py", line 246, in __init__
+    self._m = mjw.put_model(mjm)
+  File "/root/miniconda3/envs/flowmatch-qwen/lib/python3.10/site-packages/mujoco_warp/_src/io.py", line 728, in put_model
+    _check_margin(f"geom pair ({geom_name(g1)}, {geom_name(g2)})", t1, t2, (m1, m2))
+  File "/root/miniconda3/envs/flowmatch-qwen/lib/python3.10/site-packages/mujoco_warp/_src/io.py", line 713, in _check_margin
+    raise NotImplementedError(
+NotImplementedError: geom pair (table_collision, microwave_1_g17) has non-zero margin ((0.0, 0.001)) with MULTICCD enabled. Set margin to 0 or disable MULTICCD.

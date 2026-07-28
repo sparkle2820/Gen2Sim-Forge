@@ -1,0 +1,38 @@
+{
+  "asset": "popcorn",
+  "bounds": [
+    [
+      -0.03162298,
+      -0.021219225,
+      -0.009661135
+    ],
+    [
+      0.03162298,
+      0.02126932,
+      0.009465075
+    ]
+  ],
+  "canonical_input": "inputs/popcorn.obj",
+  "canonical_sha256": "d50e886abe3089d2f76cc499edcf644d81743ecf05ddb7dcb21dcb9ae7f9e1aa",
+  "category": "stable_hope_objects",
+  "faces": 17982,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/popcorn/popcorn.obj",
+      "scale": [
+        0.005,
+        0.005,
+        0.005
+      ],
+      "sha256": "8e20b0da3bacf999ef1aac8ad9f6f1358496e1ea5f1f2bf343a555444cb3af73"
+    }
+  ],
+  "vertices": 53946,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/popcorn/popcorn.xml",
+  "xml_sha256": "79b3a7f8d48b6ce592228789b934bf37fffb5991412b66d376f0aff8b0f57f43"
+}

@@ -1,0 +1,38 @@
+{
+  "asset": "desk_caddy",
+  "bounds": [
+    [
+      -0.078606,
+      -0.219645,
+      -2.1e-05
+    ],
+    [
+      0.0791925,
+      0.22037099999999998,
+      0.1693875
+    ]
+  ],
+  "canonical_input": "inputs/desk_caddy.obj",
+  "canonical_sha256": "071963c39b02c8436c50b4bd5ecccd3154ee2aea9d0bd9a0b32bdaf688c349ad",
+  "category": "turbosquid_objects",
+  "faces": 24970,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/desk_caddy/desk_caddy.obj",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "sha256": "cb126aac17b6dcfa5e494f5ae4d5251cf9ae1acd080a6d29311edcabf7cd49ba"
+    }
+  ],
+  "vertices": 21939,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/desk_caddy/desk_caddy.xml",
+  "xml_sha256": "267de04e2191517700fced70d9f434958ba88d5e8d449e9def43aeaedd82dd85"
+}

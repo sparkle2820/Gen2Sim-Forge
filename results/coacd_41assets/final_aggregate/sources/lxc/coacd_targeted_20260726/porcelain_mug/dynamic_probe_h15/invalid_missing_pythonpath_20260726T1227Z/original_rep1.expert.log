@@ -1,0 +1,15 @@
+Warp 1.14.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.3
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 3090" (24 GiB, sm_86, mempool enabled)
+   Kernel cache:
+     /root/.cache/warp/1.14.0
+Traceback (most recent call last):
+  File "/root/openvla-oft/scripts/test_warp_torque_osc_libero.py", line 338, in <module>
+    main()
+  File "/root/openvla-oft/scripts/test_warp_torque_osc_libero.py", line 132, in main
+    model, inits, task, xml = libero_model_and_inits(
+  File "/root/openvla-oft/scripts/warp_vec_env.py", line 157, in libero_model_and_inits
+    from libero.libero import benchmark, get_libero_path
+ModuleNotFoundError: No module named 'libero'

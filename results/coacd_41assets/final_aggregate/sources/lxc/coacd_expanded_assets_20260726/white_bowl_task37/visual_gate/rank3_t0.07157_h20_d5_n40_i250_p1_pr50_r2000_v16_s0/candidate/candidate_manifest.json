@@ -1,0 +1,163 @@
+{
+  "added_collision_mesh_geoms": 20,
+  "body": "object",
+  "body_inertial_max_delta": 0.0,
+  "candidate_body_inertial": {
+    "diaginertia": [
+      1.7813756640947536e-05,
+      1.0358213389511197e-05,
+      1.0099071090797241e-05
+    ],
+    "mass": 0.022332054912306054,
+    "pos": [
+      4.238263346854409e-05,
+      0.0002338784718170368,
+      0.0180594739861544
+    ],
+    "quat": [
+      -0.002388099670421029,
+      0.7105370767131343,
+      -0.007384483087837901,
+      0.7036169618517214
+    ]
+  },
+  "candidate_mjcf": "white_bowl.xml",
+  "candidate_mjcf_sha256": "27edb72b28434bdd3f006616bd77ea3e1d0eb9f8381bfbe6b24f7da80f82feb7",
+  "coacd_asset": "model-c85568f9da",
+  "coacd_index": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/white_bowl/coacd/t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v16_s0/index.json",
+  "coacd_index_sha256": "a71efd8412cb2701dfb0dab8b32226783fa96ee984b3b17dd18135bad6eed13b",
+  "collision_group": 0,
+  "compiled_inertia_frozen": true,
+  "created_at_utc": "2026-07-26T16:22:34.839824+00:00",
+  "part_translation": [
+    0.0,
+    0.0,
+    0.000118047
+  ],
+  "parts": [
+    {
+      "file": "coacd_collision/model-c85568f9da/part_000.obj",
+      "mesh": "coacd_model-c85568f9da_000",
+      "sha256": "d02deb38803884ea639300b67d194c5bf3255cb33da0636a572f1681b6c77ed2"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_001.obj",
+      "mesh": "coacd_model-c85568f9da_001",
+      "sha256": "5a1bf0298a08989a18b486b102fa1515797acc8c1c4043d6bd7015b15dbe9523"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_002.obj",
+      "mesh": "coacd_model-c85568f9da_002",
+      "sha256": "4a25f5e3d85d0119c19b28c65a9de8327b656f9b39c97e93c38cc7e25e4833dd"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_003.obj",
+      "mesh": "coacd_model-c85568f9da_003",
+      "sha256": "5a21acbd2214bd30f84e688f59a35b2ba5ffbf15a12ba147a4c1b515469e2a8f"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_004.obj",
+      "mesh": "coacd_model-c85568f9da_004",
+      "sha256": "4de5e9a0cfb8a67e5308a2b816aa215c49561e33a0c488b7fa9d6e615a72d0a5"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_005.obj",
+      "mesh": "coacd_model-c85568f9da_005",
+      "sha256": "6bef87aafefb33ac62531cae27d2027ca7f26f5674b7ba8508b0411c22d43891"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_006.obj",
+      "mesh": "coacd_model-c85568f9da_006",
+      "sha256": "e02844b436ffbfde43798ba95b384579aa23d3d988ae45f812163a311162311c"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_007.obj",
+      "mesh": "coacd_model-c85568f9da_007",
+      "sha256": "11e1cb5d819badc3b3b48ac75e7753a277afd352b1c63cae8e98142e03b71e59"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_008.obj",
+      "mesh": "coacd_model-c85568f9da_008",
+      "sha256": "8f4e808c75309590a7c6dce2b3246a6f684f95bf92fcea6e9e0c155ff7857862"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_009.obj",
+      "mesh": "coacd_model-c85568f9da_009",
+      "sha256": "77372dbf7b55f9d7a2f2bd36edf406672a26540243b21aea59b3c5186bcacf11"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_010.obj",
+      "mesh": "coacd_model-c85568f9da_010",
+      "sha256": "976044318f740a83912a27353bc9318142f742847311b26223b52266e09178de"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_011.obj",
+      "mesh": "coacd_model-c85568f9da_011",
+      "sha256": "602758d1afe8cbb1c4d7990342a7c1d47217f7304b3c7cc84a6e37f42074c5a7"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_012.obj",
+      "mesh": "coacd_model-c85568f9da_012",
+      "sha256": "9852e4b1b5cf15ac2b943bd95fa2152e865991d47ce5dd514259c0c53a40472d"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_013.obj",
+      "mesh": "coacd_model-c85568f9da_013",
+      "sha256": "bc6d9e4cd71477a98d59ad45032cfe61a2dd5cea9365f3b7d94d271fb5515a93"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_014.obj",
+      "mesh": "coacd_model-c85568f9da_014",
+      "sha256": "229a22d0c77b8c78be4061e96651551a1bd5409cf3e5fd2527fdfe18af305e68"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_015.obj",
+      "mesh": "coacd_model-c85568f9da_015",
+      "sha256": "d01ada7359298415ba0459a2733b86ee532dc09b4e6f90a8189f4d830639d28f"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_016.obj",
+      "mesh": "coacd_model-c85568f9da_016",
+      "sha256": "7e0cb96158f2b17c4762097c5a49bc69eb8f9adbed38255ff86b4da2b633edd3"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_017.obj",
+      "mesh": "coacd_model-c85568f9da_017",
+      "sha256": "2e7a27b088dc5d778d662af905b1d2b40c96a0311ef970b7160a5a0b2b10a96f"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_018.obj",
+      "mesh": "coacd_model-c85568f9da_018",
+      "sha256": "db0a1a743fabd768e69e0894b2cb16a01c1115070d762e929176779a319a18e4"
+    },
+    {
+      "file": "coacd_collision/model-c85568f9da/part_019.obj",
+      "mesh": "coacd_model-c85568f9da_019",
+      "sha256": "c0f0685ef36fa63b916a693a5822200d6a45dff55150ff215f768fe7a5fe326b"
+    }
+  ],
+  "removed_collision_geoms": 36,
+  "schema_version": 1,
+  "source_body_inertial": {
+    "diaginertia": [
+      1.7813756640947536e-05,
+      1.0358213389511197e-05,
+      1.0099071090797241e-05
+    ],
+    "mass": 0.022332054912306054,
+    "pos": [
+      4.238263346854409e-05,
+      0.0002338784718170368,
+      0.0180594739861544
+    ],
+    "quat": [
+      -0.002388099670421029,
+      0.7105370767131343,
+      -0.007384483087837901,
+      0.7036169618517214
+    ]
+  },
+  "source_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/white_bowl/white_bowl.xml",
+  "source_mjcf_sha256": "70d21ae151c9f67461ac6819c794b1539605418a3aca0f8f4345673dc7cd450b",
+  "tool": "mjcf_coacd_candidate.py"
+}

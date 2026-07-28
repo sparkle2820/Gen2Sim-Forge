@@ -1,0 +1,42 @@
+{
+  "artifact": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/basket/coacd/t0.07157_h11_d5_n40_i250_p1_pr50_r2000_v64_s0",
+  "asset": "basket-54a789babe",
+  "bounds_max": [
+    0.08742268215426661,
+    0.08215714494126164,
+    0.1482677096238423
+  ],
+  "bounds_min": [
+    -0.0874119610243881,
+    -0.08173639073453856,
+    -0.0008554476592578797
+  ],
+  "config": {
+    "depth": 5,
+    "hulls": 11,
+    "iterations": 250,
+    "max_vertex": 64,
+    "nodes": 40,
+    "pca": true,
+    "prep_resolution": 50,
+    "resolution": 2000,
+    "seed": 0,
+    "slug": "t0.07157_h11_d5_n40_i250_p1_pr50_r2000_v64_s0",
+    "threshold": 0.071570370225
+  },
+  "created_at_utc": "2026-07-24T03:17:22.240148+00:00",
+  "extents": [
+    0.17483464317865471,
+    0.1638935356758002,
+    0.1491231572831002
+  ],
+  "generation_log": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/basket/logs/t0.07157_h11_d5_n40_i250_p1_pr50_r2000_v64_s0.generate.log",
+  "generation_seconds": 198.12167459493503,
+  "index_sha256": "24338b80d1cfebc090e35d174a2ac0cbb3aa29e9ed1a290f403275116cb482f1",
+  "max_concavity_observed": 0.23154819747985766,
+  "max_concavity_upper_bound": 0.23154819747985766,
+  "max_part_vertices": 64,
+  "part_count": 11,
+  "total_faces": 1356,
+  "total_vertices": 700
+}

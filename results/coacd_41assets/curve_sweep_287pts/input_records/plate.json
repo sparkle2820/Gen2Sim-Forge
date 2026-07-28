@@ -1,0 +1,38 @@
+{
+  "asset": "plate",
+  "bounds": [
+    [
+      -0.0686215,
+      -0.068486,
+      -1.8e-05
+    ],
+    [
+      0.0686245,
+      0.068501,
+      0.016631
+    ]
+  ],
+  "canonical_input": "inputs/plate.obj",
+  "canonical_sha256": "78302889fdac5cb9fcb42f6ff2cb9bd3b73536a9b0d192f15591038dc3615a35",
+  "category": "stable_scanned_objects",
+  "faces": 3464,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/plate/model.obj",
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "sha256": "5ec42f48b0b6805d3803860b932cb8013e069fda208117c17d7f09aaeb6790d4"
+    }
+  ],
+  "vertices": 2087,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/plate/plate.xml",
+  "xml_sha256": "72b4de23b2daa3169843b784998c0c3c30a6559c6c85917c6b86e3d39fa241e6"
+}

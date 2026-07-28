@@ -1,0 +1,38 @@
+{
+  "asset": "white_bowl",
+  "bounds": [
+    [
+      -0.0424525,
+      -0.0415755,
+      -1.65e-05
+    ],
+    [
+      0.042428,
+      0.041587,
+      0.0353455
+    ]
+  ],
+  "canonical_input": "inputs/white_bowl.obj",
+  "canonical_sha256": "1bf6491f1b165bf00cf31d31b73d72ab3d3cbbef77638f91b54f74c74b80bc2d",
+  "category": "stable_scanned_objects",
+  "faces": 14030,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/white_bowl/model.obj",
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "sha256": "c85568f9daa9fed2cf196f1f7d8be52feb79250ead240cf09b488b065c0b0293"
+    }
+  ],
+  "vertices": 7221,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/white_bowl/white_bowl.xml",
+  "xml_sha256": "70d21ae151c9f67461ac6819c794b1539605418a3aca0f8f4345673dc7cd450b"
+}

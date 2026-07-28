@@ -1,0 +1,63 @@
+{
+  "camera_center": [
+    0.018361663464708147,
+    0.00025165206571314824,
+    0.020640089286443772
+  ],
+  "camera_distance": 1.278455725024497,
+  "candidate_grid": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/chefmate_8_frypan/visual_gate/rank3_t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v16_s0/render/candidate_collision_visual_overlay_grid.png",
+  "candidate_mjcf": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/chefmate_8_frypan/visual_gate/rank3_t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v16_s0/candidate/chefmate_8_frypan.xml",
+  "candidate_mjcf_sha256": "f02cdaa8eb0161fbf6e0a096298f234aabf6aef8bd9accc9bd0b3d601031f78c",
+  "collision_groups": [
+    0
+  ],
+  "comparison_grid": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/chefmate_8_frypan/visual_gate/rank3_t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v16_s0/render/original_candidate_collision_overlay_grid.png",
+  "format_version": 1,
+  "gl_backend": "egl",
+  "max_visual_mean_abs_diff": 0.5,
+  "mujoco_version": "3.9.0",
+  "original_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/chefmate_8_frypan/chefmate_8_frypan.xml",
+  "original_mjcf_sha256": "8ba227a630dfb2f25f4b4285659460f5eddb59d8b7c90013a0c5ea0812da2376",
+  "resolution": [
+    384,
+    384
+  ],
+  "views": {
+    "oblique": [
+      45.0,
+      -25.0
+    ],
+    "side": [
+      90.0,
+      0.0
+    ],
+    "top": [
+      90.0,
+      -89.0
+    ]
+  },
+  "visual_groups": [
+    1
+  ],
+  "visual_identity_pass": true,
+  "visual_pixel_diffs": {
+    "oblique": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/chefmate_8_frypan/visual_gate/rank3_t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v16_s0/render/visual_diff.oblique.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    },
+    "side": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/chefmate_8_frypan/visual_gate/rank3_t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v16_s0/render/visual_diff.side.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    },
+    "top": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/chefmate_8_frypan/visual_gate/rank3_t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v16_s0/render/visual_diff.top.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    }
+  }
+}

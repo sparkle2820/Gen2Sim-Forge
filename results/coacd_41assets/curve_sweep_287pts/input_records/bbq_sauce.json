@@ -1,0 +1,38 @@
+{
+  "asset": "bbq_sauce",
+  "bounds": [
+    [
+      -0.0248833739,
+      -0.0167394997,
+      -0.0571066496
+    ],
+    [
+      0.0248833739,
+      0.0167395151,
+      0.0571066419
+    ]
+  ],
+  "canonical_input": "inputs/bbq_sauce.obj",
+  "canonical_sha256": "2518521d73f0c7d51045013a139ba49a7d7b630348d054c99785fe1afea7968d",
+  "category": "stable_hope_objects",
+  "faces": 16090,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/bbq_sauce/bbq_sauce.obj",
+      "scale": [
+        0.0077,
+        0.0077,
+        0.0077
+      ],
+      "sha256": "69030e437ba6d8970e925f1b5344b80d2a67511658c2625dfbeb508f53e34417"
+    }
+  ],
+  "vertices": 33494,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/bbq_sauce/bbq_sauce.xml",
+  "xml_sha256": "2ec3d7d89ce3dbbe600dd5714a568efcd326104a8f786fdf0a6d1def19ae56e0"
+}

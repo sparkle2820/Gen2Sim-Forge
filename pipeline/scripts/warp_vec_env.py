@@ -1,0 +1,715 @@
+#!/usr/bin/env python3
+"""
+WarpVecEnv — a batched, GPU-parallel LIBERO simulation built directly on
+mujoco_warp (MJWarp). This is NOT a MjSim facade: N worlds live in a single
+mjw.Data and advance together in one `mjw.step`, so throughput scales with the
+number of parallel environments — the setup used for large-scale GPU RL
+(à la Isaac Gym / MJX).
+
+Design
+------
+* One `mujoco.MjModel` (compiled from a LIBERO BDDL) is shared by all worlds;
+  `mjw.put_model` uploads it once, `mjw.make_data(nworld=N)` allocates the batch.
+* Actions are written straight into `data.ctrl` (shape (N, nu)) and stay on the
+  GPU. The action space is therefore RAW ACTUATOR CONTROL (arm joint torques +
+  gripper), NOT robosuite's CPU OSC delta-pose. RL policies learn this directly;
+  it is the standard state-based-RL interface. (No gravity compensation is added
+  — that is part of what a torque policy learns.)
+* Observations default to STATE (qpos, qvel, task-object poses) — fastest for RL.
+  Batched IMAGE rendering is also available via mujoco_warp's built-in ray-traced
+  batch renderer (`enable_render()` / `render()`): pure CUDA (Warp BVH), no
+  OpenGL/EGL needed, renders ALL N worlds in one call — works headless.
+* Batched arrays are exposed both as host numpy (always works) and as zero-copy
+  torch CUDA tensors via `wp.to_torch` (requires a torch build matching the GPU;
+  on newer cards use an sm-compatible torch — verified on RTX 3090 / sm_86).
+
+Reward / termination are pluggable (`reward_fn`); the default is a no-op
+placeholder (zeros, never done) because task success requires wiring the LIBERO
+BDDL goal predicate — that is a follow-up on top of this foundation.
+
+Requires `PYTHONPATH` to include the mujoco_warp REPO ROOT (the dir that
+*contains* the `mujoco_warp/` package), e.g. `~/sim/mujoco_warp`.
+"""
+from __future__ import annotations
+
+import contextlib
+import os
+from typing import Callable, Optional
+
+import numpy as np
+import mujoco
+import warp as wp
+import mujoco_warp as mjw
+
+# Guard against the classic footgun: pointing PYTHONPATH at the PARENT of the
+# mujoco_warp repo resolves `mujoco_warp` to an empty namespace package (no
+# put_model/make_data). PYTHONPATH must contain the repo ROOT (the dir that
+# holds the `mujoco_warp/` package).
+if not hasattr(mjw, "put_model"):
+    raise ImportError(
+        "`mujoco_warp` imported as an empty namespace package "
+        f"(file={getattr(mjw, '__file__', None)}). Set PYTHONPATH to the mujoco_warp "
+        "REPO ROOT, e.g. `export PYTHONPATH=~/sim/mujoco_warp:$PYTHONPATH` "
+        "(the dir that CONTAINS the mujoco_warp/ package), not its parent."
+    )
+
+
+MJWARP_COMPATIBILITY_MODES = (
+    "strict",
+    "zero_box_mesh_margins",
+    "disable_multiccd_nativeccd",
+)
+
+
+def apply_mjwarp_compatibility(mjm: "mujoco.MjModel", mode: str) -> dict:
+    """Apply an explicit compatibility policy to a disposable runtime model."""
+    if mode not in MJWARP_COMPATIBILITY_MODES:
+        raise ValueError(
+            f"unknown MJWarp compatibility mode {mode!r}; "
+            f"expected one of {MJWARP_COMPATIBILITY_MODES}"
+        )
+
+    disable_before = int(mjm.opt.disableflags)
+    changed_geoms: list[dict] = []
+    changed_pairs: list[dict] = []
+    if mode == "zero_box_mesh_margins":
+        compatible_types = {
+            int(mujoco.mjtGeom.mjGEOM_BOX),
+            int(mujoco.mjtGeom.mjGEOM_MESH),
+        }
+        for geom_id in range(mjm.ngeom):
+            old_margin = float(mjm.geom_margin[geom_id])
+            if old_margin == 0.0 or int(mjm.geom_type[geom_id]) not in compatible_types:
+                continue
+            name = mujoco.mj_id2name(mjm, mujoco.mjtObj.mjOBJ_GEOM, geom_id)
+            mjm.geom_margin[geom_id] = 0.0
+            changed_geoms.append(
+                {
+                    "id": geom_id,
+                    "name": name or str(geom_id),
+                    "geom_type": int(mjm.geom_type[geom_id]),
+                    "old_margin": old_margin,
+                    "new_margin": 0.0,
+                }
+            )
+        for pair_id in range(mjm.npair):
+            geom1 = int(mjm.pair_geom1[pair_id])
+            geom2 = int(mjm.pair_geom2[pair_id])
+            old_margin = float(mjm.pair_margin[pair_id])
+            if (
+                old_margin == 0.0
+                or int(mjm.geom_type[geom1]) not in compatible_types
+                or int(mjm.geom_type[geom2]) not in compatible_types
+            ):
+                continue
+            mjm.pair_margin[pair_id] = 0.0
+            changed_pairs.append(
+                {
+                    "id": pair_id,
+                    "geom1_id": geom1,
+                    "geom1_name": mujoco.mj_id2name(
+                        mjm, mujoco.mjtObj.mjOBJ_GEOM, geom1
+                    )
+                    or str(geom1),
+                    "geom2_id": geom2,
+                    "geom2_name": mujoco.mj_id2name(
+                        mjm, mujoco.mjtObj.mjOBJ_GEOM, geom2
+                    )
+                    or str(geom2),
+                    "old_margin": old_margin,
+                    "new_margin": 0.0,
+                }
+            )
+    elif mode == "disable_multiccd_nativeccd":
+        mjm.opt.disableflags |= int(mujoco.mjtDisableBit.mjDSBL_MULTICCD)
+        mjm.opt.disableflags |= int(mujoco.mjtDisableBit.mjDSBL_NATIVECCD)
+
+    disable_after = int(mjm.opt.disableflags)
+    return {
+        "mode": mode,
+        "runtime_model_mutated": bool(
+            changed_geoms or changed_pairs or disable_after != disable_before
+        ),
+        "source_assets_modified": False,
+        "disableflags_before": disable_before,
+        "disableflags_after": disable_after,
+        "multiccd_disabled": bool(
+            disable_after & int(mujoco.mjtDisableBit.mjDSBL_MULTICCD)
+        ),
+        "nativeccd_disabled": bool(
+            disable_after & int(mujoco.mjtDisableBit.mjDSBL_NATIVECCD)
+        ),
+        "changed_geoms": changed_geoms,
+        "changed_pairs": changed_pairs,
+    }
+
+# ---------------------------------------------------------------------------
+# Model construction from a LIBERO task (done once, on CPU/host).
+# ---------------------------------------------------------------------------
+
+def libero_model_and_inits(suite: str, task_id: int, model_seed: Optional[int] = 0):
+    """Return (mujoco.MjModel, init_states ndarray, task) for a LIBERO task.
+
+    A throwaway LIBERO env compiles the scene; we keep only the host MjModel and
+    the bank of flattened initial states. Needs a GL backend for the throwaway
+    env (set MUJOCO_GL=egl/osmesa), but no rendering happens afterwards.
+    """
+    from libero.libero import benchmark, get_libero_path
+    from libero.libero.envs.env_wrapper import ControlEnv
+
+    bench = benchmark.get_benchmark_dict()[suite]()
+    task = bench.get_task(task_id)
+    bddl = os.path.join(get_libero_path("bddl_files"), task.problem_folder, task.bddl_file)
+    # Model compilation does not need camera observations. Avoid constructing an
+    # EGL / OSMesa context here; MJWarp owns rollout rendering after upload.
+    env = ControlEnv(
+        bddl_file_name=bddl,
+        use_camera_obs=False,
+        has_offscreen_renderer=False,
+        camera_heights=64,
+        camera_widths=64,
+    )
+    if model_seed is not None:
+        env.seed(int(model_seed))
+    env.reset()
+    # Copy the model out of the throwaway env, then dispose of it.
+    xml = env.sim.model.get_xml()
+    mjm = mujoco.MjModel.from_xml_string(xml)
+    init_states = np.asarray(bench.get_task_init_states(task_id), dtype=np.float32)
+    env.close()
+    return mjm, init_states, task, xml
+
+
+# ---------------------------------------------------------------------------
+# The batched environment.
+# ---------------------------------------------------------------------------
+
+class WarpVecEnv:
+    """Batched GPU LIBERO env. Gym-vector-style reset()/step()."""
+
+    def __init__(
+        self,
+        mjm: "mujoco.MjModel",
+        num_worlds: int,
+        *,
+        init_states: Optional[np.ndarray] = None,
+        substeps: int = 1,
+        nconmax_per_world: int = 1024,
+        njmax_per_world: int = 1600,
+        reward_fn: Optional[Callable[["WarpVecEnv"], tuple]] = None,
+        solver_iterations: Optional[int] = None,
+        ls_iterations: Optional[int] = None,
+        disable_contacts: bool = False,
+        use_cuda_graph: bool = True,
+        seed: Optional[int] = None,
+        mjwarp_compatibility: str = "strict",
+    ):
+        assert num_worlds >= 1
+        self.mjm = mjm
+        self.N = int(num_worlds)
+        self.nq, self.nv, self.nu = mjm.nq, mjm.nv, mjm.nu
+        self.substeps = max(1, int(substeps))
+        self._reward_fn = reward_fn
+        self._rng = np.random.default_rng(seed)
+
+        # Physics-cost knobs. On LIBERO the per-step cost is dominated by mesh
+        # collision (measured: it is ~all of the N-scaling; with contacts off the
+        # batched step is flat in N). These let a throughput-oriented RL run trade
+        # fidelity for speed. Applied to mjm.opt before upload (mutates mjm.opt).
+        if solver_iterations is not None:
+            mjm.opt.iterations = int(solver_iterations)
+        if ls_iterations is not None:
+            mjm.opt.ls_iterations = int(ls_iterations)
+        if disable_contacts:
+            mjm.opt.disableflags |= int(mujoco.mjtDisableBit.mjDSBL_CONTACT)
+
+        # Bank of LIBERO init states (time, qpos, qvel) to sample resets from.
+        self._init_states = init_states
+        if init_states is not None:
+            self._init_qpos_bank = init_states[:, 1 : 1 + self.nq].astype(np.float32)
+            self._init_qvel_bank = init_states[:, 1 + self.nq : 1 + self.nq + self.nv].astype(np.float32)
+        else:
+            self._init_qpos_bank = None
+            self._init_qvel_bank = None
+
+        # Apply only an explicitly requested policy to this disposable runtime
+        # model. Source XML and mesh assets are never written here.
+        self.mjwarp_compatibility = apply_mjwarp_compatibility(
+            mjm, mjwarp_compatibility
+        )
+
+        # Upload model + allocate batched data on the GPU.
+        # NOTE: make_data's nconmax/njmax are already PER-WORLD (see its docstring;
+        # naconmax is the all-worlds total). We previously multiplied by N here,
+        # which over-allocated the contact pool by N× (total = budget·N²) — that
+        # bug inflated both memory and per-step cost superlinearly.
+        self._m = mjw.put_model(mjm)
+        self._d = mjw.make_data(
+            mjm,
+            nworld=self.N,
+            nconmax=nconmax_per_world,
+            njmax=njmax_per_world,
+        )
+
+        # Persistent staging buffer for ctrl writes (avoids per-step reallocation).
+        self._ctrl_stage = wp.zeros((self.N, self.nu), dtype=float)
+        self._steps = np.zeros(self.N, dtype=np.int64)
+
+        # Batched ray-traced rendering (lazy; see enable_render/render).
+        self._rc = None
+        self._rgb_out = None
+        self._render_cam_id = None
+
+        # CUDA graph for the substep loop (the official mjwarp viewer does the
+        # same): records `substeps × mjw.step` once, then replays with a single
+        # launch — removes per-kernel launch overhead, which dominates at small N.
+        # Captured lazily on the 2nd step() call (1st call eagerly JIT-compiles).
+        self._use_graph = bool(use_cuda_graph) and wp.get_device().is_cuda
+        self._graph = None
+        self._stepped_once = False
+        self._split_step1_graph = None
+        self._split_step2_graph = None
+        self._split_stepped_once = False
+        self._split_stream = None
+        self._split_torch_stream = None
+        self._split_graph_capture_error = None
+        if self._use_graph:
+            try:
+                import torch
+
+                torch_device = wp.device_to_torch(self._d.qpos.device)
+                self._split_torch_stream = torch.cuda.Stream(device=torch_device)
+                self._split_stream = wp.stream_from_torch(
+                    self._split_torch_stream
+                )
+            except (ImportError, RuntimeError) as exc:
+                self._split_stream = None
+                self._split_torch_stream = None
+                self._split_graph_capture_error = f"stream setup failed: {exc!r}"
+
+    # ---- lifecycle -------------------------------------------------------
+
+    @classmethod
+    def from_libero(cls, suite: str, task_id: int, num_worlds: int,
+                    *, simplify_collision: bool = False, libero_reward: bool = False, **kw):
+        """Build from a LIBERO task.
+
+        simplify_collision=True merges each task object's convex-decomposition
+        collision into a single bounding box — far fewer contacts, so you can use a
+        tiny nconmax/njmax and reach much higher world counts / throughput (a
+        training-speed variant; keep an unsimplified env for final validation).
+
+        libero_reward=True attaches a batched geometric reward/success for the
+        task's BDDL goal (see warp_libero_reward)."""
+        mjm, inits, _task, xml = libero_model_and_inits(suite, task_id)
+        if simplify_collision:
+            from warp_collision_simplify import merge_object_collision
+            mjm, _stats = merge_object_collision(mjm, xml)
+        if libero_reward and kw.get("reward_fn") is None:
+            from warp_libero_reward import make_libero_reward_fn
+            kw["reward_fn"] = make_libero_reward_fn(mjm, suite, task_id)
+        return cls(mjm, num_worlds, init_states=inits, **kw)
+
+    def close(self):
+        # Drop GPU references; warp frees on GC.
+        self._d = None
+        self._m = None
+        self._ctrl_stage = None
+        self._rc = None
+        self._rgb_out = None
+        self._graph = None
+        self._split_step1_graph = None
+        self._split_step2_graph = None
+        self._split_stream = None
+        self._split_torch_stream = None
+        self._split_graph_capture_error = None
+
+    # ---- state I/O -------------------------------------------------------
+
+    def _write_qpos(self, qpos_batch: np.ndarray):
+        wp.copy(self._d.qpos, wp.array(np.ascontiguousarray(qpos_batch, dtype=np.float32), dtype=float))
+
+    def _write_qvel(self, qvel_batch: np.ndarray):
+        wp.copy(self._d.qvel, wp.array(np.ascontiguousarray(qvel_batch, dtype=np.float32), dtype=float))
+
+    def set_state(self, qpos: np.ndarray, qvel: Optional[np.ndarray] = None):
+        """Set full state. qpos/qvel may be (nq,)/(nv,) (broadcast) or (N,·)."""
+        qpos = np.asarray(qpos, dtype=np.float32)
+        if qpos.ndim == 1:
+            qpos = np.tile(qpos, (self.N, 1))
+        self._write_qpos(qpos)
+        if qvel is None:
+            qvel = np.zeros((self.N, self.nv), dtype=np.float32)
+        else:
+            qvel = np.asarray(qvel, dtype=np.float32)
+            if qvel.ndim == 1:
+                qvel = np.tile(qvel, (self.N, 1))
+        self._write_qvel(qvel)
+        mjw.forward(self._m, self._d)
+
+    def reset(self, *, randomize: bool = True) -> dict:
+        """Reset all worlds. If an init-state bank exists, sample from it."""
+        if self._init_qpos_bank is not None:
+            n_bank = self._init_qpos_bank.shape[0]
+            idx = (
+                self._rng.integers(0, n_bank, size=self.N)
+                if randomize
+                else np.arange(self.N) % n_bank
+            )
+            qpos = self._init_qpos_bank[idx]
+            qvel = self._init_qvel_bank[idx]
+        else:
+            qpos = np.tile(self.mjm.qpos0.astype(np.float32), (self.N, 1))
+            qvel = np.zeros((self.N, self.nv), dtype=np.float32)
+        self.set_state(qpos, qvel)
+        self._steps[:] = 0
+        if self._reward_fn is not None and hasattr(self._reward_fn, "reset"):
+            self._reward_fn.reset(self)
+        return self.observe(to_host=False)
+
+    def reset_worlds(self, indices):
+        """Reset only the given world indices (RL episodes end at different
+        times; mjwarp has no partial-reset API, so read-modify-write the rows)."""
+        idx = np.asarray(indices, dtype=np.int64).ravel()
+        if idx.size == 0:
+            return
+        qpos = self._d.qpos.numpy()
+        qvel = self._d.qvel.numpy()
+        if self._init_qpos_bank is not None:
+            pick = self._rng.integers(0, self._init_qpos_bank.shape[0], size=idx.size)
+            qpos[idx] = self._init_qpos_bank[pick]
+            qvel[idx] = self._init_qvel_bank[pick]
+        else:
+            qpos[idx] = self.mjm.qpos0.astype(np.float32)
+            qvel[idx] = 0.0
+        self._write_qpos(qpos); self._write_qvel(qvel)
+        mjw.forward(self._m, self._d)
+        self._steps[idx] = 0
+        if self._reward_fn is not None and hasattr(self._reward_fn, "reset"):
+            self._reward_fn.reset(self, idx)
+
+    # ---- stepping --------------------------------------------------------
+
+    def _apply_ctrl(self, actions):
+        """Write actions (N, nu) into data.ctrl, staying on GPU where possible."""
+        try:
+            import torch
+        except ImportError:
+            torch = None
+        if torch is not None and torch.is_tensor(actions):
+            if actions.ndim == 1 and actions.shape[0] == self.nu:
+                actions = actions.unsqueeze(0).expand(self.N, -1)
+            if tuple(actions.shape) != (self.N, self.nu):
+                raise ValueError(
+                    f"actions must have shape ({self.N}, {self.nu}), "
+                    f"got {tuple(actions.shape)}"
+                )
+            if actions.dtype != torch.float32:
+                actions = actions.to(dtype=torch.float32)
+            wp.copy(
+                self._d.ctrl,
+                wp.from_torch(actions.contiguous(), dtype=wp.float32),
+            )
+            return
+        arr = np.ascontiguousarray(actions, dtype=np.float32)
+        if arr.shape != (self.N, self.nu):
+            arr = np.broadcast_to(arr, (self.N, self.nu)).copy()
+        wp.copy(self._d.ctrl, wp.array(arr, dtype=float))
+
+    def step(self, actions, *, return_obs: bool = True):
+        """Advance all worlds by `substeps` sim steps under `actions` (N, nu).
+
+        Returns (obs, reward, done, info) with batched leading dim N. `obs` stays
+        GPU-resident (warp arrays, zero-copy) — call `.numpy()` or `as_torch()`
+        only when you actually need host/torch data. Forcing a host sync every
+        step is what made the naive version stall (worse under GPU contention),
+        so it is opt-in via `return_obs=False` / `observe(to_host=True)`.
+        """
+        self._apply_ctrl(actions)
+        if self._graph is not None:
+            wp.capture_launch(self._graph)
+        elif self._use_graph and self._stepped_once:
+            # all kernels are JIT-compiled now; record the substep loop as a graph
+            # (capture records without executing, so state is not advanced here)
+            try:
+                with wp.ScopedCapture() as capture:
+                    for _ in range(self.substeps):
+                        mjw.step(self._m, self._d)
+                self._graph = capture.graph
+            except Exception:
+                self._use_graph = False   # capture unsupported → stay eager
+            if self._graph is not None:
+                wp.capture_launch(self._graph)
+            else:
+                for _ in range(self.substeps):
+                    mjw.step(self._m, self._d)
+        else:
+            for _ in range(self.substeps):
+                mjw.step(self._m, self._d)
+            self._stepped_once = True
+        self._steps += self.substeps
+
+        obs = self.observe(to_host=False) if return_obs else None
+        if self._reward_fn is not None:
+            reward, done = self._reward_fn(self)
+        else:
+            reward = np.zeros(self.N, dtype=np.float32)
+            done = np.zeros(self.N, dtype=bool)
+        info = {"steps": self._steps}
+        return obs, reward, done, info
+
+    def step_with_controller(self, actions, controller, *, return_obs: bool = True):
+        """Advance one control interval with a GPU substep controller.
+
+        ``controller.begin_action(actions)`` latches the policy command and
+        ``controller.substep_targets()`` returns raw actuator controls before
+        every MJWarp physics step. This supports closed-loop OSC/IK without a
+        per-world CPU controller. The path is intentionally eager until its
+        semantics pass the cross-engine gates; graph capture can be added later.
+        """
+        controller.begin_action(actions)
+        for _ in range(self.substeps):
+            self._apply_ctrl(controller.substep_targets())
+            mjw.step(self._m, self._d)
+        self._steps += self.substeps
+
+        obs = self.observe(to_host=False) if return_obs else None
+        if self._reward_fn is not None:
+            reward, done = self._reward_fn(self)
+        else:
+            reward = np.zeros(self.N, dtype=np.float32)
+            done = np.zeros(self.N, dtype=bool)
+        return obs, reward, done, {"steps": self._steps}
+
+    def step_with_split_controller(self, actions, controller, *, return_obs: bool = True):
+        """Advance one control interval with a split-step GPU controller.
+
+        Unlike the earlier experimental ``step_with_controller`` path, this uses
+        MJWarp's public ``step1`` / ``step2`` API. ``step1`` refreshes kinematics,
+        Jacobian inputs, inertia factorization, and bias forces at the current
+        state; the controller then writes controls before ``step2`` advances the
+        dynamics. This matches MuJoCo's control-callback timing and is required by
+        operational-space torque control.
+        """
+        if self._use_graph and self._split_stream is None:
+            # Torch OSC and MJWarp must share one non-default stream. Capturing
+            # only the Warp side would race the controller's Torch kernels.
+            self._use_graph = False
+        try:
+            import torch
+        except ImportError:
+            torch = None
+        caller_stream = None
+        if self._split_torch_stream is not None:
+            caller_stream = torch.cuda.current_stream(
+                self._split_torch_stream.device
+            )
+            self._split_torch_stream.wait_stream(caller_stream)
+        torch_scope = (
+            torch.cuda.stream(self._split_torch_stream)
+            if self._split_torch_stream is not None
+            else contextlib.nullcontext()
+        )
+        with torch_scope, wp.ScopedStream(
+            self._split_stream, sync_enter=False, sync_exit=False
+        ):
+            if (
+                self._use_graph
+                and self._split_stepped_once
+                and self._split_step1_graph is None
+            ):
+                try:
+                    with wp.ScopedCapture(stream=self._split_stream) as capture:
+                        mjw.step1(self._m, self._d)
+                    self._split_step1_graph = capture.graph
+                    with wp.ScopedCapture(stream=self._split_stream) as capture:
+                        mjw.step2(self._m, self._d)
+                    self._split_step2_graph = capture.graph
+                except Exception as exc:
+                    self._split_step1_graph = None
+                    self._split_step2_graph = None
+                    self._split_graph_capture_error = repr(exc)
+                    self._use_graph = False
+
+            began = False
+            for _ in range(self.substeps):
+                if self._split_step1_graph is None:
+                    mjw.step1(self._m, self._d)
+                else:
+                    wp.capture_launch(
+                        self._split_step1_graph, stream=self._split_stream
+                    )
+                if not began:
+                    controller.begin_action(actions)
+                    began = True
+                self._apply_ctrl(controller.substep_controls())
+                if self._split_step2_graph is None:
+                    mjw.step2(self._m, self._d)
+                else:
+                    wp.capture_launch(
+                        self._split_step2_graph, stream=self._split_stream
+                    )
+        if caller_stream is not None:
+            caller_stream.wait_stream(self._split_torch_stream)
+        self._split_stepped_once = True
+        self._steps += self.substeps
+
+        obs = self.observe(to_host=False) if return_obs else None
+        if self._reward_fn is not None:
+            reward, done = self._reward_fn(self)
+        else:
+            reward = np.zeros(self.N, dtype=np.float32)
+            done = np.zeros(self.N, dtype=bool)
+        return obs, reward, done, {"steps": self._steps}
+
+    # ---- observations ----------------------------------------------------
+
+    def observe(self, *, to_host: bool = False) -> dict:
+        """State observation. Default: GPU-resident warp arrays (no sync).
+
+        to_host=True copies to host numpy (a GPU->CPU sync; use sparingly).
+        """
+        if to_host:
+            return {"qpos": self._d.qpos.numpy().copy(), "qvel": self._d.qvel.numpy().copy()}
+        return {"qpos": self._d.qpos, "qvel": self._d.qvel}
+
+    def observe_flat(self) -> np.ndarray:
+        """Flat (N, nq+nv) host observation for a plain RL policy (syncs)."""
+        return np.concatenate([self._d.qpos.numpy(), self._d.qvel.numpy()], axis=1)
+
+    def as_torch(self) -> dict:
+        """Zero-copy torch CUDA views of the live batched state (no host copy).
+
+        Requires a torch build compatible with the GPU. Mutating these in place
+        is possible for qpos/qvel/ctrl but call `mjw.forward` afterwards.
+        """
+        return {
+            "qpos": wp.to_torch(self._d.qpos),
+            "qvel": wp.to_torch(self._d.qvel),
+            "ctrl": wp.to_torch(self._d.ctrl),
+        }
+
+    def body_xpos(self) -> np.ndarray:
+        """(N, nbody, 3) world positions of all bodies (task-object poses)."""
+        return self._d.xpos.numpy().copy()
+
+    # ---- batched image rendering (mujoco_warp ray tracer; no GL needed) ----
+
+    def enable_render(self, width: int = 128, height: int = 128,
+                      camera: str = "agentview", use_shadows: bool = False,
+                      geom_groups=(1,), depth: bool = False, **rc_kwargs):
+        """Set up mujoco_warp's batch renderer (ray tracing on Warp BVHs).
+
+        Pure CUDA — no OpenGL/EGL, works on headless machines, and renders ALL
+        N worlds in one `render()` call. Call once; then `render()` per frame.
+
+        geom_groups: which geom groups to render. Default (1,) = VISUAL geoms
+        only — robosuite/LIBERO puts collision geometry in group 0 (189 grey
+        boxes/meshes here) and the textured visual geoms in group 1; mjw's own
+        default [0,1,2] draws the collision shapes over everything (measured:
+        grey blocky robot/cabinet). Pass (0,1,2) to see collision geometry.
+        """
+        cam_id = mujoco.mj_name2id(self.mjm, mujoco.mjtObj.mjOBJ_CAMERA, camera)
+        if cam_id == -1:
+            names = [mujoco.mj_id2name(self.mjm, mujoco.mjtObj.mjOBJ_CAMERA, i)
+                     for i in range(self.mjm.ncam)]
+            raise KeyError(f"camera '{camera}' not found; available: {names}")
+        # Activate ONLY the requested camera: with cam_active=None mjw renders
+        # every model camera (LIBERO has 7) each render() call — ~7x wasted rays.
+        cam_active = [False] * self.mjm.ncam
+        cam_active[cam_id] = True
+        # rc_kwargs passes through mjw perf/visual flags, e.g. for faster obs
+        # rendering: enable_specular=False, enable_emission=False,
+        # enable_per_light_ambient=False (compile-time drops per the docs).
+        self._rc = mjw.create_render_context(
+            self.mjm, nworld=self.N,
+            cam_res=(width, height),   # mjw convention is (width, height)
+            render_rgb=True, render_depth=depth, use_shadows=use_shadows,
+            enabled_geom_groups=list(geom_groups),
+            cam_active=cam_active, **rc_kwargs,
+        )
+        self._depth_out = (wp.zeros((self.N, height, width), dtype=wp.float32,
+                                    device=self._d.qpos.device) if depth else None)
+        self._rgb_out = wp.zeros((self.N, height, width), dtype=wp.vec3,
+                                 device=self._d.qpos.device)
+        # get_rgb's camera_index is an index into the ACTIVE cameras (rgb_adr is
+        # allocated per active cam), NOT the model camera id. One active cam -> 0.
+        self._render_cam_id = 0
+
+    def render(self, *, to_uint8: bool = True):
+        """Ray-trace the current state of ALL N worlds → (N, H, W, 3) images.
+
+        Returns float [0,1] array, or uint8 if to_uint8 (default). Requires
+        enable_render() first. refit_bvh updates the acceleration structure for
+        moved geometry each call.
+        """
+        if self._rc is None:
+            raise RuntimeError("call enable_render() before render()")
+        mjw.refit_bvh(self._m, self._d, self._rc)
+        mjw.render(self._m, self._d, self._rc)
+        mjw.get_rgb(self._rc, self._render_cam_id, self._rgb_out)
+        img = self._rgb_out.numpy()          # (N, H, W, 3) float 0..1
+        if to_uint8:
+            img = (np.clip(img, 0.0, 1.0) * 255).astype(np.uint8)
+        return img
+
+    def render_torch(self):
+        """Ray-trace all worlds and return a zero-copy CUDA torch RGB view.
+
+        The tensor has shape ``(N, H, W, 3)``, dtype float32, and values in
+        ``[0, 1]``. It aliases the renderer output and is overwritten by the next
+        render call, so callers that need to retain a frame must clone it.
+        """
+        if self._rc is None:
+            raise RuntimeError("call enable_render() before render_torch()")
+        import torch
+
+        mjw.refit_bvh(self._m, self._d, self._rc)
+        mjw.render(self._m, self._d, self._rc)
+        mjw.get_rgb(self._rc, self._render_cam_id, self._rgb_out)
+        image = wp.to_torch(self._rgb_out)
+        if image.dtype != torch.float32:
+            image = image.float()
+        return image
+
+    def render_depth(self, depth_scale: float = 1.0):
+        """(N, H, W) float depth for the active camera. Needs enable_render(depth=True);
+        call after render() (same refit/render pass fills both buffers)."""
+        if self._depth_out is None:
+            raise RuntimeError("enable_render(depth=True) first")
+        mjw.get_depth(self._rc, self._render_cam_id, depth_scale, self._depth_out)
+        return self._depth_out.numpy().copy()
+
+    def set_model_field(self, name: str, values):
+        """Per-world domain randomization: mjw Model fields have leading batch dim
+        (default 1 = shared). Upload shape (K, ...) and worlds index it as
+        field[worldid % K] (the documented modulo rule). Example:
+        env.set_model_field('geom_friction', arr_of_shape_(N,ngeom,3))."""
+        cur = getattr(self._m, name)
+        arr = np.ascontiguousarray(values, dtype=np.float32)
+        # vector fields (e.g. geom_friction) are wp arrays of vec3: numpy trailing
+        # dim folds into the element dtype, so build first, then check batch shape.
+        new = wp.array(arr, dtype=cur.dtype, device=self._d.qpos.device)
+        assert new.shape[1:] == cur.shape[1:], \
+            f"shape mismatch: field {name} is {tuple(cur.shape)}, got {tuple(new.shape)}"
+        setattr(self._m, name, new)
+
+
+if __name__ == "__main__":  # tiny smoke test
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--suite", default="libero_spatial")
+    ap.add_argument("--task_id", type=int, default=0)
+    ap.add_argument("--worlds", type=int, default=16)
+    ap.add_argument("--steps", type=int, default=20)
+    a = ap.parse_args()
+
+    env = WarpVecEnv.from_libero(a.suite, a.task_id, a.worlds)
+    env.reset()
+    act = np.zeros((a.worlds, env.nu), dtype=np.float32)
+    for _ in range(a.steps):
+        env.step(act, return_obs=False)
+    obs = env.observe(to_host=True)
+    print(f"after {a.steps} steps: qpos {obs['qpos'].shape} qpos[0] sum={obs['qpos'][0].sum():.4f}")
+    env.close()
+    print("smoke OK")

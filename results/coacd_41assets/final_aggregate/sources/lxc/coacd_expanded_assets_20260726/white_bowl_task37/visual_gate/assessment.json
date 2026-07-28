@@ -1,0 +1,28 @@
+{
+  "asset": "white_bowl",
+  "format_version": 1,
+  "reviewed_at_utc": "2026-07-26T16:28:00+00:00",
+  "scope": "gross three-view collision geometry check; not visual identity or dynamic equivalence",
+  "suite": "libero_90",
+  "task_id": 37,
+  "inspections": [
+    {
+      "evidence": "rank1_t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v16_s0/render/original_candidate_collision_overlay_grid.png",
+      "reason": "Open cavity, rim, base, and coordinate orientation are preserved. No wall-like closure, gross protrusion, or large crack is visible. Faceting is coarse and remains a quality caveat.",
+      "result": "pass_gross_geometry",
+      "slug": "t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v16_s0"
+    },
+    {
+      "evidence": "rank2_t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v16_s0/render/original_candidate_collision_overlay_grid.png",
+      "reason": "Open cavity, rim, base, and coordinate orientation are preserved. No wall-like closure, gross protrusion, or large crack is visible.",
+      "result": "pass_gross_geometry",
+      "slug": "t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v16_s0"
+    },
+    {
+      "evidence": "rank3_t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v16_s0/render/original_candidate_collision_overlay_grid.png",
+      "reason": "Open cavity, rim, base, and coordinate orientation are preserved. No wall-like closure, gross protrusion, or large crack is visible.",
+      "result": "pass_gross_geometry",
+      "slug": "t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v16_s0"
+    }
+  ]
+}

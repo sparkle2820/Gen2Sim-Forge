@@ -1,0 +1,38 @@
+{
+  "asset": "dining_set_group",
+  "bounds": [
+    [
+      -0.11825318,
+      -0.05080158,
+      -0.00028652
+    ],
+    [
+      0.11829065999999999,
+      0.07314126,
+      0.01452074
+    ]
+  ],
+  "canonical_input": "inputs/dining_set_group.obj",
+  "canonical_sha256": "a5999120aac2d988a267eabf63b8c686f27c38fc00f1b427cea59d94c0bbf458",
+  "category": "turbosquid_objects",
+  "faces": 2428,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/dining_set_group/dining_set_utensils.obj",
+      "scale": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "sha256": "55cba4149375097a7a0a832f5d48e842820c79158890d6e33d01fbe6a1646364"
+    }
+  ],
+  "vertices": 1444,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/dining_set_group/dining_set_group.xml",
+  "xml_sha256": "a80770ab226c5dcaeb2c9b436e13f646fcfe4d8e3e3d38dc1c117ddc89203e92"
+}

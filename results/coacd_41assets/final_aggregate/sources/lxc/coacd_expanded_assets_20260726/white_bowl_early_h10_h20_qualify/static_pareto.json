@@ -1,0 +1,173 @@
+{
+  "created_at_utc": "2026-07-26T05:21:15.662632+00:00",
+  "dynamic_selection_limit": 11,
+  "dynamic_selection_slugs": [
+    "t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0",
+    "t0.07157_h17_d5_n40_i250_p1_pr50_r2000_v64_s0",
+    "t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0",
+    "t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0",
+    "t0.07157_h13_d5_n40_i250_p1_pr50_r2000_v64_s0",
+    "t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0"
+  ],
+  "format_version": 1,
+  "frontier": [
+    {
+      "config": {
+        "depth": 5,
+        "hulls": 20,
+        "iterations": 250,
+        "max_vertex": 64,
+        "nodes": 40,
+        "pca": true,
+        "prep_resolution": 50,
+        "resolution": 2000,
+        "seed": 0,
+        "slug": "t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0",
+        "threshold": 0.071570370225
+      },
+      "faces": 2472,
+      "generation_seconds": 80.24138720799237,
+      "hausdorff_artifact": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/white_bowl/hausdorff/t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0.json",
+      "index_sha256": "f5cf8f0e68f3c79c6230b7d22d7048c7609001cd599082da7e7531836ddd00db",
+      "parts": 20,
+      "sampled_symmetric_hausdorff": 0.006041696290306875,
+      "sampled_symmetric_hausdorff_mm": 6.041696290306875,
+      "sampled_symmetric_hausdorff_normalized": 0.04873100887466283,
+      "slug": "t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "vertices": 1276
+    },
+    {
+      "config": {
+        "depth": 5,
+        "hulls": 17,
+        "iterations": 250,
+        "max_vertex": 64,
+        "nodes": 40,
+        "pca": true,
+        "prep_resolution": 50,
+        "resolution": 2000,
+        "seed": 0,
+        "slug": "t0.07157_h17_d5_n40_i250_p1_pr50_r2000_v64_s0",
+        "threshold": 0.071570370225
+      },
+      "faces": 2104,
+      "generation_seconds": 81.41232435684651,
+      "hausdorff_artifact": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/white_bowl/hausdorff/t0.07157_h17_d5_n40_i250_p1_pr50_r2000_v64_s0.json",
+      "index_sha256": "9e9095095dd9469f59ecd545b0ce981c504695b8d7fc7193c08b6e42ecdeee8b",
+      "parts": 17,
+      "sampled_symmetric_hausdorff": 0.006044145610982241,
+      "sampled_symmetric_hausdorff_mm": 6.044145610982241,
+      "sampled_symmetric_hausdorff_normalized": 0.04875076456277308,
+      "slug": "t0.07157_h17_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "vertices": 1086
+    },
+    {
+      "config": {
+        "depth": 5,
+        "hulls": 15,
+        "iterations": 250,
+        "max_vertex": 64,
+        "nodes": 40,
+        "pca": true,
+        "prep_resolution": 50,
+        "resolution": 2000,
+        "seed": 0,
+        "slug": "t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0",
+        "threshold": 0.071570370225
+      },
+      "faces": 1856,
+      "generation_seconds": 78.87594814505428,
+      "hausdorff_artifact": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/white_bowl/hausdorff/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0.json",
+      "index_sha256": "5d4a44d9306be0ec1ea1550a7b73a7e770b8942362dc30ca37cff66ee5dbe9a5",
+      "parts": 15,
+      "sampled_symmetric_hausdorff": 0.0067131022033780005,
+      "sampled_symmetric_hausdorff_mm": 6.713102203378001,
+      "sampled_symmetric_hausdorff_normalized": 0.05414642301271912,
+      "slug": "t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "vertices": 958
+    },
+    {
+      "config": {
+        "depth": 5,
+        "hulls": 14,
+        "iterations": 250,
+        "max_vertex": 64,
+        "nodes": 40,
+        "pca": true,
+        "prep_resolution": 50,
+        "resolution": 2000,
+        "seed": 0,
+        "slug": "t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0",
+        "threshold": 0.071570370225
+      },
+      "faces": 1732,
+      "generation_seconds": 80.31947096297517,
+      "hausdorff_artifact": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/white_bowl/hausdorff/t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0.json",
+      "index_sha256": "9387ce199a22922fddb595126c8899d87b539e6fce58d7f2a3ca341cfd8caf76",
+      "parts": 14,
+      "sampled_symmetric_hausdorff": 0.008220856799580577,
+      "sampled_symmetric_hausdorff_mm": 8.220856799580577,
+      "sampled_symmetric_hausdorff_normalized": 0.06630764381526785,
+      "slug": "t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "vertices": 894
+    },
+    {
+      "config": {
+        "depth": 5,
+        "hulls": 13,
+        "iterations": 250,
+        "max_vertex": 64,
+        "nodes": 40,
+        "pca": true,
+        "prep_resolution": 50,
+        "resolution": 2000,
+        "seed": 0,
+        "slug": "t0.07157_h13_d5_n40_i250_p1_pr50_r2000_v64_s0",
+        "threshold": 0.071570370225
+      },
+      "faces": 1612,
+      "generation_seconds": 76.48983108112589,
+      "hausdorff_artifact": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/white_bowl/hausdorff/t0.07157_h13_d5_n40_i250_p1_pr50_r2000_v64_s0.json",
+      "index_sha256": "bc5881faaa88067d10c3022b4ef9c99a057b0a7d63c56825eba51d707e87dec4",
+      "parts": 13,
+      "sampled_symmetric_hausdorff": 0.008271145782166353,
+      "sampled_symmetric_hausdorff_mm": 8.271145782166354,
+      "sampled_symmetric_hausdorff_normalized": 0.06671326381649448,
+      "slug": "t0.07157_h13_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "vertices": 832
+    },
+    {
+      "config": {
+        "depth": 5,
+        "hulls": 10,
+        "iterations": 250,
+        "max_vertex": 64,
+        "nodes": 40,
+        "pca": true,
+        "prep_resolution": 50,
+        "resolution": 2000,
+        "seed": 0,
+        "slug": "t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0",
+        "threshold": 0.071570370225
+      },
+      "faces": 1238,
+      "generation_seconds": 82.63108592433855,
+      "hausdorff_artifact": "/root/mujoco_warp_artifacts/coacd_expanded_assets_20260726/white_bowl/hausdorff/t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0.json",
+      "index_sha256": "0dbba3dc2fca4a342eae4009a39c5022cfd910254000ef76b2e938df19e92134",
+      "parts": 10,
+      "sampled_symmetric_hausdorff": 0.008858825223142283,
+      "sampled_symmetric_hausdorff_mm": 8.858825223142283,
+      "sampled_symmetric_hausdorff_normalized": 0.07145335843190924,
+      "slug": "t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "vertices": 639
+    }
+  ],
+  "frontier_count": 6,
+  "quality_metric": {
+    "algorithm": "sampled_symmetric_surface_hausdorff_v2",
+    "seed": 0,
+    "surface_samples_per_direction": 20000,
+    "vertex_sample_cap_per_direction": 10000
+  },
+  "static_candidates": 11
+}

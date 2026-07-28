@@ -1,0 +1,38 @@
+{
+  "asset": "yellow_book",
+  "bounds": [
+    [
+      -0.010726,
+      -0.0513556,
+      0.0
+    ],
+    [
+      0.0162448,
+      0.049882,
+      0.1234556
+    ]
+  ],
+  "canonical_input": "inputs/yellow_book.obj",
+  "canonical_sha256": "6886699c16d1bb15c08f9d2df0b2f3e8b57c8b2f7a2cf11ffb5e8bd47dd0bcc9",
+  "category": "turbosquid_objects",
+  "faces": 7160,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/yellow_book/yellow_book.obj",
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "sha256": "44c0ce7858ee27bf831d72885c34e8f2947d7e0c4fc76504f219725226cee077"
+    }
+  ],
+  "vertices": 4692,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/yellow_book/yellow_book.xml",
+  "xml_sha256": "d50e17f35728e7ccec4dd6bfa56316f27eed3cac3f5446fad11f2f3369c73acc"
+}

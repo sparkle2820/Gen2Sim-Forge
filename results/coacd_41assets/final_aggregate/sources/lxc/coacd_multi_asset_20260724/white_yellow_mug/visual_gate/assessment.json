@@ -1,0 +1,28 @@
+{
+  "asset": "white_yellow_mug",
+  "format_version": 1,
+  "reviewed_at_utc": "2026-07-26T19:06:50+00:00",
+  "scope": "gross three-view collision geometry check; not visual identity or dynamic equivalence",
+  "inspections": [
+    {
+      "actual_part_count": 19,
+      "configured_max_convex_hull": 19,
+      "evidence": "rank1_t0.07157_h19_d5_n40_i250_p1_pr50_r2000_v64_s0/render/original_candidate_collision_overlay_grid.png",
+      "reason": "The open cavity, rim, base, handle, and coordinate orientation are preserved. No closed mouth, wall-like merge, gross protrusion, large crack, or axis change is visible.",
+      "result": "pass_gross_geometry",
+      "sampled_symmetric_hausdorff_mm": 8.45499761391336,
+      "slug": "t0.07157_h19_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "throughput_env_steps_per_second": 235686.0
+    },
+    {
+      "actual_part_count": 18,
+      "configured_max_convex_hull": 18,
+      "evidence": "rank2_t0.07157_h18_d5_n40_i250_p1_pr50_r2000_v64_s0/render/original_candidate_collision_overlay_grid.png",
+      "reason": "The open cavity, rim, base, handle, and coordinate orientation are preserved. No closed mouth, wall-like merge, gross protrusion, large crack, or axis change is visible.",
+      "result": "pass_gross_geometry",
+      "sampled_symmetric_hausdorff_mm": 8.45499761391336,
+      "slug": "t0.07157_h18_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "throughput_env_steps_per_second": 228749.0
+    }
+  ]
+}

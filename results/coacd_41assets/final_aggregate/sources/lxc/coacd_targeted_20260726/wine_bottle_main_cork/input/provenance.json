@@ -1,0 +1,41 @@
+{
+  "bounds": [
+    [
+      -0.02156,
+      -0.02161,
+      -0.0
+    ],
+    [
+      0.02156,
+      0.02156,
+      0.1587665
+    ]
+  ],
+  "faces": 5402,
+  "format_version": 1,
+  "method": "concatenate_physical_main_and_cork_excluding_decorative_label",
+  "output": "/root/mujoco_warp_artifacts/coacd_targeted_20260726/wine_bottle_main_cork/input/wine_bottle_main_cork.obj",
+  "output_sha256": "2dd2d9da81b14335a3a86ff7430079e4c4a3f08f275c510685bec645b06a14c1",
+  "source_assets_modified": false,
+  "sources": [
+    {
+      "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle_red_main.obj",
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "sha256": "2bf2c1ff42873ccf923c8eeacff782839ca2383d4b866f486f51ee28d4a6fdc6"
+    },
+    {
+      "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle_red_cork.obj",
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "sha256": "15bee8cd7d34ac18c24ed4463e167120a5cea18d85977539645d22839394ca0c"
+    }
+  ],
+  "vertices": 2918
+}

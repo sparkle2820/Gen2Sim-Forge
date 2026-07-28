@@ -1,0 +1,71 @@
+{
+  "artifact": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/wine_bottle/coacd/t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0",
+  "config": {
+    "depth": 5,
+    "hulls": 20,
+    "iterations": 250,
+    "max_vertex": 64,
+    "nodes": 40,
+    "pca": true,
+    "prep_resolution": 50,
+    "resolution": 2000,
+    "seed": 0,
+    "slug": "t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0",
+    "threshold": 0.071570370225
+  },
+  "created_at_utc": "2026-07-26T04:11:33.816827+00:00",
+  "duplicate_geometry_of": "t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0",
+  "eligible": false,
+  "geometry_fingerprint": "585239b924f256b550bfd84751597458ce18dc705d8f4580005cbd6760101bcc",
+  "graph": {},
+  "index_sha256": "12c752c746e26f43d072090294d5a3e3b8a8cea47eb1df1f3260513a609ec698",
+  "minimum_world_success_rate": 0.875,
+  "mjwarp_compatibility": "strict",
+  "selected_translation": null,
+  "selected_translation_success_worlds": null,
+  "static": {
+    "artifact": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/wine_bottle/coacd/t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0",
+    "asset": "wine_bottle-255933fc5c",
+    "bounds_max": [
+      0.022331567848988175,
+      0.022228849573623956,
+      0.1595878091313953
+    ],
+    "bounds_min": [
+      -0.021963856883579894,
+      -0.02231754201731915,
+      0.00019354435165118422
+    ],
+    "coacd_next_merge_concavity_warning": null,
+    "config": {
+      "depth": 5,
+      "hulls": 20,
+      "iterations": 250,
+      "max_vertex": 64,
+      "nodes": 40,
+      "pca": true,
+      "prep_resolution": 50,
+      "resolution": 2000,
+      "seed": 0,
+      "slug": "t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "threshold": 0.071570370225
+    },
+    "configured_normalized_threshold": 0.071570370225,
+    "created_at_utc": "2026-07-26T04:00:27.339591+00:00",
+    "extents": [
+      0.04429542473256807,
+      0.044546391590943105,
+      0.1593942647797441
+    ],
+    "generation_log": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/wine_bottle/logs/t0.07157_h20_d5_n40_i250_p1_pr50_r2000_v64_s0.generate.log",
+    "generation_seconds": 11.352205656003207,
+    "index_sha256": "12c752c746e26f43d072090294d5a3e3b8a8cea47eb1df1f3260513a609ec698",
+    "max_part_vertices": 64,
+    "part_count": 2,
+    "real_metric": false,
+    "total_faces": 248,
+    "total_vertices": 128
+  },
+  "translation_selection": "not_run_exact_geometry_duplicate",
+  "translations": []
+}

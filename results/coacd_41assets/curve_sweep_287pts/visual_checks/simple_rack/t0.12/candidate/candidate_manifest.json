@@ -1,0 +1,78 @@
+{
+  "added_collision_mesh_geoms": 3,
+  "body": "object",
+  "body_inertial_max_delta": 0.0,
+  "candidate_body_inertial": {
+    "diaginertia": [
+      0.0024605506603057807,
+      0.0021494752271397567,
+      0.0006931634273246574
+    ],
+    "mass": 0.3343437186869635,
+    "pos": [
+      -0.0011307335817434979,
+      -0.0008332181565075474,
+      0.009623073774369164
+    ],
+    "quat": [
+      0.5143383030800777,
+      0.5106743399104029,
+      -0.4858559945375574,
+      0.48847904879708404
+    ]
+  },
+  "candidate_mjcf": "simple_rack.xml",
+  "candidate_mjcf_sha256": "d13a2cd9e6ecf934ceb54f6cd6480c15cc0362b869c36cf9464dcaac1bbcdddf",
+  "coacd_asset": "simple_rack-d3b932789e",
+  "coacd_index": "/root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/coacd/simple_rack/t0.12/index.json",
+  "coacd_index_sha256": "3635f98d98a4609e183c7034e0f7cf4485dcac22fe935fc75db8c7efc02077da",
+  "collision_group": 0,
+  "compiled_inertia_frozen": true,
+  "created_at_utc": "2026-07-25T14:12:23.006205+00:00",
+  "part_translation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "parts": [
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_000.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_000",
+      "sha256": "b76a3d21db51dfe7e3f01f2eb85956896cc731c523f182d307b0290213878443"
+    },
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_001.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_001",
+      "sha256": "deeb8ed179775d0afa072692edd77195a91af5b146c12fbb64d77e256be6a38e"
+    },
+    {
+      "file": "coacd_collision/simple_rack-d3b932789e/part_002.obj",
+      "mesh": "coacd_simple_rack-d3b932789e_002",
+      "sha256": "c1b048d0a62356f4b4b326075139af0750d7d056019a5d0fa760e35764cc56cb"
+    }
+  ],
+  "removed_collision_geoms": 15,
+  "schema_version": 1,
+  "source_body_inertial": {
+    "diaginertia": [
+      0.0024605506603057807,
+      0.0021494752271397567,
+      0.0006931634273246574
+    ],
+    "mass": 0.3343437186869635,
+    "pos": [
+      -0.0011307335817434979,
+      -0.0008332181565075474,
+      0.009623073774369164
+    ],
+    "quat": [
+      0.5143383030800777,
+      0.5106743399104029,
+      -0.4858559945375574,
+      0.48847904879708404
+    ]
+  },
+  "source_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/simple_rack/simple_rack.xml",
+  "source_mjcf_sha256": "b983fb05d2d777d5042a732ac8c0ecb5d02b64cb6a8aefdc4d3ea00c5f783542",
+  "tool": "mjcf_coacd_candidate.py"
+}

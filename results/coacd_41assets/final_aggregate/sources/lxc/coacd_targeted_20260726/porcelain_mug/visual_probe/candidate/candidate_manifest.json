@@ -1,0 +1,113 @@
+{
+  "added_collision_mesh_geoms": 10,
+  "body": "object",
+  "body_inertial_max_delta": 0.0,
+  "candidate_body_inertial": {
+    "diaginertia": [
+      0.00017205394570661865,
+      0.00014896719999424134,
+      0.00014621739460066407
+    ],
+    "mass": 0.12060507841733388,
+    "pos": [
+      0.013095179271084605,
+      -0.0018339373389405825,
+      0.05609934670307777
+    ],
+    "quat": [
+      0.5732406706396285,
+      0.4205430238658054,
+      0.4293312975148235,
+      0.556967984337228
+    ]
+  },
+  "candidate_mjcf": "porcelain_mug.xml",
+  "candidate_mjcf_sha256": "5aa9fb27cf6c3e06be4b7613210108a5fdf11b3e57a5e0ccabe03d02bee5d8b3",
+  "coacd_asset": "porcelain_mug-d89266fb98",
+  "coacd_index": "/root/mujoco_warp_artifacts/coacd_targeted_20260726/porcelain_mug/t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0/index.json",
+  "coacd_index_sha256": "f9d1d2ad89070472b1772dd8476229233e9f2711fb58d1cfdf575361a479fe69",
+  "collision_group": 0,
+  "compiled_inertia_frozen": true,
+  "created_at_utc": "2026-07-26T06:46:05.240254+00:00",
+  "part_translation": [
+    0.0,
+    0.0,
+    0.003012083
+  ],
+  "parts": [
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_000.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_000",
+      "sha256": "19f56ccbd5e6549674dbcb022ba6e00b84683fa2e38a0388fe8be6975e5a537a"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_001.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_001",
+      "sha256": "086b210755b86176a422536aa8a04a16b3e0d208a15e85233fe0016791de10a3"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_002.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_002",
+      "sha256": "bd95551ea6c69a61a671d2d3c9655079410ca0ccdb92b6d4d9ea48567ee706dd"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_003.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_003",
+      "sha256": "1d0c2f18957c69ef3a60194dc5860ff0950cf37f9424a213c921dc27d408f2ad"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_004.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_004",
+      "sha256": "8ea6c38655eb2a1ada416b5ad7e637ef5e9d158bae075638b5f22125991d2de3"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_005.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_005",
+      "sha256": "48a7c9dda88d03c16b3bec5cb501722c01902b9f02bafc56c391658e4ed0933a"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_006.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_006",
+      "sha256": "2310ee19f3c230e0ec994185c1166f36ec9f87aecefca792f67aee3e4f8db538"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_007.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_007",
+      "sha256": "0e64d8f34265f455e3be10a19b0e54b2ea0b432d53cafe5bd8872b45a18f4e93"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_008.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_008",
+      "sha256": "5d3ca7f17bcbdcc520dd97e7f4ab1c6f2b47f75f920504cc594f2b60ef6f6ea0"
+    },
+    {
+      "file": "coacd_collision/porcelain_mug-d89266fb98/part_009.obj",
+      "mesh": "coacd_porcelain_mug-d89266fb98_009",
+      "sha256": "dd5b5b00dd180a3a78ed2292491e037a8ec0ccfbc78c0ad542d138cad0ffb359"
+    }
+  ],
+  "removed_collision_geoms": 22,
+  "schema_version": 1,
+  "source_body_inertial": {
+    "diaginertia": [
+      0.00017205394570661865,
+      0.00014896719999424134,
+      0.00014621739460066407
+    ],
+    "mass": 0.12060507841733388,
+    "pos": [
+      0.013095179271084605,
+      -0.0018339373389405825,
+      0.05609934670307777
+    ],
+    "quat": [
+      0.5732406706396285,
+      0.4205430238658054,
+      0.4293312975148235,
+      0.556967984337228
+    ]
+  },
+  "source_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug.xml",
+  "source_mjcf_sha256": "cd72828fc40d20ccd8d3fb08ae37fbc87cb9957309eb4e3d04244554491f753e",
+  "tool": "mjcf_coacd_candidate.py"
+}

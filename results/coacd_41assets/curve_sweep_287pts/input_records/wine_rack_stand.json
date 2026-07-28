@@ -1,0 +1,38 @@
+{
+  "asset": "wine_rack_stand",
+  "bounds": [
+    [
+      -0.049432005,
+      -0.07304200250000001,
+      -2.5e-09
+    ],
+    [
+      0.0505680025,
+      0.07452700250000001,
+      0.24497474749999998
+    ]
+  ],
+  "canonical_input": "inputs/wine_rack_stand.obj",
+  "canonical_sha256": "0a5baec0ee7b93c33bca50ebdf11e84b47f981abb41f363b0b8f82ee941ca62e",
+  "category": "turbosquid_objects",
+  "faces": 384,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack_stand/wine_rack_stand.obj",
+      "scale": [
+        0.0025,
+        0.0025,
+        0.0025
+      ],
+      "sha256": "fc3e55ca293586c590385430abbec4fd44a16c852e35461f3ca96e0524ff7458"
+    }
+  ],
+  "vertices": 292,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack_stand/wine_rack_stand.xml",
+  "xml_sha256": "2980daf707602148bc6778f0fefe4c67bea1d4dfe7c7f97c2ee19480c0bdd6b1"
+}

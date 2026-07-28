@@ -1,0 +1,682 @@
+{
+  "assets": [
+    {
+      "asset": "alphabet_soup",
+      "original_bare_env_steps_per_second": 231965.0,
+      "original_expert_worlds": [
+        40,
+        40
+      ],
+      "pareto": {
+        "created_at_utc": "2026-07-24T06:53:43.124446+00:00",
+        "frontier": []
+      },
+      "qualification_done": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/alphabet_soup/qualification.done",
+      "renders": []
+    },
+    {
+      "asset": "basket",
+      "original_bare_env_steps_per_second": 233562.0,
+      "original_expert_worlds": [
+        40,
+        40
+      ],
+      "pareto": {
+        "created_at_utc": "2026-07-24T05:29:35.710695+00:00",
+        "frontier": []
+      },
+      "qualification_done": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/basket/qualification.done",
+      "renders": []
+    },
+    {
+      "asset": "desk_caddy",
+      "original_bare_env_steps_per_second": 531234.0,
+      "original_expert_worlds": [
+        36,
+        40
+      ],
+      "pareto": {
+        "created_at_utc": "2026-07-26T05:48:22.184530+00:00",
+        "eligible": 0,
+        "format_version": 2,
+        "frontier": [],
+        "quality_metric": {
+          "algorithm": "sampled_symmetric_surface_hausdorff_v2",
+          "seed": 0,
+          "surface_samples_per_direction": 20000,
+          "units": "model coordinates, millimetres, and bbox-normalized",
+          "vertex_sample_cap_per_direction": 10000
+        }
+      },
+      "qualification_done": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/desk_caddy/qualification.done",
+      "renders": []
+    },
+    {
+      "asset": "plate",
+      "original_bare_env_steps_per_second": 364449.0,
+      "original_expert_worlds": [
+        40,
+        40
+      ],
+      "pareto": {
+        "created_at_utc": "2026-07-24T04:36:08.268488+00:00",
+        "frontier": [
+          {
+            "config": {
+              "depth": 5,
+              "hulls": 12,
+              "iterations": 250,
+              "max_vertex": 64,
+              "nodes": 40,
+              "pca": true,
+              "prep_resolution": 50,
+              "resolution": 2000,
+              "seed": 0,
+              "slug": "t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0",
+              "threshold": 0.071570370225
+            },
+            "faces": 1416,
+            "generation_seconds": 36.02932215016335,
+            "index_sha256": "e2f68b2030f95fa541034edd4f3052622a2214e0f19dd237e708e92be201ad29",
+            "max_concavity": 0.071570370225,
+            "parts": 12,
+            "slug": "t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0",
+            "throughput": 382537.0,
+            "translation_z": -0.001847837,
+            "vertices": 732
+          }
+        ]
+      },
+      "qualification_done": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/plate/qualification.done",
+      "renders": [
+        {
+          "camera_center": [
+            0.00011449642790628545,
+            -0.00011513698945389561,
+            0.008255237869856963
+          ],
+          "camera_distance": 0.46742973724234743,
+          "candidate_grid": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/plate/visual_gate/rank1_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/render/candidate_collision_visual_overlay_grid.png",
+          "candidate_mjcf": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/plate/visual_gate/rank1_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/candidate/plate.xml",
+          "candidate_mjcf_sha256": "cb4fe243359e234874bcd2c6efb787986442187039b7c3d2af916e1d2e916ece",
+          "collision_groups": [
+            0
+          ],
+          "comparison_grid": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/plate/visual_gate/rank1_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/render/original_candidate_collision_overlay_grid.png",
+          "format_version": 1,
+          "gl_backend": "egl",
+          "max_visual_mean_abs_diff": 0.5,
+          "mujoco_version": "3.9.0",
+          "original_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/plate/plate.xml",
+          "original_mjcf_sha256": "72b4de23b2daa3169843b784998c0c3c30a6559c6c85917c6b86e3d39fa241e6",
+          "resolution": [
+            384,
+            384
+          ],
+          "views": {
+            "oblique": [
+              45.0,
+              -25.0
+            ],
+            "side": [
+              90.0,
+              0.0
+            ],
+            "top": [
+              90.0,
+              -89.0
+            ]
+          },
+          "visual_groups": [
+            1
+          ],
+          "visual_identity_pass": true,
+          "visual_pixel_diffs": {
+            "oblique": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/plate/visual_gate/rank1_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.oblique.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            },
+            "side": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/plate/visual_gate/rank1_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.side.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            },
+            "top": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/plate/visual_gate/rank1_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.top.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "asset": "ramekin",
+      "original_bare_env_steps_per_second": 206072.0,
+      "original_expert_worlds": [
+        39,
+        40
+      ],
+      "pareto": {
+        "created_at_utc": "2026-07-24T06:06:28.489950+00:00",
+        "frontier": [
+          {
+            "config": {
+              "depth": 5,
+              "hulls": 10,
+              "iterations": 250,
+              "max_vertex": 64,
+              "nodes": 40,
+              "pca": true,
+              "prep_resolution": 50,
+              "resolution": 2000,
+              "seed": 0,
+              "slug": "t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0",
+              "threshold": 0.071570370225
+            },
+            "faces": 1230,
+            "generation_seconds": 68.71921316115186,
+            "index_sha256": "03f818c1a68093fdb26d4b032bee4e231b33e3dbd5bab47e4fb519e292ac8286",
+            "max_concavity": 0.11615982072692799,
+            "parts": 10,
+            "slug": "t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0",
+            "throughput": 248412.0,
+            "translation_z": 0.0,
+            "vertices": 635
+          },
+          {
+            "config": {
+              "depth": 5,
+              "hulls": 12,
+              "iterations": 250,
+              "max_vertex": 64,
+              "nodes": 40,
+              "pca": true,
+              "prep_resolution": 50,
+              "resolution": 2000,
+              "seed": 0,
+              "slug": "t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0",
+              "threshold": 0.071570370225
+            },
+            "faces": 1480,
+            "generation_seconds": 67.1340223569423,
+            "index_sha256": "8e1f34b46db1cfeea29bba3217ac51dce29179b1832f297bea0ba3bafa4081f7",
+            "max_concavity": 0.071570370225,
+            "parts": 12,
+            "slug": "t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0",
+            "throughput": 248353.0,
+            "translation_z": 0.0,
+            "vertices": 764
+          },
+          {
+            "config": {
+              "depth": 5,
+              "hulls": 11,
+              "iterations": 250,
+              "max_vertex": 64,
+              "nodes": 40,
+              "pca": true,
+              "prep_resolution": 50,
+              "resolution": 2000,
+              "seed": 0,
+              "slug": "t0.07157_h11_d5_n40_i250_p1_pr50_r2000_v64_s0",
+              "threshold": 0.071570370225
+            },
+            "faces": 1354,
+            "generation_seconds": 65.11904633976519,
+            "index_sha256": "bf65412921ecafee848555a55af3a3e7f244205f865a786bf848118a4e06d69b",
+            "max_concavity": 0.11324490462035541,
+            "parts": 11,
+            "slug": "t0.07157_h11_d5_n40_i250_p1_pr50_r2000_v64_s0",
+            "throughput": 246449.0,
+            "translation_z": 0.0,
+            "vertices": 699
+          }
+        ]
+      },
+      "qualification_done": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/qualification.done",
+      "renders": [
+        {
+          "camera_center": [
+            3.958397830874927e-05,
+            -0.00016000038880181755,
+            0.013515510496867035
+          ],
+          "camera_distance": 0.35287445038496174,
+          "candidate_grid": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank1_t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0/render/candidate_collision_visual_overlay_grid.png",
+          "candidate_mjcf": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank1_t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0/candidate/glazed_rim_porcelain_ramekin.xml",
+          "candidate_mjcf_sha256": "1c565b15699f49eba77bea38c7f2a65dc74e55bec5fdeaa48e1e3bf0d01c36c0",
+          "collision_groups": [
+            0
+          ],
+          "comparison_grid": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank1_t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0/render/original_candidate_collision_overlay_grid.png",
+          "format_version": 1,
+          "gl_backend": "egl",
+          "max_visual_mean_abs_diff": 0.5,
+          "mujoco_version": "3.9.0",
+          "original_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/glazed_rim_porcelain_ramekin.xml",
+          "original_mjcf_sha256": "61cf1b665e52faf68a98b044da3fc2b42f2303485b6445743741fbf99d3f9bcf",
+          "resolution": [
+            384,
+            384
+          ],
+          "views": {
+            "oblique": [
+              45.0,
+              -25.0
+            ],
+            "side": [
+              90.0,
+              0.0
+            ],
+            "top": [
+              90.0,
+              -89.0
+            ]
+          },
+          "visual_groups": [
+            1
+          ],
+          "visual_identity_pass": true,
+          "visual_pixel_diffs": {
+            "oblique": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank1_t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.oblique.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            },
+            "side": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank1_t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.side.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            },
+            "top": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank1_t0.07157_h10_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.top.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            }
+          }
+        },
+        {
+          "camera_center": [
+            3.958397830874927e-05,
+            -0.00016000038880181755,
+            0.013515510496867035
+          ],
+          "camera_distance": 0.35287445038496174,
+          "candidate_grid": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank2_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/render/candidate_collision_visual_overlay_grid.png",
+          "candidate_mjcf": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank2_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/candidate/glazed_rim_porcelain_ramekin.xml",
+          "candidate_mjcf_sha256": "33431d6df9e9cf94a815805169db104e3f444d0f08c7f53d28bfec913d162083",
+          "collision_groups": [
+            0
+          ],
+          "comparison_grid": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank2_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/render/original_candidate_collision_overlay_grid.png",
+          "format_version": 1,
+          "gl_backend": "egl",
+          "max_visual_mean_abs_diff": 0.5,
+          "mujoco_version": "3.9.0",
+          "original_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/glazed_rim_porcelain_ramekin.xml",
+          "original_mjcf_sha256": "61cf1b665e52faf68a98b044da3fc2b42f2303485b6445743741fbf99d3f9bcf",
+          "resolution": [
+            384,
+            384
+          ],
+          "views": {
+            "oblique": [
+              45.0,
+              -25.0
+            ],
+            "side": [
+              90.0,
+              0.0
+            ],
+            "top": [
+              90.0,
+              -89.0
+            ]
+          },
+          "visual_groups": [
+            1
+          ],
+          "visual_identity_pass": true,
+          "visual_pixel_diffs": {
+            "oblique": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank2_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.oblique.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            },
+            "side": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank2_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.side.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            },
+            "top": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank2_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.top.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            }
+          }
+        },
+        {
+          "camera_center": [
+            3.958397830874927e-05,
+            -0.00016000038880181755,
+            0.013515510496867035
+          ],
+          "camera_distance": 0.35287445038496174,
+          "candidate_grid": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank3_t0.07157_h11_d5_n40_i250_p1_pr50_r2000_v64_s0/render/candidate_collision_visual_overlay_grid.png",
+          "candidate_mjcf": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank3_t0.07157_h11_d5_n40_i250_p1_pr50_r2000_v64_s0/candidate/glazed_rim_porcelain_ramekin.xml",
+          "candidate_mjcf_sha256": "d4215188a804ccf0a6f02ef73e2506339f9da8b3e131479fee33e38fb6b2a591",
+          "collision_groups": [
+            0
+          ],
+          "comparison_grid": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank3_t0.07157_h11_d5_n40_i250_p1_pr50_r2000_v64_s0/render/original_candidate_collision_overlay_grid.png",
+          "format_version": 1,
+          "gl_backend": "egl",
+          "max_visual_mean_abs_diff": 0.5,
+          "mujoco_version": "3.9.0",
+          "original_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/glazed_rim_porcelain_ramekin.xml",
+          "original_mjcf_sha256": "61cf1b665e52faf68a98b044da3fc2b42f2303485b6445743741fbf99d3f9bcf",
+          "resolution": [
+            384,
+            384
+          ],
+          "views": {
+            "oblique": [
+              45.0,
+              -25.0
+            ],
+            "side": [
+              90.0,
+              0.0
+            ],
+            "top": [
+              90.0,
+              -89.0
+            ]
+          },
+          "visual_groups": [
+            1
+          ],
+          "visual_identity_pass": true,
+          "visual_pixel_diffs": {
+            "oblique": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank3_t0.07157_h11_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.oblique.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            },
+            "side": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank3_t0.07157_h11_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.side.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            },
+            "top": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/ramekin/visual_gate/rank3_t0.07157_h11_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.top.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "asset": "tomato_sauce",
+      "original_bare_env_steps_per_second": 347699.0,
+      "original_expert_worlds": [
+        40,
+        40
+      ],
+      "pareto": {
+        "created_at_utc": "2026-07-24T07:38:06.392510+00:00",
+        "frontier": []
+      },
+      "qualification_done": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/tomato_sauce/qualification.done",
+      "renders": []
+    },
+    {
+      "asset": "white_yellow_mug",
+      "original_bare_env_steps_per_second": 207806.0,
+      "original_expert_worlds": [
+        40,
+        40
+      ],
+      "pareto": {
+        "created_at_utc": "2026-07-26T03:36:10.242773+00:00",
+        "eligible": 3,
+        "format_version": 2,
+        "frontier": [
+          {
+            "candidate_to_source_max": 0.00845499761391336,
+            "config": {
+              "depth": 5,
+              "hulls": 19,
+              "iterations": 250,
+              "max_vertex": 64,
+              "nodes": 40,
+              "pca": true,
+              "prep_resolution": 50,
+              "resolution": 2000,
+              "seed": 0,
+              "slug": "t0.07157_h19_d5_n40_i250_p1_pr50_r2000_v64_s0",
+              "threshold": 0.071570370225
+            },
+            "faces": 2350,
+            "generation_seconds": 88.8129970850423,
+            "hausdorff_artifact": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/white_yellow_mug/hausdorff/t0.07157_h19_d5_n40_i250_p1_pr50_r2000_v64_s0.json",
+            "index_sha256": "2e3cc4ac8a40a32f4d5caf9630f825b1610d26a344b0d12887222fed5331f1c1",
+            "parts": 19,
+            "sampled_symmetric_hausdorff": 0.00845499761391336,
+            "sampled_symmetric_hausdorff_mm": 8.45499761391336,
+            "sampled_symmetric_hausdorff_normalized": 0.04196501191322511,
+            "slug": "t0.07157_h19_d5_n40_i250_p1_pr50_r2000_v64_s0",
+            "source_to_candidate_max": 0.006819065584372792,
+            "throughput": 235686.0,
+            "translation_z": 0.0,
+            "vertices": 1213
+          },
+          {
+            "candidate_to_source_max": 0.00845499761391336,
+            "config": {
+              "depth": 5,
+              "hulls": 18,
+              "iterations": 250,
+              "max_vertex": 64,
+              "nodes": 40,
+              "pca": true,
+              "prep_resolution": 50,
+              "resolution": 2000,
+              "seed": 0,
+              "slug": "t0.07157_h18_d5_n40_i250_p1_pr50_r2000_v64_s0",
+              "threshold": 0.071570370225
+            },
+            "faces": 2228,
+            "generation_seconds": 88.14552912022918,
+            "hausdorff_artifact": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/white_yellow_mug/hausdorff/t0.07157_h18_d5_n40_i250_p1_pr50_r2000_v64_s0.json",
+            "index_sha256": "330fe513d056bc49503fba0bc65bcb4ca3df86098401c27afa97ec4a10ebefa6",
+            "parts": 18,
+            "sampled_symmetric_hausdorff": 0.00845499761391336,
+            "sampled_symmetric_hausdorff_mm": 8.45499761391336,
+            "sampled_symmetric_hausdorff_normalized": 0.04196501191322511,
+            "slug": "t0.07157_h18_d5_n40_i250_p1_pr50_r2000_v64_s0",
+            "source_to_candidate_max": 0.008390855949620551,
+            "throughput": 228749.0,
+            "translation_z": 0.0,
+            "vertices": 1150
+          }
+        ],
+        "quality_metric": {
+          "algorithm": "sampled_symmetric_surface_hausdorff_v2",
+          "seed": 0,
+          "surface_samples_per_direction": 20000,
+          "units": "model coordinates, millimetres, and bbox-normalized",
+          "vertex_sample_cap_per_direction": 10000
+        }
+      },
+      "qualification_done": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/white_yellow_mug/qualification.done",
+      "renders": [
+        {
+          "camera_center": [
+            -0.013764456195904162,
+            -0.0006791482964657036,
+            0.051437848898159395
+          ],
+          "camera_distance": 0.5418334135887388,
+          "candidate_grid": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/white_yellow_mug/visual_gate/rank1_t0.07157_h19_d5_n40_i250_p1_pr50_r2000_v64_s0/render/candidate_collision_visual_overlay_grid.png",
+          "candidate_mjcf": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/white_yellow_mug/visual_gate/rank1_t0.07157_h19_d5_n40_i250_p1_pr50_r2000_v64_s0/candidate/white_yellow_mug.xml",
+          "candidate_mjcf_sha256": "82361d0f3075eece95550b512a1f1508cc60ba8b8e323d6cf733f29ca8262ce7",
+          "collision_groups": [
+            0
+          ],
+          "comparison_grid": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/white_yellow_mug/visual_gate/rank1_t0.07157_h19_d5_n40_i250_p1_pr50_r2000_v64_s0/render/original_candidate_collision_overlay_grid.png",
+          "format_version": 1,
+          "gl_backend": "egl",
+          "max_visual_mean_abs_diff": 0.5,
+          "mujoco_version": "3.9.0",
+          "original_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/white_yellow_mug/white_yellow_mug.xml",
+          "original_mjcf_sha256": "134bfdb2e605b60609b63c4bae60d833ad027902973dfb6b912768e0870b435e",
+          "resolution": [
+            384,
+            384
+          ],
+          "views": {
+            "oblique": [
+              45.0,
+              -25.0
+            ],
+            "side": [
+              90.0,
+              0.0
+            ],
+            "top": [
+              90.0,
+              -89.0
+            ]
+          },
+          "visual_groups": [
+            1
+          ],
+          "visual_identity_pass": true,
+          "visual_pixel_diffs": {
+            "oblique": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/white_yellow_mug/visual_gate/rank1_t0.07157_h19_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.oblique.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            },
+            "side": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/white_yellow_mug/visual_gate/rank1_t0.07157_h19_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.side.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            },
+            "top": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/white_yellow_mug/visual_gate/rank1_t0.07157_h19_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.top.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            }
+          }
+        },
+        {
+          "camera_center": [
+            -0.013764456195904162,
+            -0.0006791482964657036,
+            0.051437848898159395
+          ],
+          "camera_distance": 0.5418334135887388,
+          "candidate_grid": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/white_yellow_mug/visual_gate/rank2_t0.07157_h18_d5_n40_i250_p1_pr50_r2000_v64_s0/render/candidate_collision_visual_overlay_grid.png",
+          "candidate_mjcf": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/white_yellow_mug/visual_gate/rank2_t0.07157_h18_d5_n40_i250_p1_pr50_r2000_v64_s0/candidate/white_yellow_mug.xml",
+          "candidate_mjcf_sha256": "0c5d9ec020b62e11be63bdabd7ace3ae3a49e875dde8bc102a263f92e8668361",
+          "collision_groups": [
+            0
+          ],
+          "comparison_grid": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/white_yellow_mug/visual_gate/rank2_t0.07157_h18_d5_n40_i250_p1_pr50_r2000_v64_s0/render/original_candidate_collision_overlay_grid.png",
+          "format_version": 1,
+          "gl_backend": "egl",
+          "max_visual_mean_abs_diff": 0.5,
+          "mujoco_version": "3.9.0",
+          "original_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/white_yellow_mug/white_yellow_mug.xml",
+          "original_mjcf_sha256": "134bfdb2e605b60609b63c4bae60d833ad027902973dfb6b912768e0870b435e",
+          "resolution": [
+            384,
+            384
+          ],
+          "views": {
+            "oblique": [
+              45.0,
+              -25.0
+            ],
+            "side": [
+              90.0,
+              0.0
+            ],
+            "top": [
+              90.0,
+              -89.0
+            ]
+          },
+          "visual_groups": [
+            1
+          ],
+          "visual_identity_pass": true,
+          "visual_pixel_diffs": {
+            "oblique": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/white_yellow_mug/visual_gate/rank2_t0.07157_h18_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.oblique.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            },
+            "side": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/white_yellow_mug/visual_gate/rank2_t0.07157_h18_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.side.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            },
+            "top": {
+              "heatmap": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/white_yellow_mug/visual_gate/rank2_t0.07157_h18_d5_n40_i250_p1_pr50_r2000_v64_s0/render/visual_diff.top.png",
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "nonzero_pixels": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "asset": "wine_bottle",
+      "original_bare_env_steps_per_second": 471726.0,
+      "original_expert_worlds": [
+        40,
+        40
+      ],
+      "pareto": {
+        "created_at_utc": "2026-07-26T04:11:34.204990+00:00",
+        "eligible": 0,
+        "format_version": 2,
+        "frontier": [],
+        "quality_metric": {
+          "algorithm": "sampled_symmetric_surface_hausdorff_v2",
+          "seed": 0,
+          "surface_samples_per_direction": 20000,
+          "units": "model coordinates, millimetres, and bbox-normalized",
+          "vertex_sample_cap_per_direction": 10000
+        }
+      },
+      "qualification_done": "/root/mujoco_warp_artifacts/coacd_multi_asset_20260724/wine_bottle/qualification.done",
+      "renders": []
+    }
+  ],
+  "format_version": 1
+}

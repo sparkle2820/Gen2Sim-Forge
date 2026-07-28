@@ -1,0 +1,38 @@
+{
+  "asset": "wooden_tray",
+  "bounds": [
+    [
+      -0.1412785,
+      -0.087857,
+      -0.000679
+    ],
+    [
+      0.156138,
+      0.077387,
+      0.081447
+    ]
+  ],
+  "canonical_input": "inputs/wooden_tray.obj",
+  "canonical_sha256": "4efde61ee2ad5c12bde8b77e7bbca851d7075ccd742edb3ef6aa1e8bfa19ad59",
+  "category": "turbosquid_objects",
+  "faces": 180,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_tray/wooden_tray.obj",
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "sha256": "d9ca21da52da07bd9cd3ca24ae7367b109f9e555911aa2996a8297b3cbbfaea4"
+    }
+  ],
+  "vertices": 372,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_tray/wooden_tray.xml",
+  "xml_sha256": "d275a3ac94f12c633194f79248df724fe544ac053eaca7b3ee91e75685ec5dc3"
+}

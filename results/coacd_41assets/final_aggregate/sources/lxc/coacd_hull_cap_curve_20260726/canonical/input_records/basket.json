@@ -1,0 +1,38 @@
+{
+  "asset": "basket",
+  "bounds": [
+    [
+      -0.086666,
+      -0.080868,
+      -2.2e-05
+    ],
+    [
+      0.086746,
+      0.081326,
+      0.147591
+    ]
+  ],
+  "canonical_input": "inputs/basket.obj",
+  "canonical_sha256": "51eb801cd76651fbab9fd9e4fd873f686ce7ab65e3d1f5e74fdd9b297339392b",
+  "category": "stable_scanned_objects",
+  "faces": 66390,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basket/basket.obj",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sha256": "54a789babe3d15e9ac55b837e0cc2dafb9413ae035be6af6d5847f4b14b3d144"
+    }
+  ],
+  "vertices": 71385,
+  "watertight": false,
+  "xml": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basket/basket.xml",
+  "xml_sha256": "9c1a8263944d17f5265de9cb5aec3cee934979dee19361d21f15e2128f22d253"
+}

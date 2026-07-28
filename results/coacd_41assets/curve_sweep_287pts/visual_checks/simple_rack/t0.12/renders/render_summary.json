@@ -1,0 +1,63 @@
+{
+  "camera_center": [
+    -0.0017335012959983354,
+    -0.0013297645636057842,
+    0.014568425716431493
+  ],
+  "camera_distance": 0.885152273392583,
+  "candidate_grid": "/root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/visual_checks/simple_rack/t0.12/renders/candidate_collision_visual_overlay_grid.png",
+  "candidate_mjcf": "/root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/visual_checks/simple_rack/t0.12/candidate/simple_rack.xml",
+  "candidate_mjcf_sha256": "d13a2cd9e6ecf934ceb54f6cd6480c15cc0362b869c36cf9464dcaac1bbcdddf",
+  "collision_groups": [
+    0
+  ],
+  "comparison_grid": "/root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/visual_checks/simple_rack/t0.12/renders/original_candidate_collision_overlay_grid.png",
+  "format_version": 1,
+  "gl_backend": "glfw",
+  "max_visual_mean_abs_diff": 0.5,
+  "mujoco_version": "3.9.0",
+  "original_mjcf": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/simple_rack/simple_rack.xml",
+  "original_mjcf_sha256": "b983fb05d2d777d5042a732ac8c0ecb5d02b64cb6a8aefdc4d3ea00c5f783542",
+  "resolution": [
+    384,
+    384
+  ],
+  "views": {
+    "oblique": [
+      45.0,
+      -25.0
+    ],
+    "side": [
+      90.0,
+      0.0
+    ],
+    "top": [
+      90.0,
+      -89.0
+    ]
+  },
+  "visual_groups": [
+    1
+  ],
+  "visual_identity_pass": true,
+  "visual_pixel_diffs": {
+    "oblique": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/visual_checks/simple_rack/t0.12/renders/visual_diff.oblique.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    },
+    "side": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/visual_checks/simple_rack/t0.12/renders/visual_diff.side.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    },
+    "top": {
+      "heatmap": "/root/mujoco_warp_artifacts/coacd_all_assets_curve_20260725/visual_checks/simple_rack/t0.12/renders/visual_diff.top.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    }
+  }
+}

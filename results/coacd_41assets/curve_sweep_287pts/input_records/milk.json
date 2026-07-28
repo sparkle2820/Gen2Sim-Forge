@@ -1,0 +1,38 @@
+{
+  "asset": "milk",
+  "bounds": [
+    [
+      -0.027108149999999998,
+      -0.071398965,
+      -0.0272034975
+    ],
+    [
+      0.0270078,
+      0.071369385,
+      0.0277431075
+    ]
+  ],
+  "canonical_input": "inputs/milk.obj",
+  "canonical_sha256": "4e629889a7e9b0da2236c5ed155ba05cca4d81ce8983b4655d80ae4f1108b437",
+  "category": "stable_hope_objects",
+  "faces": 14614,
+  "preprocess": {
+    "method": "concatenate_visual_sources"
+  },
+  "sources": [
+    {
+      "extracted_from_msh": false,
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/milk/textured.obj",
+      "scale": [
+        0.0075,
+        0.0075,
+        0.0075
+      ],
+      "sha256": "caff7624f6aa1183166344350f3491587c53ed42ca7a57058b6e52796cf42e1f"
+    }
+  ],
+  "vertices": 43842,
+  "watertight": false,
+  "xml": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/milk/milk.xml",
+  "xml_sha256": "41febcc4121fae47a42f2e667a6b18f722b3feb863241b4533613672c36ad160"
+}

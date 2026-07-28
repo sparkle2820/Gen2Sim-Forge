@@ -1,0 +1,38 @@
+{
+  "asset": "plate",
+  "format_version": 1,
+  "reviewed_at_utc": "2026-07-26T18:59:53+00:00",
+  "scope": "gross three-view collision geometry check; not visual identity or dynamic equivalence",
+  "inspections": [
+    {
+      "actual_part_count": 12,
+      "configured_max_convex_hull": 12,
+      "evidence": "rank1_t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0/render/original_candidate_collision_overlay_grid.png",
+      "reason": "The shallow plate footprint, vertical profile, and coordinate orientation are preserved. No wall-like merge, gross protrusion, large crack, or axis change is visible.",
+      "result": "pass_gross_geometry",
+      "sampled_symmetric_hausdorff_mm": 4.38982902170153,
+      "slug": "t0.07157_h12_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "throughput_env_steps_per_second": 382537.0
+    },
+    {
+      "actual_part_count": 13,
+      "configured_max_convex_hull": 17,
+      "evidence": "rank2_t0.07157_h17_d5_n40_i250_p1_pr50_r2000_v64_s0/render/original_candidate_collision_overlay_grid.png",
+      "reason": "The shallow plate footprint, vertical profile, and coordinate orientation are preserved. No wall-like merge, gross protrusion, large crack, or axis change is visible.",
+      "result": "pass_gross_geometry",
+      "sampled_symmetric_hausdorff_mm": 4.389732162350556,
+      "slug": "t0.07157_h17_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "throughput_env_steps_per_second": 374407.0
+    },
+    {
+      "actual_part_count": 13,
+      "configured_max_convex_hull": 14,
+      "evidence": "rank3_t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0/render/original_candidate_collision_overlay_grid.png",
+      "reason": "The shallow plate footprint, vertical profile, and coordinate orientation are preserved. No wall-like merge, gross protrusion, large crack, or axis change is visible.",
+      "result": "pass_gross_geometry",
+      "sampled_symmetric_hausdorff_mm": 4.378031041609528,
+      "slug": "t0.07157_h14_d5_n40_i250_p1_pr50_r2000_v64_s0",
+      "throughput_env_steps_per_second": 372697.0
+    }
+  ]
+}
