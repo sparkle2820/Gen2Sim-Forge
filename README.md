@@ -41,8 +41,9 @@ episode 终态 ──→ CPU LIBERO 官方 _check_success 终裁
 | ❌ **CoACD 无候选晋级** | 黑碗 bare `1.249x` 但端到端仅 `1.019x`；frypan `0.896x`（实际变慢）。LIBERO 原始 collision 仍是默认 |
 | ✅ 41 资产 **287 点** sweep 完整可复现 | `41 × 7 = 287/287`，failures=0；但 30.7% 测点撞 20-hull cap |
 
-**最大的未解问题**：50.5% vs 86% 的差距。已排除「只换 CPU renderer 就能修复」
-（CPU 渲染 8/20 vs MJWarp 11/20，且速度掉到 `0.232x`）。归因见
+**最大的未解问题**：50.5% vs 86% 的差距。旧 CPU-renderer 对照实际是
+FRESH 对 FRESH，未覆盖 checkpoint 训练和官方评估采用的 STALE 观测，因此不能排除
+观测路径；只有 `0.232x` 的 CPU-rendering 速度结论仍成立。归因见
 [`docs/04 §6.3`](docs/04-mjwarp共存管线-方法与结论.md)。
 
 > 本仓库刻意保留全部**否定结论**和**作废实验**（4 轮正式 RL run 废了 3 轮）。

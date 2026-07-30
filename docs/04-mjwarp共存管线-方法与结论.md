@@ -230,7 +230,7 @@ coacd_promote_as_default         = false
 但 frozen MJWarp 闭环只有约 `194/384 ≈ 50.5%`，当前不能启动以该闭环为数据源的
 有效 learning run。** 这是本项目目前最大的未解问题。
 
-### 6.3 观测归因：CPU renderer 不能修复这个差距
+### 6.3 历史观测实验：原归因结论已撤回
 
 同一 cp800、20 个固定回合：
 
@@ -352,7 +352,7 @@ CoACD 1.0.11 的公共 API **不返回**最终 achieved concavity。日志里的
 
 | 问题 | 影响 | 当前状态 |
 |---|---|---|
-| frozen MJWarp (50.5%) 与 CPU task0 (86%) 的成功率差距 | 阻止启动有效 online learning | 已排除「只换 CPU renderer 即修复」；需继续做动力学/控制归因 |
+| frozen MJWarp (50.5%) 与 CPU task0 (86%) 的成功率差距 | 阻止启动有效 online learning | 尚未排除观测路径；旧 CPU-renderer 对照实际是 FRESH 对 FRESH，需按 STALE/FRESH 配对梯子继续归因 |
 | `white_yellow_mug` 场景的非零 margin + CCD | 阻塞剩余资产动态验收 | 定位到 **10 个 `microwave_1_g3..g8` / `g14..g17` geom** 非零 margin，撞 MJWarp `put_model` 的 MULTICCD/NATIVECCD 显式兼容门 |
 | 与队友 CoACD 曲线口径不一致 | 无法公平比较 Pareto knee | 需匹配 8 阈值、1000/1000 MCTS 预算和独立双向 Hausdorff |
 | CoACD 完整管线收益不稳定 | 不能公开为默认 collision | 分支已冻结（见 `03`），后续只接收带 manifest 的外部结果做独立验收 |
