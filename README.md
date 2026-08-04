@@ -38,6 +38,7 @@ episode 终态 ──→ CPU LIBERO 官方 _check_success 终裁
 | ✅ 跨引擎**保真**成立 | vs CPU MuJoCo 100 steps：`max\|qpos diff\|=1.00e-05`、`max\|qvel diff\|=8.41e-05` |
 | ✅ 离线策略**质量**达标 | cp800 四套 LIBERO strict **overall 80.3%**（Spatial 89.4 / Object 88.0 / Goal 91.4 / Long 52.4） |
 | ❌ **闭环成功率未达标** | frozen MJWarp N=384 只有 `194/384 ≈ 50.5%`，而同 checkpoint 的 CPU 官方 task0 是 `43/50 = 86%` |
+| ✅ **域内后训练大幅收窄该差距** | `cp1400` 的 L4@384 从 **43.3% → 78.3%**（+34.95pp，k=10，完全分离，`p=1.08e-05`）。做法：域内共同适应 **1 个 epoch** 后把 UNet **换回**微调前 |
 | ❌ **CoACD 无候选晋级** | 黑碗 bare `1.249x` 但端到端仅 `1.019x`；frypan `0.896x`（实际变慢）。LIBERO 原始 collision 仍是默认 |
 | ✅ 41 资产 **287 点** sweep 完整可复现 | `41 × 7 = 287/287`，failures=0；但 30.7% 测点撞 20-hull cap |
 
@@ -45,6 +46,13 @@ episode 终态 ──→ CPU LIBERO 官方 _check_success 终裁
 FRESH 对 FRESH，未覆盖 checkpoint 训练和官方评估采用的 STALE 观测，因此不能排除
 观测路径；只有 `0.232x` 的 CPU-rendering 速度结论仍成立。归因见
 [`docs/04 §6.3`](docs/04-mjwarp共存管线-方法与结论.md)。
+
+> ⚠️ 上表新增行**不等于该问题已解决**：`50.5%/86%` 那组数字出自 `cp800`，
+> 而域内后训练的 `43.3%→78.3%` 出自 `cp1400`，**两者不是同一 checkpoint**，
+> 且本仓库没有 `cp1400` 对应的 CPU 官方参照值。它说明的是
+> **"域内后训练能把闭环成功率提上去"**，不是"渲染/观测差距已归因"。
+> 归因问题仍然开放。方法与全部对照见
+> [`docs/05`](docs/05-域内后训练-共同适应与回退.md)。
 
 > 本仓库刻意保留全部**否定结论**和**作废实验**（4 轮正式 RL run 废了 3 轮）。
 > 这不是败绩记录，是 fail-closed 门禁真的在起作用的证据。
@@ -59,6 +67,7 @@ docs/
   02-coacd-参数与验证.md                  CoACD 工具链、参数口径、首轮验证
   03-coacd-41资产成果与停止线.md          41 资产完整成果表 + 三张原始测点图 + 冻结决定
   04-mjwarp共存管线-方法与结论.md         ⭐ 共存管线的方法、门禁定义、全部实测结论
+  05-域内后训练-共同适应与回退.md         ⭐ 共适应1轮+回退UNet：43.3%→78.3%，含冻结对照与轮数曲线
 
 results/
   coacd_41assets/curve_sweep_287pts/     41×7=287 点统一 sweep、Hausdorff、人工检查
@@ -70,7 +79,7 @@ results/
 assets/coacd_candidates/                 我们产出的凸包 collision mesh + manifest + audit
 
 pipeline/
-  scripts/                               79 个自研脚本（含 20+ 个门禁回归测试与 runner）
+  scripts/                               93 个自研脚本（含 24 个门禁回归测试与 runner）
   prismatic_patches/torch_libero.py      纯 Torch LIBERO 数据路线（移除 TensorFlow 依赖）
   upstream_patches/*.patch               对 moojink/openvla-oft 5 个文件的改动
   requirements-assets.txt                资产工具依赖
@@ -182,7 +191,8 @@ cp ../pipeline/scripts/* scripts/
 1. **定死 LeRobot v3.0 作为唯一数采格式**（一句话决定，影响后面全部工作）
 2. **解 `white_yellow_mug` 的 margin/CCD blocker**（挡着两个阶段，且必然在别的场景重现）
 3. **把 hull cap 放宽到 32 重测 41 资产**（纯挂机 ≈2 周，验收门槛的校准全靠它）
-4. **实测 GR00T N1.5 单卡后训练显存**（决定基模选型）
+4. **TurboVLA 接入前置**：离线权重预取 + 用它自己的权重复现 LIBERO 97.7%
+   （2026-08-04 基模选型由 OpenVLA-OFT 改为 TurboVLA；**复现不了就不往下走**）
 
 ---
 
