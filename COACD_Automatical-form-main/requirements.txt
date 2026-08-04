@@ -1,6 +1,12 @@
-coacd
-trimesh
+# 版本跟 pipeline/requirements-assets.txt 保持一致(同仓库共用一个 CoACD/trimesh
+# 结果基线；见该文件与顶层 README 的"关键版本"说明)。numpy 不锁——1.26.4 在新
+# Python(如 3.13)上没有预编译 wheel，锁了反而在新环境里装不上。
+coacd==1.0.11
+trimesh==4.12.2
 numpy
 matplotlib
+# trimesh.convex_hull / proximity.closest_point 需要，且未被 trimesh 声明为必需依赖
+scipy
+rtree==1.4.1
 # 可选：合并多连通分量实体(trimesh.boolean.union engine="manifold")时需要
-manifold3d
+manifold3d==3.4.1

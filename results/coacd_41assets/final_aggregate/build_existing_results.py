@@ -32,13 +32,13 @@ LXC = OUT / "sources" / "lxc"
 LOCAL = OUT / "sources" / "local"
 COMPLETE_JSON = (
     ASSETS
-    / "coacd_all_assets_curve_20260725"
+    / "curve_sweep_287pts"
     / "hausdorff_20260726"
     / "hull_count_vs_hausdorff.json"
 )
 SIMPLE_RACK_ASSESSMENT = (
     ASSETS
-    / "coacd_all_assets_curve_20260725"
+    / "curve_sweep_287pts"
     / "visual_checks"
     / "simple_rack"
     / "assessment.json"
@@ -1141,6 +1141,13 @@ renderer, or Hausdorff calculator.
 python3 \\
   results/coacd_41assets/final_aggregate/build_existing_results.py
 ```
+
+Running this on a different checkout path reproduces every measured value
+byte-for-byte, but it also rewrites the `source_experiment`/`source_paths`
+provenance strings in `existing_points.csv`/`.json` to the local absolute
+path (they otherwise deliberately preserve the original generation machine's
+path). Don't commit the regenerated output over the checked-in files unless
+you intend to replace that provenance trail.
 
 The plots show raw measurements only. There is no fitted curve, smoothing, or
 interpolation. Red lines in the quality-complexity grid connect only measured

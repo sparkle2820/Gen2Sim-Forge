@@ -21,6 +21,29 @@
 > 和视觉网格"最坏情况下差多远"。缝隙 = 碰撞体没盖到的地方；鼓出 = 碰撞体跑到视觉
 > 网格外面的地方。只测单方向会漏掉鼓出，所以两个方向都算。
 
+## 跟 `pipeline/scripts` 的关系
+
+这是**快速单物体探索工具**：给任意一个 mesh，几分钟内摸出 threshold↔精度曲线。
+跟本仓库 `pipeline/scripts/coacd_*.py` 那条产出了 41 资产正式结果的生产管线不是
+同一个东西——那条管线额外做了 manifest/sha256 溯源、参数范围 fail-closed 校验、
+MJWarp 门禁和 LIBERO 场景注入，这里没有，也不打算做。两者的定位差异：这里用来
+"探索这个物体大概能做到多好"，正式候选仍然经 `pipeline/scripts/coacd_asset_pipeline.py`
+产出、`mjcf_coacd_candidate.py` 注入、并跑满 `docs/04` 定义的门禁。
+
+精度度量本身**复用**了 `pipeline/scripts/coacd_surface_metrics.py` 里已验证、带
+回归测试的确定性算法（见 `coacd_autofit/fit.py`），所以：
+
+- 结果默认**确定性可复现**——同一 mesh + threshold + `--seed`(默认 0) 重跑数值
+  不变，跟正式产线的口径一致。
+- `table`/`generate` **必须在本仓库(embodied-sim-pipeline)内运行**，即
+  `COACD_Automatical-form-main/` 和 `pipeline/` 需要保持同级——`fit.py` 会在运行
+  时把 `../pipeline/scripts` 加进 `sys.path`。脱离本仓库单独分发这个包目前会在
+  第一次算精度时报错，报错信息会指出原因。
+- MCTS 默认预算(`mcts_nodes=40, mcts_iterations=250, mcts_max_depth=5`)取自
+  `docs/02-coacd-参数与验证.md` 唯一有 LIBERO 官方裁决数据支撑的配置，不是"给个
+  很大的数更保险"——`docs/03` 的 41 资产 sweep 已经测过更大预算不单调改善结果。
+  需要更大搜索预算可用 `--mcts-nodes`/`--mcts-iterations`/`--mcts-max-depth` 显式覆盖。
+
 ## 安装
 
 ```bash
@@ -28,8 +51,10 @@ pip install -e .
 # 或者： pip install -r requirements.txt
 ```
 
-依赖 `coacd`、`trimesh`、`numpy`、`matplotlib`；清理"多个实体拼在一起"的网格时
-用到 `trimesh.boolean.union(engine="manifold")`，需要额外装 `manifold3d`。
+依赖 `coacd`、`trimesh`、`scipy`、`rtree`、`numpy`、`matplotlib`；版本跟
+`pipeline/requirements-assets.txt` 保持一致(numpy 除外，见该文件注释)。清理
+"多个实体拼在一起"的网格时用到 `trimesh.boolean.union(engine="manifold")`，
+需要额外装 `manifold3d`(`pip install -e .[solid]`)。
 
 ## 用法
 

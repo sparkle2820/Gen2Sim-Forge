@@ -24,10 +24,14 @@ def sweep_mesh(
     unit: str = "m",
     mcts_nodes: int = decompose.DEFAULT_MCTS_NODES,
     mcts_iterations: int = decompose.DEFAULT_MCTS_ITERATIONS,
+    mcts_max_depth: int = decompose.DEFAULT_MCTS_MAX_DEPTH,
     merge_solid: bool = True,
+    seed: int = 0,
 ) -> dict:
     """扫描单个网格。返回 {"name", "bbox_diag_mm", "rows": [...]}，并把 json/md/csv
-    写到 out_dir。可重复调用续算(已算过的 threshold 会跳过)。"""
+    写到 out_dir。可重复调用续算(已算过的 threshold 会跳过)。
+
+    seed 固定后同一 mesh+threshold 的精度度量结果确定性可复现(默认 0)。"""
     mesh_path = Path(mesh_path)
     name = mesh_path.stem
     out_dir = Path(out_dir)
@@ -50,10 +54,15 @@ def sweep_mesh(
             continue
         print(f"  === threshold={threshold} ===", flush=True)
         parts, gen_time = decompose.run(
-            src_mesh, threshold=threshold, mcts_nodes=mcts_nodes, mcts_iterations=mcts_iterations
+            src_mesh,
+            threshold=threshold,
+            mcts_nodes=mcts_nodes,
+            mcts_iterations=mcts_iterations,
+            mcts_max_depth=mcts_max_depth,
+            seed=seed,
         )
         print(f"    CoACD: {len(parts)} 片, {gen_time:.1f}s", flush=True)
-        m = fit_error_mm(parts, visual_mesh)
+        m = fit_error_mm(parts, visual_mesh, seed=seed)
         row = {
             "threshold": threshold,
             "gen_time_s": gen_time,
@@ -79,6 +88,8 @@ def sweep_mesh(
             "unit": unit,
             "mcts_nodes": mcts_nodes,
             "mcts_iterations": mcts_iterations,
+            "mcts_max_depth": mcts_max_depth,
+            "fit_seed": seed,
             "rows": sorted(rows, key=lambda r: r["threshold"]),
         }
         json_path.write_text(json.dumps(result, indent=2, ensure_ascii=False))
@@ -89,6 +100,8 @@ def sweep_mesh(
         "unit": unit,
         "mcts_nodes": mcts_nodes,
         "mcts_iterations": mcts_iterations,
+        "mcts_max_depth": mcts_max_depth,
+        "fit_seed": seed,
         "rows": sorted(rows, key=lambda r: r["threshold"]),
     }
     json_path.write_text(json.dumps(result, indent=2, ensure_ascii=False))

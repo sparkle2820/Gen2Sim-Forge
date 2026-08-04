@@ -97,7 +97,9 @@ def generate(
     thresholds=None,
     mcts_nodes=decompose.DEFAULT_MCTS_NODES,
     mcts_iterations=decompose.DEFAULT_MCTS_ITERATIONS,
+    mcts_max_depth=decompose.DEFAULT_MCTS_MAX_DEPTH,
     merge_solid=True,
+    seed=0,
 ) -> dict:
     given = [x is not None for x in (target_mm, max_parts, threshold)]
     if sum(given) != 1:
@@ -122,7 +124,8 @@ def generate(
             print("没有制表结果，现场先扫一遍...", flush=True)
             table = sweep_mesh(
                 mesh_path, out_dir=out_dir, thresholds=thresholds, unit=unit,
-                mcts_nodes=mcts_nodes, mcts_iterations=mcts_iterations, merge_solid=merge_solid,
+                mcts_nodes=mcts_nodes, mcts_iterations=mcts_iterations,
+                mcts_max_depth=mcts_max_depth, merge_solid=merge_solid, seed=seed,
             )
         chosen, _row, note = _pick_threshold(table["rows"], target_mm, max_parts)
     print(f"选档: {note}", flush=True)
@@ -132,7 +135,12 @@ def generate(
     src_mesh = clean_and_merge_solid(visual_mesh) if merge_solid else visual_mesh
     print(f"用 threshold={chosen} 生成碰撞片...", flush=True)
     parts, gen_time = decompose.run(
-        src_mesh, threshold=chosen, mcts_nodes=mcts_nodes, mcts_iterations=mcts_iterations
+        src_mesh,
+        threshold=chosen,
+        mcts_nodes=mcts_nodes,
+        mcts_iterations=mcts_iterations,
+        mcts_max_depth=mcts_max_depth,
+        seed=seed,
     )
     print(f"CoACD: {len(parts)} 片, {gen_time:.1f}s", flush=True)
 
@@ -149,7 +157,7 @@ def generate(
     _export_mjcf_snippet(name, part_paths, snippet_path)
 
     # 回报实际精度
-    err = fit_error_mm(parts, visual_mesh)
+    err = fit_error_mm(parts, visual_mesh, seed=seed)
     print(f"\n{'='*56}")
     print(f"生成完成: {len(parts)} 片，实际 Hausdorff = {err['hausdorff_mm']:.3f} mm")
     print(f"  碰撞片: {parts_dir}/part_*.obj ({len(part_paths)} 个)")
@@ -176,7 +184,9 @@ def add_generate_parser(sub):
     p.add_argument("--thresholds", help="现场制表时的档位(逗号分隔)")
     p.add_argument("--mcts-nodes", type=int, default=decompose.DEFAULT_MCTS_NODES)
     p.add_argument("--mcts-iterations", type=int, default=decompose.DEFAULT_MCTS_ITERATIONS)
+    p.add_argument("--mcts-max-depth", type=int, default=decompose.DEFAULT_MCTS_MAX_DEPTH)
     p.add_argument("--no-merge-solid", action="store_true")
+    p.add_argument("--seed", type=int, default=0, help="CoACD 与精度采样的随机种子")
 
 
 def run_generate(args):
@@ -185,5 +195,6 @@ def run_generate(args):
         args.mesh, out_dir=args.out_dir, target_mm=args.target_mm, max_parts=args.max_parts,
         threshold=args.threshold, unit=args.unit, thresholds=thresholds,
         mcts_nodes=args.mcts_nodes, mcts_iterations=args.mcts_iterations,
-        merge_solid=not args.no_merge_solid,
+        mcts_max_depth=args.mcts_max_depth, merge_solid=not args.no_merge_solid,
+        seed=args.seed,
     )

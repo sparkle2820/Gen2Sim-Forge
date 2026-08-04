@@ -79,11 +79,15 @@ results/
 assets/coacd_candidates/                 我们产出的凸包 collision mesh + manifest + audit
 
 pipeline/
-  scripts/                               93 个自研脚本（含 24 个门禁回归测试与 runner）
+  scripts/                               92 个自研脚本（含 24 个门禁回归测试、21 个 runner）
   prismatic_patches/torch_libero.py      纯 Torch LIBERO 数据路线（移除 TensorFlow 依赖）
   upstream_patches/*.patch               对 moojink/openvla-oft 5 个文件的改动
   requirements-assets.txt                资产工具依赖
   requirements-pure-torch.txt            无 tf/dlimp/tfds 的训练依赖
+
+COACD_Automatical-form-main/             coacd-autofit：单物体快速 CoACD 探索 CLI（跟
+                                          pipeline/scripts 的正式产线是不同严格度的两层
+                                          工具，关系见该目录自己的 README）
 ```
 
 **建议阅读顺序**：`README` → `docs/04`（技术全貌）→ 规划文档（见下）。
@@ -139,7 +143,7 @@ rg -n 'import coacd|subprocess|os\.system|Popen' \
 ```bash
 ROOT=results/coacd_41assets/final_aggregate
 wc -l "$ROOT/asset_summary.csv"                                   # 1 header + 41 assets
-awk -F, 'NR>1 {n[$1]++} END {for (k in n) print k, n[k]}' \
+awk -F, 'NR>1 && $1=="complete_41x7_cap20_5k" {n[$2]++} END {for (k in n) print k, n[k]}' \
   "$ROOT/existing_points.csv" | sort                              # 每资产 7 点
 jq '{source_file_count, source_bytes, methodologies}' "$ROOT/source_manifest.json"
 ```

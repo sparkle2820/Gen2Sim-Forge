@@ -1,8 +1,10 @@
-"""CoACD 分解的薄封装，让制表和生成两个阶段共用同一套"最优情况"默认参数。
+"""CoACD 分解的薄封装，让制表和生成两个阶段共用同一套默认参数。
 
-"最优情况"(原始需求里的说法)指的是：给足 MCTS 搜索预算，让 CoACD 在相同
-threshold 下尽量用更少的片数达到同等精度——所以 mcts_nodes / mcts_iterations
-默认给到 1000/1000(实测对普通桌面物体安全)。threshold 是唯一主旋钮。
+默认参数取自本仓库 ``docs/02-coacd-参数与验证.md`` 里唯一晋级的候选配置
+(`t=.07157,h15,d5,n40,i250,pca`，CPU LIBERO 官方裁决 40/40)，而不是随便给一个
+"预算越大越好"的数字：`docs/03-coacd-41资产成果与停止线.md` 的 41 资产 sweep 里
+node 数加到 50 依然"没有单调改善结果"；CoACD 上游 README 记录的支持范围也只是
+10--40。需要更大搜索预算时显式传参，多花的时间自己承担。
 """
 from __future__ import annotations
 
@@ -11,9 +13,10 @@ import time
 import coacd
 import trimesh
 
-# 制表全物体报告里验证过的"最优情况"默认档
-DEFAULT_MCTS_NODES = 1000
-DEFAULT_MCTS_ITERATIONS = 1000
+# 见 docs/02 §当前最优候选：唯一有 LIBERO 官方裁决数据支撑的配置。
+DEFAULT_MCTS_NODES = 40
+DEFAULT_MCTS_ITERATIONS = 250
+DEFAULT_MCTS_MAX_DEPTH = 5
 
 
 def run(
@@ -21,10 +24,16 @@ def run(
     threshold: float,
     mcts_nodes: int = DEFAULT_MCTS_NODES,
     mcts_iterations: int = DEFAULT_MCTS_ITERATIONS,
+    mcts_max_depth: int = DEFAULT_MCTS_MAX_DEPTH,
     pca: bool = True,
+    seed: int = 0,
     quiet: bool = True,
 ):
-    """跑一次 CoACD，返回 (parts, 耗时秒)。parts 是 [(verts, faces), ...]。"""
+    """跑一次 CoACD，返回 (parts, 耗时秒)。parts 是 [(verts, faces), ...]。
+
+    seed 默认 0，跟 coacd.run_coacd 自身默认一致；显式传入是为了跟 sweep/generate
+    的 --seed 打通，保证同一 mesh+threshold+seed 重跑结果确定。
+    """
     if quiet:
         coacd.set_log_level("error")
     cm = coacd.Mesh(mesh.vertices, mesh.faces)
@@ -34,6 +43,8 @@ def run(
         threshold=threshold,
         mcts_nodes=mcts_nodes,
         mcts_iterations=mcts_iterations,
+        mcts_max_depth=mcts_max_depth,
         pca=pca,
+        seed=seed,
     )
     return parts, time.time() - t0

@@ -2,51 +2,86 @@
 
 核心是双向误差(缺一个方向都会漏一类问题)：
   1. 缝隙(gap)：视觉网格表面 -> 最近碰撞体表面，查"碰撞体有没有盖到"。
-  2. 鼓出(bulge)：碰撞凸包表面 -> 视觉网格的带符号距离，查"碰撞体有没有跑到
-     视觉网格外面"。只测方向1的话鼓出来的凸包测不出来——视觉网格表面本来就离
-     那坨鼓出去的碰撞体很近，方向1误差看起来反而很小。
+  2. 鼓出(bulge)：碰撞体表面 -> 视觉网格最近表面，查"碰撞体有没有跑到视觉网格
+     外面"。只测方向1的话鼓出来的部分测不出来——视觉网格表面本来就离那坨鼓出去
+     的碰撞体很近，方向1误差看起来反而很小。
 
 精度阈值就一个数：Hausdorff 距离 = max(缝隙方向最大值, 鼓出方向最大值)，即两个
 形状"最坏情况下差多远"。5/95 分位是辅助细节，判断最坏偏差是个例还是普遍现象。
 
-(逻辑照搬自原 coacd_threshold_sweep_batch.fit_error_with_bounds，已验证)
+度量引擎复用 ``pipeline/scripts/coacd_surface_metrics.py`` 里已经在 41 资产正式
+产线验证过、带回归测试的纯几何函数(``exterior_mesh`` / ``deterministic_points`` /
+``directed_distances``)，而不是自己另起一套：
+  - ``exterior_mesh`` 会先把多个凸包重叠/共享的内部面剔除掉，避免两片凸包互相
+    嵌入时把"被另一片盖住的内部面"也算进候选表面，导致误差被稀释。
+  - 采样点是固定 seed 的确定性采样，同一 mesh + threshold 重跑结果一致，不会像
+    ``trimesh.sample.sample_surface`` 不传 seed 那样每次跑出不同的 Hausdorff 值。
+
+这份文件因此**依赖同一个 embodied-sim-pipeline checkout 里的 pipeline/scripts**，
+不再是可以脱离本仓库独立分发的纯自包含包(见顶层 README 的取舍说明)。
 """
 from __future__ import annotations
+
+import sys
+from pathlib import Path
 
 import numpy as np
 import trimesh
 
 CollisionPart = tuple  # (vertices ndarray, faces ndarray)，即 coacd.run_coacd 的返回元素
 
+_PIPELINE_SCRIPTS = Path(__file__).resolve().parents[2] / "pipeline" / "scripts"
 
-def fit_error_mm(collision_parts, visual_mesh: trimesh.Trimesh, n_samples: int = 20000) -> dict:
-    """返回缝隙/鼓出的 max/mean/p5/p95(mm)、片数、Hausdorff(mm)。"""
+
+def _surface_metrics():
+    """惰性导入 pipeline/scripts/coacd_surface_metrics.py 里跟文件 I/O 无关的纯几何函数。"""
+    if not _PIPELINE_SCRIPTS.is_dir():
+        raise RuntimeError(
+            f"找不到 {_PIPELINE_SCRIPTS}；coacd_autofit 的精度度量复用了 "
+            "pipeline/scripts/coacd_surface_metrics.py 里已验证的实现，需要在 "
+            "embodied-sim-pipeline 仓库内（COACD_Automatical-form-main 与 pipeline 同级）运行"
+        )
+    if str(_PIPELINE_SCRIPTS) not in sys.path:
+        sys.path.insert(0, str(_PIPELINE_SCRIPTS))
+    import coacd_surface_metrics as module
+
+    return module
+
+
+def fit_error_mm(
+    collision_parts,
+    visual_mesh: trimesh.Trimesh,
+    n_samples: int = 20000,
+    seed: int = 0,
+) -> dict:
+    """返回缝隙/鼓出的 max/mean/p5/p95(mm)、片数、Hausdorff(mm)。
+
+    seed 固定后结果确定性可复现(默认 0)，跟正式产线的口径一致。
+    """
+    metrics = _surface_metrics()
+
     hulls = [
         trimesh.Trimesh(vertices=v, faces=f, process=True).convex_hull
         for v, f in collision_parts
     ]
 
-    # 方向 1：缝隙——所有凸包拼成一个 mesh 只建一次空间索引、只查一次(避免按片
-    # 循环把查询次数放大到 O(片数))。trimesh 的空间索引自己会处理"点离拼接体
-    # 哪部分最近"。
-    combined = trimesh.util.concatenate(hulls)
-    sample_pts, _ = trimesh.sample.sample_surface(visual_mesh, n_samples)
-    combined_pq = trimesh.proximity.ProximityQuery(combined)
-    gap_dist = np.abs(combined_pq.signed_distance(sample_pts))
+    diagonal = float(np.linalg.norm(np.asarray(visual_mesh.extents, dtype=np.float64)))
+    tolerance = max(diagonal * 1e-8, 1e-12)
+    candidate, exterior = metrics.exterior_mesh(hulls, tolerance)
 
-    # 方向 2：鼓出——每片凸包表面采样点相对视觉网格的带符号距离，正值=跑到外面。
-    # 总采样预算固定，片数越多单片分到越少，避免片数线性拖慢。
-    per_part_samples = max(20, min(500, 50000 // max(len(hulls), 1)))
-    visual_pq = trimesh.proximity.ProximityQuery(visual_mesh)
-    bulge_per_part = []
-    for hull in hulls:
-        hull_pts, _ = trimesh.sample.sample_surface(hull, per_part_samples)
-        signed = visual_pq.signed_distance(hull_pts)  # 视觉网格内部为正(trimesh 约定)
-        bulge_per_part.append(float((-signed).max()))
-    bulge_arr = np.array(bulge_per_part)
+    vertex_samples = max(50, min(2000, n_samples // 10))
+    source_points = metrics.deterministic_points(visual_mesh, n_samples, vertex_samples, seed)
+    candidate_points = metrics.deterministic_points(
+        candidate, n_samples, vertex_samples, seed + 1
+    )
+
+    # 缝隙：视觉网格表面 -> 候选碰撞体(排除内部重叠面之后)最近表面
+    gap_dist = metrics.directed_distances(candidate, source_points)
+    # 鼓出：候选碰撞体表面 -> 视觉网格最近表面
+    bulge_dist = metrics.directed_distances(visual_mesh, candidate_points)
 
     gap_max_mm = float(gap_dist.max() * 1000)
-    bulge_max_mm = float(bulge_arr.max() * 1000)
+    bulge_max_mm = float(bulge_dist.max() * 1000)
 
     return {
         "n_parts": len(collision_parts),
@@ -55,10 +90,10 @@ def fit_error_mm(collision_parts, visual_mesh: trimesh.Trimesh, n_samples: int =
         "gap_p5_mm": float(np.percentile(gap_dist, 5) * 1000),
         "gap_p95_mm": float(np.percentile(gap_dist, 95) * 1000),
         "bulge_max_mm": bulge_max_mm,
-        "bulge_mean_mm": float(bulge_arr.mean() * 1000),
-        "bulge_p5_mm": float(np.percentile(bulge_arr, 5) * 1000),
-        "bulge_p95_mm": float(np.percentile(bulge_arr, 95) * 1000),
-        "bulge_worst_part": int(bulge_arr.argmax()),
-        "bulge_per_part_mm": [float(b) for b in bulge_arr],
+        "bulge_mean_mm": float(bulge_dist.mean() * 1000),
+        "bulge_p5_mm": float(np.percentile(bulge_dist, 5) * 1000),
+        "bulge_p95_mm": float(np.percentile(bulge_dist, 95) * 1000),
         "hausdorff_mm": max(gap_max_mm, bulge_max_mm),
+        "fit_seed": seed,
+        "exterior": exterior,
     }

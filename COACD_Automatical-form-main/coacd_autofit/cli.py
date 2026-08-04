@@ -21,8 +21,10 @@ def _add_table(sub):
     p.add_argument("--thresholds", help="逗号分隔的 threshold 列表，默认 0.005~0.2 八档")
     p.add_argument("--mcts-nodes", type=int, default=None)
     p.add_argument("--mcts-iterations", type=int, default=None)
+    p.add_argument("--mcts-max-depth", type=int, default=None)
     p.add_argument("--no-merge-solid", action="store_true", help="跳过多连通分量的清理/布尔合并")
     p.add_argument("--no-plot", action="store_true", help="只出表格，不画图")
+    p.add_argument("--seed", type=int, default=0, help="CoACD 与精度采样的随机种子")
 
 
 def _add_plot(sub):
@@ -46,7 +48,12 @@ def _run_table(args):
             args.mcts_iterations if args.mcts_iterations is not None
             else decompose.DEFAULT_MCTS_ITERATIONS
         ),
+        mcts_max_depth=(
+            args.mcts_max_depth if args.mcts_max_depth is not None
+            else decompose.DEFAULT_MCTS_MAX_DEPTH
+        ),
         merge_solid=not args.no_merge_solid,
+        seed=args.seed,
     )
     if not args.no_plot:
         from .plot import plot_result

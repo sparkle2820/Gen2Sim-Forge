@@ -9,15 +9,18 @@ description = "给视觉网格自动制表(CoACD threshold↔片数↔真实精�
 readme = "README.md"
 requires-python = ">=3.8"
 dependencies = [
-    "coacd",
-    "trimesh",
+    # 版本跟 pipeline/requirements-assets.txt 一致；numpy 不锁，理由见 requirements.txt
+    "coacd==1.0.11",
+    "trimesh==4.12.2",
     "numpy",
     "matplotlib",
+    "scipy",
+    "rtree==1.4.1",
 ]
 
 [project.optional-dependencies]
 # manifold3d 供 trimesh.boolean.union(engine="manifold") 合并多连通分量实体用
-solid = ["manifold3d"]
+solid = ["manifold3d==3.4.1"]
 
 [project.scripts]
 coacd-autofit = "coacd_autofit.cli:main"
