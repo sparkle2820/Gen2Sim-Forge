@@ -79,7 +79,7 @@ results/
 assets/coacd_candidates/                 我们产出的凸包 collision mesh + manifest + audit
 
 pipeline/
-  scripts/                               92 个自研脚本（含 24 个门禁回归测试、21 个 runner）
+  scripts/                               95 个自研脚本（含 25 个门禁回归测试、18 个 runner）
   prismatic_patches/torch_libero.py      纯 Torch LIBERO 数据路线（移除 TensorFlow 依赖）
   upstream_patches/*.patch               对 moojink/openvla-oft 5 个文件的改动
   requirements-assets.txt                资产工具依赖
