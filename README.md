@@ -40,6 +40,7 @@ episode 终态 ──→ CPU LIBERO 官方 _check_success 终裁
 | ❌ **闭环成功率未达标** | frozen MJWarp N=384 只有 `194/384 ≈ 50.5%`，而同 checkpoint 的 CPU 官方 task0 是 `43/50 = 86%` |
 | ✅ **域内后训练大幅收窄该差距** | `cp1400` 的 L4@384 从 **43.3% → 78.3%**（+34.95pp，k=10，完全分离，`p=1.08e-05`）。做法：域内共同适应 **1 个 epoch** 后把 UNet **换回**微调前 |
 | ❌ **CoACD 无候选晋级** | 黑碗 bare `1.249x` 但端到端仅 `1.019x`；frypan `0.896x`（实际变慢）。LIBERO 原始 collision 仍是默认 |
+| ✅ **凸包精度的杠杆已定量** | 抽稀到 64 顶点**不花精度**（片数与 Hausdorff 均不变）却省 **2.8~6.2×** 碰撞顶点；精度只由 **hull cap** 决定（78→15 片时 +262%）。四资产膝点 **9~42 片，差 4.7 倍** —— 统一 cap 必然是妥协，详见 [`docs/06`](docs/06-coacd-autofit-整合与阈值曲线.md) |
 | ✅ 41 资产 **287 点** sweep 完整可复现 | `41 × 7 = 287/287`，failures=0；但 30.7% 测点撞 20-hull cap |
 
 **最大的未解问题**：50.5% vs 86% 的差距。旧 CPU-renderer 对照实际是
@@ -68,6 +69,7 @@ docs/
   03-coacd-41资产成果与停止线.md          41 资产完整成果表 + 三张原始测点图 + 冻结决定
   04-mjwarp共存管线-方法与结论.md         ⭐ 共存管线的方法、门禁定义、全部实测结论
   05-域内后训练-共同适应与回退.md         ⭐ 共适应1轮+回退UNet：43.3%→78.3%，含冻结对照与轮数曲线
+  06-coacd-autofit-整合与阈值曲线.md      coacd-autofit 整合：抽稀免费/cap 是唯一杠杆 + 四资产 threshold↔精度曲线
 
 results/
   coacd_41assets/curve_sweep_287pts/     41×7=287 点统一 sweep、Hausdorff、人工检查
@@ -75,6 +77,7 @@ results/
   coacd_multi_asset/                     八资产动态 sweep（静态 88/88、动态 55/88）
   coacd_targeted/  coacd_expanded/       定向与扩展实验
   mjwarp_coexist/                        观测门、cp800 观测归因图对、吞吐日志
+  coacd_autofit_sweeps/                  四资产 threshold↔精度曲线（json/md/csv/png）
 
 assets/coacd_candidates/                 我们产出的凸包 collision mesh + manifest + audit
 
@@ -187,8 +190,10 @@ cp ../pipeline/scripts/* scripts/
 
 1. **`white_yellow_mug` 的 margin/CCD blocker** —— 非零 margin + MULTICCD 组合下无法通过
    稳定性门，且必然在其他场景重现，需要通用解而不是逐个 hack
-2. **把 hull cap 放宽到 32 重测 41 资产** —— 当前 30.7% 测点撞 20-hull cap，
-   `docs/03` 的资产分级校准表要用放宽后的结果重算
+2. **hull cap 放宽后重测 41 资产** —— 当前 30.7% 测点撞 20-hull cap，
+   `docs/03` 的资产分级校准表要用放宽后的结果重算。
+   ⚠️ [`docs/06`](docs/06-coacd-autofit-整合与阈值曲线.md) 实测四个资产的膝点是
+   **9~42 片**，**单一数字（含 32）对它们没有一个是最优** —— 应逐资产扫曲线定片数
 3. **`50.5% vs 86%` 的闭环差距归因** —— 见 [`docs/04 §6.3`](docs/04-mjwarp共存管线-方法与结论.md)，
    观测路径尚未排除
 4. **`docs/05` 结论的跨任务/跨套件验证** —— 现有结果只在 `libero_spatial/task0` 上取得

@@ -33,8 +33,24 @@ MJWarp 门禁和 LIBERO 场景注入，这里没有，也不打算做。两者�
 精度度量本身**复用**了 `pipeline/scripts/coacd_surface_metrics.py` 里已验证、带
 回归测试的确定性算法（见 `coacd_autofit/fit.py`），所以：
 
-- 结果默认**确定性可复现**——同一 mesh + threshold + `--seed`(默认 0) 重跑数值
-  不变，跟正式产线的口径一致。
+- ❌ **「同 seed 重跑数值不变」这条经实测不成立（2026-08-06）。**
+  同一进程内、参数完全相同、`seed=0`，连跑三次黑碗 `threshold=0.05`：
+
+  | 次 | 片数 | 总顶点 | Hausdorff(mm) |
+  |---|---|---|---|
+  | 1 | 43 | 2552 | 3.449674 |
+  | 2 | **42** | 2488 | 3.487732 |
+  | 3 | 43 | **2502** | 3.487732 |
+
+  `coacd.run_coacd` 的 `seed` **钉不住分解**（多半是 C++ 侧 MCTS 的多线程调度）。
+  跨进程重扫同一资产同样对不上：669→677 片、234→236 片、Hausdorff 差最多 2.6%。
+  **运行间噪声底约：片数 ±1.2%、Hausdorff ±1.1%。**
+
+  → 用本工具做 A/B 时，**小于该噪声底的差异不能当成效应**；需要判定这种量级
+  就得重复多次取分布，而不是各跑一次比大小。
+  → **确定的只有精度度量那一侧**：`fit_error_mm` 的采样由我们自己的
+  `deterministic_points` 播种，同一组凸包 + 同 seed 逐位可复现
+  （有回归测试 `tests/test_fit_known_answer.py::test_determinism`）。
 - `table`/`generate` **必须在本仓库(embodied-sim-pipeline)内运行**，即
   `COACD_Automatical-form-main/` 和 `pipeline/` 需要保持同级——`fit.py` 会在运行
   时把 `../pipeline/scripts` 加进 `sys.path`。脱离本仓库单独分发这个包目前会在

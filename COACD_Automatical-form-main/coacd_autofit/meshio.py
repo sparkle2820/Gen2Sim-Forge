@@ -19,10 +19,17 @@ import trimesh
 UNIT_TO_M = {"m": 1.0, "cm": 0.01, "mm": 0.001}
 
 
-def load_mesh(path: str | Path, unit: str = "m") -> trimesh.Trimesh:
+def load_mesh(path: str | Path, unit: str = "m", scale: float = 1.0) -> trimesh.Trimesh:
     """读任意网格文件，合并重复/极近顶点，换算到米。返回单一 Trimesh。
 
     有的格式(glb/obj 带多个 group)读进来是 Scene，dump 合并成一个 mesh。
+
+    ``scale``：MJCF 里 ``<mesh scale="k k k">`` 的那个 k。**必须传对**，否则整张表
+    描述的是一个仿真里不存在的尺寸。LIBERO 的黑碗就是 0.7：原始 .obj 最长边
+    159.68mm，仿真里实际是 111.78mm。threshold 本身是归一化量、与尺度无关
+    （实测：同一 threshold 在两个尺度上都出 29 片，Hausdorff 比恰为 0.7000），
+    所以缩放不改变分解结构，但**报出来的 mm 精度会整体差这个倍数**，
+    "这一档等效多少物理容差" 也跟着错。
     """
     path = Path(path)
     if unit not in UNIT_TO_M:
@@ -39,12 +46,14 @@ def load_mesh(path: str | Path, unit: str = "m") -> trimesh.Trimesh:
     mesh = loaded
     before_v = len(mesh.vertices)
     mesh.merge_vertices()
-    scale = UNIT_TO_M[unit]
-    if scale != 1.0:
-        mesh.vertices = mesh.vertices * scale
+    factor = UNIT_TO_M[unit] * float(scale)
+    if factor != 1.0:
+        mesh.vertices = mesh.vertices * factor
     print(
         f"加载 {path.name}: 顶点={len(mesh.vertices)}(合并掉 {before_v - len(mesh.vertices)} "
-        f"个重复/极近顶点)  面={len(mesh.faces)}  单位={unit}  watertight={mesh.is_watertight}",
+        f"个重复/极近顶点)  面={len(mesh.faces)}  单位={unit}  scale={scale}  "
+        f"最长边={float(np.asarray(mesh.extents).max())*1000:.2f}mm  "
+        f"watertight={mesh.is_watertight}",
         flush=True,
     )
     return mesh
@@ -77,8 +86,29 @@ def clean_and_merge_solid(mesh: trimesh.Trimesh, junk_extent_mm: float = 1.0) ->
     if len(kept) == 1:
         return kept[0]
 
-    print(f"    布尔合并 {len(kept)} 个连通分量为一个实体...", flush=True)
-    return trimesh.boolean.union(kept, engine="manifold")
+    # 布尔并只对【各自封闭的实体】有意义 —— docstring 里"柱子插进底板"那种。
+    # LIBERO 里碗/盆/锅是开口壳体，分量不是 volume：manifold 引擎会抛
+    # `ValueError: Not all meshes are volumes!`，而缺这个可选依赖时先抛
+    # `ModuleNotFoundError: No module named 'manifold3d'`。两种报错都不指向
+    # 「这个网格本来就不该做布尔并」，而默认又是开着的，于是这类资产在第一步就卡死。
+    # 先判定再决定做不做，做不了就说清原因并原样交给 CoACD（它本来就能处理开口网格）。
+    open_shell = [i for i, p in enumerate(kept) if not p.is_watertight]
+    if open_shell:
+        print(f"    {len(kept)} 个连通分量里有 {len(open_shell)} 个不是闭合实体"
+              f"(开口壳体，如碗/盆/锅)，跳过布尔并 —— 并集只对各自封闭的实体有意义；"
+              f"CoACD 本身能直接处理开口网格", flush=True)
+        return mesh
+
+    try:
+        print(f"    布尔合并 {len(kept)} 个连通分量为一个实体...", flush=True)
+        return trimesh.boolean.union(kept, engine="manifold")
+    except ImportError as exc:
+        raise SystemExit(
+            f"这个网格有 {len(kept)} 个各自封闭的连通分量，需要布尔并才能交给 CoACD，"
+            f"但缺少可选依赖 manifold3d：\n"
+            f"    pip install manifold3d      （或 pip install -e '.[solid]'）\n"
+            f"    也可以加 --no-merge-solid 跳过合并，代价是 CoACD 在重叠实体上会显著变慢。\n"
+            f"  原始错误：{exc}") from exc
 
 
 def bbox_diag_mm(mesh: trimesh.Trimesh) -> float:
