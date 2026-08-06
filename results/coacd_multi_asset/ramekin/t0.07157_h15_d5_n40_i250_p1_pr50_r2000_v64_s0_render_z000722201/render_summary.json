@@ -5,13 +5,13 @@
     0.013515510496867035
   ],
   "camera_distance": 0.35287445038496174,
-  "candidate_grid": "/home/sparkle1128/Desktop/notes/OpenVLA-OFT LIBERO\u6691\u7814/assets/mujoco_warp/coacd_multi_asset_20260724/ramekin/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0_render_z000722201/candidate_collision_visual_overlay_grid.png",
-  "candidate_mjcf": "/home/sparkle1128/Desktop/notes/OpenVLA-OFT LIBERO\u6691\u7814/assets/mujoco_warp/coacd_multi_asset_20260724/ramekin/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0_candidate_z000722201/glazed_rim_porcelain_ramekin.xml",
+  "candidate_grid": "<source-root>/assets/mujoco_warp/coacd_multi_asset_20260724/ramekin/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0_render_z000722201/candidate_collision_visual_overlay_grid.png",
+  "candidate_mjcf": "<source-root>/assets/mujoco_warp/coacd_multi_asset_20260724/ramekin/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0_candidate_z000722201/glazed_rim_porcelain_ramekin.xml",
   "candidate_mjcf_sha256": "01068eb41967cb821c76e6dddac66b64739a1385a4aebf6de81a8ea9d037c5a0",
   "collision_groups": [
     0
   ],
-  "comparison_grid": "/home/sparkle1128/Desktop/notes/OpenVLA-OFT LIBERO\u6691\u7814/assets/mujoco_warp/coacd_multi_asset_20260724/ramekin/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0_render_z000722201/original_candidate_collision_overlay_grid.png",
+  "comparison_grid": "<source-root>/assets/mujoco_warp/coacd_multi_asset_20260724/ramekin/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0_render_z000722201/original_candidate_collision_overlay_grid.png",
   "format_version": 1,
   "gl_backend": "egl",
   "max_visual_mean_abs_diff": 0.5,
@@ -42,19 +42,19 @@
   "visual_identity_pass": true,
   "visual_pixel_diffs": {
     "oblique": {
-      "heatmap": "/home/sparkle1128/Desktop/notes/OpenVLA-OFT LIBERO\u6691\u7814/assets/mujoco_warp/coacd_multi_asset_20260724/ramekin/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0_render_z000722201/visual_diff.oblique.png",
+      "heatmap": "<source-root>/assets/mujoco_warp/coacd_multi_asset_20260724/ramekin/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0_render_z000722201/visual_diff.oblique.png",
       "max_abs": 0,
       "mean_abs": 0.0,
       "nonzero_pixels": 0
     },
     "side": {
-      "heatmap": "/home/sparkle1128/Desktop/notes/OpenVLA-OFT LIBERO\u6691\u7814/assets/mujoco_warp/coacd_multi_asset_20260724/ramekin/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0_render_z000722201/visual_diff.side.png",
+      "heatmap": "<source-root>/assets/mujoco_warp/coacd_multi_asset_20260724/ramekin/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0_render_z000722201/visual_diff.side.png",
       "max_abs": 0,
       "mean_abs": 0.0,
       "nonzero_pixels": 0
     },
     "top": {
-      "heatmap": "/home/sparkle1128/Desktop/notes/OpenVLA-OFT LIBERO\u6691\u7814/assets/mujoco_warp/coacd_multi_asset_20260724/ramekin/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0_render_z000722201/visual_diff.top.png",
+      "heatmap": "<source-root>/assets/mujoco_warp/coacd_multi_asset_20260724/ramekin/t0.07157_h15_d5_n40_i250_p1_pr50_r2000_v64_s0_render_z000722201/visual_diff.top.png",
       "max_abs": 0,
       "mean_abs": 0.0,
       "nonzero_pixels": 0

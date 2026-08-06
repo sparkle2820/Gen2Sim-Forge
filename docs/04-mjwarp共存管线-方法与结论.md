@@ -146,7 +146,7 @@ actuator 已经是 `kp=1000` 的 position servo**；v4 把夹爪刚度降成 `kp
 LIBERO 原有的抓取控制语义。
 
 修复后 helper 默认**只转换尚非 position servo 的 actuator**，保留模型已有 servo 的
-gain/bias。这条已写入笔记库 `ACCEPTANCE_SPEC.md` 的机器人资产验收标准（C2 红线）。
+gain/bias。这条已列为机器人资产验收的红线（禁止在 URDF→MJCF 转换中丢失 actuator gain/bias）。
 
 ---
 
@@ -279,7 +279,7 @@ MuJoCo 的 `mj_step` = `mj_step1` + `mj_step2`。返回后 `qpos/qvel` 是新状
 2. **不要夸大 STALE/FRESH 本身**：变化只集中在抗锯齿边缘（0.1%–2% 像素），
    单独一项大概率不足以造成 86%→54%。它的价值是推翻了此前的排除结论，把怀疑面重新打开。
 
-定量归因需要配对梯子实验，见笔记库 `MuJoCo_Warp集成操作记录_20260705.md §48`。
+定量归因需要配对梯子实验，见 `pipeline/scripts/run_success_attribution_ladder.sh` 与 `pipeline/scripts/attribution_stats.py`。
 
 ### 6.4 吞吐参考值（RTX 3090）
 
