@@ -1,0 +1,39 @@
+[2026-08-05 04:09:35] waiting for gate PID 22913
+[2026-08-05 05:26:35] gate PID 22913 exited
+[2026-08-05 05:26:36] --- libero_object ---
+[2026-08-05 05:26:36] === TurboVLA reproduction gate: libero_object ===
+[2026-08-05 05:26:36] checkpoint sha: 787c01bd8b328a59
+[2026-08-05 07:28:32] exit=0
+  result keys: ['ckpt_path', 'dinov3_output_hidden_states', 'num_open_loop_steps', 'num_trials_per_task', 'overall_success_rate', 'precision', 'requested_task_ids', 'script', 'seed', 'task_suite_name', 'tasks', 'total_episodes']
+  overall_success_rate: 0.982
+[2026-08-05 07:28:32] GATEDONE
+[2026-08-05 07:28:32] libero_object -> running=491/500 98.2%
+[2026-08-05 07:28:32] --- libero_goal ---
+[2026-08-05 07:28:32] === TurboVLA reproduction gate: libero_goal ===
+[2026-08-05 07:28:32] checkpoint sha: 60070c9b1735e34e
+[2026-08-07 09:18:15] libero_object already done
+[2026-08-07 09:18:15] --- libero_goal ---
+[2026-08-07 09:18:15] === TurboVLA reproduction gate: libero_goal ===
+[2026-08-07 09:18:16] checkpoint sha: 60070c9b1735e34e
+[2026-08-07 11:54:51] exit=0
+  result keys: ['ckpt_path', 'dinov3_output_hidden_states', 'num_open_loop_steps', 'num_trials_per_task', 'overall_success_rate', 'precision', 'requested_task_ids', 'script', 'seed', 'task_suite_name', 'tasks', 'total_episodes']
+  overall_success_rate: 0.968
+[2026-08-07 11:54:51] GATEDONE
+[2026-08-07 11:54:51] libero_goal -> running=484/500 96.8%
+[2026-08-07 11:54:51] --- libero_10 ---
+[2026-08-07 11:54:51] === TurboVLA reproduction gate: libero_10 ===
+sha256sum: /root/turbovla_assets/weights/TurboVLA/checkpoints/libero/10.pth: No such file or directory
+[2026-08-07 11:54:51] checkpoint sha: 
+[2026-08-07 11:54:51] exit=1
+[2026-08-07 11:54:51] no result json; tail of stdout:
+Traceback (most recent call last):
+  File "/root/TurboVLA/experiments/libero/evaluate.py", line 7, in <module>
+    main()
+  File "/root/TurboVLA/third_party/vla_adapter/vla_adapter/rollout.py", line 455, in main
+    eval_libero(parse_args())
+  File "/root/TurboVLA/third_party/vla_adapter/vla_adapter/rollout.py", line 283, in eval_libero
+    raise FileNotFoundError(f"TurboVLA checkpoint not found: {cfg.ckpt_path}")
+FileNotFoundError: TurboVLA checkpoint not found: /root/turbovla_assets/weights/TurboVLA/checkpoints/libero/10.pth
+[2026-08-07 11:54:51] GATEDONE
+[2026-08-07 11:54:51] libero_10 -> 无结果
+[2026-08-07 11:54:51] ALLSUITESDONE

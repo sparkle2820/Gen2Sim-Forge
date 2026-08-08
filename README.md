@@ -42,6 +42,8 @@ episode 终态 ──→ CPU LIBERO 官方 _check_success 终裁
 | ❌ **CoACD 无候选晋级** | 黑碗 bare `1.249x` 但端到端仅 `1.019x`；frypan `0.896x`（实际变慢）。LIBERO 原始 collision 仍是默认 |
 | ✅ **凸包精度的杠杆已定量** | 抽稀到 64 顶点**不花精度**（片数与 Hausdorff 均不变）却省 **2.8~6.2×** 碰撞顶点；精度只由 **hull cap** 决定（78→15 片时 +262%）。四资产膝点 **9~42 片，差 4.7 倍** —— 统一 cap 必然是妥协，详见 [`docs/06`](docs/06-coacd-autofit-整合与阈值曲线.md) |
 | ✅ 41 资产 **287 点** sweep 完整可复现 | `41 × 7 = 287/287`，failures=0；但 30.7% 测点撞 20-hull cap |
+| ✅ **TurboVLA 参照物已验证** | 用它自己的权重跑 LIBERO 四套，均值 **94.75%** vs 声称 97.7%（差 −2.95pp）。缺口集中在两个塌陷任务，其余 92–100%。详见 [`docs/08`](docs/08-turbovla-复现门禁.md) |
+| ✅ **3DGS 光栅化吞吐达标** | gsplat 在 3090 上 384×2×256² 跑 **4,342 images/s = MJWarp 渲染器的 1.19×**，通过线是 1/3。⚠️ 用的是随机高斯，非真实重建 |
 
 **最大的未解问题**：50.5% vs 86% 的差距。旧 CPU-renderer 对照实际是
 FRESH 对 FRESH，未覆盖 checkpoint 训练和官方评估采用的 STALE 观测，因此不能排除
@@ -70,6 +72,8 @@ docs/
   04-mjwarp共存管线-方法与结论.md         ⭐ 共存管线的方法、门禁定义、全部实测结论
   05-域内后训练-共同适应与回退.md         ⭐ 共适应1轮+回退UNet：43.3%→78.3%，含冻结对照与轮数曲线
   06-coacd-autofit-整合与阈值曲线.md      coacd-autofit 整合：抽稀免费/cap 是唯一杠杆 + 四资产 threshold↔精度曲线
+  07-turbovla-批量适配器与推理成本.md     N=384 批量推理：4,106 MiB / 1448ms，显存强次线性
+  08-turbovla-复现门禁.md                 ⭐ 四套均值 94.75% vs 声称 97.7%，参照物可信
 
 results/
   coacd_41assets/curve_sweep_287pts/     41×7=287 点统一 sweep、Hausdorff、人工检查
@@ -78,11 +82,12 @@ results/
   coacd_targeted/  coacd_expanded/       定向与扩展实验
   mjwarp_coexist/                        观测门、cp800 观测归因图对、吞吐日志
   coacd_autofit_sweeps/                  四资产 threshold↔精度曲线（json/md/csv/png）
+  turbovla_gate/                         TurboVLA 四套 LIBERO 复现门禁原始 json + 日志
 
 assets/coacd_candidates/                 我们产出的凸包 collision mesh + manifest + audit
 
 pipeline/
-  scripts/                               95 个自研脚本（含 25 个门禁回归测试、18 个 runner）
+  scripts/                               96 个自研脚本（含 25 个门禁回归测试、18 个 runner）
   prismatic_patches/torch_libero.py      纯 Torch LIBERO 数据路线（移除 TensorFlow 依赖）
   upstream_patches/*.patch               对 moojink/openvla-oft 5 个文件的改动
   requirements-assets.txt                资产工具依赖
