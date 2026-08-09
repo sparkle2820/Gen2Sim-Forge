@@ -1,0 +1,107 @@
+{
+  "question": "does keeping the CPU domain in the training distribution stop the displacement?",
+  "answer": "no -- at 50/50 the encoder ends up worse than EITHER specialist, at both step counts",
+  "harness": {
+    "worlds": 384,
+    "max_episode_steps": 220,
+    "suite": "libero_spatial",
+    "task_id": 0,
+    "obs_convention": "fresh",
+    "adjudicator": "CPU LIBERO _check_success"
+  },
+  "training": {
+    "lr": 0.0001,
+    "warmup_steps": 500,
+    "batchsize": 128,
+    "init_weights_cp": "cp-qwen_lora-1400.pth",
+    "scheduler_num_epochs": 30,
+    "then": "revert noise_pred_net from the donor"
+  },
+  "arms": {
+    "baseline_cp1400": {
+      "gradient_steps": 0,
+      "data_mix": "n/a",
+      "by_seed": "see l4_384_raw_values.json",
+      "k": 10,
+      "mean_of_384": 166.4
+    },
+    "mjwarp_only_1ep": {
+      "gradient_steps": 1923,
+      "data_mix": "100% mjwarp",
+      "k": 10,
+      "mean_of_384": 300.6
+    },
+    "mjwarp_only_2ep": {
+      "gradient_steps": 3846,
+      "data_mix": "100% mjwarp",
+      "k": 2,
+      "mean_of_384": 271.5,
+      "note": "k=2 only -- thin"
+    },
+    "mixed_1ep": {
+      "gradient_steps": 3847,
+      "data_mix": "50/50",
+      "by_seed": {
+        "1": 119,
+        "2": 109,
+        "3": 112
+      },
+      "k": 3,
+      "mean_of_384": 113.3,
+      "surgery_selfcheck": {
+        "noise_pred_net": [
+          "bit-identical",
+          148
+        ],
+        "vision_encoder": [
+          "moved",
+          0.0110168
+        ],
+        "text_encoder_lora": [
+          "moved",
+          0.00891113
+        ],
+        "sha256": "cb0e5e67f268e92b410d8ec84096a1ed4894d085f2c9e2846500ecce7c14abdd"
+      }
+    },
+    "mixed_half": {
+      "gradient_steps": 1923,
+      "data_mix": "50/50",
+      "by_seed": {
+        "1": 162,
+        "2": 139,
+        "3": 147
+      },
+      "k": 3,
+      "mean_of_384": 149.3,
+      "surgery_selfcheck": {
+        "noise_pred_net": [
+          "bit-identical",
+          148
+        ],
+        "vision_encoder": [
+          "moved",
+          0.00798035
+        ],
+        "text_encoder_lora": [
+          "moved",
+          0.00628662
+        ],
+        "sha256": "0b1d56449dae358bf1637e5c895760567c7425f1b7fa3ceeabc1e69bf92f7d6b"
+      }
+    }
+  },
+  "verdict": {
+    "same_steps_1923": {
+      "pure": 300.6,
+      "mixed": 149.3,
+      "delta": -151.3
+    },
+    "same_steps_3846": {
+      "pure": 271.5,
+      "mixed": 113.3,
+      "delta": -158.2
+    },
+    "note": "both mixed arms also fall BELOW the un-adapted baseline of 166.4"
+  }
+}

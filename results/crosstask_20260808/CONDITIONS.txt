@@ -1,0 +1,9 @@
+question   does the co-adaptation gain hold outside libero_spatial/task0?
+baseline   $FLOW_REPO/checkpoints/libero/unet_qwen/cp-qwen_lora-1400.pth
+candidate  <artifacts-root>/surgery_sweep/revert_unet_epoch000.pth
+design     paired: same task/seed/horizon, checkpoint is the only variable
+worlds     384
+reps       3
+horizons   spatial 220 | object 280 | goal 300  (from cp1400 CPU strict, not guessed)
+adjudicator official LIBERO _check_success (CPU), same as every other number here
+started    2026-08-08T11:45:54Z

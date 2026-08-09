@@ -1,0 +1,125 @@
+{
+  "worlds": 384,
+  "max_episode_steps": 220,
+  "obs_convention": "fresh",
+  "adjudicator": "CPU LIBERO _check_success",
+  "baseline_ckpt": "cp-qwen_lora-1400.pth",
+  "candidate_ckpt": "revert_unet_epoch000.pth (co-adapt 1ep + revert UNet)",
+  "paired_by": "(task, seed) -- same rep index means same SEED means same 384 init states",
+  "cpu_reference_n50": {
+    "0": 90,
+    "1": 100,
+    "2": 88,
+    "3": 100,
+    "6": 100,
+    "8": 92,
+    "9": 98
+  },
+  "tasks": {
+    "task1": {
+      "base": {
+        "by_seed": {
+          "1": 2,
+          "2": 3,
+          "3": 3
+        },
+        "k": 3
+      },
+      "coad": {
+        "by_seed": {
+          "1": 326,
+          "2": 340,
+          "3": 337
+        },
+        "k": 3
+      },
+      "invalid": 0
+    },
+    "task2": {
+      "base": {
+        "by_seed": {
+          "1": 165,
+          "2": 163,
+          "3": 149
+        },
+        "k": 3
+      },
+      "coad": {
+        "by_seed": {
+          "1": 309,
+          "3": 317
+        },
+        "k": 2
+      },
+      "invalid": 1
+    },
+    "task3": {
+      "base": {
+        "by_seed": {},
+        "k": 0
+      },
+      "coad": {
+        "by_seed": {},
+        "k": 0
+      },
+      "invalid": 6
+    },
+    "task6": {
+      "base": {
+        "by_seed": {
+          "1": 103,
+          "2": 113,
+          "3": 111
+        },
+        "k": 3
+      },
+      "coad": {
+        "by_seed": {
+          "1": 281,
+          "2": 274,
+          "3": 276
+        },
+        "k": 3
+      },
+      "invalid": 0
+    },
+    "task8": {
+      "base": {
+        "by_seed": {
+          "1": 81,
+          "2": 75,
+          "3": 76
+        },
+        "k": 3
+      },
+      "coad": {
+        "by_seed": {
+          "1": 263,
+          "2": 267,
+          "3": 261
+        },
+        "k": 3
+      },
+      "invalid": 0
+    },
+    "task9": {
+      "base": {
+        "by_seed": {
+          "1": 35,
+          "2": 31,
+          "3": 42
+        },
+        "k": 3
+      },
+      "coad": {
+        "by_seed": {
+          "1": 207,
+          "2": 201,
+          "3": 211
+        },
+        "k": 3
+      },
+      "invalid": 0
+    }
+  }
+}

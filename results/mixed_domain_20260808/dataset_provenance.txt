@@ -1,0 +1,5 @@
+purpose   mixed-domain co-adaptation: same states/actions, both renderers
+mjwarp    $PROJECT_ROOT/runs_flow_mjwarp/mjwarp_domain_dataset_official  (rewritten, episode_index += 2000)
+cpu       $HF_HOME/hub/datasets--physical-intelligence--libero/snapshots/a4336d589d589045d1c56423ffdf3b88a0e19b1f/  (symlinks, untouched)
+mix       273062 mjwarp rows / 273465 cpu rows
+rollback  rm -rf $PROJECT_ROOT/runs_flow_mjwarp/mjwarp_domain_dataset_mixed   (source corpora are not modified)

@@ -230,6 +230,15 @@ coacd_promote_as_default         = false
 但 frozen MJWarp 闭环只有约 `194/384 ≈ 50.5%`，当前不能启动以该闭环为数据源的
 有效 learning run。** 这是本项目目前最大的未解问题。
 
+> 📌 **2026-08-08 更新：已归因，且不再是最大的未解问题。**
+> 上面这段的判据「50.5% vs 86%」有效，但它当时被读成"闭环有缺陷"。
+> 七级梯子把整个断崖锁定在 **L3→L4（渲染器）**，而渲染器的低保真是
+> **上游明示的设计目标**（single-hit raycaster、无 PBR 材质），不是缺陷。
+> 加入域内后训练后，`cp1400` 在同一任务上 **78.3% (MJWarp) vs 92.0% (CPU)**，
+> 跨域差从 46.7pp 收到 **13.7pp**，且 CPU 侧无损失。
+> ⚠️ **`cp800` 本身未被复测**，所以上面的数字仍然是 `cp800` 冻结态的真实值。
+> 完整证据链见 [`docs/09`](09-域差归因与裁决.md)。
+
 ### 6.3 历史观测实验：原归因结论已撤回
 
 同一 cp800、20 个固定回合：
@@ -352,7 +361,7 @@ CoACD 1.0.11 的公共 API **不返回**最终 achieved concavity。日志里的
 
 | 问题 | 影响 | 当前状态 |
 |---|---|---|
-| frozen MJWarp (50.5%) 与 CPU task0 (86%) 的成功率差距 | 阻止启动有效 online learning | 尚未排除观测路径；旧 CPU-renderer 对照实际是 FRESH 对 FRESH，需按 STALE/FRESH 配对梯子继续归因 |
+| ~~frozen MJWarp (50.5%) 与 CPU task0 (86%) 的成功率差距~~ | ~~阻止启动有效 online learning~~ | ✅ **2026-08-08 已归因**。断崖在 **L3→L4（渲染器）**；**STALE/FRESH 已证伪**（−0.10pp，且零速度代价），几何/阴影/headlight/gamma 亦全部排除。域内后训练把跨域差从 46.7pp 收到 **13.7pp**（`cp1400`，78.3% vs 92.0%，CPU 侧无损失）。残余归因为低保真渲染的**信息缺失**，非缺陷。见 [`docs/09`](09-域差归因与裁决.md) |
 | `white_yellow_mug` 场景的非零 margin + CCD | 阻塞剩余资产动态验收 | 定位到 **10 个 `microwave_1_g3..g8` / `g14..g17` geom** 非零 margin，撞 MJWarp `put_model` 的 MULTICCD/NATIVECCD 显式兼容门 |
 | 与队友 CoACD 曲线口径不一致 | 无法公平比较 Pareto knee | 需匹配 8 阈值、1000/1000 MCTS 预算和独立双向 Hausdorff |
 | CoACD 完整管线收益不稳定 | 不能公开为默认 collision | 分支已冻结（见 `03`），后续只接收带 manifest 的外部结果做独立验收 |

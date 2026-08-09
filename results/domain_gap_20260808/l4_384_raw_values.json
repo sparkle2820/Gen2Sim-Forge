@@ -1,0 +1,95 @@
+{
+  "l4_revert_ep000_k10": {
+    "label": "coadapt 1ep + revert UNet",
+    "checkpoint": "revert_unet_epoch000.pth",
+    "worlds": 384,
+    "max_episode_steps": 220,
+    "values": [
+      287,
+      293,
+      296,
+      296,
+      297,
+      304,
+      306,
+      307,
+      307,
+      313
+    ],
+    "k": 10,
+    "mean": 300.6
+  },
+  "l4_frozen_1ep": {
+    "label": "frozen UNet 1ep",
+    "checkpoint": "cp-qwen_lora_frozenunet_1ep-latest.pth",
+    "worlds": 384,
+    "max_episode_steps": 220,
+    "values": [
+      132,
+      132,
+      136,
+      138,
+      142
+    ],
+    "k": 5,
+    "mean": 136.0
+  },
+  "l4_frozen30ep": {
+    "label": "frozen UNet 30ep",
+    "checkpoint": "cp-qwen_lora_frozenunet-latest.pth",
+    "worlds": 384,
+    "max_episode_steps": 220,
+    "values": [
+      181,
+      187,
+      188,
+      192,
+      194,
+      197,
+      199,
+      201
+    ],
+    "k": 8,
+    "mean": 192.38
+  },
+  "l4_frozenunet_k10": {
+    "label": "except_noise_pred_net",
+    "checkpoint": "except_noise_pred_net.pth",
+    "worlds": 384,
+    "max_episode_steps": 220,
+    "values": [
+      211,
+      212,
+      218,
+      220,
+      220,
+      221,
+      222,
+      225,
+      226,
+      227
+    ],
+    "k": 10,
+    "mean": 220.2
+  },
+  "l4_recheck_cp1400_20260803": {
+    "label": "cp1400 baseline",
+    "checkpoint": "cp-qwen_lora-1400.pth",
+    "worlds": 384,
+    "max_episode_steps": 220,
+    "values": [
+      158,
+      159,
+      162,
+      164,
+      165,
+      165,
+      168,
+      172,
+      173,
+      178
+    ],
+    "k": 10,
+    "mean": 166.4
+  }
+}

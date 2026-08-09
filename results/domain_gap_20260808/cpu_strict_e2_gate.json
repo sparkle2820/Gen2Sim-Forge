@@ -1,0 +1,162 @@
+{
+  "gate": "ACCEPTANCE_SPEC E2 -- CPU strict four suites, overall must not fall below source",
+  "mujoco": "3.9.0 (asserted in the driver, not assumed)",
+  "n_per_task": 50,
+  "suites": {
+    "libero_object": {
+      "cp1400": {
+        "total": 192,
+        "by_task": [
+          27,
+          28,
+          12,
+          11,
+          16,
+          20,
+          11,
+          25,
+          30,
+          12
+        ]
+      },
+      "coadapt": {
+        "total": 76,
+        "by_task": [
+          10,
+          0,
+          9,
+          0,
+          9,
+          5,
+          1,
+          31,
+          11,
+          0
+        ]
+      },
+      "delta_pp": -23.2
+    },
+    "libero_spatial": {
+      "cp1400": {
+        "total": 463,
+        "by_task": [
+          45,
+          50,
+          44,
+          50,
+          39,
+          41,
+          50,
+          49,
+          46,
+          49
+        ]
+      },
+      "coadapt": {
+        "total": 416,
+        "by_task": [
+          46,
+          48,
+          47,
+          50,
+          41,
+          16,
+          43,
+          47,
+          38,
+          40
+        ]
+      },
+      "delta_pp": -9.4
+    },
+    "libero_goal": {
+      "cp1400": {
+        "total": 470,
+        "by_task": [
+          49,
+          46,
+          43,
+          45,
+          49,
+          49,
+          46,
+          50,
+          49,
+          44
+        ]
+      },
+      "coadapt": {
+        "total": 444,
+        "by_task": [
+          46,
+          46,
+          46,
+          36,
+          50,
+          50,
+          40,
+          50,
+          48,
+          32
+        ]
+      },
+      "delta_pp": -5.2
+    },
+    "libero_10": {
+      "cp1400": {
+        "total": 385,
+        "by_task": [
+          27,
+          41,
+          45,
+          46,
+          31,
+          48,
+          30,
+          44,
+          39,
+          34
+        ]
+      },
+      "coadapt": {
+        "total": 105,
+        "by_task": [
+          10,
+          3,
+          22,
+          16,
+          5,
+          35,
+          9,
+          0,
+          0,
+          5
+        ]
+      },
+      "delta_pp": -56.0
+    }
+  },
+  "overall": {
+    "cp1400": "1510/2000 = 75.5%",
+    "coadapt": "1041/2000 = 52.0%",
+    "delta_pp": -23.4,
+    "verdict": "FAIL"
+  },
+  "mixed_domain_variant": {
+    "suite": "libero_object",
+    "total": "1/500 = 0.2%",
+    "by_task": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "note": "mixed-domain co-adaptation; compare cp1400 192/500 and mjwarp-only 76/500"
+  }
+}
