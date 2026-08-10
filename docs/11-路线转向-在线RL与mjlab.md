@@ -155,6 +155,50 @@ checkpoint 已发 HuggingFace。ManiSkill 上他们的结论是 **PPO 比 GRPO �
 
 ⚫ **未查**：sim-to-real / sim 内跨域迁移的已知坑（调研第 4 问没做完）。
 
+### 4.2 ★★ 真正的卡点是 GPU 侧奖励，不是策略头（2026-08-09 实测）
+
+我此前把在线 RL 拆成三块（随机策略头 / RLinf 模型适配器 / MJWarp 环境后端），
+**奖励根本不在里面**。量了一下才发现它才是关键路径上的那一项。
+
+在线 RL 每个 env step 都要奖励。若奖励只能由 CPU MuJoCo 的 `_check_success` 给出，
+384 路 GPU rollout 就会被 CPU 判定卡住 —— **MJWarp 的吞吐优势正好被吃掉**。
+所以问题是：`warp_libero_reward.resolve_libero_goal` 能覆盖多少任务？
+
+**逐任务实测（40 个任务全跑，`results/gpu_reward_coverage/`）：**
+
+| 套件 | GPU 奖励可用 | 缺什么 |
+|---|---:|---|
+| `libero_spatial` | **10/10** | — （全是 `on`，唯一已实现的谓词） |
+| `libero_object` | **0/10** | 全部要 `in`（物体进 `basket_1_contain_region`） |
+| `libero_goal` | 2/10 | 4 个 region 目标**不是 body 直接抛错**；`open` / `turnon` 未实现 |
+| `libero_10` | 1/10 | `in` + `close` 的组合目标 |
+| **合计** | **13/40 = 32.5%** | |
+
+缺失谓词出现次数：**`in` × 20**、`close` × 2、`open` × 1、`turnon` × 1；
+另有 **8 个任务直接抛 `no body for object '..._region'`** —— 目标是**区域**（site/geom），
+而现在的解析只在 body 里找。
+
+> ★★ **这解释了一件此前没意识到的事：我们整个域差调查都活在 `libero_spatial` 上，
+> 而 spatial 恰好是 GPU 奖励唯一全覆盖的套件。**
+> 不是巧合 —— `§5` 那个「无条件构造 reward_fn」的耦合把我们逼到了那里。
+> 「spatial 好看、object 崩」这个反复出现的形态，与这个结构性偏置是同一件事。
+> 📌 与 `CLAUDE.md §1` 同形：**在一个非代表性的工况上测量，然后把结论用到别处。**
+
+**工作量是可控的，且有明确优先级：**
+
+| 要实现 | 覆盖增量 | 难度 |
+|---|---|---|
+| **区域目标解析成 site/geom**（不只 body） | 解锁 8 个抛错任务，且是 `in` 的前提 | 低（查表改成先 body 后 site/geom） |
+| **`in(A, B_region)`** = A 的质心落在 B 的 AABB 内 | **最大单项**，20 处 | 低（批量张量比较，与现有 `on` 同构） |
+| `open`/`close`/`turnon` | 4 处 | 低（铰接关节 qpos 阈值，MJWarp 上直接可读） |
+
+三项都在 MJWarp 的批量状态上可算，**不需要 CPU MuJoCo**。
+
+⚠️ **但覆盖率不等于正确性。** 现有 `on` 是**几何近似**（xy 容差 + z 区间），
+不是 LIBERO 的官方判定。上线前必须做一次**与 CPU `_check_success` 的逐 episode 一致性检验**
+（同一批 rollout，两边判定的混淆矩阵），否则就是在训练一个**近似目标**而自以为在训真目标。
+这正是 `docs/09` 那条老教训的形状：**判据本身没验过，后面所有结论都悬空。**
+
 ---
 
 ## 5. 拆掉一个人为限制：四套现在都能在闭环里评估

@@ -1,0 +1,297 @@
+{
+ "rows": [
+  [
+   "libero_spatial",
+   0,
+   "FULL",
+   "",
+   "1"
+  ],
+  [
+   "libero_spatial",
+   1,
+   "FULL",
+   "",
+   "1"
+  ],
+  [
+   "libero_spatial",
+   2,
+   "FULL",
+   "",
+   "1"
+  ],
+  [
+   "libero_spatial",
+   3,
+   "FULL",
+   "",
+   "1"
+  ],
+  [
+   "libero_spatial",
+   4,
+   "FULL",
+   "",
+   "1"
+  ],
+  [
+   "libero_spatial",
+   5,
+   "FULL",
+   "",
+   "1"
+  ],
+  [
+   "libero_spatial",
+   6,
+   "FULL",
+   "",
+   "1"
+  ],
+  [
+   "libero_spatial",
+   7,
+   "FULL",
+   "",
+   "1"
+  ],
+  [
+   "libero_spatial",
+   8,
+   "FULL",
+   "",
+   "1"
+  ],
+  [
+   "libero_spatial",
+   9,
+   "FULL",
+   "",
+   "1"
+  ],
+  [
+   "libero_object",
+   0,
+   "NONE",
+   "in alphabet_soup_1 basket_1_contain_region",
+   "1"
+  ],
+  [
+   "libero_object",
+   1,
+   "NONE",
+   "in cream_cheese_1 basket_1_contain_region",
+   "1"
+  ],
+  [
+   "libero_object",
+   2,
+   "NONE",
+   "in salad_dressing_1 basket_1_contain_region",
+   "1"
+  ],
+  [
+   "libero_object",
+   3,
+   "NONE",
+   "in bbq_sauce_1 basket_1_contain_region",
+   "1"
+  ],
+  [
+   "libero_object",
+   4,
+   "NONE",
+   "in ketchup_1 basket_1_contain_region",
+   "1"
+  ],
+  [
+   "libero_object",
+   5,
+   "NONE",
+   "in tomato_sauce_1 basket_1_contain_region",
+   "1"
+  ],
+  [
+   "libero_object",
+   6,
+   "NONE",
+   "in butter_1 basket_1_contain_region",
+   "1"
+  ],
+  [
+   "libero_object",
+   7,
+   "NONE",
+   "in milk_1 basket_1_contain_region",
+   "1"
+  ],
+  [
+   "libero_object",
+   8,
+   "NONE",
+   "in chocolate_pudding_1 basket_1_contain_region",
+   "1"
+  ],
+  [
+   "libero_object",
+   9,
+   "NONE",
+   "in orange_juice_1 basket_1_contain_region",
+   "1"
+  ],
+  [
+   "libero_goal",
+   0,
+   "NONE",
+   "open wooden_cabinet_1_middle_region",
+   "1"
+  ],
+  [
+   "libero_goal",
+   1,
+   "ERROR",
+   "\"no body for object 'flat_stove_1_cook_region'\"",
+   ""
+  ],
+  [
+   "libero_goal",
+   2,
+   "ERROR",
+   "\"no body for object 'wooden_cabinet_1_top_side'\"",
+   ""
+  ],
+  [
+   "libero_goal",
+   3,
+   "NONE",
+   "in akita_black_bowl_1 wooden_cabinet_1_top_region",
+   "1"
+  ],
+  [
+   "libero_goal",
+   4,
+   "ERROR",
+   "\"no body for object 'wooden_cabinet_1_top_side'\"",
+   ""
+  ],
+  [
+   "libero_goal",
+   5,
+   "ERROR",
+   "\"no body for object 'main_table_stove_front_region'\"",
+   ""
+  ],
+  [
+   "libero_goal",
+   6,
+   "FULL",
+   "",
+   "1"
+  ],
+  [
+   "libero_goal",
+   7,
+   "NONE",
+   "turnon flat_stove_1",
+   "1"
+  ],
+  [
+   "libero_goal",
+   8,
+   "FULL",
+   "",
+   "1"
+  ],
+  [
+   "libero_goal",
+   9,
+   "ERROR",
+   "\"no body for object 'wine_rack_1_top_region'\"",
+   ""
+  ],
+  [
+   "libero_10",
+   0,
+   "NONE",
+   "in alphabet_soup_1 basket_1_contain_region;in tomato_sauce_1 basket_1_",
+   "2"
+  ],
+  [
+   "libero_10",
+   1,
+   "NONE",
+   "in cream_cheese_1 basket_1_contain_region;in butter_1 basket_1_contain",
+   "2"
+  ],
+  [
+   "libero_10",
+   2,
+   "ERROR",
+   "\"no body for object 'flat_stove_1_cook_region'\"",
+   ""
+  ],
+  [
+   "libero_10",
+   3,
+   "NONE",
+   "close white_cabinet_1_bottom_region;in akita_black_bowl_1 white_cabine",
+   "2"
+  ],
+  [
+   "libero_10",
+   4,
+   "FULL",
+   "",
+   "2"
+  ],
+  [
+   "libero_10",
+   5,
+   "NONE",
+   "in black_book_1 desk_caddy_1_back_contain_region",
+   "1"
+  ],
+  [
+   "libero_10",
+   6,
+   "ERROR",
+   "\"no body for object 'living_room_table_plate_right_region'\"",
+   ""
+  ],
+  [
+   "libero_10",
+   7,
+   "NONE",
+   "in alphabet_soup_1 basket_1_contain_region;in cream_cheese_1 basket_1_",
+   "2"
+  ],
+  [
+   "libero_10",
+   8,
+   "ERROR",
+   "\"no body for object 'flat_stove_1_cook_region'\"",
+   ""
+  ],
+  [
+   "libero_10",
+   9,
+   "NONE",
+   "in white_yellow_mug_1 microwave_1_heating_region;close microwave_1",
+   "2"
+  ]
+ ],
+ "pred": {
+  "?": 14,
+  "in": 20,
+  "open": 1,
+  "turnon": 1,
+  "close": 2
+ },
+ "unsup": {
+  "in": 20,
+  "open": 1,
+  "turnon": 1,
+  "close": 2
+ }
+}
