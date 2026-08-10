@@ -291,9 +291,10 @@ cp ../pipeline/scripts/* scripts/
 
 ## 下一步
 
-1. **在线 RL**：随机策略头**已完成**（`turbovla_stochastic_head.py`，13 项测试，
-   `deterministic=True` 与 SFT 头逐位相同）。剩下分块动作 PPO/GRPO 与环境后端，
-   形态取决于「全量接 RLinf」还是「只抄算法进自己的循环」，**未拍板**
+1. **在线 RL**：策略侧已接进 RLinf 并跑通一个完整训练 step（`docs/11 §4.4–4.5`）。
+   但 ⚫ **advantage 与 grad_norm 全为 0**（24 步冒烟配置下没有任务可能成功），
+   且 ⚫ **参数没变时 `approx_kl=26.8`** —— 上真训练前必须先查清后者。
+   剩下 MJWarp 作为 RLinf 环境后端
 2. **查 `libero_10` 的 −6.0pp**：把「目标个数」与「时长」拆开
    （拿 `goal` 的单目标任务与 `libero_10` 里长度相近的单目标任务配对比较）
 3. **`libero_spatial` t5 的机理**：域内后训练后 20% → 54%。已确认它是**环境缺陷任务**

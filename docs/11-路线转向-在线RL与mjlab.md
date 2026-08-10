@@ -116,7 +116,7 @@ Isaac Lab（走 Newton API）、**mjlab**、MuJoCo Playground（走 MJX API）�
 | 层 | 我们现状 | mjlab | RLinf |
 |---|---|---|---|
 | 仿真 / 环境 | **已有且已验证**（`WarpVecEnv` + GPU 奖励 40/40） | 同层的更成熟实现 | CPU 多进程（要替换的那个） |
-| VLA 策略（带 log-prob） | ✅ `turbovla_stochastic_head.py` | 不涉及 | 有先例（`openvla_oft`） |
+| VLA 策略（带 log-prob） | ✅ `turbovla_stochastic_head.py` | 不涉及 | ⚠️ 有适配器，但**没有可转用的先例**（见 `docs/12 §7`：`openvla_oft` 走离散 token，不是连续头） |
 | **RL 算法（分块动作 PPO/GRPO）** | **没有** | ❌ 见下 | ✅ LIBERO **98.11%** 实测 |
 
 > **我们缺的是算法层，不是环境层 —— 而 mjlab 恰好在我们已经解决的那层最强。**
@@ -336,6 +336,62 @@ qpos 推进两个引擎，比**状态**也比**判决**：
   python pipeline/scripts/check_reward_agreement.py --mode backend \
          --suites libero_goal --task_id 6            # 需要 GPU
   ```
+
+### 4.4 ★ RLinf 已实装，模型适配器【真集成】通过（2026-08-10）
+
+装在 LXC 的 `flowmatch-qwen`（清华镜像 40 秒；本机链路同样的包要 22 分钟以上 ——
+**慢链路上换镜像比等便宜**）。
+
+**保护钉版的做法**：先 `pip freeze` 存快照 → `--dry-run` 看清会动什么 → 装 → 复验。
+结果 **numpy 1.26.4 / mujoco 3.9.0 / mujoco-warp 3.10.0.2 / torch 2.5.1+cu121 /
+transformers 4.57.1 全部未变，且没有任何原有包被改动**（freeze 前后 diff 无删除行）。
+⚠️ 新装 `protobuf 7.35.1` 是本次唯一有风险的一项（protobuf 坑过我们）。
+`flowmatch-qwen` **本来没装 protobuf**，TensorFlow 在 `openvla-oft` / `tvla-train`
+两个 env 里，所以是纯新增不是升级；装完复跑了整条评估链路的导入，正常。
+
+| 验证 | 结果 |
+|---|---|
+| `test_rlinf_integration.py`（**装了 RLinf 才跑**） | **5/5** |
+| 我们全部测试（含奖励谓词/随机头/适配器） | **46/46** |
+| 评估链路导入（`warp_vec_env` / `flow_mjwarp_frozen_eval` / `TurboVLAPolicy`） | OK |
+
+集成测试的第一条断言是 **`_HAVE_RLINF is True`** —— 适配器在 RLinf 缺席时会回落到一个
+同形状的替身基类，那个回落**恰好也是契约漂移不被发现的方式**：所有测试都会继续对着
+我们自己那份接口通过。所以必须先断言"绑的是真基类"。
+
+**注册走公开 API**：`register_model("turbovla", build_from_cfg, category="embodied")`
+—— RLinf 在运行时把 `cfg.model_type == "turbovla"` 解析到我们的构造器，**不用 fork**。
+
+### 4.5 ★ 训练循环已跑通（rc=0），但没有学习信号（2026-08-10）
+
+最小规模（4 env / 24 步 / micro_batch 1，GRPO）跑完一个完整 step：
+rollout → advantage → actor 更新。`num_trajectories=4`、`generate_rollouts=12.2s`、
+`actor/run_training=1.465s`。证据在 `results/rlinf_trainer_20260810/`。
+
+⚠️ **两个必须一起报的问题：**
+
+1. **`advantages` 与 `grad_norm` 全为 0。** 24 步里没有任何 LIBERO 任务能成功，
+   GRPO 一组内两条轨迹回报相同 → advantage 恒 0 → 梯度 0。冒烟配置下这是预期，
+   但**「跑通」只证明管道连通，没证明能学**。
+2. **`actor/approx_kl = 26.775`，而参数没变过。** 理应 ratio≈1、approx_kl≈0；
+   实测 `ratio=0.958`、`clipped_ratio=0.984`。我们的独立端到端测过
+   `max|Δlogprob| = 0`，所以差异是**在 RLinf 的路径里产生的** ——
+   候选：FSDP 分片/精度、`sync_model_from_actor` 的权重同步、采样温度。
+   ⚫ **未查清**。advantage 恒 0 所以这次没造成损害，但它正是
+   「跑得好好的、结果悄悄是错的」那一类，**上真训练前必须查**。
+
+**沿路撞到并解决的四条契约**（都只有实跑才会露）：
+
+| 契约 | 症状 | 处理 |
+|---|---|---|
+| 注册只在 driver 生效 | `get_model` 返回 None → `'NoneType' has no attribute 'eval'` | `sitecustomize.py`，对所有 Ray worker 生效，不改 RLinf |
+| FSDP 扁平参数 dtype 必须一致 | 拒绝 bf16 主干 + fp32 critic | 全部跟随主干 dtype；**分布数学仍在 fp32** |
+| FSDP `requires_grad` 必须一致 | 评估策略冻了一部分参数 | `use_orig_params: True`，保留原有冻结意图 |
+| **`forward_inputs` 只能装张量** | `_split_policy_output` 对每个值 `torch.split` | 指令按 UTF-8 编成张量传输、解回字符串再走原路径；`samples` 摊平 |
+| **聚合的所有权在 RLinf** | 三种 `logprob_type` 都自己 reshape+聚合 | `act(reduce=False)` 交逐元素张量 |
+| GRPO 分组 | 每 rank 的 env 数须 ≥ `group_size` | 2 env/2 卡 → 4 env |
+
+⚫ **仍未验证**：PPO/GRPO 能不能**收敛**。跑通的是循环，不是学习。
 
 ---
 
