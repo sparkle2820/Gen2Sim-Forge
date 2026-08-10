@@ -593,6 +593,46 @@ class WarpVecEnv:
         """(N, nbody, 3) world positions of all bodies (task-object poses)."""
         return self._d.xpos.numpy().copy()
 
+    def site_xpos(self) -> np.ndarray:
+        """(N, nsite, 3) world positions of all sites.
+
+        LIBERO states goals against *region sites* (`basket_1_contain_region`,
+        `flat_stove_1_cook_region`, ...), not bodies, and its own containment
+        checks read the site frame — so a GPU-side reward that never leaves
+        MJWarp needs these. mjwarp fills them in the same kinematics pass as
+        `xpos`; `warp_libero_reward` asserts that numerically against CPU MuJoCo.
+        """
+        return self._d.site_xpos.numpy().copy()
+
+    def site_xmat(self) -> np.ndarray:
+        """(N, nsite, 3, 3) world rotations of all sites (mjwarp stores mat33f,
+        unlike MuJoCo's flat 9-vector, so no reshape here)."""
+        return self._d.site_xmat.numpy().copy()
+
+    def contact_pairs(self) -> tuple:
+        """(worldid[k], geom[k, 2]) over the ACTIVE contacts only.
+
+        LIBERO's `on`/`in` predicates are `... and check_contact(A, B)`, and
+        robosuite implements that by walking `sim.data.contact[:ncon]`. Reproducing
+        the verdict on GPU therefore needs the contact list, not just poses.
+
+        `nacon` is the active-contact count; `ncollision` is the broadphase pair
+        count and is larger. Slicing by the wrong one silently mixes in stale
+        entries left over from previous steps, which reads as intermittent phantom
+        contact — so the count is read explicitly rather than assuming the arrays
+        are exactly filled.
+        """
+        n = int(self._d.nacon.numpy().reshape(-1)[0])
+        cap = int(self._d.contact.geom.shape[0])
+        if n > cap:                      # overflow: report, never silently truncate
+            raise RuntimeError(
+                f"active contacts {n} exceed the allocated {cap}; raise "
+                "nconmax_per_world (a truncated contact list understates contact)"
+            )
+        geom = self._d.contact.geom.numpy()[:n].copy()
+        world = self._d.contact.worldid.numpy()[:n].copy()
+        return world, geom
+
     # ---- batched image rendering (mujoco_warp ray tracer; no GL needed) ----
 
     def enable_render(self, width: int = 128, height: int = 128,

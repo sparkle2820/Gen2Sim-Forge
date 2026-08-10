@@ -1,15 +1,47 @@
-# GPU 侧奖励谓词覆盖率
+# GPU 侧奖励：覆盖率与保真度
 
-`pipeline/scripts/measure_gpu_reward_coverage.py` 的产物。逐任务调用
-`warp_libero_reward.resolve_libero_goal`，统计 40 个 LIBERO 任务里有多少能在
-**MJWarp 的批量状态上**算出奖励，不回落到 CPU MuJoCo。
+在线 RL 每个 env step 都要奖励。若奖励只能由 LIBERO 的 CPU `_check_success` 给出，
+CPU 判定会卡住 384 路 GPU rollout，MJWarp 的吞吐优势正好被吃掉。所以奖励必须能
+完全在 MJWarp 的批量状态上算出来 —— 而且必须**算得和打分器一样**。
 
-**为什么这是在线 RL 的关键路径**：在线 RL 每个 env step 都要奖励。若奖励只能由
-CPU `_check_success` 给出，384 路 GPU rollout 会被 CPU 判定卡住，MJWarp 的吞吐
-优势正好被吃掉。
+完整叙述见 `docs/11 §4.2`（问题）与 `§4.3`（三项实现与验收）。
 
-**结果：13/40 = 32.5%。** `libero_spatial` 10/10，`libero_object` **0/10**。
-详见 `docs/11 §4.2`。
+| | 改之前 | 改之后 |
+|---|---:|---:|
+| 覆盖（40 任务） | 13/40 = 32.5% | **40/40 = 100%** |
+| 与 `_check_success` 一致率（4163 帧） | 0.9832 | **1.0000** |
+| 误报 FP | 58 | **0** |
+| 漏报 FN | 7 | **0** |
 
-⚠️ 覆盖率不等于正确性 —— 现有 `on` 是几何近似（xy 容差 + z 区间），不是 LIBERO
-官方判定。上线前必须做与 CPU `_check_success` 的逐 episode 混淆矩阵。
+## 文件
+
+| 文件 | 内容 |
+|---|---|
+| `pred_coverage.json` | 改之前的逐任务覆盖（13/40），`libero_object` 0/10 |
+| `pred_coverage_after.json` | 改之后（40/40） |
+| `agreement_before_fix.{txt,json}` | 首轮混淆矩阵：`in`/`open`/`turnon` 已精确，全部分歧在 `on` |
+| `agreement_after_fix.{txt,json}` | 修复后：40 个任务全部 1.0000 |
+
+## 首轮抓到的两个缺陷
+
+1. **58 个误报**：接触判定根本没做（LIBERO 的 `on` 是 `... and check_contact(...)`）。
+2. **7 个漏报**：代码里有个 `dz <= 0.02` 上界，**LIBERO 没有这个条件**。
+   `libero_goal` t6「把奶油奶酪放进碗里」因此 **6 次成功全部漏报（TP=0）** ——
+   奶酪在碗里，中心比碗体原点高 40.2mm。
+
+> 📌 一个谓词可以在 40/40 上"支持"、同时在其中 1 个上是**错的谓词**，
+> 而任何自洽的单测都发现不了。两类错误代价不对称：误报是奖励能被刷，
+> **漏报是那个任务根本学不会**。
+
+## 复跑
+
+```bash
+python pipeline/scripts/measure_gpu_reward_coverage.py
+python pipeline/scripts/check_reward_agreement.py --demos 3 --stride 5 -v
+python pipeline/scripts/check_reward_agreement.py --mode backend \
+       --suites libero_goal --task_id 6           # 需要 GPU
+pytest pipeline/scripts/test_warp_region_predicates.py
+```
+
+⚠️ 状态取自官方演示，即专家轨迹附近的分布。RL 早期策略会去到演示从不经过的位形，
+那里是否仍一致**没有测过**。

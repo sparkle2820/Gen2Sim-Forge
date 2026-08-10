@@ -1,20 +1,31 @@
 #!/usr/bin/env python3
-"""
-Batched reward / success for LIBERO tasks on WarpVecEnv.
+"""Batched reward / success for LIBERO tasks on WarpVecEnv.
 
-LIBERO's own success (`_check_success`) evaluates the BDDL goal predicates via
-contact + containment checks on a single robosuite env — inherently per-env and
-CPU-bound. For GPU-parallel RL we instead evaluate a GEOMETRIC approximation of
-the goal predicates over the batched object poses (read from the batched qpos of
-each object's free joint), so reward for all N worlds is one cheap vectorized op.
+LIBERO's own success (`_check_success`) walks the BDDL goal predicates over a
+single robosuite env -- inherently per-env and CPU-bound. Online RL needs a
+reward every step, so a CPU checker in the loop would throttle the 384-world GPU
+rollout and spend exactly the throughput MJWarp exists to provide. This module
+evaluates the same predicates over MJWarp's batched state instead: one cheap
+vectorised op for all N worlds, no CPU MuJoCo step and no LIBERO env in the
+rollout path.
 
-Supported goal predicate: `on(A, B)` (the libero_spatial "place A on B" family).
-Success ≈ A is horizontally within B's footprint and resting at ~B's height
-(not lifted away, not knocked off). A dense shaping term (negative horizontal
-distance + height error) is added so the signal is learnable.
+Supported goal predicates, covering 40/40 LIBERO tasks:
 
-This is an APPROXIMATION of LIBERO's contact-based check (good for training). For
-final task-success numbers, evaluate with the original robosuite LIBERO env.
+    on(A, B)            object on object, or object on a region site
+    in(A, region)       object inside a region site
+    open|close(X)       articulation, ANY / ALL over the region's joints
+    turnon|turnoff(X)   ditto
+
+Fidelity is measured, not asserted. `check_reward_agreement.py` replays official
+demonstrations and compares this module's verdict against `_check_success`
+frame by frame; the recorded result is 4163/4163 on all four suites, 0 false
+positives and 0 false negatives, plus a MJWarp-vs-CPU backend check. Rerun it
+after touching anything here -- a reward that silently disagrees with the scorer
+makes training look healthy while the score does not move.
+
+Every threshold comes from LIBERO rather than from tuning. Two of its
+conventions look like bugs and are reproduced deliberately (see `site_under`),
+because the goal is to reproduce the checker's verdict, not to improve it.
 """
 from __future__ import annotations
 
@@ -48,6 +59,85 @@ def _body_xy_halfextent(mjm, bid):
         if mjm.geom_bodyid[i] == bid:
             hs.append(mjm.geom_aabb[i][3:5])
     return float(np.max(hs)) if hs else 0.05
+
+
+def _site_info(mjm, name):
+    """Resolve a LIBERO *region* to a compiled site. Returns (sid, size) or None.
+
+    Region goals (`basket_1_contain_region`, `flat_stove_1_cook_region`, ...) are
+    sites, not bodies — `_free_joint_info` raises `no body for object ...` on them,
+    which is why 8 of the 40 tasks used to be unresolvable.
+    """
+    sid = mujoco.mj_name2id(mjm, mujoco.mjtObj.mjOBJ_SITE, name)
+    if sid < 0:
+        return None
+    return int(sid), np.array(mjm.site_size[sid], dtype=np.float64).copy()
+
+
+def _resolve_target(mjm, name):
+    """Resolve a goal argument to either a body (movable/static) or a site.
+
+    Body first, so the pre-existing object-to-object `on` path is unchanged.
+    """
+    try:
+        adr, dadr, bid = _free_joint_info(mjm, name)
+        return {"ref": "body", "adr": adr, "dadr": dadr, "bid": bid, "name": name}
+    except KeyError:
+        site = _site_info(mjm, name)
+        if site is None:
+            raise KeyError(
+                f"'{name}' is neither a body nor a site in the compiled model"
+            )
+        sid, size = site
+        return {
+            "ref": "site", "sid": sid, "size": size, "name": name,
+            "parent_bid": int(mjm.site_bodyid[sid]),
+        }
+
+
+def _accepting_interval(predicate, lo, hi, samples=4001, tol=1e-12):
+    """Recover the qpos interval on which one of LIBERO's own articulation
+    predicates is True, by probing that predicate rather than transcribing it.
+
+    Why probing instead of copying the numbers: the thresholds live per object
+    class and the comparison *directions disagree between classes* --
+    `Microwave.is_open` is `qpos < max(open_ranges)` with negative ranges, while
+    `ShortCabinet.is_open` is `qpos > min(open_ranges)` with positive ones. A
+    hand-transcribed table would be a sign error waiting to happen, and it would
+    silently drift if LIBERO ever retunes a class. Probing makes LIBERO's code
+    the single source of truth.
+
+    Asserts the accepting set is one contiguous run; anything else means the
+    predicate is not a simple threshold and must not be summarised as an
+    interval.
+    """
+    grid = np.linspace(lo, hi, samples)
+    hits = np.array([bool(predicate(float(q))) for q in grid])
+    if not hits.any():
+        raise ValueError(f"predicate never true on [{lo}, {hi}]")
+    idx = np.flatnonzero(hits)
+    if np.any(np.diff(idx) != 1):
+        raise ValueError(
+            f"predicate accepts a non-contiguous qpos set on [{lo}, {hi}]; "
+            "it cannot be represented as an interval"
+        )
+
+    def _edge(inside, outside):
+        # bisect the True/False boundary; endpoints at the scan edge stay open
+        for _ in range(200):
+            if abs(inside - outside) <= tol:
+                break
+            mid = 0.5 * (inside + outside)
+            if predicate(float(mid)):
+                inside = mid
+            else:
+                outside = mid
+        return inside
+
+    first, last = int(idx[0]), int(idx[-1])
+    low = -np.inf if first == 0 else _edge(grid[first], grid[first - 1])
+    high = np.inf if last == samples - 1 else _edge(grid[last], grid[last + 1])
+    return float(low), float(high)
 
 
 def _name(mjm, obj_type, obj_id):
@@ -146,9 +236,286 @@ def _resolve_manipulator_parts(
     return eef_bid, tip_body_ids, joint_ids
 
 
-def resolve_libero_goal(mjm, suite: str, task_id: int, success_xy_tol: float = 0.03):
-    """Parse the task's goal predicates and resolve each object to a qpos slice /
-    static body position. Returns a list of predicate specs."""
+def site_in_box(site_xpos, site_xmat, size, other_pos):
+    """Batched transcription of LIBERO `SiteObject.in_box` -- EXACT, not an
+    approximation: `In(A, region)` is `region.check_contact(A) and
+    region.check_contain(A)`, and a site's `check_contact` is hardcoded True
+    ("There is no dynamics for site objects"). So containment is the whole
+    predicate, and it is pure geometry.
+
+    Shapes: site_xpos (N,3), site_xmat (N,3,3), size (3,), other_pos (N,3).
+    """
+    total = np.abs(np.einsum("nij,j->ni", site_xmat, size))
+    lb = site_xpos - total
+    lb[:, 2] = lb[:, 2] - 0.01            # LIBERO widens the floor by 1 cm
+    ub = site_xpos + total
+    return np.all(other_pos > lb, axis=1) & np.all(other_pos < ub, axis=1)
+
+
+def site_under(site_xpos, site_xmat, size, other_pos, other_height=0.10):
+    """Batched transcription of LIBERO `SiteObject.under`.
+
+    Two things here look like bugs and are copied deliberately, because LIBERO
+    is the authority on success and we are reproducing its verdict, not fixing it:
+      * it uses the UNROTATED `self.size` (`np.abs(this_mat @ self.size)` is
+        commented out in the source) even though `in_box` right above it uses the
+        rotated one;
+      * it maps the world-frame delta with `mat @ delta` rather than `mat.T @
+        delta`, which is only the same thing for axis-aligned sites.
+    Deviating here would make our reward disagree with the checker precisely on
+    rotated regions.
+
+    ⚠️ INCOMPLETE: LIBERO's `On` is `under(...) AND contact(parent, A)`. Contact
+    is not evaluated, so this is an over-approximation (an object hovering within
+    the 10 cm window counts). `in` has no such gap.
+    """
+    delta = np.einsum("nij,nj->ni", site_xmat, other_pos - site_xpos)
+    z_ok = (size[2] - 0.005 < delta[:, 2]) & (delta[:, 2] < size[2] + other_height)
+    xy_ok = np.all(np.abs(delta[:, :2]) < size[:2], axis=1)
+    return z_ok & xy_ok
+
+
+def goal_target_pos(qpos, static_xpos, site_xpos, tgt):
+    """(N,3) world position of a resolved goal argument, whatever kind it is."""
+    if tgt["ref"] == "site":
+        if site_xpos is None:
+            raise RuntimeError(
+                f"'{tgt['name']}' is a region site; batched site_xpos is required"
+            )
+        return site_xpos[:, tgt["sid"]]
+    if tgt["adr"] is not None:                   # movable: read batched qpos
+        return qpos[:, tgt["adr"]:tgt["adr"] + 3]
+    return static_xpos[tgt["bid"]][None, :]      # static: broadcast
+
+
+def evaluate_goal_predicates(
+    specs, qpos, static_xpos, site_xpos=None, site_xmat=None,
+    contact_world=None, contact_geom=None, success_z_min: float = 0.0,
+):
+    """Conjunction over a task's goal predicates -> (done, xy, z, articulation).
+
+    Module level on purpose: the CPU-agreement harness
+    (`check_reward_agreement.py`) must exercise the SAME code the rollout uses.
+    A harness that re-implements the dispatch would be validating a copy, and
+    the copy is exactly where a semantic drift would hide.
+    """
+    N = qpos.shape[0]
+    done = np.ones(N, dtype=bool)
+    xy_total = np.zeros(N, dtype=np.float32)
+    z_total = np.zeros(N, dtype=np.float32)
+    art_total = np.zeros(N, dtype=np.float32)
+
+    for s in specs:
+        pred = s["pred"]
+
+        if pred in _ARTICULATION_MODE:
+            q = qpos[:, s["qadrs"]]                          # (N, njoint)
+            gaps = np.stack(
+                [_interval_gap(q[:, i], s["accept"]) for i in range(q.shape[1])],
+                axis=1,
+            )
+            inside = gaps <= 0.0
+            if s["quantifier"] == "any":
+                ok, gap = inside.any(axis=1), gaps.min(axis=1)
+            else:
+                ok, gap = inside.all(axis=1), gaps.max(axis=1)
+            done &= ok
+            art_total += gap.astype(np.float32)
+            continue
+
+        A = goal_target_pos(qpos, static_xpos, site_xpos, s["tgtA"])
+        masks = s.get("contact_masks")
+        touch = (
+            contact_between(masks, N, contact_world, contact_geom)
+            if masks is not None else np.ones(N, dtype=bool)
+        )
+        if s["tgtB"]["ref"] == "site":
+            sid, size = s["tgtB"]["sid"], s["tgtB"]["size"]
+            sxp, sxm = site_xpos[:, sid], site_xmat[:, sid]
+            hit = (
+                site_in_box(sxp, sxm, size, A) if pred == "in"
+                else (site_under(sxp, sxm, size, A) & touch)
+            )
+            # dense terms stay in world frame so they are comparable across
+            # predicate kinds; z is measured to the region surface
+            xy = np.linalg.norm(A[:, :2] - sxp[:, :2], axis=1)
+            dz = A[:, 2] - (sxp[:, 2] + size[2])
+        else:
+            B = goal_target_pos(qpos, static_xpos, site_xpos, s["tgtB"])
+            xy = np.linalg.norm(A[:, :2] - B[:, :2], axis=1)
+            dz = A[:, 2] - B[:, 2]
+            # LIBERO: `B_z <= A_z and check_contact(A,B) and |dxy| < 0.03`.
+            # There is NO upper bound on dz -- the `dz <= 0.02` band this code
+            # used until 2026-08-10 was invented to stand in for the missing
+            # contact test, and it made every "put X in the bowl" success
+            # unreachable (the object rests 40 mm above the bowl's origin):
+            # libero_goal t6 scored 0/6 true positives against the checker.
+            hit = (xy < s["xy_tol"]) & (dz >= success_z_min) & touch
+        done &= hit
+        xy_total += xy.astype(np.float32)
+        z_total += np.abs(dz).astype(np.float32)
+
+    return done, xy_total, z_total, art_total
+
+
+def _interval_gap(values, accept):
+    """Signed distance from `values` to the accepting interval (0 inside).
+    Gives articulation predicates a dense shaping term instead of a bare flag."""
+    lo, hi = accept
+    below = 0.0 if lo == -np.inf else np.maximum(lo - values, 0.0)
+    above = 0.0 if hi == np.inf else np.maximum(values - hi, 0.0)
+    return np.asarray(below + above, dtype=np.float32)
+
+
+_ARTICULATION_MODE = {          # LIBERO's own quantifier per predicate
+    "open": ("is_open", "any"),      # any joint open  -> open
+    "close": ("is_close", "all"),    # every joint closed -> closed
+    "turnon": ("turn_on", "any"),
+    "turnoff": ("turn_off", "all"),
+}
+
+
+def _libero_scene(suite: str, task_id: int):
+    """Throwaway LIBERO env, used ONLY at setup to read the scene's own
+    bookkeeping: which joints a region owns, and which object class governs its
+    open/closed thresholds. Nothing here runs in the rollout path."""
+    from libero.libero import benchmark, get_libero_path
+    from libero.libero.envs.env_wrapper import ControlEnv
+
+    task = benchmark.get_benchmark_dict()[suite]().get_task(task_id)
+    bddl = os.path.join(
+        get_libero_path("bddl_files"), task.problem_folder, task.bddl_file
+    )
+    env = ControlEnv(
+        bddl_file_name=bddl, use_camera_obs=False, has_offscreen_renderer=False,
+        camera_heights=64, camera_widths=64,
+    )
+    env.reset()
+    return env
+
+
+def _geom_mask(mjm, names):
+    """Boolean (ngeom,) mask over a robosuite object's `contact_geoms`."""
+    mask = np.zeros(mjm.ngeom, dtype=bool)
+    for nm in names:
+        gid = mujoco.mj_name2id(mjm, mujoco.mjtObj.mjOBJ_GEOM, nm)
+        if gid >= 0:
+            mask[gid] = True
+    return mask
+
+
+def _contact_masks(mjm, env, a_name, b_name):
+    """Geom masks for LIBERO's `check_contact(A, B)`, or None if B has no object.
+
+    Taken from the scene's own `contact_geoms` rather than derived from the body
+    subtree: a region's contact partner is the WHOLE parent object
+    (`flat_stove_1`), while the site hangs off one part of it
+    (`flat_stove_1_burner`). A subtree-derived set would be missing the rest of
+    the stove, so a bowl resting on the stove top but not on the burner geom
+    would read as "no contact" — under-reporting success, the failure mode that
+    makes a task unlearnable rather than merely cheatable.
+    """
+    a_obj, b_obj = env.env.get_object(a_name), env.env.get_object(b_name)
+    if a_obj is None or b_obj is None:
+        return None
+    a_geoms = getattr(a_obj, "contact_geoms", None)
+    b_geoms = getattr(b_obj, "contact_geoms", None)
+    if not a_geoms or not b_geoms:
+        return None
+    return _geom_mask(mjm, a_geoms), _geom_mask(mjm, b_geoms)
+
+
+def contact_between(masks, n_worlds, contact_world, contact_geom):
+    """(N,) True where any active contact joins the two geom sets.
+
+    Mirrors robosuite `check_contact`: membership is symmetric in the pair, and
+    every entry of the active contact list counts (MuJoCo has already filtered by
+    margin), so no distance threshold is applied here.
+    """
+    hit = np.zeros(n_worlds, dtype=bool)
+    if masks is None or len(contact_geom) == 0:
+        return hit
+    mask_a, mask_b = masks
+    g0, g1 = contact_geom[:, 0], contact_geom[:, 1]
+    joins = (mask_a[g0] & mask_b[g1]) | (mask_a[g1] & mask_b[g0])
+    if joins.any():
+        np.logical_or.at(hit, contact_world[joins], True)
+    return hit
+
+
+def _articulation_spec(mjm, env, pred, target_name):
+    """Resolve open/close/turnon/turnoff into (qpos addresses, accepting interval).
+
+    Mirrors LIBERO exactly on both axes that are easy to get wrong:
+      * WHICH joints -- a region site owns joints and defers the threshold to its
+        PARENT object (`SiteObjectState.is_open`), whereas a plain object uses its
+        own (`BaseObjectState.is_open`).
+      * WHICH quantifier -- `is_open`/`turn_on` are ANY-of-joints, while
+        `is_close`/`turn_off` are ALL-of-joints. Getting this backwards flips the
+        verdict only on multi-joint objects, i.e. it would pass every single-joint
+        test and fail late.
+    """
+    method_name, quantifier = _ARTICULATION_MODE[pred]
+    site = env.env.object_sites_dict.get(target_name)
+    if site is not None and getattr(site, "joints", None):
+        joint_names, owner = list(site.joints), env.env.get_object(site.parent_name)
+    else:
+        obj = env.env.get_object(target_name)
+        joint_names = list(getattr(obj, "joints", None) or []) if obj else []
+        owner = obj
+    if not joint_names or owner is None or not hasattr(owner, method_name):
+        raise KeyError(
+            f"'{target_name}' exposes no articulation joints usable for {pred!r} "
+            f"(joints={joint_names}, owner={type(owner).__name__ if owner else None})"
+        )
+
+    qadrs, ranges = [], []
+    for jn in joint_names:
+        jid = mujoco.mj_name2id(mjm, mujoco.mjtObj.mjOBJ_JOINT, jn)
+        if jid < 0:
+            raise KeyError(f"joint '{jn}' of '{target_name}' not in compiled model")
+        if mjm.jnt_type[jid] not in (
+            mujoco.mjtJoint.mjJNT_SLIDE, mujoco.mjtJoint.mjJNT_HINGE
+        ):
+            raise KeyError(f"joint '{jn}' is not a 1-DoF articulation joint")
+        qadrs.append(int(mjm.jnt_qposadr[jid]))
+        ranges.append((float(mjm.jnt_range[jid][0]), float(mjm.jnt_range[jid][1])))
+
+    # Scan wider than the joint limits so a half-line threshold reads as unbounded
+    # instead of being clipped to the range edge. Widen until the predicate is
+    # seen to be true somewhere: an unlimited joint reports range [0, 0], and a
+    # window derived from that would miss e.g. Microwave's `qpos < -1.3` entirely
+    # -- which surfaces as "predicate unsupported", the quietest possible failure.
+    lo = min(r[0] for r in ranges)
+    hi = max(r[1] for r in ranges)
+    if not hi > lo:
+        lo, hi = -np.pi, np.pi
+    method = getattr(owner, method_name)
+    last = None
+    for widen in (1, 4, 16, 64):
+        span = widen * max(hi - lo, 1.0)
+        try:
+            accept = _accepting_interval(method, lo - span, hi + span)
+            break
+        except ValueError as exc:
+            last = exc
+    else:
+        raise KeyError(
+            f"{type(owner).__name__}.{method_name} is never true near "
+            f"'{target_name}' joint range [{lo}, {hi}]: {last}"
+        )
+    return qadrs, accept, quantifier, type(owner).__name__
+
+
+def resolve_libero_goal(
+    mjm, suite: str, task_id: int, success_xy_tol: float = 0.03, libero_env=None
+):
+    """Parse the task's goal predicates and resolve each argument to a qpos slice,
+    a static body, or a region site. Returns a list of predicate specs.
+
+    Supported: `on` (object-on-object, object-on-region), `in` (object-in-region),
+    and the articulation family `open` / `close` / `turnon` / `turnoff`.
+    """
     from libero.libero import benchmark, get_libero_path
     import libero.libero.envs.bddl_utils as bu
 
@@ -156,26 +523,86 @@ def resolve_libero_goal(mjm, suite: str, task_id: int, success_xy_tol: float = 0
     bddl = os.path.join(get_libero_path("bddl_files"), task.problem_folder, task.bddl_file)
     parsed = bu.robosuite_parse_problem(bddl)
 
+    env, owns_env = libero_env, False
     specs = []
-    for state in parsed["goal_state"]:
-        pred = state[0].lower()
-        if pred == "on" and len(state) == 3:
-            (adrA, dadrA, bidA), (adrB, dadrB, bidB) = (
-                _free_joint_info(mjm, state[1]),
-                _free_joint_info(mjm, state[2]),
-            )
-            specs.append({
-                "pred": "on", "A": state[1], "B": state[2],
-                "adrA": adrA, "dadrA": dadrA, "bidA": bidA,
-                "adrB": adrB, "dadrB": dadrB, "bidB": bidB,
-                # LIBERO's object-on-object predicate uses a 3 cm center-distance
-                # gate plus contact. Contact is not reproduced here, so keep the
-                # geometric gate at the same width rather than the full footprint.
-                "xy_tol": float(success_xy_tol),
-                "target_xy_halfextent": _body_xy_halfextent(mjm, bidB),
+
+    def _need_env():
+        nonlocal env, owns_env
+        if env is None:
+            env, owns_env = _libero_scene(suite, task_id), True
+        return env
+
+    def _positional(pred, state):
+        tgtA, tgtB = _resolve_target(mjm, state[1]), _resolve_target(mjm, state[2])
+        if tgtA["ref"] != "body":
+            raise KeyError(f"'{state[1]}' must be a body to be placed somewhere")
+        spec = {
+            "pred": pred, "A": state[1], "B": state[2],
+            "tgtA": tgtA, "tgtB": tgtB,
+            "adrA": tgtA["adr"], "dadrA": tgtA["dadr"], "bidA": tgtA["bid"],
+            "xy_tol": float(success_xy_tol),
+        }
+        if tgtB["ref"] == "body":
+            spec.update({
+                "adrB": tgtB["adr"], "dadrB": tgtB["dadr"], "bidB": tgtB["bid"],
+                "target_xy_halfextent": _body_xy_halfextent(mjm, tgtB["bid"]),
             })
         else:
-            specs.append({"pred": pred, "raw": state, "unsupported": True})
+            spec.update({
+                "adrB": None, "dadrB": None, "bidB": tgtB["parent_bid"],
+                "sidB": tgtB["sid"], "sizeB": tgtB["size"],
+                "target_xy_halfextent": float(np.max(tgtB["size"][:2])),
+            })
+        # `on` is `... and check_contact(...)` in LIBERO; `in` against a region is
+        # not, because a site's check_contact is hardcoded True.
+        spec["contact_masks"] = None
+        if pred == "on":
+            e = _need_env()
+            if tgtB["ref"] == "body":
+                partner = state[2]
+            else:
+                site = e.env.object_sites_dict.get(state[2])
+                partner = getattr(site, "parent_name", None)
+            # partner may legitimately be absent (a region on the table has no
+            # object behind it); LIBERO then drops the contact term entirely
+            spec["contact_masks"] = (
+                _contact_masks(mjm, e, state[1], partner) if partner else None
+            )
+        return spec
+
+    try:
+        for state in parsed["goal_state"]:
+            pred = state[0].lower()
+            try:
+                if pred in ("on", "in") and len(state) == 3:
+                    spec = _positional(pred, state)
+                    if pred == "in" and spec["tgtB"]["ref"] != "site":
+                        raise KeyError(
+                            f"`in` needs a region site as its container, got "
+                            f"'{state[2]}' (a body)"
+                        )
+                    specs.append(spec)
+                elif pred in _ARTICULATION_MODE and len(state) == 2:
+                    qadrs, accept, quantifier, owner = _articulation_spec(
+                        mjm, _need_env(), pred, state[1]
+                    )
+                    specs.append({
+                        "pred": pred, "A": state[1], "B": None,
+                        "qadrs": qadrs, "accept": accept,
+                        "quantifier": quantifier, "owner_class": owner,
+                    })
+                else:
+                    specs.append({"pred": pred, "raw": state, "unsupported": True})
+            except (KeyError, ValueError) as exc:
+                # keep the reason: a silent "unsupported" hides whether the
+                # predicate is unimplemented or merely failed to resolve here
+                specs.append({
+                    "pred": pred, "raw": state, "unsupported": True,
+                    "reason": f"{type(exc).__name__}: {exc}",
+                })
+    finally:
+        if owns_env and env is not None:
+            env.close()
     return specs, task.language
 
 
@@ -184,9 +611,9 @@ def make_libero_reward_fn(
     success_bonus: float = 1.0,
     w_xy: float = 1.0,
     w_z: float = 0.5,
+    w_articulation: float = 1.0,
     success_xy_tol: float = 0.03,
-    success_z_min: float = -0.005,
-    success_z_max: float = 0.02,
+    success_z_min: float = 0.0,
     success_open_min: float = 0.5,
     w_reach: float = 0.0,
     eef_body: Optional[str] = None,
@@ -227,6 +654,17 @@ def make_libero_reward_fn(
     if unsupported:
         print(f"[warp_libero_reward] WARNING: unsupported predicates ignored: {unsupported}")
 
+    needs_sites = any(
+        s.get("tgtB", {}).get("ref") == "site" for s in supported
+    )
+    needs_contact = any(s.get("contact_masks") is not None for s in supported)
+    # Shaping (reach/grasp/lift/transport) needs a manipulated object and a place
+    # to put it, so it keys off the first POSITIONAL predicate. `supported[0]` was
+    # fine while `on` was the only predicate; with `open`/`close` in the set it can
+    # now be an articulation spec that has no bidA at all.
+    positional = [s for s in supported if s["pred"] in ("on", "in")]
+    shaping_spec = positional[0] if positional else None
+
     # static-body positions are constant; precompute from a fresh MjData.
     d0 = mujoco.MjData(mjm); mujoco.mj_forward(mjm, d0)
     static_xpos = d0.xpos.copy()
@@ -235,13 +673,19 @@ def make_libero_reward_fn(
     reach_eef_bid = reach_tgt_bid = None
     left_tip_bid = right_tip_bid = None
     left_grip_qadr = right_grip_qadr = None
+    if (reward_mode == "staged" or w_reach > 0) and shaping_spec is None:
+        raise ValueError(
+            "shaping needs an object-placement predicate, but this task's goal is "
+            f"purely articulation ({[s['pred'] for s in supported]}). Use "
+            "reward_mode='legacy' with w_reach=0."
+        )
     if reward_mode == "staged":
         reach_eef_bid, (left_tip_bid, right_tip_bid), (left_jid, right_jid) = (
             _resolve_manipulator_parts(
                 mjm, eef_body, finger_tip_bodies, gripper_joints
             )
         )
-        reach_tgt_bid = supported[0]["bidA"]
+        reach_tgt_bid = shaping_spec["bidA"]
         left_grip_qadr = int(mjm.jnt_qposadr[left_jid])
         right_grip_qadr = int(mjm.jnt_qposadr[right_jid])
         gripper_joint_ids = (left_jid, right_jid)
@@ -249,9 +693,17 @@ def make_libero_reward_fn(
         reach_eef_bid, _, _ = _resolve_manipulator_parts(
             mjm, eef_body, finger_tip_bodies, gripper_joints
         )
-        reach_tgt_bid = supported[0]["bidA"]
+        reach_tgt_bid = shaping_spec["bidA"]
 
-    def _obj_pos(qpos, spec, which):
+    def _obj_pos(qpos, spec, which, site_xpos=None):
+        tgt = spec.get("tgt" + which)
+        if tgt is not None and tgt["ref"] == "site":
+            if site_xpos is None:
+                raise RuntimeError(
+                    f"'{tgt['name']}' is a region site; batched site_xpos is "
+                    "required to evaluate it"
+                )
+            return site_xpos[:, tgt["sid"]]
         adr, bid = spec["adr" + which], spec["bid" + which]
         if adr is not None:                      # movable: read batched qpos
             return qpos[:, adr:adr + 3]
@@ -270,26 +722,38 @@ def make_libero_reward_fn(
         state = env.observe(to_host=True)
         qpos, qvel = state["qpos"], state["qvel"]
         xpos = env.body_xpos() if (reach_eef_bid is not None or reward_mode == "staged") else None
-        return qpos, qvel, xpos
+        site_xpos = site_xmat = None
+        if needs_sites:
+            for attr in ("site_xpos", "site_xmat"):
+                if not hasattr(env, attr):
+                    raise AttributeError(
+                        f"this goal targets a region site, but the env has no "
+                        f"{attr}(); update WarpVecEnv"
+                    )
+            site_xpos, site_xmat = env.site_xpos(), env.site_xmat()
+        contact_world = contact_geom = None
+        if needs_contact:
+            if not hasattr(env, "contact_pairs"):
+                raise AttributeError(
+                    "this goal needs LIBERO's contact term, but the env has no "
+                    "contact_pairs(); update WarpVecEnv"
+                )
+            contact_world, contact_geom = env.contact_pairs()
+        return {
+            "qpos": qpos, "qvel": qvel, "xpos": xpos,
+            "site_xpos": site_xpos, "site_xmat": site_xmat,
+            "contact_world": contact_world, "contact_geom": contact_geom,
+        }
 
-    def _evaluate_snapshot(qpos, qvel, xpos, base_height=None, stage_state=None):
+    def _evaluate_snapshot(snap, base_height=None, stage_state=None):
+        qpos, qvel, xpos = snap["qpos"], snap["qvel"], snap["xpos"]
+        site_xpos, site_xmat = snap["site_xpos"], snap["site_xmat"]
         N = qpos.shape[0]
-        done = np.ones(N, dtype=bool)
-        xy_total = np.zeros(N, dtype=np.float32)
-        z_total = np.zeros(N, dtype=np.float32)
-        for s in supported:                              # conjunction over predicates
-            A = _obj_pos(qpos, s, "A")
-            B = _obj_pos(qpos, s, "B")
-            xy = np.linalg.norm(A[:, :2] - B[:, :2], axis=1)
-            dz = A[:, 2] - B[:, 2]
-            on = (
-                (xy < s["xy_tol"])
-                & (dz >= success_z_min)
-                & (dz <= success_z_max)
-            )
-            done &= on
-            xy_total += xy.astype(np.float32)
-            z_total += np.abs(dz).astype(np.float32)
+        done, xy_total, z_total, art_total = evaluate_goal_predicates(
+            supported, qpos, static_xpos, site_xpos, site_xmat,
+            snap["contact_world"], snap["contact_geom"],
+            success_z_min=success_z_min,
+        )
 
         reach = (
             np.linalg.norm(xpos[:, reach_eef_bid] - xpos[:, reach_tgt_bid], axis=1).astype(np.float32)
@@ -298,17 +762,21 @@ def make_libero_reward_fn(
         components = {
             "xy_distance": xy_total,
             "z_distance": z_total,
+            "articulation_gap": art_total,
             "reach_distance": reach,
             "success": done.astype(np.float32),
         }
 
         if reward_mode == "legacy":
-            reward = -w_xy * xy_total - w_z * z_total - w_reach * reach
+            reward = (
+                -w_xy * xy_total - w_z * z_total
+                - w_articulation * art_total - w_reach * reach
+            )
             potential = reward
         else:
-            s = supported[0]
-            A = _obj_pos(qpos, s, "A")
-            B = _obj_pos(qpos, s, "B")
+            s = shaping_spec
+            A = _obj_pos(qpos, s, "A", site_xpos)
+            B = _obj_pos(qpos, s, "B", site_xpos)
             left_d = np.linalg.norm(xpos[:, left_tip_bid] - A, axis=1)
             right_d = np.linalg.norm(xpos[:, right_tip_bid] - A, axis=1)
             tip_d = np.maximum(left_d, right_d).astype(np.float32)
@@ -394,19 +862,22 @@ def make_libero_reward_fn(
         return reward.astype(np.float32), done, components
 
     def _evaluate(env, *, update_state):
-        qpos, qvel, xpos = _snapshot(env)
+        snap = _snapshot(env)
+        qpos, site_xpos = snap["qpos"], snap["site_xpos"]
         N = qpos.shape[0]
         if reward_mode == "staged" and (
             reward_state["base_height"] is None
             or reward_state["base_height"].shape != (N,)
         ):
-            s = supported[0]
-            reward_state["base_height"] = _obj_pos(qpos, s, "A")[:, 2].astype(np.float32).copy()
+            s = shaping_spec
+            reward_state["base_height"] = _obj_pos(
+                qpos, s, "A", site_xpos
+            )[:, 2].astype(np.float32).copy()
             reward_state["grasped"] = np.zeros(N, dtype=bool)
             reward_state["lifted"] = np.zeros(N, dtype=bool)
             reward_state["transported"] = np.zeros(N, dtype=bool)
         raw_reward, done, components = _evaluate_snapshot(
-            qpos, qvel, xpos, reward_state["base_height"], reward_state
+            snap, reward_state["base_height"], reward_state
         )
         if reward_mode == "staged":
             potential = components["potential"]
@@ -435,7 +906,8 @@ def make_libero_reward_fn(
     def reset(env, indices=None):
         if reward_mode != "staged":
             return
-        qpos, qvel, xpos = _snapshot(env)
+        snap = _snapshot(env)
+        qpos, site_xpos = snap["qpos"], snap["site_xpos"]
         N = qpos.shape[0]
         idx = np.arange(N) if indices is None else np.asarray(indices, dtype=np.int64).ravel()
         if reward_state["base_height"] is None or reward_state["base_height"].shape != (N,):
@@ -444,13 +916,13 @@ def make_libero_reward_fn(
             reward_state["grasped"] = np.zeros(N, dtype=bool)
             reward_state["lifted"] = np.zeros(N, dtype=bool)
             reward_state["transported"] = np.zeros(N, dtype=bool)
-        s = supported[0]
-        A = _obj_pos(qpos, s, "A")
+        s = shaping_spec
+        A = _obj_pos(qpos, s, "A", site_xpos)
         reward_state["base_height"][idx] = A[idx, 2]
         for key in ("grasped", "lifted", "transported"):
             reward_state[key][idx] = False
         _, _, components = _evaluate_snapshot(
-            qpos, qvel, xpos, reward_state["base_height"], reward_state
+            snap, reward_state["base_height"], reward_state
         )
         reward_state["previous_potential"][idx] = components["potential"][idx]
         reward_state["last_components"] = components

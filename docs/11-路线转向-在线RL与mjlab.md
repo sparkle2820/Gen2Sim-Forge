@@ -199,6 +199,88 @@ checkpoint 已发 HuggingFace。ManiSkill 上他们的结论是 **PPO 比 GRPO �
 （同一批 rollout，两边判定的混淆矩阵），否则就是在训练一个**近似目标**而自以为在训真目标。
 这正是 `docs/09` 那条老教训的形状：**判据本身没验过，后面所有结论都悬空。**
 
+### 4.3 ★★ 三项做完：40/40 覆盖，与 `_check_success` 4163/4163 逐帧一致
+
+`pipeline/scripts/warp_libero_reward.py`，证据在 `results/gpu_reward_coverage/`。
+
+| | 改之前 | 改之后 |
+|---|---:|---:|
+| 覆盖（40 个任务能否算出奖励） | 13/40 = 32.5% | **40/40 = 100%** |
+| 与 `_check_success` 一致率 | 0.9832 | **1.0000** |
+| 误报 FP（我们说成功、它说没有） | 58 | **0** |
+| **漏报 FN** | **7** | **0** |
+
+判据规模：**4163 帧**，四套 40 个任务，每任务 3 条官方演示、每 5 帧取一次。
+
+#### 语义全部取自 LIBERO，没有一个阈值是我调出来的
+
+| 谓词 | LIBERO 的定义 | 复现方式 |
+|---|---|---|
+| `in(A, 区域)` | `区域.check_contact(A) and 区域.check_contain(A)`，而 site 的 `check_contact` **硬编码返回 True**（"site 没有动力学"） | **精确**：退化成纯几何的 `in_box` |
+| `on(A, 区域)` | `under(...) and 接触(区域的父对象, A)` | **精确** |
+| `on(A, B)` | `B_z <= A_z and 接触(A,B) and \|dxy\| < 0.03` | **精确** |
+| `open/close/turnon` | 区域 site 的关节 qpos 落在**各对象类各自的**区间 | **精确**（阈值从 LIBERO 反解） |
+
+★ **铰接阈值是【探测】出来的，不是抄的。** 各类的比较方向互相矛盾 ——
+`Microwave.is_open` 是 `qpos < max(开区间)` 且区间为负，`ShortCabinet.is_open` 是
+`qpos > min(开区间)` 且为正。手抄一张表就是在等一个符号错误。做法是在关节范围上
+扫描 LIBERO 自己的 `is_open`/`is_close`/`turn_on`，二分出边界，并**断言接受集是单一连续区间**
+（不是就报错，而不是硬压成区间）。这样 LIBERO 的代码是唯一真源，它改了我们自动跟随。
+
+#### ★★ 一致性检验抓到的两个缺陷（这才是做它的理由）
+
+第一轮 0.9832，不一致**全部**落在 `on` 上：
+
+**① 58 个误报 = 接触判定根本没做。** 已实现：从 mjwarp 的 `nacon` / `contact.geom` /
+`contact.worldid` 读活跃接触，按 robosuite 的**对称成员测试**判定。
+⚠️ 这里有个坑：`ncollision` 是宽相位对数、比 `nacon` 大，按它切片会混进上一步的陈旧条目，
+表现为**间歇性的幻影接触**。
+
+**② 7 个漏报 —— 这半边才是有信息的那一半。**
+`libero_goal` t6「把奶油奶酪放进碗里」**6 次成功一次都没认出来（TP=0）**。
+根因：代码里有一个 `dz <= 0.02` 的**上界，而 LIBERO 根本没有这个条件**
+（它只要求 `B_z <= A_z`）。那个上界大概是当年用来顶替缺失的接触判定的。
+奶酪在碗里，中心比碗体原点高 **40.2mm**，直接出局。
+
+> 📌 **判据教训：一个谓词可以在 40/40 个任务上"支持"，同时在其中 1 个上是【错的谓词】，
+> 而任何自洽的单测都发现不了 —— 只有与打分器比对才行。**
+> 而且两类错误的代价不对称：**误报**是奖励可以被刷（悬停就给分），
+> **漏报**是那个任务**根本学不会**。t6 是后者。
+>
+> 📌 这也是 §6b「声明了却没人读」判据的镜像：`success_z_max` 是**读了、但语义是发明的**。
+> 已从 `warp_libero_reward` 和 `warp_ppo` 的 CLI 一并删除 —— 留一个不该存在的旋钮，
+> 比删掉更危险。
+
+#### 后端也验了：MJWarp 的 site 位姿与接触与 CPU 一致
+
+谓词一致性是在 CPU MuJoCo 状态上测的，**不能说明 MJWarp 会给出同样的 site 帧和接触表** ——
+MJWarp 跑自己的宽相位/窄相位，而 `on` 是以接触为门的。所以 `--mode backend` 把同一批
+qpos 推进两个引擎，比**状态**也比**判决**：
+
+| 任务 | `site_xpos` 最大差 | `site_xmat` 最大差 | 判决一致 |
+|---|---|---|---|
+| `libero_object` t0（`in`） | 1.83e-07 | 3.67e-07 | 8/8 |
+| `libero_goal` t6（`on`，走接触） | 1.40e-07 | 2.74e-07 | 7/7 |
+| `libero_spatial` t0（`on`） | 1.42e-07 | 2.85e-07 | 7/7 |
+| `libero_10` t3（`close`+`in`） | 2.41e-07 | 3.50e-07 | 18/18 |
+| `libero_goal` t0（`open`） | 2.19e-07 | 2.58e-07 | 10/10 |
+
+#### 边界
+
+- ⚫ **状态来自官方演示**，即专家轨迹附近的分布。RL 早期策略会去到演示从不经过的位形
+  （物体飞出桌面、卡进抽屉），那里两边是否仍一致**没有测过**。
+- ⚫ `turnoff` 已实现但 40 个任务里**一次都没出现**，因此从未被这批数据检验过。
+- ⚫ 后端检验是 **1 world**。384 world 下 mjwarp 的接触缓冲行为（`nacon` 溢出）
+  没测；`contact_pairs()` 在溢出时**抛异常而不是静默截断**——截断会低报接触，
+  正好是造成漏报的方向。
+- ⚫ 复跑命令：
+  ```bash
+  python pipeline/scripts/measure_gpu_reward_coverage.py
+  python pipeline/scripts/check_reward_agreement.py --demos 3 --stride 5 -v
+  python pipeline/scripts/check_reward_agreement.py --mode backend \
+         --suites libero_goal --task_id 6            # 需要 GPU
+  ```
+
 ---
 
 ## 5. 拆掉一个人为限制：四套现在都能在闭环里评估

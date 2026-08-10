@@ -125,8 +125,10 @@ def main():
     ap.add_argument("--w_place", type=float, default=5.0)
     ap.add_argument("--lift_height", type=float, default=0.08)
     ap.add_argument("--success_xy_tol", type=float, default=0.03)
-    ap.add_argument("--success_z_min", type=float, default=-0.005)
-    ap.add_argument("--success_z_max", type=float, default=0.02)
+    # No --success_z_max: LIBERO's `on` puts no upper bound on the height
+    # difference (see warp_libero_reward.evaluate_goal_predicates). The 0.02 band
+    # that used to live here made "put X in the bowl" unreachable.
+    ap.add_argument("--success_z_min", type=float, default=0.0)
     ap.add_argument("--success_open_min", type=float, default=0.5,
                     help="minimum normalized gripper opening for staged placement success")
     ap.add_argument("--eef_body", default=None,
@@ -182,7 +184,6 @@ def main():
         lift_height=args.lift_height,
         success_xy_tol=args.success_xy_tol,
         success_z_min=args.success_z_min,
-        success_z_max=args.success_z_max,
         success_open_min=args.success_open_min,
         eef_body=args.eef_body,
         finger_tip_bodies=finger_tip_bodies,
@@ -248,7 +249,7 @@ def main():
             "solver_iterations", "solver_ls_iterations",
             "reward_mode", "success_bonus", "w_grasp", "w_lift",
             "w_transport", "w_place", "lift_height", "success_xy_tol",
-            "success_z_min", "success_z_max",
+            "success_z_min",
             "success_open_min",
             "eef_body", "finger_tip_bodies", "gripper_joints",
             "simplify", "con", "jac",
