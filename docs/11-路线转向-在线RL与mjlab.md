@@ -103,15 +103,49 @@ Isaac Lab（走 Newton API）、**mjlab**、MuJoCo Playground（走 MJX API）�
 | 任务 | 已有 `manipulation` / `tracking` / `velocity` / `cartpole` |
 | 域随机化 | §2.2 那张表，**为 MJWarp 渲染器专门写的** |
 
-**判定：✅ 采纳，优先级高于 RLinf。**
-RLinf 的 LIBERO 环境是 `multiprocessing` + `SubprocVectorEnv`（CPU 多进程，
-每进程一个 `OffScreenRenderEnv`）；mjlab 是**直接站在 MJWarp 上的 GPU 像素管线**。
+### ❌ 3.1 更正：「mjlab 优先级高于 RLinf」是个层次混淆的判断（2026-08-10）
 
-> ⚫ **需要拍板的路线问题**：我们自建的 `WarpVecEnv` + `WarpFlowObservation`
-> 基本是 mjlab 的一个子集。**继续自建 vs 迁过去**，尚未决定。
+原文写的是：
 
-📌 **这条是我上一轮调研漏掉的**，因为检索词是「VLA + RL」，
-而答案在 MuJoCo 自己的文档里。**检索面不够也是一种漏。**
+> 判定：✅ 采纳，优先级高于 RLinf。RLinf 的 LIBERO 环境是 `multiprocessing` +
+> `SubprocVectorEnv`（CPU 多进程）；mjlab 是直接站在 MJWarp 上的 GPU 像素管线。
+
+**那是拿 RLinf 的【环境】去比 mjlab 的【环境】，然后据此给两个仓库排序。**
+而 RLinf 的价值根本不在它的环境——那部分正是我们要替换掉的。两者不在同一层：
+
+| 层 | 我们现状 | mjlab | RLinf |
+|---|---|---|---|
+| 仿真 / 环境 | **已有且已验证**（`WarpVecEnv` + GPU 奖励 40/40） | 同层的更成熟实现 | CPU 多进程（要替换的那个） |
+| VLA 策略（带 log-prob） | ✅ `turbovla_stochastic_head.py` | 不涉及 | 有先例（`openvla_oft`） |
+| **RL 算法（分块动作 PPO/GRPO）** | **没有** | ❌ 见下 | ✅ LIBERO **98.11%** 实测 |
+
+> **我们缺的是算法层，不是环境层 —— 而 mjlab 恰好在我们已经解决的那层最强。**
+
+**核实（读源码，不是印象）：**
+
+| | 实测 |
+|---|---|
+| mjlab 的 RL 侧 | 依赖 **`rsl-rl-lib==5.4.2`**（Isaac Lab / legged-gym 血统），`src/mjlab/rl/` 只是 `runner.py` + `vecenv_wrapper.py` 的薄封装，文档是 `training/rsl_rl.rst` |
+| mjlab 的任务 | `cartpole` / `manipulation` / `tracking` / `velocity` —— **没有 VLA、没有语言条件、没有分块动作** |
+| RLinf 的环境接口 | `LiberoEnv(gym.Env)` 带 **`chunk_step(chunk_actions)`** —— **分块动作是 VLA RL 的核心**（一次策略调用出 12 步、执行 12 步），mjlab 那层不涉及 |
+
+⚠️ **还有一个此前没注意到的迁移代价**：mjlab 钉的是 **`mujoco~=3.11.0` /
+`mujoco-warp~=3.11.0`**，我们在 3.9.0 / 3.10.0.2。而本项目有实测记录：
+**只换 MuJoCo 版本，同一 checkpoint 的 `libero_object` 就从 88.0%（3.2.3）塌到
+13.6%（3.9），落差 74.4pp**。迁 mjlab = 强制一次版本跳变，而版本跳变在这里是
+**已知会改变成绩口径**的动作，全部基线要重测。
+
+**修正后的判定：**
+- **RLinf —— 采纳算法层**（分块动作 PPO/GRPO + VLA 适配器先例）。
+- **mjlab —— 参考 / 潜在的环境层迁移目标，不是 RLinf 的替代**。
+  它在我们已解决的那层更成熟，但迁移要付版本跳变的代价，收益是我们已经有的东西。
+  ⚫ 继续自建 vs 迁过去，仍未拍板；但它**不再是**「优先级高于 RLinf」的关系。
+
+📌 **判据教训：比较两个依赖之前，先确认它们在竞争同一个槽位。**
+我按「谁的环境更贴 MJWarp」排了序，而真正的问题是「谁能训 VLA」。
+
+📌 原文那条「这是我上一轮调研漏掉的，因为检索词是『VLA + RL』，而答案在 MuJoCo
+自己的文档里 —— **检索面不够也是一种漏**」仍然成立。
 
 ---
 

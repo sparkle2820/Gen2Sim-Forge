@@ -89,17 +89,21 @@ rollout，**MJWarp 的吞吐优势正好被吃掉**。此前只实现了 `on` �
 |---|---:|---:|---:|
 | **MJWarp L4@384**（`libero_spatial` t0） | 194/384 = 50.5% | **361/384 = 94.0%** | **+43.5pp** |
 | CPU `libero_spatial` 全套（剔除 t5） | 98.7% | 96.2% | −2.4pp |
-| CPU **`libero_object`** 全套 | 488/500 = 97.6% | 487/500 = 97.4% | **−0.2pp** |
-| CPU **`libero_goal`** 全套 | 477/500 = 95.4% | 478/500 = 95.6% | **+0.2pp** |
+| CPU `libero_object` 全套 | 488/500 = 97.6% | 487/500 = 97.4% | −0.2pp |
+| CPU `libero_goal` 全套 | 477/500 = 95.4% | 478/500 = 95.6% | +0.2pp |
+| CPU **`libero_10`** 全套 | 452/500 = 90.4% | 422/500 = 84.4% | **−6.0pp** |
+| **CPU 四套合计** | 1871/2000 = 93.6% | 1847/2000 = 92.4% | **−1.2pp** |
 
-**没有任何任务崩塌**：`libero_spatial` 最大单任务退化 4 个 episode、`object` 2 个、`goal` 3 个。
-对照被弃用的流匹配线在同一位置：CPU 四套 −23.4pp、`libero_object` **五个任务直接归零**。
+**没有任务归零**（流匹配线在同一位置是 CPU 四套 −23.4pp、`libero_object` **五个任务直接归零**）。
+⚠️ **但四套并非都没事**：`libero_10` 退了 **6.0pp**，是 `object` 的 30 倍，
+单任务最多掉 18 个 episode。退化集中在**双目标**任务上（四个双谓词任务合计 −41，
+六个单谓词任务净 +11）—— **提示而非定论**，n=4 且「多目标」与「长程」在本批分不开。
 
 > **跨套件必须同起点配对。** 后训练的起点是 `spatial.pth`，若拿后训练版去跟官方
 > `object.pth` 比，分低了**无法归因**——可能只是「spatial.pth 本来就不擅长 object」。
 > 所以两个 checkpoint 各跑三套，唯一变量是那 2200 步。
 
-⏳ `libero_10` 仍在跑。详见 [`docs/12`](docs/12-域内后训练-TurboVLA.md)。
+详见 [`docs/12 §6bis`](docs/12-域内后训练-TurboVLA.md)。
 
 ### 语料转换
 
@@ -117,12 +121,20 @@ MJWarp 重渲染语料 → **RLDS**（TurboVLA 与 OpenVLA-OFT 都只吃这个�
 
 ### 生态
 
+**它们不在同一层，不是二选一**（`docs/11 §3.1` 更正了此前一句层次混淆的排序）：
+
 - **mjlab**（Apache-2.0）：官方 FAQ 指向的「用 MJWarp 直接 PyTorch 训练」路径，
-  有真正的 GPU 像素观测管线与针对 MJWarp 的域随机化模块。我们自建的 `WarpVecEnv`
-  基本是它的子集，**继续自建 vs 迁过去待拍板**。
-- **RLinf**（Apache-2.0，RSS 2026）：LIBERO 上 OpenVLA-OFT + GRPO **98.11%**。
-  它的 LIBERO 环境是 CPU 多进程 `SubprocVectorEnv` —— **正是我们要取代的东西**，
+  GPU 像素观测 + 针对 MJWarp 的域随机化。但它的 RL 侧是 **`rsl-rl-lib`**
+  （Isaac Lab / legged-gym 血统的小 MLP actor-critic），任务只有
+  cartpole / manipulation / tracking / velocity，**没有 VLA、没有语言条件、没有分块动作**。
+  它强在**我们已经解决的那一层**；且它钉 `mujoco~=3.11`，迁过去要付一次版本跳变
+  ——而版本跳变在本项目是**已知会改变成绩口径**的动作（见上）。
+- **RLinf**（Apache-2.0，RSS 2026）：LIBERO 上 OpenVLA-OFT + GRPO **98.11%**，
+  环境接口带 **`chunk_step(chunk_actions)`** —— 分块动作正是 VLA RL 的核心。
+  它的 LIBERO 环境是 CPU 多进程 `SubprocVectorEnv`，**正是我们要取代的东西**，
   所以「给 RLinf 接一个 MJWarp env backend」是位置清晰的贡献。
+
+> **我们缺的是算法层，不是环境层。**
 - **3DGS**：gsplat 在 3090 上 384×2×256² 跑 **4,342 images/s = MJWarp 渲染器的 1.19×**
   （通过线 1/3）。⚠️ 用的是随机高斯，**非真实重建**。
 
@@ -258,7 +270,8 @@ cp ../pipeline/scripts/* scripts/
 - **奖励保真度的两个缺口**：`turnoff` 已实现但 40 个任务里一次都没出现，从未被检验；
   后端一致性只在 **1 world** 上测过，384 world 下 mjwarp 接触缓冲（`nacon`）溢出行为没测
   （溢出时**抛异常而不是静默截断**——截断会低报接触，正好是造成漏报的方向）。
-- **`libero_10` 的跨套件配对**仍在跑，域内后训练的四套结论尚不完整。
+- **`libero_10` 上 −6.0pp 的机理未查**。形态提示是双目标任务（四个全部变差、合计 −41），
+  但 n=4，且「多目标」与「长程」在本批分不开。
 - **3DGS 用的是随机高斯**，不是真实重建；只证明了光栅化吞吐，没证明画质。
 
 **工程约束：**
@@ -278,8 +291,11 @@ cp ../pipeline/scripts/* scripts/
 
 ## 下一步
 
-1. **在线 RL 三块**：TurboVLA 随机策略头 / RLinf 模型适配器 / MJWarp 作为 RLinf 环境后端
-2. **跨套件配对补完** `libero_10`（`object` / `goal` 已完成，均无崩塌）
+1. **在线 RL**：随机策略头**已完成**（`turbovla_stochastic_head.py`，13 项测试，
+   `deterministic=True` 与 SFT 头逐位相同）。剩下分块动作 PPO/GRPO 与环境后端，
+   形态取决于「全量接 RLinf」还是「只抄算法进自己的循环」，**未拍板**
+2. **查 `libero_10` 的 −6.0pp**：把「目标个数」与「时长」拆开
+   （拿 `goal` 的单目标任务与 `libero_10` 里长度相近的单目标任务配对比较）
 3. **`libero_spatial` t5 的机理**：域内后训练后 20% → 54%。已确认它是**环境缺陷任务**
    （沉降使碗滑离 ramekin 37.1mm > 半径 23mm，指令失去区分力），四个 seed 证明 20% 是稳定值，
    所以 +17 不是噪声。**最该排除的是「模型学会了绕开语言线索」** ——

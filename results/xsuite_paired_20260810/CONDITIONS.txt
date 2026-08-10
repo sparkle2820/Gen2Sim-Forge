@@ -1,0 +1,14 @@
+问题       域内后训练是否在 object/goal/long 上造成崩塌？
+           （spatial 好看而 object/long 全盘崩溃，此前反复发生）
+设计       同起点配对：两个 checkpoint × 三套，唯一变量 = 2200 步 MJWarp 域内后训练
+基线ckpt   $TURBOVLA_ASSETS/weights/TurboVLA/checkpoints/libero/spatial.pth
+           sha a7c3faa825a6c68d
+候选ckpt   $ARTIFACTS/turbovla_mjwarp_ft_20260809/ckpt/turbovla_step_2200.pth
+           sha b8a172f8ec614348
+协议       官方 evaluate.py, 50 trials/task, chunk 12, olstep 12, seed 7, bf16
+归一化     libero_all4_no_noops（与后训练一致）
+参照       docs/08 各套【专用】checkpoint: object 491/500 goal 484/500 long 466/500
+           ⚠ 那是三个不同的专用模型，与本批的单模型跨套件不可直接比
+对照       Flow 线在同一位置: CPU 四套 75.5%→52.0%, object 五个任务归零
+           spatial 已测: 剔除 t5 −2.4pp, 无崩塌
+started    2026-08-10T03:16:56Z
