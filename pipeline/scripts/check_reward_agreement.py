@@ -163,6 +163,159 @@ def run_predicates(suites, demos, stride, verbose):
     return rows, grand, by_pred
 
 
+def _perturb(rng, mjm, d, specs, arm_qadrs):
+    """Throw the scene into a configuration a demonstration never visits.
+
+    Demo replay only samples the expert manifold. An RL policy early in training
+    puts objects where no demonstration ever does -- floating, tipped, wedged
+    into a drawer, interpenetrating the table -- and that is exactly where a
+    geometric predicate and a contact-based one can part company. Half the draws
+    are aimed at the DECISION BOUNDARY (a few cm around the goal, where a
+    disagreement is one threshold wide) and half are scattered far off it.
+    """
+    from warp_libero_reward import _ARTICULATION_MODE
+    for s in specs:
+        if s["pred"] in _ARTICULATION_MODE:
+            for qadr in s["qadrs"]:
+                lo, hi = s["accept"]
+                lo = -1.0 if lo == -np.inf else lo
+                hi = 1.0 if hi == np.inf else hi
+                span = max(hi - lo, 0.2)
+                d.qpos[qadr] = rng.uniform(lo - span, hi + span)
+            continue
+        adr = s["tgtA"]["adr"]
+        if adr is None:
+            continue
+        if s["tgtB"]["ref"] == "site":
+            target = d.site_xpos[s["tgtB"]["sid"]].copy()
+        elif s["adrB"] is not None:
+            target = d.qpos[s["adrB"]:s["adrB"] + 3].copy()
+        else:
+            target = d.xpos[s["bidB"]].copy()
+        scale = 0.06 if rng.random() < 0.5 else 0.35        # boundary vs far
+        d.qpos[adr:adr + 3] = target + rng.uniform(-scale, scale, size=3)
+        q = rng.normal(size=4)
+        d.qpos[adr + 3:adr + 7] = q / np.linalg.norm(q)     # any orientation
+    if arm_qadrs and rng.random() < 0.3:
+        for qadr, lo, hi in arm_qadrs:
+            d.qpos[qadr] = rng.uniform(lo, hi)
+
+
+def run_stress(suites, samples, seed, verbose):
+    """Confusion matrix on perturbed (off-manifold) states."""
+    import mujoco
+    from libero.libero import benchmark
+    from warp_libero_reward import (
+        _libero_scene, evaluate_goal_predicates, resolve_libero_goal,
+    )
+
+    bm = benchmark.get_benchmark_dict()
+    rows, grand = [], collections.Counter()
+    by_pred = collections.defaultdict(collections.Counter)
+
+    for suite in suites:
+        bm[suite]()
+        for tid in range(10):
+            env = _libero_scene(suite, tid)
+            try:
+                mjm = env.env.sim.model._model
+                d = env.env.sim.data._data
+                specs, _ = resolve_libero_goal(mjm, suite, tid, libero_env=env)
+                if any(s.get("unsupported") for s in specs):
+                    rows.append([suite, tid, "UNRESOLVED", 0, 0, 0, 0, 0])
+                    continue
+                arm_qadrs = []
+                for jid in range(mjm.njnt):
+                    nm = (mujoco.mj_id2name(mjm, mujoco.mjtObj.mjOBJ_JOINT, jid) or "")
+                    lo, hi = mjm.jnt_range[jid]
+                    if "robot" in nm and hi > lo:
+                        arm_qadrs.append((int(mjm.jnt_qposadr[jid]), float(lo), float(hi)))
+                kinds = "+".join(sorted({s["pred"] for s in specs}))
+                base = d.qpos.copy()
+                rng = np.random.default_rng(seed + 1000 * tid)
+                cm = collections.Counter()
+                for _ in range(samples):
+                    d.qpos[:] = base
+                    d.qvel[:] = 0.0
+                    mujoco.mj_forward(mjm, d)          # site frames before use
+                    _perturb(rng, mjm, d, specs, arm_qadrs)
+                    env.env.sim.forward()
+                    mujoco.mj_forward(mjm, d)
+                    ref = bool(env.env._check_success())
+                    qpos, sxp, sxm, cw, cg = _cpu_arrays(mjm, d)
+                    got = bool(evaluate_goal_predicates(
+                        specs, qpos, d.xpos, sxp, sxm, cw, cg)[0][0])
+                    cm[(ref, got)] += 1
+                n = sum(cm.values())
+                tp, tn = cm[(True, True)], cm[(False, False)]
+                fp, fn = cm[(False, True)], cm[(True, False)]
+                rows.append([suite, tid, kinds, n, tp, tn, fp, fn])
+                grand.update(cm)
+                by_pred[kinds].update(cm)
+                if verbose:
+                    print(f"  {suite} t{tid} {kinds}: n={n} TP={tp} "
+                          f"agree={(tp+tn)/max(n,1):.4f} FP={fp} FN={fn}", flush=True)
+            finally:
+                env.close()
+    return rows, grand, by_pred
+
+
+def run_random(suites, episodes, steps, stride, seed, verbose):
+    """Confusion matrix along random-action rollouts -- the closest cheap stand-in
+    for an untrained policy's own state distribution."""
+    import mujoco
+    from libero.libero import benchmark
+    from warp_libero_reward import (
+        _libero_scene, evaluate_goal_predicates, resolve_libero_goal,
+    )
+
+    bm = benchmark.get_benchmark_dict()
+    rows, grand = [], collections.Counter()
+    by_pred = collections.defaultdict(collections.Counter)
+
+    for suite in suites:
+        bm[suite]()
+        for tid in range(10):
+            env = _libero_scene(suite, tid)
+            try:
+                mjm = env.env.sim.model._model
+                d = env.env.sim.data._data
+                specs, _ = resolve_libero_goal(mjm, suite, tid, libero_env=env)
+                if any(s.get("unsupported") for s in specs):
+                    rows.append([suite, tid, "UNRESOLVED", 0, 0, 0, 0, 0])
+                    continue
+                kinds = "+".join(sorted({s["pred"] for s in specs}))
+                rng = np.random.default_rng(seed + 1000 * tid)
+                # NOT mjm.nu: that is the actuator count (9 here), while the OSC
+                # controller consumes a 7-D command. Using nu asserts out.
+                nu = int(env.env.action_dim)
+                cm = collections.Counter()
+                for _ in range(episodes):
+                    env.reset()
+                    for t in range(steps):
+                        env.step(rng.uniform(-1.0, 1.0, size=nu))
+                        if t % stride:
+                            continue
+                        mujoco.mj_forward(mjm, d)
+                        ref = bool(env.env._check_success())
+                        qpos, sxp, sxm, cw, cg = _cpu_arrays(mjm, d)
+                        got = bool(evaluate_goal_predicates(
+                            specs, qpos, d.xpos, sxp, sxm, cw, cg)[0][0])
+                        cm[(ref, got)] += 1
+                n = sum(cm.values())
+                tp, tn = cm[(True, True)], cm[(False, False)]
+                fp, fn = cm[(False, True)], cm[(True, False)]
+                rows.append([suite, tid, kinds, n, tp, tn, fp, fn])
+                grand.update(cm)
+                by_pred[kinds].update(cm)
+                if verbose:
+                    print(f"  {suite} t{tid} {kinds}: n={n} TP={tp} "
+                          f"agree={(tp+tn)/max(n,1):.4f} FP={fp} FN={fn}", flush=True)
+            finally:
+                env.close()
+    return rows, grand, by_pred
+
+
 def run_backend(suite, tid, demos, stride, con, jac):
     """Same qpos into both engines; compare the STATE and the VERDICT.
 
@@ -230,13 +383,19 @@ def run_backend(suite, tid, demos, stride, con, jac):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=("predicates", "backend"), default="predicates")
+    ap.add_argument("--mode",
+                    choices=("predicates", "stress", "random", "backend"),
+                    default="predicates")
     ap.add_argument("--suites", nargs="*", default=SUITES)
     ap.add_argument("--task_id", type=int, default=0, help="backend mode only")
     ap.add_argument("--demos", type=int, default=2)
     ap.add_argument("--stride", type=int, default=10)
     ap.add_argument("--con", type=int, default=1024)
     ap.add_argument("--jac", type=int, default=1600)
+    ap.add_argument("--samples", type=int, default=200, help="stress mode")
+    ap.add_argument("--episodes", type=int, default=2, help="random mode")
+    ap.add_argument("--steps", type=int, default=150, help="random mode")
+    ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--json", default=None)
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
@@ -254,9 +413,16 @@ def main() -> int:
         print("VERDICT:", "PASS" if ok else "FAIL -- the GPU reward path diverges")
         return 0 if ok else 1
 
-    rows, grand, by_pred = run_predicates(
-        args.suites, args.demos, args.stride, args.verbose
-    )
+    if args.mode == "stress":
+        rows, grand, by_pred = run_stress(
+            args.suites, args.samples, args.seed, args.verbose)
+    elif args.mode == "random":
+        rows, grand, by_pred = run_random(
+            args.suites, args.episodes, args.steps, args.stride, args.seed,
+            args.verbose)
+    else:
+        rows, grand, by_pred = run_predicates(
+            args.suites, args.demos, args.stride, args.verbose)
     print("%-16s %3s %-10s %6s %6s %6s %6s %6s %8s"
           % ("suite", "tid", "preds", "n", "TP", "TN", "FP", "FN", "agree"))
     print("-" * 86)

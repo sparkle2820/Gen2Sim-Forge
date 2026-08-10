@@ -1,72 +1,133 @@
 # embodied-sim-pipeline
 
-**MuJoCo + MuJoCo-Warp 共存的 GPU 并行后训练管线**，及其环境资产自动化预处理层。
+**MuJoCo（权威语义）与 MuJoCo-Warp（GPU 批量 rollout）共存的 LIBERO 操作管线。**
 
-暑研（2026-06-23 → 07-27）的完整成果归档：代码、实测数据、门禁证据、以及后续路线规范。
+两个引擎不互相替代，分工是硬性的：
 
----
+| | 负责 | 不负责 |
+|---|---|---|
+| **MJWarp** | 384 世界的 GPU 批量物理与渲染、训练/后训练所在的域 | 判定成败 |
+| **CPU MuJoCo** | 编译 MJCF、提供 initial states、`_check_success` **终裁** | 跑批量 |
 
-## 这是什么
-
-一条把 **LIBERO 任务语义**、**MuJoCo CPU 权威判定** 和 **MJWarp GPU 批量 rollout**
-组合在同一个训练闭环里的管线：
-
-```text
-LIBERO BDDL / assets / initial states
-            ↓
-CPU MuJoCo 编译 MjModel，提供语义与数值金标准
-            ↓
-MJWarp 复制为 N 个 GPU worlds ──→ 双相机 CUDA 图像 + 8D proprio
-            ↓                              ↓
-   split step + torque OSC  ←──  PyTorch 策略推理（16×7 动作，执行前 8 步）
-            ↓
-   GPU reward / done / 局部 reset ──→ rollout / 在线更新
-            ↓
-episode 终态 ──→ CPU LIBERO 官方 _check_success 终裁
-```
-
-**设计要点**：MuJoCo 负责**权威语义**，MJWarp 负责**并行速度**，两者不互相替代。
-这是有意的共存设计，不是「还没来得及全 GPU 化」。
+> ### ⚠️ 方向铁律
+> **训练在 MJWarp 域内，判定用 CPU MuJoCo。** 反向（拿 CPU 域训出的策略去 MJWarp 上评估）
+> 只有一个正当用途——归因梯子。
+>
+> 这条写在最前面是因为**违反过多次**：现成 checkpoint 丢进 MJWarp 跑 4 分钟就有数，
+> 而正确做法要先域内后训练 30 分钟。**便宜的测量不能用来回答昂贵的问题。**
+> 详见 [`docs/11 §1`](docs/11-路线转向-在线RL与mjlab.md)。
 
 ---
 
-## 当前实测结论（诚实版）
+## 当前路线（2026-08 拍板）
 
-| 结论 | 数字 |
+**全面转在线 RL**，基模用 **TurboVLA / OpenVLA-OFT**，**弃用 Qwen 流匹配**那条线。
+
+弃用的三条理由都有实测：① 流匹配线 CPU strict 四套只有 75.5%，TurboVLA 是 94.75%；
+② 它的域内后训练 MJWarp +44pp 但 CPU 四套 **−23.4pp** 判负、`libero_object` 五个任务归零；
+③ **流匹配没有显式似然**，策略梯度用不了（工程最成熟的实现选择绕过而非解决）。
+
+代码与作废实验全部保留，见 [`docs/09`](docs/09-域差归因与裁决.md)。
+
+---
+
+## 已验证的结论
+
+### 管线本体
+
+| | 数字 |
 |---|---|
-| ✅ 管线**工程闭环**成立 | 动作进 MJWarp、状态出 reward、CUDA Graph 捕获、梯度非零，全部有门禁证据 |
-| ✅ 跨引擎**保真**成立 | vs CPU MuJoCo 100 steps：`max\|qpos diff\|=1.00e-05`、`max\|qvel diff\|=8.41e-05` |
-| ✅ 离线策略**质量**达标 | cp800 四套 LIBERO strict **overall 80.3%**（Spatial 89.4 / Object 88.0 / Goal 91.4 / Long 52.4）。⚠️ **这组数出自 MuJoCo `3.2.3`，不可与当前口径直接比**：仅更换 MuJoCo 版本，同一 cp800 的 `libero_object` 就从 `88.0%`（3.2.3）塌到 `13.6%`（3.9），落差 **74.4pp**，其余三套变动均在 5pp 内。当前环境是 **3.9.0**，`cp1400` 在其上的四套是 Spatial 92.6 / **Object 38.4** / Goal 94.0 / Long 77.0 = **overall 75.5%** |
-| ⚠️ **闭环保真门 6 个任务只过 1 个（产出门 6/6 通过）** | 当前 checkpoint（共适应 1 轮 + 回退 UNet）在 `libero_spatial` 上逐任务对照 CPU 官方：只有 **task2 落差 6.5pp 通过** 7pp 门；其余 11.7 / 12.9 / 23.3 / 27.9 / **44.3pp** 均未通过。task3 两个 checkpoint 各 3/3 non-finite，**无法评估**。门槛定义与样本量推导见 [`docs/10`](docs/10-验收门槛的定义.md)。历史值 `cp800` 冻结态 50.5% vs 86% 保留备查，不再作为当前口径 |
-| ✅ **域差已归因；域内后训练在 5/5 个任务上改善** | 断崖锁定在渲染器（L3→L4）；STALE/FRESH、几何、阴影、headlight、gamma 全部排除；残余画面差异是**上游明示的低保真设计**，不是缺陷。域内共同适应 **1 个 epoch** 后把 UNet **换回**微调前，`libero_spatial` 逐任务配对：**5/5 改善、逐 seed 全部同向**，Δ 中位 **+44.4pp**（task1 最戏剧：**0.7% → 87.1%**）。详见 [`docs/09`](docs/09-域差归因与裁决.md)。⚠️ **但方向正确 ≠ 达标**（见上一行），⚠️ 且**尚未通过修改策略权重候选的 CPU strict 四套前置门** —— 首个完整任务 `libero_object` t0 已显示 **54% → 20%**，整套结果出来前不得宣称"无损失" |
-| ⚠️ **CoACD 不晋级（决定不变，理由更正）** | 黑碗 bare `1.249x` → 端到端 `1.019x` **不是没兑现，是 Amdahl 稀释**：物理只占闭环 **11.88%**，预测 `1.024x` 与实测差 0.5%。而端到端 ≥`1.10x` 的门**结构上不可达**——碰撞开销降到 0 的上限只有 **`1.135x`**，达标需 bare `4.26x`。该门已废止，改为 `bare ≥ 1.00x` 非回退门 + 几何/语义门。frypan `0.896x` 是真回退，仍出局。推导见 [`docs/10`](docs/10-验收门槛的定义.md) |
-| ✅ **凸包精度的杠杆已定量** | 抽稀到 64 顶点**不花精度**（片数与 Hausdorff 均不变）却省 **2.8~6.2×** 碰撞顶点；精度只由 **hull cap** 决定（78→15 片时 +262%）。四资产膝点 **9~42 片，差 4.7 倍** —— 统一 cap 必然是妥协，详见 [`docs/06`](docs/06-coacd-autofit-整合与阈值曲线.md) |
-| ✅ 41 资产 **287 点** sweep 完整可复现 | `41 × 7 = 287/287`，failures=0；但 30.7% 测点撞 20-hull cap |
-| ✅ **TurboVLA 参照物已验证** | 用它自己的权重跑 LIBERO 四套，均值 **94.75%** vs 声称 97.7%（差 −2.95pp）。缺口集中在两个塌陷任务，其余 92–100%。详见 [`docs/08`](docs/08-turbovla-复现门禁.md) |
-| ✅ **3DGS 光栅化吞吐达标** | gsplat 在 3090 上 384×2×256² 跑 **4,342 images/s = MJWarp 渲染器的 1.19×**，通过线是 1/3。⚠️ 用的是随机高斯，非真实重建 |
-| ⚠️ **闭环 harness 只实现了 LIBERO 四个目标谓词里的一个** | `warp_libero_reward.py` 只支持 `on(A,B)`，且 A、B **都必须是有 body 的实体**。后果：`libero_object` **整套 10/10 跑不了**（全是 `In`）；`libero_goal` 多数任务的目标是**区域**（`flat_stove_1_cook_region`）→ `KeyError: no body`。**当前只有 `libero_spatial` 可在闭环里评估**，跨套件验证暂时无法进行 |
+| ✅ 工程闭环 | 动作进 MJWarp、状态出 reward、CUDA Graph 捕获、梯度非零，全部有门禁证据 |
+| ✅ 跨引擎保真 | vs CPU MuJoCo 100 步：`max\|qpos\|=1.00e-05`、`max\|qvel\|=8.41e-05`；CUDA Graph vs eager：`1.639e-07` / `4.494e-05` |
+| ✅ 吞吐 | 完整闭环（双相机渲染 + 策略推理 + torque OSC + 25 substeps）中位 **983 control world-steps/s @ N=384** |
+| ✅ 参照物可信 | TurboVLA 用它自己的权重跑四套 = **94.75%**（声称 97.7%，差 −2.95pp），缺口集中在两个塌陷任务 |
 
-**域差已归因并大部收回**（`cp1400`，`libero_spatial/task0`，两侧终裁都是官方 `_check_success`）：
+### ★ GPU 侧奖励：40/40 覆盖，与官方判定零分歧
 
-| 模型 | CPU 官方 L0 (n=50) | MJWarp L4@384 (k=10) | 同模型跨域差 |
+在线 RL 每步都要奖励。奖励若回落到 CPU `_check_success`，CPU 判定就会卡住 384 路 GPU
+rollout，**MJWarp 的吞吐优势正好被吃掉**。此前只实现了 `on` 一个谓词，覆盖 13/40。
+
+| | 之前 | 现在 |
+|---|---:|---:|
+| 覆盖（40 个 LIBERO 任务） | 13/40（`libero_object` **0/10**） | **40/40** |
+| 与 `_check_success` 一致率 | 0.9832 | **1.0000** |
+| 误报 / 漏报 | 58 / 7 | **0 / 0** |
+
+三种状态分布分别测，因为它们回答的不是同一个问题：
+
+| 状态来源 | 样本 | 正样本 | 一致率 |
 |---|---:|---:|---:|
-| `cp1400` | 90.0% | 43.3% | **−46.7pp** |
-| **共适应 1 轮 + 回退 UNet** | **92.0%** | **78.3%** | **−13.7pp** |
+| 官方演示回放（专家流形） | 4,163 | 有 | **1.0000** |
+| **扰动到演示从不经过的位形**（悬空、翻倒、卡进抽屉、互相穿透） | 8,000 | 充足 | **1.0000** |
+| 随机动作 rollout | 4,800 | **0** | 1.0000 |
+| MJWarp vs CPU 同 qpos 判决（5 任务，覆盖 `in`/`on`/`open`/`close+in`） | 50 | 有 | **1.0000** |
 
-**MJWarp 侧 +34.95pp，CPU 侧无可检测变化 —— 纯增益，不是拿一个域换另一个域**，
-跨域差收回 **70.7%**，且推理通路一个算子都没加（吞吐不受影响）。
+⚠️ **随机动作那一行信息量最低，不要当成第三个独立证据**：随机动作从不成功，
+所以它只走到「两边都说失败」那一角，**对漏报一无所知**。扰动模式才是有信息的那个——
+它一半样本瞄准**判定边界**（目标附近几厘米，分歧只有一个阈值宽），
+单任务正样本最多到 77/200。
 
-归因链：七级梯子把整个断崖锁定在 **L3→L4（渲染器）**，`runner`／`torque OSC`／
-`MJWarp 物理` 全部无罪；**STALE/FRESH 观测约定已证伪**（−0.10pp，且零成本）；
-几何／阴影／headlight／gamma 四项均已排除。剩下的画面差异是 MJWarp
-**上游明示的低保真设计**（single-hit raycaster、无 PBR 材质），**不是缺陷、不该修**。
-完整证据链与验收规则见 [`docs/09`](docs/09-域差归因与裁决.md)。
+语义全部取自 LIBERO，没有一个阈值是调出来的。铰接阈值是**探测**出来的而非转录 ——
+各对象类的比较方向互相矛盾（`Microwave.is_open` 是 `qpos < max(负区间)`，
+`ShortCabinet` 是 `qpos > min(正区间)`），手抄一张表就是在等一个符号错误。
 
-> ⚠️ 仍未解决的是**剩余 13.7pp**：同一个模型在 CPU 图像上 92.0%、在它自己的训练域
-> （MJWarp 图像）上只有 78.3% —— 这是**低保真渲染的信息缺失**，不是"没适应好"。
+> 📌 **这项检验抓到的比它本身更重要。** 首轮 0.9832，分歧全在**原有的** `on` 上：
+> 58 个误报是接触判定根本没做；**7 个漏报**里，`libero_goal` t6「把奶油奶酪放进碗里」
+> **6 次成功一次都没认出来**——代码里有个 `dz <= 0.02` 上界，而 **LIBERO 根本没有这个条件**。
+> 奶酪在碗里比碗体原点高 40.2mm，直接出局。
+>
+> **一个谓词可以在 40/40 上「支持」，同时在其中 1 个上是【错的谓词】，
+> 任何自洽的单测都发现不了——只有与打分器比对才行。**
+> 两类错误代价还不对称：误报是奖励能被刷，**漏报是那个任务根本学不会**。
 
-> 本仓库刻意保留全部**否定结论**和**作废实验**（4 轮正式 RL run 废了 3 轮）。
-> 这不是败绩记录，是 fail-closed 门禁真的在起作用的证据。
+详见 [`docs/11 §4.2–4.3`](docs/11-路线转向-在线RL与mjlab.md)，证据在
+[`results/gpu_reward_coverage/`](results/gpu_reward_coverage/)。
+
+### ★ 域内后训练 TurboVLA：方向摆对后的第一个完整实验
+
+| | 官方权重 | 域内后训练 | Δ |
+|---|---:|---:|---:|
+| **MJWarp L4@384**（`libero_spatial` t0） | 194/384 = 50.5% | **361/384 = 94.0%** | **+43.5pp** |
+| CPU `libero_spatial` 全套（剔除 t5） | 98.7% | 96.2% | −2.4pp |
+| CPU **`libero_object`** 全套 | 488/500 = 97.6% | 487/500 = 97.4% | **−0.2pp** |
+| CPU **`libero_goal`** 全套 | 477/500 = 95.4% | 478/500 = 95.6% | **+0.2pp** |
+
+**没有任何任务崩塌**：`libero_spatial` 最大单任务退化 4 个 episode、`object` 2 个、`goal` 3 个。
+对照被弃用的流匹配线在同一位置：CPU 四套 −23.4pp、`libero_object` **五个任务直接归零**。
+
+> **跨套件必须同起点配对。** 后训练的起点是 `spatial.pth`，若拿后训练版去跟官方
+> `object.pth` 比，分低了**无法归因**——可能只是「spatial.pth 本来就不擅长 object」。
+> 所以两个 checkpoint 各跑三套，唯一变量是那 2200 步。
+
+⏳ `libero_10` 仍在跑。详见 [`docs/12`](docs/12-域内后训练-TurboVLA.md)。
+
+### 语料转换
+
+MJWarp 重渲染语料 → **RLDS**（TurboVLA 与 OpenVLA-OFT 都只吃这个格式）。
+派生自官方已验证工具 `moojink/rlds_dataset_builder`（MIT），`conversion_utils.py` 225 行原样未改。
+验收：**1,690 episode / 273,062 步，与源 parquet 逐帧一致，差 0**。
+
+### 资产（CoACD）
+
+| | |
+|---|---|
+| ✅ 41 资产 **287 点** sweep 完整可复现 | `41 × 7 = 287/287`，failures=0；30.7% 测点撞 20-hull cap |
+| ✅ 凸包精度的杠杆已定量 | 抽稀到 64 顶点**不花精度**却省 2.8~6.2× 碰撞顶点；精度只由 **hull cap** 决定。四资产膝点 **9~42 片**，**统一 cap 必然是妥协** |
+| ⚠️ **本轮无候选晋级默认 collision** | 黑碗 bare `1.249×` → 端到端 `1.019×` 不是没兑现，是 **Amdahl 稀释**：物理只占闭环 **11.88%**。端到端 ≥`1.10×` 的门**结构上不可达**——碰撞开销降到 0 的上限只有 `1.135×`。该门已废止，改为 `bare ≥ 1.00×` 非回退门 + 几何/语义门。frypan `0.896×` 是真回退，出局 |
+
+### 生态
+
+- **mjlab**（Apache-2.0）：官方 FAQ 指向的「用 MJWarp 直接 PyTorch 训练」路径，
+  有真正的 GPU 像素观测管线与针对 MJWarp 的域随机化模块。我们自建的 `WarpVecEnv`
+  基本是它的子集，**继续自建 vs 迁过去待拍板**。
+- **RLinf**（Apache-2.0，RSS 2026）：LIBERO 上 OpenVLA-OFT + GRPO **98.11%**。
+  它的 LIBERO 环境是 CPU 多进程 `SubprocVectorEnv` —— **正是我们要取代的东西**，
+  所以「给 RLinf 接一个 MJWarp env backend」是位置清晰的贡献。
+- **3DGS**：gsplat 在 3090 上 384×2×256² 跑 **4,342 images/s = MJWarp 渲染器的 1.19×**
+  （通过线 1/3）。⚠️ 用的是随机高斯，**非真实重建**。
+
+> 本仓库刻意保留全部**否定结论**与**作废实验**。这不是败绩记录，
+> 是 fail-closed 门禁真的在起作用的证据。
 
 ---
 
@@ -74,43 +135,49 @@ episode 终态 ──→ CPU LIBERO 官方 _check_success 终裁
 
 ```
 docs/
-  01-libero-openvla-oft-复现.md          LIBERO + OpenVLA-OFT 环境、训练、评估、踩坑
-  02-coacd-参数与验证.md                  CoACD 工具链、参数口径、首轮验证
-  03-coacd-41资产成果与停止线.md          41 资产完整成果表 + 三张原始测点图 + 冻结决定
-  04-mjwarp共存管线-方法与结论.md         ⭐ 共存管线的方法、门禁定义、全部实测结论
-  05-域内后训练-共同适应与回退.md         ⭐ 共适应1轮+回退UNet：43.3%→78.3%，含冻结对照与轮数曲线
-  06-coacd-autofit-整合与阈值曲线.md      coacd-autofit 整合：抽稀免费/cap 是唯一杠杆 + 四资产 threshold↔精度曲线
-  07-turbovla-批量适配器与推理成本.md     N=384 批量推理：4,106 MiB / 1448ms，显存强次线性
-  08-turbovla-复现门禁.md                 ⭐ 四套均值 94.75% vs 声称 97.7%，参照物可信
+  01-libero-openvla-oft-复现.md        LIBERO + OpenVLA-OFT 环境、训练、评估、踩坑
+  02-coacd-参数与验证.md                CoACD 工具链、参数口径、首轮验证
+  03-coacd-41资产成果与停止线.md        41 资产成果表 + 原始测点图 + 冻结决定
+  04-mjwarp共存管线-方法与结论.md   ⭐  共存管线的方法、契约、门禁定义、实测结论
+  05-域内后训练-共同适应与回退.md       流匹配线的域内后训练（路线已弃用，留档）
+  06-coacd-autofit-整合与阈值曲线.md    抽稀免费 / cap 是唯一杠杆 + 四资产曲线
+  07-turbovla-批量适配器与推理成本.md   N=384 批量推理：4,106 MiB / 1448ms
+  08-turbovla-复现门禁.md           ⭐  四套均值 94.75%，参照物可信
+  09-域差归因与裁决.md              ⭐  断崖锁定在渲染器；三条机理解释全部证伪
+  10-验收门槛的定义.md                  门槛与样本量推导；CoACD 门为何结构上不可达
+  11-路线转向-在线RL与mjlab.md      ⭐  方向铁律 / MJWarp 文档 / mjlab / 在线 RL / GPU 奖励
+  12-域内后训练-TurboVLA.md         ⭐  方向摆对后的第一个完整实验
 
 results/
-  coacd_41assets/curve_sweep_287pts/     41×7=287 点统一 sweep、Hausdorff、人工检查
-  coacd_41assets/final_aggregate/        最终聚合：3 张图 + CSV/JSON + 来源哈希 + 只读重建脚本
-  coacd_multi_asset/                     八资产动态 sweep（静态 88/88、动态 55/88）
-  coacd_targeted/  coacd_expanded/       定向与扩展实验
-  mjwarp_coexist/                        观测门、cp800 观测归因图对、吞吐日志
-  coacd_autofit_sweeps/                  四资产 threshold↔精度曲线（json/md/csv/png）
-  turbovla_gate/                         TurboVLA 四套 LIBERO 复现门禁原始 json + 日志
+  gpu_reward_coverage/                 奖励覆盖率与保真度（修复前后混淆矩阵）
+  turbovla_domain_ft_20260809/         域内后训练的原始结果
+  turbovla_gate/                       TurboVLA 四套复现门禁原始 json
+  rlds_conversion_20260809/            RLDS 转换的三道验收
+  domain_gap_20260808/  crosstask_/    域差归因与跨任务
+  mixed_domain_20260808/               混合域共同适应（判负，留档）
+  mjwarp_coexist/                      观测门、归因图对、吞吐日志
+  mjwarp_docs_20260809/                MJWarp 官方文档核查
+  coacd_*/                             资产管线的全部 sweep 与实验
 
-assets/coacd_candidates/                 我们产出的凸包 collision mesh + manifest + audit
+assets/coacd_candidates/               我们产出的凸包 collision mesh + manifest + audit
 
 pipeline/
-  scripts/                               96 个自研脚本（含 25 个门禁回归测试、18 个 runner）
-  prismatic_patches/torch_libero.py      纯 Torch LIBERO 数据路线（移除 TensorFlow 依赖）
-  upstream_patches/*.patch               对 moojink/openvla-oft 5 个文件的改动
-  requirements-assets.txt                资产工具依赖
-  requirements-pure-torch.txt            无 tf/dlimp/tfds 的训练依赖
+  scripts/                             83 个自研脚本（含 27 个门禁/回归测试）
+  rlds_builder/                        MJWarp 语料 → RLDS（派生自官方工具）
+  prismatic_patches/torch_libero.py    纯 Torch LIBERO 数据路线（去 TensorFlow 依赖）
+  upstream_patches/*.patch             对 moojink/openvla-oft 5 个文件的改动
+  requirements-*.txt                   资产工具链 / 纯 Torch 训练依赖
 
-COACD_Automatical-form-main/             coacd-autofit：单物体快速 CoACD 探索 CLI（跟
-                                          pipeline/scripts 的正式产线是不同严格度的两层
-                                          工具，关系见该目录自己的 README）
+COACD_Automatical-form-main/           coacd-autofit：单物体快速探索 CLI（与 pipeline/scripts
+                                       的正式产线是不同严格度的两层工具）
 ```
 
-**建议阅读顺序**：`README` → `docs/04`（技术全貌）→ `docs/09`（域差归因与裁决）
-→ `docs/05`（域内后训练的完整对照）。
+**建议阅读顺序**：`README` → [`docs/11`](docs/11-路线转向-在线RL与mjlab.md)（当前路线与方向铁律）
+→ [`docs/04`](docs/04-mjwarp共存管线-方法与结论.md)（技术全貌）
+→ [`docs/12`](docs/12-域内后训练-TurboVLA.md)（最新实验）。
 
 本仓库只收**证据**：可复核、带哈希、不再变动的代码与实测数据。
-排期、选型讨论与尚未定稿的判断不在此处。
+排期与尚未定稿的判断不在此处。
 
 ---
 
@@ -119,53 +186,54 @@ COACD_Automatical-form-main/             coacd-autofit：单物体快速 CoACD �
 ### 环境
 
 ```bash
-# 资产工具链
 pip install -r pipeline/requirements-assets.txt
 # 关键版本（有实测根因，不要随意升降）
 #   coacd 1.0.11 | trimesh 4.12.2 | numpy 1.26.4
 #   mujoco 3.9.0 | mujoco-warp 3.10.0.2 | warp-lang 1.14.0
 ```
 
-⚠️ **`mujoco-warp` 必须用官方 PyPI 包，且 `>= 3.10.0.2, < 4`**。
-旧的仓库 checkout `f2203cb` 在 500-world 压力测试中会产生 non-finite world
-（两台不同机器分别在 step 7 / step 19 复现）；官方 3.10.0.2 是 220/220 全程干净。
-详见 [`docs/04 §3.1`](docs/04-mjwarp共存管线-方法与结论.md)。
+⚠️ **`mujoco-warp` 必须用官方 PyPI 包且 `>= 3.10.0.2, < 4`**。旧 checkout `f2203cb`
+在 500-world 压力测试中会产生 non-finite world（两台机器分别在 step 7 / 19 复现）。
 
-### 只读重建 41 资产的最终图表
+⚠️ **MuJoCo 版本会改变成绩口径**：仅更换 MuJoCo 版本，同一 checkpoint 的
+`libero_object` 就从 88.0%（3.2.3）塌到 13.6%（3.9），落差 **74.4pp**。
+**报成绩必须写清 MuJoCo 版本。**
 
-```bash
-python3 results/coacd_41assets/final_aggregate/build_existing_results.py
-```
-
-该脚本**不 import coacd、不起 subprocess**，只读取已有 JSON/CSV/log 聚合。可自行核验：
+### GPU 侧奖励的覆盖率与保真度
 
 ```bash
-rg -n 'import coacd|subprocess|os\.system|Popen' \
-  results/coacd_41assets/final_aggregate/build_existing_results.py
-```
-
-### 完整性核验
-
-```bash
-ROOT=results/coacd_41assets/final_aggregate
-wc -l "$ROOT/asset_summary.csv"                                   # 1 header + 41 assets
-awk -F, 'NR>1 && $1=="complete_41x7_cap20_5k" {n[$2]++} END {for (k in n) print k, n[k]}' \
-  "$ROOT/existing_points.csv" | sort                              # 每资产 7 点
-jq '{source_file_count, source_bytes, methodologies}' "$ROOT/source_manifest.json"
+python pipeline/scripts/measure_gpu_reward_coverage.py            # 应为 40/40
+python pipeline/scripts/check_reward_agreement.py --demos 3 --stride 5 -v
+python pipeline/scripts/check_reward_agreement.py --mode stress --samples 200 -v
+python pipeline/scripts/check_reward_agreement.py --mode backend \
+       --suites libero_goal --task_id 6                           # 需要 GPU
 ```
 
 ### 门禁回归测试
 
 ```bash
 cd pipeline/scripts
+pytest test_warp_region_predicates.py            # 奖励谓词 vs LIBERO 自己的函数
 python3 test_coacd_asset_pipeline.py
 python3 test_mjcf_coacd_candidate.py
 python3 test_mjcf_collision_audit.py
 python3 test_coacd_surface_metrics.py
-# 需要 GPU 的门禁
+# 需要 GPU
 python3 test_warp_torque_osc_graph.py
 python3 test_warp_torque_osc_libero.py
-python3 test_warp_staged_reward.py
+python3 test_warp_staged_reward.py               # ⚠️ 是 CLI 脚本，不是 pytest 模块
+```
+
+⚠️ `test_warp_staged_reward.py` 名字像 pytest 模块，实际是带 `main()` 的 CLI 脚本，
+`pytest` 从它收集到 **0 个测试**。在该目录直接跑 `pytest` 会看到"通过"而它从没运行过。
+
+### 只读重建 41 资产的最终图表
+
+```bash
+python3 results/coacd_41assets/final_aggregate/build_existing_results.py
+# 该脚本不 import coacd、不起 subprocess，可自行核验：
+rg -n 'import coacd|subprocess|os\.system|Popen' \
+  results/coacd_41assets/final_aggregate/build_existing_results.py
 ```
 
 ### 应用上游 patch
@@ -181,40 +249,47 @@ cp ../pipeline/scripts/* scripts/
 
 ## 边界（重要）
 
+**从未验证过的：**
+
+- **零实车。** 全部结果都是仿真。
+- **在线 RL 尚未启动。** SFT 基线已就位、GPU 奖励已就位，但三块工作还没做：
+  给 TurboVLA 套随机策略头（它是**确定性 L1 回归头，没有 log-prob**）、
+  写 RLinf 模型适配器、把 MJWarp 接成 RLinf 环境后端。
+- **奖励保真度的两个缺口**：`turnoff` 已实现但 40 个任务里一次都没出现，从未被检验；
+  后端一致性只在 **1 world** 上测过，384 world 下 mjwarp 接触缓冲（`nacon`）溢出行为没测
+  （溢出时**抛异常而不是静默截断**——截断会低报接触，正好是造成漏报的方向）。
+- **`libero_10` 的跨套件配对**仍在跑，域内后训练的四套结论尚不完整。
+- **3DGS 用的是随机高斯**，不是真实重建；只证明了光栅化吞吐，没证明画质。
+
+**工程约束：**
+
 - **没有修改**任何上游引擎源码（MuJoCo / MJWarp / LIBERO / robosuite）。
-  所有 CoACD 候选通过 immutable artifact + runtime override 注入。
-- **LIBERO 原始 collision 仍是默认资产**。本轮无任何候选晋级公开默认 collision set。
+  CoACD 候选通过 immutable artifact + runtime override 注入。
+- **LIBERO 原始 collision 仍是默认资产**，本轮无候选晋级。
 - 本仓库**不含** LIBERO 派生的源 visual mesh（41 个 `.obj`, 74.8 MB）、大体积纹理
-  （8 份 7–13 MB `.png`）和 MuJoCo 编译产物（`.msh`）——它们可从 LIBERO 重新取得，
-  且分发许可存疑。CoACD **输出**的凸包 mesh 是我们的产物，已包含。
-- `results/**` 里的 provenance 记录中，源数据树的绝对路径前缀已统一替换为
-  `<source-root>/`，**相对路径与全部 `sha256` 原样保留**。
-  可核验性不受影响：`sha256` 是**文件内容摘要**，路径只是位置标签，
-  而那个前缀指向的是本机私有目录，对外本就无法访问、没有核验价值。
-  （替换时逐文件比对过：`source_manifest.json` 的 2711 条摘要、
-  `existing_points.csv` 的 785 行，一条未变。）
-  记录中**不含任何凭据**——主机地址、账号、密钥、密码从未出现在结构化数据里。
-- 训练机的连接信息不写入本仓库；用 `~/.ssh/config` 别名，见 [`docs/01 §7.1`](docs/01-libero-openvla-oft-复现.md)。
+  和 MuJoCo 编译产物（`.msh`）——可从 LIBERO 重新取得，且分发许可存疑。
+  CoACD **输出**的凸包 mesh 是我们的产物，已包含。
+- `results/**` 的 provenance 中，源数据树的绝对路径前缀已统一替换为 `<source-root>/`，
+  **相对路径与全部 `sha256` 原样保留**——`sha256` 是文件内容摘要，路径只是位置标签。
+  （替换时逐文件比对过 `source_manifest.json` 的 2,711 条摘要与
+  `existing_points.csv` 的 785 行，一条未变。）**记录中不含任何凭据。**
 
 ---
 
 ## 下一步
 
-本仓库范围内尚未关闭的技术项：
-
-1. **`white_yellow_mug` 的 margin/CCD blocker** —— 非零 margin + MULTICCD 组合下无法通过
-   稳定性门，且必然在其他场景重现，需要通用解而不是逐个 hack
-2. **hull cap 放宽后重测 41 资产** —— 当前 30.7% 测点撞 20-hull cap，
-   `docs/03` 的资产分级校准表要用放宽后的结果重算。
-   ⚠️ [`docs/06`](docs/06-coacd-autofit-整合与阈值曲线.md) 实测四个资产的膝点是
-   **9~42 片**，**单一数字（含 32）对它们没有一个是最优** —— 应逐资产扫曲线定片数
-3. **域差的剩余 13.7pp** —— 已归因为 MJWarp 低保真渲染的**信息缺失**
-   （见 [`docs/09 §6`](docs/09-域差归因与裁决.md)），但**没有修**。
-   两条候选：①域随机化（MJWarp 光照数组本就是逐世界 `array2d`，**零吞吐代价**，目前无任何接线）；
-   ②超采样把抗锯齿加回来（**要付渲染吞吐**，与管线主旨冲突，需先测代价曲线）
-4. **`docs/05` 结论的跨任务/跨套件验证** —— 现有结果只在 `libero_spatial/task0` 上取得
-5. **两个「微调后回退 UNet」产物差 80 分**（220.2 vs 300.6，k=10，而评估噪声仅 ±10）——
-   训练侧敏感度未查，见 [`docs/09 §8`](docs/09-域差归因与裁决.md)
+1. **在线 RL 三块**：TurboVLA 随机策略头 / RLinf 模型适配器 / MJWarp 作为 RLinf 环境后端
+2. **跨套件配对补完** `libero_10`（`object` / `goal` 已完成，均无崩塌）
+3. **`libero_spatial` t5 的机理**：域内后训练后 20% → 54%。已确认它是**环境缺陷任务**
+   （沉降使碗滑离 ramekin 37.1mm > 半径 23mm，指令失去区分力），四个 seed 证明 20% 是稳定值，
+   所以 +17 不是噪声。**最该排除的是「模型学会了绕开语言线索」** ——
+   把指令换成另一个黑碗的描述即可判定，还没做
+4. **`white_yellow_mug` 的 margin/CCD blocker**：非零 margin + MULTICCD 下过不了稳定性门，
+   必然在其他场景重现，需要通用解
+5. **hull cap 放宽后重测 41 资产**：当前 30.7% 测点撞 cap；四资产膝点 9~42 片，
+   **单一数字对它们没有一个是最优**，应逐资产扫曲线
+6. **域随机化接线**：MJWarp 的光照/材质/相机/几何数组本就是逐世界 `array2d`，
+   **零吞吐代价**，目前无任何接线
 
 ---
 

@@ -1,0 +1,53 @@
+suite            tid preds           n     TP     TN     FP     FN    agree
+--------------------------------------------------------------------------------------
+libero_spatial     0 on            120      0    120      0      0   1.0000
+libero_spatial     1 on            120      0    120      0      0   1.0000
+libero_spatial     2 on            120      0    120      0      0   1.0000
+libero_spatial     3 on            120      0    120      0      0   1.0000
+libero_spatial     4 on            120      0    120      0      0   1.0000
+libero_spatial     5 on            120      0    120      0      0   1.0000
+libero_spatial     6 on            120      0    120      0      0   1.0000
+libero_spatial     7 on            120      0    120      0      0   1.0000
+libero_spatial     8 on            120      0    120      0      0   1.0000
+libero_spatial     9 on            120      0    120      0      0   1.0000
+libero_object      0 in            120      0    120      0      0   1.0000
+libero_object      1 in            120      0    120      0      0   1.0000
+libero_object      2 in            120      0    120      0      0   1.0000
+libero_object      3 in            120      0    120      0      0   1.0000
+libero_object      4 in            120      0    120      0      0   1.0000
+libero_object      5 in            120      0    120      0      0   1.0000
+libero_object      6 in            120      0    120      0      0   1.0000
+libero_object      7 in            120      0    120      0      0   1.0000
+libero_object      8 in            120      0    120      0      0   1.0000
+libero_object      9 in            120      0    120      0      0   1.0000
+libero_goal        0 open          120      0    120      0      0   1.0000
+libero_goal        1 on            120      0    120      0      0   1.0000
+libero_goal        2 on            120      0    120      0      0   1.0000
+libero_goal        3 in            120      0    120      0      0   1.0000
+libero_goal        4 on            120      0    120      0      0   1.0000
+libero_goal        5 on            120      0    120      0      0   1.0000
+libero_goal        6 on            120      0    120      0      0   1.0000
+libero_goal        7 turnon        120      0    120      0      0   1.0000
+libero_goal        8 on            120      0    120      0      0   1.0000
+libero_goal        9 on            120      0    120      0      0   1.0000
+libero_10          0 in            120      0    120      0      0   1.0000
+libero_10          1 in            120      0    120      0      0   1.0000
+libero_10          2 on+turnon     120      0    120      0      0   1.0000
+libero_10          3 close+in      120      0    120      0      0   1.0000
+libero_10          4 on            120      0    120      0      0   1.0000
+libero_10          5 in            120      0    120      0      0   1.0000
+libero_10          6 on            120      0    120      0      0   1.0000
+libero_10          7 in            120      0    120      0      0   1.0000
+libero_10          8 on+turnon     120      0    120      0      0   1.0000
+libero_10          9 close+in      120      0    120      0      0   1.0000
+--------------------------------------------------------------------------------------
+总计 n=4800  一致率=1.0000  FP(我们说成功、LIBERO 说没有)=0  FN(漏报)=0
+按谓词种类：
+  close+in     n=   240 一致=1.0000 FP=    0 FN=    0
+  in           n=  1800 一致=1.0000 FP=    0 FN=    0
+  on           n=  2280 一致=1.0000 FP=    0 FN=    0
+  on+turnon    n=   240 一致=1.0000 FP=    0 FN=    0
+  open         n=   120 一致=1.0000 FP=    0 FN=    0
+  turnon       n=   120 一致=1.0000 FP=    0 FN=    0
+written: /tmp/claude-1000/-home-sparkle1128-dev-ws/98d3389d-6bfd-4e32-aea5-38b88762fe10/scratchpad/random.json
+random rc=0
