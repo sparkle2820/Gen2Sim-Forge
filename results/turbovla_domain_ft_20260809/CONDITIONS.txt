@@ -1,0 +1,11 @@
+direction   train in MJWarp visual domain, judge with CPU MuJoCo (pipeline rule)
+init        $TURBOVLA_ASSETS/weights/TurboVLA/checkpoints/libero/spatial.pth  (resume_mode=model)
+data        RLDS from MJWarp-rendered corpus: 1690 episodes / 273,062 steps,
+            verified frame-for-frame against the parquet source
+stats       official libero_all4_no_noops -- NOT recomputed, because the released
+            action head was trained under that normalisation and changing it
+            would break the warm start
+lr          5e-6 (1/10 of the released from-scratch peak 5e-5)
+steps       2200 (~1 epoch at global batch 128)
+gpus        2 x 3090, batch 16 x grad_accum 4 x 2 = global 128
+started     2026-08-09T18:39:52Z

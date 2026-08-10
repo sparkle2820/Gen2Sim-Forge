@@ -1,0 +1,290 @@
+# 11 · 路线转向：在线 RL、mjlab、以及一条被反复违反的方向铁律
+
+> 2026-08-09。这份文档记三件事：**管线的正确方向**（被反复搞反过）、
+> **在线 RL 生态的实况**（此前的生态调研这一层是空的）、
+> 以及**完整读 MJWarp 官方文档后对若干结论的更正**。
+
+---
+
+## 1. ⚠️ 方向铁律（写在最前，因为违反过多次）
+
+```
+训练 / 后训练  →  MJWarp 视觉域（GPU 批量 rollout，这是它存在的理由）
+权威判定       →  CPU MuJoCo 的官方 _check_success
+CPU 成功率     →  迁移测试，不是准入门
+```
+
+**反过来做——拿 CPU 域训出来的策略去 MJWarp 上评估——只有一个正当用途：归因梯子**，
+用来定位差异出在哪一级。定位完就该换回正方向。
+
+### 1.1 我们违反了多少次
+
+| 策略 | 训练域 | 评估域 | 方向 |
+|---|---|---|---|
+| `cp1400` | CPU 渲染的演示 | MJWarp | ❌ |
+| 共适应版 | MJWarp 重渲染 | MJWarp + CPU strict | ✅ |
+| TurboVLA | CPU LIBERO | MJWarp | ❌ |
+
+TurboVLA 那次的结论尤其站不住：测出 **50.5%** 后写下「域差不是 `cp1400` 特有的」。
+但那测的是**一个从没见过 MJWarp 图像的策略在 MJWarp 上的表现**——它当然差。
+**这个数说明不了基模好坏，只说明它没被域内训练过。**
+
+📌 **为什么反复犯**：不是忘，是每次都选了最省事的路。现成 checkpoint 丢进 L4
+跑 4 分钟就有数；正确做法要先域内后训练（约 30 分钟）再评估。
+**便宜的测量不能拿来回答昂贵的问题。**
+
+### 1.2 连带一个待裁决的规范冲突
+
+项目规范要求「任何修改策略权重的候选，晋级前必须过 CPU strict 四套」。
+该规则的**前提是这个 checkpoint 要用在 CPU 域**。若目标是 MJWarp 域内的在线 RL，
+CPU strict 应是**迁移测试**而不是准入门——**两种读法对同一个数字给出相反结论**。
+`docs/09 §6.6` 的「E2 判负」是按前一种读法下的。**未擅自更改规范。**
+
+---
+
+## 2. MJWarp 是干什么用的（完整读官方文档后）
+
+> MJWarp is optimized for **throughput**... MuJoCo is optimized for **latency**.
+>
+> MJWarp is well suited for applications where **large numbers of samples are
+> required, like reinforcement learning**.
+>
+> 渲染器：**a single hit raycaster optimized for high throughput and low fidelity**
+
+NVIDIA 与 Google DeepMind 联合开发，**为 RL 造样本而生**。
+所以「MJWarp 渲染效果差」这个提法本身有问题——低保真是明示的设计取舍，
+而我们此前是在用它明说不擅长的用法。
+
+### 2.1 三个「是不是漏了配置」的核查
+
+| 项 | 结论 |
+|---|---|
+| **阴影** | **没漏。** `use_shadows` 默认 `False`、我们从未开启，但 LIBERO 两盏灯**都是 `castshadow=0`**，场景本身关了投影，开了也不变。（顺带确认 CPU 侧 `offsamples=4`，即 4× MSAA 属实） |
+| **纹理** | 没漏。`use_textures` 默认 `True`，`enabled_geom_groups` 默认 `[0,1,2]` |
+| **DoF 上限** | 文档警告「>60 DoF 显著降速」。实测 spatial **43** / object **51** / goal **37** / libero_10 **21~57**，**0/40 超标** → 吞吐数字（含 `docs/10` 那笔 Amdahl 账的 11.88%）不在降级区间 |
+
+### 2.2 ★ 域随机化的面（此前严重低估）
+
+之前只提了光照 5 个字段。实际可逐世界随机化的量：
+
+| 类 | 字段 |
+|---|---|
+| **light**（8） | `light_pos` `light_dir` `light_diffuse` `light_specular` `light_ambient` `light_attenuation` `light_cutoff` `light_exponent` |
+| **material**（6） | `mat_rgba` **`mat_emission`** **`mat_specular`** **`mat_shininess`** `mat_texrepeat` `mat_texid` |
+| **camera**（4） | `cam_fovy` `cam_pos` `cam_quat` `cam_intrinsic` |
+| **geom** | `geom_rgba` `geom_size` `geom_matid` `geom_pos` `geom_quat` `geom_friction` |
+
+外加物理侧 `actuator` / `body` / `joint` / `pair` / `site` / `tendon`。
+
+**两条更正：**
+
+1. **`mat_specular` / `mat_shininess` 是可随机化的。** `docs/09 §4.1` 引上游
+   「不支持 physically based material properties」时，暗示了高光完全不存在。
+   实际是**有高光、只是不是完整 PBR**——这与 `render.py` 里的 `enable_specular` /
+   `MAX_SHININESS` / `DEFAULT_MAT_SPECULAR` 一致。当时把它记成「文档与版本的差异」，
+   **其实是把文档读窄了**。
+2. **`mat_emission`**：上游渲染器按 `mat_emission * base_color` 参与着色。
+   这是一个**直接作用在缺陷 B（`libero_object` 偏白，MAE 41.8）那一块**、
+   而我们从未碰过的旋钮。
+
+---
+
+## 3. mjlab —— 官方 FAQ 指向的「用 MJWarp 直接训练」路径
+
+MJWarp 文档 FAQ「How to train policies with MJWarp physics?」给出三条：
+Isaac Lab（走 Newton API）、**mjlab**、MuJoCo Playground（走 MJX API）。
+
+| | |
+|---|---|
+| 仓库 | [`mujocolab/mjlab`](https://github.com/mujocolab/mjlab) |
+| license / 活跃 | **Apache-2.0**，⭐2777，**当天仍在 push** |
+| 定位 | Isaac Lab 的 manager-based API + MuJoCo-Warp |
+| **像素观测** | **真有**：`sensor/camera_sensor.py`「renders RGB and depth on the GPU using MuJoCo Warp」，支持 `rgb` / `depth` / `segmentation` |
+| 任务 | 已有 `manipulation` / `tracking` / `velocity` / `cartpole` |
+| 域随机化 | §2.2 那张表，**为 MJWarp 渲染器专门写的** |
+
+**判定：✅ 采纳，优先级高于 RLinf。**
+RLinf 的 LIBERO 环境是 `multiprocessing` + `SubprocVectorEnv`（CPU 多进程，
+每进程一个 `OffScreenRenderEnv`）；mjlab 是**直接站在 MJWarp 上的 GPU 像素管线**。
+
+> ⚫ **需要拍板的路线问题**：我们自建的 `WarpVecEnv` + `WarpFlowObservation`
+> 基本是 mjlab 的一个子集。**继续自建 vs 迁过去**，尚未决定。
+
+📌 **这条是我上一轮调研漏掉的**，因为检索词是「VLA + RL」，
+而答案在 MuJoCo 自己的文档里。**检索面不够也是一种漏。**
+
+---
+
+## 4. 在线 RL 生态（此前生态调研的空白层）
+
+| 仓库 | license | 活跃 | 判定 |
+|---|---|---|---|
+| [`RLinf/RLinf`](https://github.com/RLinf/RLinf) ⭐4.5k | **Apache-2.0** | 当天 push | ✅ **采纳**（算法与分布式基建） |
+| [`PRIME-RL/SimpleVLA-RL`](https://github.com/PRIME-RL/SimpleVLA-RL) ⭐1.8k | MIT | 2026-01 | 只做对照 |
+| [`Ariostgx/ript-vla`](https://github.com/Ariostgx/ript-vla) ⭐169 | **无 LICENSE** | 2025-06 | ❌ 不采纳（无许可，不可用） |
+| [`Awesome-RL-VLA`](https://github.com/Denghaoyuan123/Awesome-RL-VLA) ⭐820 | — | 2026-05 | 综述，查文献用 |
+
+**RLinf-VLA 已被 RSS 2026 接收**（另有两篇 OSDI 2026）。其 LIBERO 在线 RL 结果：
+
+| | 四套均值 |
+|---|---:|
+| OpenVLA-OFT + **RLinf-GRPO** | **98.11%**（99.40 / 99.80 / 98.79 / 93.95） |
+| TurboVLA（本仓库复现，`docs/08`） | 94.75% |
+| `cp1400`（此前的主力） | 75.5% |
+
+checkpoint 已发 HuggingFace。ManiSkill 上他们的结论是 **PPO 比 GRPO 更稳更好**。
+
+### 4.1 流匹配没有显式似然，怎么做策略梯度
+
+**RLinf 的答案是绕过，不是解决。** `RLT`（RL Token）两阶段：
+①从 VLA 的 prefix hidden states 抽紧凑 `z_rl`；
+②**冻结 VLA，只在 `z_rl` 上训一个轻量 off-policy actor-critic**。
+流匹配头从不参与策略梯度，所以不需要似然。
+
+| 动作头 | 在线 RL 做法 | 战绩 |
+|---|---|---|
+| 可算似然（OpenVLA-OFT、离散/回归头） | **直接 PPO / GRPO** | LIBERO **98.11%** |
+| **流匹配**（π₀、Flow+UNet 速度场） | **RLT：冻住 VLA + 外挂 actor-critic** | π₀ 走 SFT + RLT |
+
+综述里另有一类「Generative VLA：在 sequence-level 上整条轨迹优化」，
+但工程最成熟的实现选了绕过——**这本身是个信号**。
+
+> 📌 **这是弃用 Flow+Qwen 那条线的第三条理由。** 前两条：
+> CPU strict 只有 75.5%（`docs/08` 的 TurboVLA 是 94.75%）；
+> 域内后训练在 CPU 侧 −23.4pp 判负且机理未知（`docs/09 §6.6`）。
+
+⚫ **未查**：sim-to-real / sim 内跨域迁移的已知坑（调研第 4 问没做完）。
+
+---
+
+## 5. 拆掉一个人为限制：四套现在都能在闭环里评估
+
+`flow_mjwarp_frozen_eval.py` 曾**无条件**构造 `make_libero_reward_fn`，
+而后者只实现 **一个** LIBERO 目标谓词（`on`，3 项，两端都须解析成 body）：
+
+- `libero_object` 10/10 是 `In` → **整套跑不了**
+- `libero_goal` 多数目标是**区域**（`flat_stove_1_cook_region`）→ `KeyError: no body`
+
+**但这个 reward 与报出来的成功率毫无关系。** 代码自己的注释写着
+*"LIBERO's CPU checker remains the only source of reported success"*，
+且 `reward_fn` 全文件只被传给 `WarpVecEnv`，而后者签名是 `Optional[...] = None`、
+默认 no-op。已改为优雅降级并大声说明。
+
+> **一行与判定无关的耦合，把三套 suite 挡在门外，制造了「域差」这个以偏概全的结论。**
+
+### 5.1 解锁后首测：域差在 `libero_object` 上是【反的】
+
+| 套件 task0 | CPU 官方 | MJWarp L4@384 | 域差 |
+|---|---:|---:|---:|
+| `libero_spatial` | 90% | 43.3% | **−46.7pp** |
+| **`libero_object`** | 54% | **60.7%** | **+6.7pp** |
+
+**渲染差异最大的套件（MAE 41.8）域差为正。**
+→ `docs/09` 中关于「域差」的全部结论**只在 `libero_spatial` 上成立**。
+
+⚠️ 但按 §1 的铁律，**这两个数本身都是反方向评估**，只能当诊断，
+不能当对基模或管线的判断。
+
+---
+
+## 6. TurboVLA 接进 MJWarp 闭环（适配器已就位）
+
+评估器只通过很小的面接触策略（`encode_observation` / `action_chunk` + 六个属性），
+所以用 `pipeline/scripts/mjwarp_turbovla_policy.py`（158 行）适配，
+**不用 fork 那 1387 行**。`--policy turbovla` 为纯追加分支：
+Flow 路径去掉缩进后与备份**逐字节相同**。
+
+**三处语义差异做成显式报错而非吸收**（都属于「策略照跑、动作看着合理、
+每个 episode 失败」那一类）：
+
+1. `latent`（配对噪声）是流匹配特有 → **构造时**拒绝 `paired_episode`，
+   而不是等到第一个控制步才炸；
+2. chunk 12 vs 16/8 → 如实暴露，让评估器自己的断言去响；
+3. 图像 `float (N,3,H,W) [0,1]` vs `uint8 (N,H,W,3)` → 显式转换 + 连续性断言；
+   **`--turbovla_image_transform` 与 `--image_transform` 分开**——两边词表不同
+   （`hflip/vflip/rot180/identity` vs `libero_rot180/mjwarp_hflip/none`），
+   共用一个 flag 会让 `none` 在一侧静默错义。
+
+9 条结构测试全过，其中两条是补上的：**第一版桩把 `nn.Module` 直接挂在 `.policy`，
+而真实的 `TurboVLAPolicy` 是普通包装类、网络在 `.model`**——桩不像被替身的东西，
+测试就是装饰品。该 bug 只在真机上以
+`'TurboVLAPolicy' object has no attribute 'parameters'` 暴露。
+
+### 6.1 ⚫ 一个未解释的差异：梯子 166 vs 直调 155（同 seed）
+
+补丁后的回归检查：**梯子路径 seed=1 → 166/384**，正落在 k=10 基线均值 166.4 上，
+证明补丁没碰坏 Flow 路径。但**直调评估脚本、同 seed=1 → 155**，差 11 个成功。
+唯一可见差别是梯子多传 `--expected_collision_sha256`，而那不该改变行为。**未查清。**
+
+→ **那三跑（154 / 155 / 160）作废，不可与基线比。**
+📌 判据：**换调用方式就等于换了一次实验，必须重新对齐基线。**
+
+---
+
+## 7. MJWarp 语料 → RLDS（转换器完成并验收）
+
+**为什么要转**：TurboVLA 与 OpenVLA-OFT 的训练路径**都只吃 RLDS**。
+（我们自研的 `pipeline/prismatic_patches/torch_libero.py` 是给 OpenVLA-OFT 的 parquet
+替代路线，但它的接线 patch 从未在本机应用过，且其文件头自己写着
+「selecting this loader **changes the training dataset** and therefore defines a
+separate experimental variant」。）
+
+**选 TurboVLA 而非 OpenVLA-OFT** 的三条理由：0.2B vs 7B，域内后训练要迭代多次，
+**迭代成本差约 35×**；转换器写一次**两个模型都能用**；TurboVLA 的 MJWarp 闭环
+评估已经通了（§6）。
+> ⚠️ 反对意见留档：RLinf 那个 98.11% 是在 **OpenVLA-OFT** 上做的，
+> 要直接对标的话用它更可比。这一条足以推翻上述选择，取决于要迭代速度还是可对标性。
+
+### 7.1 基于官方已验证工具，而不是从零写
+
+派生自 [`moojink/rlds_dataset_builder`](https://github.com/moojink/rlds_dataset_builder)
+（MIT，commit `6174b0b`）。**`conversion_utils.py`（225 行）原样使用未改一字**，
+`FeaturesDict` 与 RLDS 发射逻辑保留官方结构，**只换 `_parse_example` 的数据源**。
+
+三处刻意偏离，每一处照抄都会**静默**毁掉数据集，全部写进文档字符串并加断言：
+
+| # | 偏离 | 若照抄 |
+|---|---|---|
+| 1 | **不做 180° 旋转** | 官方对 HDF5 做 `[::-1,::-1]`；我们的 parquet 已是 policy-facing，再转一次 → 策略照跑、动作看着合理、**每个 episode 失败** |
+| 2 | **不发 `joint_state`** | 我们没有这个量，TurboVLA 也不读。**填零是静默撒谎**，故从 FeaturesDict 删除，要用的人硬报错 |
+| 3 | **指令走 `tasks.jsonl`** | 官方从文件名解析；index 查不到 → `KeyError`，绝不发空字符串 |
+
+另加一条官方没有的检查：**episode 内 `frame_index` 必须严格递增**——
+两份语料 `episode_index` 重叠被拼成一个 episode 时当场报错（`docs/09 §6.5` 踩过）。
+
+### 7.2 验收（三道，全过）
+
+| 检查 | 结果 |
+|---|---|
+| 冒烟：3 episode + **朝向断言** | 输出 **== parquet 字节**、**≠ 旋转 180°** ✅ |
+| 字段：走 TurboVLA 的真实读法 | `observation.{image,wrist_image,state}` / `action` / `language_instruction` 形状全对，`joint_state` 确认缺席 ✅ |
+| **全量步数** | RLDS **1690 ep / 273,062 步** vs parquet **273,062 行**，**差 0** ✅ |
+
+产物 9.8 GB / 128 shard。工具与三个验收脚本见 `pipeline/rlds_builder/`。
+
+### 7.3 三个卡点，都靠"先查再动"解决
+
+1. **TF 环境缺 pyarrow** —— 按既有教训先全机搜：`openvla-oft` 环境本就有官方钉版
+   tf 2.15.0 + tfds 4.9.3，只补 `pyarrow==15.0.2`（15.x 是最后一条对 numpy 1.x
+   编译的线），装后 numpy 仍 1.26.4。
+2. **tfds 找不到数据集名** —— 官方是 `cd <dataset_dir>` + `tfds build` 靠目录发现，
+   读 README 才改对。
+3. **卡在连 `googleapis.com` 每次 61 秒** —— 去 tfds 源码找到 `_is_gcs_disabled`
+   这个**模块级标志（无对应环境变量）**，在 builder 里关掉。
+
+> ⚠️ **这一步不需要 GPU。** 渲染早在上游 `build_mjwarp_demo_dataset.py` 完成；
+> 这里纯粹是解 PNG → 编 JPEG → 写 TFRecord。官方 README 也要求关 GPU。
+>
+> ⚠️ **当前 RLDS 不含域随机化。** DR 必须在**渲染时**注入，要上 DR 得回到上游用
+> MJWarp 重渲染 273K 帧（要 GPU）再转一次。先拿不带 DR 的基线是刻意的——
+> 否则 DR 的增益没有参照系。
+
+---
+
+## 8. 未验证 / 待办
+
+- ⚫ §6.1 的梯子 vs 直调差异未查清
+- ⚫ sim-to-real / 跨域迁移的已知坑未调研
+- ⚫ 「继续自建 `WarpVecEnv` vs 迁到 mjlab」未决策
+- ⚫ §1.2 的规范冲突（CPU strict 是准入门还是迁移测试）待拍板
+- ⚫ **按 §1 的铁律，正确的下一步是先在 MJWarp 域内后训练，再评估** —— 尚未开始

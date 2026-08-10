@@ -1,0 +1,20 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+=== libero_spatial task0 ===
+  nlight = 2
+    light 0: castshadow=0 active=1 type=0 pos=[1. 1. 4.]
+    light 1: castshadow=0 active=1 type=0 pos=[-3. -3.  4.]
+  → 投影光源数 = 0
+  visual.quality.shadowsize = 4096   (0 disables shadows in MuJoCo)
+  visual.quality.offsamples = 4
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+=== libero_object task0 ===
+  nlight = 2
+    light 0: castshadow=0 active=1 type=0 pos=[1. 1. 4.]
+    light 1: castshadow=0 active=1 type=0 pos=[-3. -3.  4.]
+  → 投影光源数 = 0
+  visual.quality.shadowsize = 4096   (0 disables shadows in MuJoCo)
+  visual.quality.offsamples = 4
