@@ -22,7 +22,12 @@ import warp as wp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from flow_mjwarp_frozen_eval import atomic_json_dump, load_task_and_inits, make_cpu_checker
+from flow_mjwarp_frozen_eval import (
+    atomic_json_dump,
+    load_task_and_inits,
+    make_cpu_checker,
+    sha256_file,
+)
 from warp_flow_observation import WarpFlowObservation
 from warp_torque_osc import WarpTorqueOSC
 from warp_vec_env import MJWARP_COMPATIBILITY_MODES, WarpVecEnv
@@ -113,6 +118,24 @@ def _group_difference(tensor: torch.Tensor, init_ids: torch.Tensor) -> dict:
             f"{threshold:g}": int((maxima > threshold).sum().item())
             for threshold in THRESHOLDS
         },
+    }
+
+
+def _same_world_difference(first: torch.Tensor, second: torch.Tensor) -> dict:
+    """Compare two renders of exactly the same, unstepped world states."""
+    lhs = first.detach().float()
+    rhs = second.detach().float()
+    if lhs.shape != rhs.shape:
+        raise ValueError(f"repeat-render shape mismatch: {lhs.shape} != {rhs.shape}")
+    if not torch.isfinite(lhs).all() or not torch.isfinite(rhs).all():
+        raise RuntimeError("non-finite value in repeat-render diagnostic")
+    difference = (lhs - rhs).abs()
+    return {
+        "shape": list(lhs.shape),
+        "max_abs": float(difference.max().item()),
+        "mean_abs": float(difference.mean().item()),
+        "different_elements": int(torch.count_nonzero(difference).item()),
+        "total_elements": int(difference.numel()),
     }
 
 
@@ -283,6 +306,10 @@ def main() -> None:
 
         with torch.inference_mode():
             main_image, wrist_image = observation.images()
+            # Render again without stepping or touching qpos.  This distinguishes
+            # same-state renderer nondeterminism from physics divergence between
+            # duplicate worlds in the batch.
+            main_image_repeat, wrist_image_repeat = observation.images()
             proprio = observation.proprio()
             condition = policy.encode_observation(
                 main_image, wrist_image, proprio, task.language
@@ -303,6 +330,10 @@ def main() -> None:
             "condition": _group_difference(condition, init_ids),
             "shared_latent": _group_difference(latent, init_ids),
             "action_chunk": _group_difference(action_chunk, init_ids),
+        }
+        repeat_render_metrics = {
+            "main_image": _same_world_difference(main_image, main_image_repeat),
+            "wrist_image": _same_world_difference(wrist_image, wrist_image_repeat),
         }
         first_divergence = None
         stage_fields = (
@@ -355,6 +386,7 @@ def main() -> None:
             "model_seed": args.model_seed,
             "model_xml_sha256": hashlib.sha256(model_xml.encode()).hexdigest(),
             "source_checkpoint": str(checkpoint),
+            "source_checkpoint_sha256": sha256_file(checkpoint),
             "source_epoch": policy.source_epoch,
             "mujoco_version": mujoco.__version__,
             "mujoco_warp_version": getattr(mjw, "__version__", None),
@@ -374,6 +406,7 @@ def main() -> None:
             "first_divergence": first_divergence,
             "stages": stages,
             "policy_observation": observation_metrics,
+            "repeat_render_same_state": repeat_render_metrics,
         }
         atomic_json_dump(payload, args.output)
         print(json.dumps(payload, sort_keys=True))

@@ -68,6 +68,18 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--suite", required=True)
+    parser.add_argument("--mjwarp_compatibility", default="strict",
+                        choices=("strict", "zero_box_mesh_margins",
+                                 "disable_multiccd_nativeccd"),
+                        help="MJWarp put_model rejects non-zero geom margins while "
+                             "MULTICCD is on. libero_10/task9 (microwave_1_g17, "
+                             "margin 0.001) hits this and killed the 7-31 build at "
+                             "put_model -- before a single frame was simulated. "
+                             "This build only sets state and renders (no stepping), "
+                             "so contact settings cannot affect any stored value: "
+                             "images come from kinematics, proprio/actions from the "
+                             "CPU env. 'disable_multiccd_nativeccd' is preferred over "
+                             "zeroing margins because it mutates no geometry at all.")
     parser.add_argument("--task_ids", default="all",
                         help="comma separated, or 'all' for the whole suite")
     parser.add_argument("--demo_ids", default="all",
@@ -149,6 +161,9 @@ def main() -> int:
 
     out_root = Path(args.output_root)
     (out_root / "data" / args.suite).mkdir(parents=True, exist_ok=True)
+    # Provenance: whatever we relaxed to make put_model accept the model has to
+    # travel with the dataset, or a later reader cannot tell what was changed.
+    compat_records: dict = {}
     (out_root / "meta").mkdir(parents=True, exist_ok=True)
 
     manifest, tasks_meta = [], []
@@ -188,7 +203,9 @@ def main() -> int:
         warp_env = WarpVecEnv(warp_model, 1,
                               nconmax_per_world=args.con,
                               njmax_per_world=args.jac,
-                              use_cuda_graph=False, seed=args.model_seed)
+                              use_cuda_graph=False, seed=args.model_seed,
+                              mjwarp_compatibility=args.mjwarp_compatibility)
+        compat_records[str(task_id)] = warp_env.mjwarp_compatibility
         warp_obs = WarpFlowObservation(warp_env, resolution=args.resolution)
 
         rows = {k: [] for k in ("image", "wrist_image", "state", "actions",
@@ -301,6 +318,12 @@ def main() -> int:
     manifest_path.write_text(json.dumps({
         "suite": args.suite,
         "renderer": "mjwarp",
+        "mjwarp_compatibility_mode": args.mjwarp_compatibility,
+        "mjwarp_compatibility_per_task": compat_records,
+        "compatibility_note": (
+            "Applied to a disposable runtime MjModel only; source XML/meshes are "
+            "untouched. This build never steps physics (set_state -> render), so "
+            "contact-related settings cannot influence any stored column."),
         "renderer_note": ("upstream documents this as a single-hit raycaster "
                           "optimized for throughput and low fidelity; images "
                           "intentionally differ from MuJoCo's rasterizer"),
