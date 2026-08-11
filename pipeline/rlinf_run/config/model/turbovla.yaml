@@ -1,0 +1,24 @@
+# TurboVLA 作为 RLinf embodied 模型。字段名对齐 TurboVLAPolicy 的构造签名，
+# builder 用 inspect 只挑它接受的键，多余的键（model_type/precision/... ）不会传下去。
+model_type: "turbovla"
+precision: "bf16"
+
+model_path: ${actor.model.ckpt_path}
+ckpt_path: /root/mujoco_warp_artifacts/turbovla_mjwarp_ft_20260809/ckpt/turbovla_step_2200.pth            # 必填：SFT 起点
+dinov3_path: /root/turbovla_assets/weights/dinov3-vitb16-pretrain-lvd1689m
+bert_path: /root/turbovla_assets/weights/bert-base-uncased
+
+action_dim: 7
+num_action_chunks: 12     # TurboVLA 的 chunk 是 12
+chunk_size: 12
+state_dim: 8
+
+# RL 头
+add_value_head: True
+state_dependent_std: False
+
+# get_model 会读这几个
+is_lora: False
+lora_path: null
+load_to_device: True
+value_type: action_level
