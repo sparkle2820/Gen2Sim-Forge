@@ -206,6 +206,75 @@ def test_gradients_reach_log_std_and_the_value_head():
     assert all(p.grad is not None for p in head.value_head.parameters())
 
 
+# --------------------------------------------------------------------------
+# saturated pre-tanh means (measured: |mu| reaches ~12 on real LIBERO frames)
+# --------------------------------------------------------------------------
+
+def test_clamp_does_not_touch_the_greedy_action():
+    """The clamp is for the DISTRIBUTION. `deterministic=True` must stay
+    bit-identical to the SFT head even where the mean saturates -- that identity
+    is why the in-domain checkpoint is a valid RL starting point."""
+    det, head = _make()
+    with torch.no_grad():                       # force saturation
+        det.decoder.action_projection.layers[-1].bias.fill_(12.0)
+    vl, st = _inputs()
+    with torch.no_grad():
+        reference = det(vl, st)
+        action, _, _, _ = head.act(vl, st, deterministic=True)
+    assert torch.equal(action, reference)
+
+
+def test_clamp_bounds_the_sampled_pre_tanh():
+    det, head = _make()
+    with torch.no_grad():
+        det.decoder.action_projection.layers[-1].bias.fill_(12.0)
+    vl, st = _inputs()
+    _, pre_tanh, _, _ = head.act(vl, st, deterministic=False)
+    assert pre_tanh.abs().max() < head.mean_clamp + 6 * math.exp(-1.6), \
+        f"sampled pre_tanh {pre_tanh.abs().max():.2f} escaped the clamp"
+
+    _, unclamped_head = _make()
+    unclamped_head.mean_clamp = None
+    with torch.no_grad():
+        unclamped_head.det_head.decoder.action_projection.layers[-1].bias.fill_(12.0)
+    _, pre_unclamped, _, _ = unclamped_head.act(vl, st, deterministic=False)
+    assert pre_unclamped.abs().max() > 10, "control arm did not saturate"
+
+
+def test_action_space_std_exposes_the_degenerate_case():
+    """The pre-tanh sigma is misleading wherever the mean saturates: it is the
+    number people read, and at |mu|=12 it overstates exploration by 8 orders."""
+    _, head = _make(init_log_std=-1.6)
+    log_std = torch.full((1, HORIZON, ACTION_DIM), -1.6)
+    near_zero = head.action_space_std(torch.zeros(1, HORIZON, ACTION_DIM), log_std)
+    saturated = head.action_space_std(
+        torch.full((1, HORIZON, ACTION_DIM), 12.0), log_std
+    )
+    assert near_zero.min() > 0.19                     # ~ the pre-tanh sigma
+    assert saturated.max() < 1e-3                     # clamp still leaves it tiny
+    assert saturated.max() < near_zero.min() / 100
+
+
+def test_ratio_sensitivity_is_governed_by_sigma_not_by_the_mean():
+    """The reason the clamp alone does not fix approx_kl. A mean shift Δ moves
+    the log-prob by Δ²/(2σ²) − εΔ/σ, which contains no mu term."""
+    torch.manual_seed(0)
+    delta = 0.8
+    shifts = {}
+    for log_std in (-1.6, 0.0):
+        for mu_val in (0.0, 4.0):
+            mu = torch.full((1, HORIZON, ACTION_DIM), mu_val)
+            ls = torch.full_like(mu, log_std)
+            pre = mu + ls.exp() * torch.randn_like(mu)
+            d = (tanh_normal_log_prob(pre, mu, ls)
+                 - tanh_normal_log_prob(pre, mu + delta, ls)).abs().mean()
+            shifts[(log_std, mu_val)] = float(d)
+    # same sigma, different mu -> same sensitivity
+    assert abs(shifts[(-1.6, 0.0)] - shifts[(-1.6, 4.0)]) < 0.2 * shifts[(-1.6, 0.0)]
+    # bigger sigma -> far less sensitive
+    assert shifts[(0.0, 0.0)] < shifts[(-1.6, 0.0)] / 10
+
+
 def test_policy_parameters_excludes_the_pretrained_trunk():
     """RL that moves the SFT modules at a from-scratch learning rate is how the
     flow-matching line destroyed its action head (docs/12 §4)."""

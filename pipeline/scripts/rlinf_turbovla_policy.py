@@ -96,10 +96,11 @@ class TurboVLAForRLActionPrediction(nn.Module, BasePolicy):
     def __init__(
         self,
         model: nn.Module,
-        init_log_std: float = -1.6,
+        init_log_std: Optional[float] = None,
         state_dependent_std: bool = False,
         add_value_head: bool = True,
         deterministic_eval: bool = True,
+        mean_clamp: Optional[float] = None,
     ) -> None:
         super().__init__()
         head = getattr(model, "action_head", None)
@@ -111,10 +112,19 @@ class TurboVLAForRLActionPrediction(nn.Module, BasePolicy):
         action_dim = decoder.action_projection.layers[-1].out_features
 
         self.model = model
+        # `None` means "use the head's own default". Repeating the numeric
+        # default here would be a second place for it to live -- exactly how
+        # TurboVLA ended up with three learning rates that each defaulted to
+        # 5e-5 and a `if x is None` fallback that could never fire (docs/12 §4).
+        extra = {}
+        if init_log_std is not None:
+            extra["init_log_std"] = init_log_std
+        if mean_clamp is not None:
+            extra["mean_clamp"] = mean_clamp
         self.policy_head = TurboVLAStochasticHead(
             head, hidden_dim=hidden_dim, action_dim=action_dim, horizon=horizon,
-            init_log_std=init_log_std, state_dependent_std=state_dependent_std,
-            value_head=add_value_head,
+            state_dependent_std=state_dependent_std, value_head=add_value_head,
+            **extra,
         )
         self.action_dim = action_dim
         self.num_action_chunks = horizon
@@ -203,6 +213,9 @@ class TurboVLAForRLActionPrediction(nn.Module, BasePolicy):
         action, pre_tanh, logprob, value = self.policy_head.act(
             cond, state, deterministic=deterministic, reduce=False
         )
+        rollout_mu = None
+        if ALIGNMENT_PROBE:
+            rollout_mu = self.policy_head._trunk(cond, state)[0].detach().float()
         result = {
             "prev_logprobs": logprob if calculate_logprobs else None,
             "prev_values": (
@@ -211,7 +224,8 @@ class TurboVLAForRLActionPrediction(nn.Module, BasePolicy):
             ),
             # tensors only: RLinf splits every value along dim 0 to hand each
             # actor shard its slice, so a list or a nested dict raises there
-            "forward_inputs": _pack_forward_inputs(instructions, samples, state, pre_tanh),
+            "forward_inputs": _pack_forward_inputs(
+                instructions, samples, state, pre_tanh, rollout_mu),
         }
         return action, result
 
@@ -234,7 +248,56 @@ class TurboVLAForRLActionPrediction(nn.Module, BasePolicy):
                 "time: recovering it from the action needs atanh, which is lossy "
                 "exactly where a trained policy lives."
             )
+        if ALIGNMENT_PROBE and "tag_obs" in forward_inputs:
+            got_obs = row_fingerprint(forward_inputs["samples_dinov3"])
+            got_act = row_fingerprint(pre_tanh) if pre_tanh is not None else None
+            want_obs = forward_inputs["tag_obs"].detach().double().cpu()
+            want_act = forward_inputs["tag_act"].detach().double().cpu()
+            # RELATIVE, with the fingerprint's own scale printed. An absolute
+            # threshold here has no baseline: a random-projection fingerprint of
+            # a 300k-element image has magnitude ~1e3, so |d|~1 is 0.1% -- that
+            # is bf16 rounding, not a different row. Reporting a bare
+            # "mismatch=1" against an invented tolerance is how a rounding
+            # artefact gets read as a alignment bug.
+            def _rel(got, want):
+                scale = want.abs().clamp(min=1e-9)
+                return float(((got - want).abs() / scale).max()), float(scale.max())
+
+            r_obs, s_obs = _rel(got_obs, want_obs)
+            r_act, s_act = (_rel(got_act, want_act) if got_act is not None
+                            else (float("nan"), float("nan")))
+            print(f"[align] rows={len(want_obs)} "
+                  f"obs rel={r_obs:.3e} (|fp|={s_obs:.3e})  "
+                  f"act rel={r_act:.3e} (|fp|={s_act:.3e})", flush=True)
+
+            # Transport integrity is NOT content validity: a padded / all-zero
+            # row travels intact and matches its own fingerprint. approx_kl=17
+            # with ratio=0.99 can only happen if a FEW elements are catastrophic
+            # while the rest are fine, so look for degenerate rows and outliers.
+            img = forward_inputs["samples_dinov3"].detach().float()
+            st_ = forward_inputs["state"].detach().float()
+            pt = pre_tanh.detach().float() if pre_tanh is not None else None
+            per_row_img = img.reshape(img.shape[0], -1).abs().mean(dim=1)
+            per_row_st = st_.reshape(st_.shape[0], -1).abs().mean(dim=1)
+            zero_img = int((per_row_img == 0).sum())
+            zero_st = int((per_row_st == 0).sum())
+            pt_max = float(pt.abs().max()) if pt is not None else float("nan")
+            print(f"[align] |img| row-mean min={float(per_row_img.min()):.4f} "
+                  f"max={float(per_row_img.max()):.4f} zero_rows={zero_img}  |  "
+                  f"|state| min={float(per_row_st.min()):.4f} zero_rows={zero_st}  |  "
+                  f"|pre_tanh| max={pt_max:.3f}", flush=True)
+
         cond = self._condition(instructions, samples)
+
+        if ALIGNMENT_PROBE and "rollout_mu" in forward_inputs:
+            with torch.no_grad():
+                mu_now = self.policy_head._trunk(cond, state)[0].float()
+            mu_then = forward_inputs["rollout_mu"].float()
+            d = (mu_now - mu_then).abs()
+            print(f"[align] Δmu vs rollout: mean={float(d.mean()):.4f} "
+                  f"max={float(d.max()):.4f}  |mu_rollout| max={float(mu_then.abs().max()):.2f}",
+                  flush=True)
+
         logprobs = entropy = values = None
         if compute_logprobs or compute_entropy:
             logprobs, entropy, values = self.policy_head.evaluate_actions(
@@ -297,7 +360,8 @@ def build_from_cfg(cfg, torch_dtype=None):
 
     policy = TurboVLAForRLActionPrediction(
         eval_policy.model,
-        init_log_std=cfg.get("init_log_std", -1.6),
+        init_log_std=cfg.get("init_log_std", None),
+        mean_clamp=cfg.get("mean_clamp", None),
         state_dependent_std=cfg.get("state_dependent_std", False),
         add_value_head=cfg.get("add_value_head", True),
     )
@@ -392,15 +456,47 @@ def _to_hwc_uint8(image) -> "np.ndarray":
     return np.ascontiguousarray(arr[..., :3])
 
 
-def _pack_forward_inputs(instructions, samples, state, pre_tanh) -> dict:
+ALIGNMENT_PROBE = os.environ.get("TURBOVLA_ALIGNMENT_PROBE", "0") == "1"
+
+
+def row_fingerprint(x: torch.Tensor) -> torch.Tensor:
+    """(B,) deterministic fingerprint of each row, stable across dtype casts.
+
+    A fixed random projection of the row, computed in float64 after rounding to
+    ~fp16 resolution: transport may legitimately change dtype, and a fingerprint
+    that trips on that would report misalignment where there is none.
+    """
+    flat = x.detach().reshape(x.shape[0], -1).float()
+    flat = (flat * 1024.0).round() / 1024.0
+    g = torch.Generator(device="cpu").manual_seed(20260810)
+    w = torch.randn(flat.shape[1], generator=g, dtype=torch.float64)
+    return (flat.double().cpu() * w).sum(dim=1)
+
+
+def _pack_forward_inputs(instructions, samples, state, pre_tanh,
+                         rollout_mu=None) -> dict:
     """Everything the update pass needs, as flat tensors keyed at the top level."""
     dinov3 = samples["dinov3"] if isinstance(samples, Mapping) else samples
-    return {
+    packed = {
         "instruction_bytes": encode_instructions(instructions).to(dinov3.device),
         "samples_dinov3": dinov3,
         "state": state,
         "pre_tanh": pre_tanh,
     }
+    if ALIGNMENT_PROBE:
+        # Carried alongside the data so the update pass can ask "is the row I am
+        # scoring the row that produced this sample?". Two failures look the same
+        # in approx_kl but are different bugs: the row's own tensors travelling
+        # apart, versus the row travelling intact but paired with someone else's
+        # old_logprob.
+        packed["tag_obs"] = row_fingerprint(dinov3).to(dinov3.device)
+        packed["tag_act"] = row_fingerprint(pre_tanh).to(dinov3.device)
+        if rollout_mu is not None:
+            # the mean AS THE ROLLOUT SAW IT. Inputs and transport have both been
+            # cleared; if mu still differs at update time, the difference is in
+            # the weights or the forward path (FSDP), not in the data.
+            packed["rollout_mu"] = rollout_mu.to(dinov3.device)
+    return packed
 
 
 def make_obs_bridge(eval_policy):

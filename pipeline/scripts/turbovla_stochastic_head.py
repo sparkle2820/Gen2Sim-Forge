@@ -68,9 +68,32 @@ class TurboVLAStochasticHead(nn.Module):
             action_projection}` structure).
         hidden_dim: transformer width, needed for the value head and for a
             state-dependent std.
-        init_log_std: initial log sigma. The default -1.6 is ~0.2 in pre-squash
-            units; near the mean, tanh has slope ~1, so that is roughly 0.2 in
-            action units on a [-1, 1] range.
+        init_log_std: initial log sigma, in PRE-SQUASH units.
+
+            ❌ The old default -1.6 was justified as "~0.2 in action units,
+            because tanh has slope ~1 near the mean". That reasoning only holds
+            near mu = 0. Measured on real LIBERO frames this head's means reach
+            |mu| ~ 12 (the gripper dimension wants a saturated +-1), where the
+            tanh slope is 8e-9 -- so 0.2 pre-squash was 1.6e-9 in action units,
+            and the PPO ratio was dominated by numerical differences between the
+            rollout and update forward passes rather than by policy updates.
+
+            Measured on the real RLinf trainer, at unchanged parameters
+            (`actor/approx_kl` should be ~0):
+
+                clamp off, sigma 0.20    approx_kl  25 ~ 32
+                clamp 5.0, sigma 0.20    approx_kl  5.45
+                clamp 5.0, sigma 0.37    approx_kl  0.86     <- this default
+                clamp 5.0, sigma 0.50    approx_kl  2.27
+                clamp 5.0, sigma 0.70    approx_kl  1.18
+                clamp 5.0, sigma 1.00    approx_kl  0.10
+
+            -1.0 is the smallest measured sigma that brings it to O(1).
+            ⚠️ Each row is n=1 on different random rollouts, so the ordering
+            among sigma >= 0.37 is inside the noise -- do not read a curve into
+            it. And the cost side is unmeasured: a wider sigma should degrade
+            rollout quality, but this smoke configuration has zero advantage so
+            there was nothing to measure it with.
         state_dependent_std: if True, sigma is predicted per (timestep, dim)
             from the decoder hidden state; otherwise it is a free parameter
             shared across the batch. A free parameter is the usual choice for
@@ -84,10 +107,11 @@ class TurboVLAStochasticHead(nn.Module):
         hidden_dim: int,
         action_dim: int,
         horizon: int,
-        init_log_std: float = -1.6,
+        init_log_std: float = -1.0,
         state_dependent_std: bool = False,
         value_head: bool = True,
         log_std_bounds: Tuple[float, float] = (-5.0, 2.0),
+        mean_clamp: Optional[float] = 5.0,
     ) -> None:
         super().__init__()
         for attr in ("state_projection", "decoder"):
@@ -105,6 +129,7 @@ class TurboVLAStochasticHead(nn.Module):
         self.horizon = int(horizon)
         self.log_std_bounds = log_std_bounds
         self.state_dependent_std = bool(state_dependent_std)
+        self.mean_clamp = mean_clamp
 
         if state_dependent_std:
             self.log_std_net = nn.Linear(hidden_dim, action_dim)
@@ -148,6 +173,40 @@ class TurboVLAStochasticHead(nn.Module):
         hidden = det.decoder.decoder(tgt=queries, memory=memory)
         mean = det.decoder.action_projection(hidden)        # pre-tanh mean
         return mean, hidden
+
+    def _dist_mean(self, mean: torch.Tensor) -> torch.Tensor:
+        """The mean the DISTRIBUTION uses -- clamped; the greedy action is not.
+
+        Measured on real LIBERO observations, this head's pre-tanh means reach
+        |mu| ~ 12 (the gripper dimension wants a saturated +-1). There
+        `1 - tanh^2 = 8e-9`, so a pre-tanh sigma of 0.2 is 1.6e-9 in action
+        units: a density so peaked that it is meaningless as a policy.
+
+        ⚠️ Clamping does NOT fix the PPO-ratio sensitivity. A mean shift of Δ
+        moves the log-prob by `Δ²/(2σ²) - εΔ/σ`, which does not contain mu at
+        all -- only sigma does. What the clamp fixes is the degenerate
+        action-space density; what fixes ratio sensitivity is a larger sigma (or
+        removing the rollout-vs-update mean difference at its source).
+
+        Applied to the distribution only, so `deterministic=True` stays
+        bit-identical to the SFT head -- that identity is the reason the 94.0%
+        checkpoint is a valid starting point, and it is worth more than making
+        the greedy action agree with the distribution's mode on saturated dims
+        (they differ by |tanh(12) - tanh(5)| ~ 1e-4 there).
+        """
+        if self.mean_clamp is None:
+            return mean
+        return mean.clamp(-self.mean_clamp, self.mean_clamp)
+
+    def action_space_std(self, mean: torch.Tensor,
+                         log_std: torch.Tensor) -> torch.Tensor:
+        """sigma translated through the tanh: `sigma_pre * (1 - tanh^2(mu))`.
+
+        Diagnostic. This is the number that says whether the policy explores at
+        all; the pre-tanh sigma on its own is misleading wherever mu saturates.
+        """
+        m = self._dist_mean(mean.float())
+        return log_std.exp() * (1.0 - torch.tanh(m) ** 2)
 
     def _log_std(self, hidden: torch.Tensor) -> torch.Tensor:
         """Always float32. The trunk may run in bf16, but a log-prob is summed
@@ -204,16 +263,17 @@ class TurboVLAStochasticHead(nn.Module):
         `[-1, action_dim]` and fail. **Aggregation is the framework's to own.**
         """
         mean, log_std, value = self.forward(vision_language_tokens, state)
+        dist_mean = self._dist_mean(mean.float())
         if deterministic:
-            # computed in the TRUNK dtype so this is bit-identical to the SFT
-            # head; casting through float32 first would round differently
+            # UNCLAMPED and computed in the TRUNK dtype, so this is bit-identical
+            # to the SFT head; going through float32 would round differently and
+            # clamping would move the saturated dims
             action = torch.tanh(mean)
-            pre_tanh = mean.float()
+            pre_tanh = dist_mean
         else:
-            mean32 = mean.float()
-            pre_tanh = mean32 + log_std.exp() * torch.randn_like(mean32)
+            pre_tanh = dist_mean + log_std.exp() * torch.randn_like(dist_mean)
             action = torch.tanh(pre_tanh).to(mean.dtype)
-        log_prob = tanh_normal_log_prob(pre_tanh, mean.float(), log_std)
+        log_prob = tanh_normal_log_prob(pre_tanh, dist_mean, log_std)
         if reduce:
             log_prob = log_prob.sum(dim=(-2, -1))
         return action, pre_tanh, log_prob, value
@@ -253,7 +313,7 @@ class TurboVLAStochasticHead(nn.Module):
 
         mean, log_std, value = self.forward(vision_language_tokens, state)
         elementwise = tanh_normal_log_prob(
-            pre_tanh.float(), mean.float(), log_std
+            pre_tanh.float(), self._dist_mean(mean.float()), log_std
         )
         if not reduce:
             return elementwise, (-elementwise), value

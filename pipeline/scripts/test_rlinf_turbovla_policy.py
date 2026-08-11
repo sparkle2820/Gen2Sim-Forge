@@ -265,3 +265,30 @@ def test_rejects_a_model_without_an_action_head():
 
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-q"]))
+
+
+def test_defaults_live_in_one_place():
+    """The adapter must not repeat the head's numeric defaults.
+
+    TurboVLA shipped three learning rates that each defaulted to 5e-5, so the
+    `if head_lr is None: head_lr = lr` fallback could never fire and setting
+    --lr silently left the action head at the from-scratch rate (docs/12 §4).
+    A duplicated default here would be the same shape of bug.
+    """
+    import inspect
+
+    from turbovla_stochastic_head import TurboVLAStochasticHead
+
+    adapter = inspect.signature(TurboVLAForRLActionPrediction.__init__).parameters
+    head = inspect.signature(TurboVLAStochasticHead.__init__).parameters
+    for name in ("init_log_std", "mean_clamp"):
+        assert adapter[name].default is None, (
+            f"{name} has a concrete default in the adapter; it would silently "
+            f"shadow the head's {head[name].default!r}"
+        )
+    # and the pass-through must actually reach the head
+    p = _policy()
+    assert p.policy_head.mean_clamp == head["mean_clamp"].default
+    p2 = _policy(init_log_std=-2.5, mean_clamp=3.0)
+    assert p2.policy_head.mean_clamp == 3.0
+    assert torch.allclose(p2.policy_head.log_std, torch.full_like(p2.policy_head.log_std, -2.5))
