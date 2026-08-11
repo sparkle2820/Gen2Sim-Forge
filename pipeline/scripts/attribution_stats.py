@@ -28,8 +28,11 @@ without a GPU, MuJoCo, or a policy checkpoint.
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
+import statistics
 import math
+import random
 from pathlib import Path
 from typing import Mapping, Sequence
 
@@ -223,6 +226,103 @@ def repeat_run_noise(success_vectors: Sequence[Sequence[bool]]) -> dict:
     }
 
 
+def compare_repeat_distributions(baseline_counts: Sequence[int],
+                                 candidate_counts: Sequence[int],
+                                 trials: int,
+                                 max_exact_permutations: int = 200_000,
+                                 permutation_seed: int = 0) -> dict:
+    """Exact permutation test on k repeats per arm.
+
+    Why this exists
+    ---------------
+    Every single paired comparison in this pipeline comes back UNRESOLVABLE: the
+    discordant count of one run pair sits at the same-configuration noise floor
+    (measured 128-134 of 384 at N=384), so one pair cannot separate a factor from
+    MJWarp's contact-ordering nondeterminism. ``mcnemar``'s own verdict says what
+    to do instead -- "repeat both arms k times and compare distributions" -- and
+    this is that step.
+
+    Null: the two arms' repeat counts are exchangeable. The statistic is the
+    difference of means; the p-value is the exact two-sided permutation p over all
+    C(2k, k) splits, so no normality is assumed on five points.
+
+    IMPORTANT power limit, stated here because it decides how the result may be
+    read: with k repeats per arm the smallest attainable two-sided p is
+    ``2 / C(2k, k)`` and it requires COMPLETE separation of the two arms. At k=5
+    that is 2/252 = 0.008, and it needs every candidate repeat to beat every
+    baseline repeat. Given a measured repeat span of 16-20 episodes (4-5 pp), an
+    effect below roughly 5 pp cannot reach separation at k=5 no matter how real it
+    is. A non-significant result here means "not resolved at this k", never "no
+    effect" -- ``min_attainable_p`` and ``separated`` are returned so a report
+    cannot quietly skip that distinction.
+    """
+    b = [int(v) for v in baseline_counts]
+    c = [int(v) for v in candidate_counts]
+    if len(b) < 2 or len(c) < 2:
+        raise ValueError("need at least two repeats per arm")
+    if trials <= 0:
+        raise ValueError("trials must be positive")
+
+    observed = sum(c) / len(c) - sum(b) / len(b)
+    pool = b + c
+    k = len(b)
+    n = len(pool)
+    # C(2k, k) explodes: 252 at k=5, 184,756 at k=10, 155 million at k=15. Enumerate
+    # exactly while that is cheap, otherwise sample with a FIXED seed so the p-value
+    # is reproducible, and say which mode was used -- a sampled p reported as exact
+    # is the kind of quiet overstatement this module exists to prevent.
+    exact = math.comb(n, k) <= max_exact_permutations
+    hits = total = 0
+    if exact:
+        for combo in itertools.combinations(range(n), k):
+            left_idx = set(combo)
+            left = [pool[i] for i in combo]
+            rest = [pool[i] for i in range(n) if i not in left_idx]
+            stat = sum(rest) / len(rest) - sum(left) / len(left)
+            total += 1
+            if abs(stat) >= abs(observed) - 1e-12:
+                hits += 1
+    else:
+        rng = random.Random(permutation_seed)
+        order = list(range(n))
+        for _ in range(max_exact_permutations):
+            rng.shuffle(order)
+            left = [pool[i] for i in order[:k]]
+            rest = [pool[i] for i in order[k:]]
+            stat = sum(rest) / len(rest) - sum(left) / len(left)
+            total += 1
+            if abs(stat) >= abs(observed) - 1e-12:
+                hits += 1
+    # Add-one correction: a sampled p of exactly 0 is not evidence of p == 0.
+    p = hits / total if exact else (hits + 1) / (total + 1)
+    separated = min(c) > max(b) or min(b) > max(c)
+    return {
+        "baseline_counts": sorted(b),
+        "candidate_counts": sorted(c),
+        "trials": int(trials),
+        "baseline_mean": sum(b) / len(b),
+        "candidate_mean": sum(c) / len(c),
+        "baseline_median": statistics.median(b),
+        "candidate_median": statistics.median(c),
+        "mean_delta_episodes": observed,
+        "mean_delta_pp": observed / trials * 100.0,
+        "median_delta_pp": (statistics.median(c) - statistics.median(b)) / trials * 100.0,
+        "permutations": total,
+        "permutation_exact": exact,
+        "permutation_seed": None if exact else permutation_seed,
+        "permutation_p": p,
+        "min_attainable_p": 2.0 / total if exact else 1.0 / (total + 1),
+        "separated": separated,
+        "verdict": (
+            "SEPARATED: every candidate repeat is outside the baseline range"
+            if separated else
+            "OVERLAPPING: the arms' repeat ranges overlap, so no permutation test "
+            "at this k can reach significance -- report the effect as unresolved "
+            "at k repeats, NOT as absent"
+        ),
+    }
+
+
 def load_success_vector(path: Path) -> tuple[list[bool], list[int]]:
     """Read a rung result JSON into (successes, init_state_indices).
 
@@ -345,8 +445,15 @@ def main() -> int:
               f"/{report['n_trials']} "
               f"({report['unstable_episode_fraction']*100:.1f}%)")
         print()
-        print(f"=> any factor smaller than ~{report['unresolvable_below_pp']:.0f} pp is "
-              f"UNRESOLVABLE at this N.")
+        # This threshold describes a SINGLE paired comparison, not the pipeline's
+        # ultimate resolution. Phrasing it as "at this N" read as though nothing
+        # below ~100 pp could ever be measured, which would also discard the
+        # cp800->cp1400 improvement that repeat distributions do resolve.
+        print(f"=> a SINGLE paired run cannot resolve a factor here: its discordant "
+              f"count would sit at the {report['mean_discordant']:.0f} floor.")
+        print(f"   (crude single-pair bound: ~{report['unresolvable_below_pp']:.0f} pp)")
+        print(f"=> resolve factors by repeating BOTH arms k times and comparing the "
+              f"distributions (compare_repeat_distributions).")
         print(f"=> pass --noise_floor_discordant {report['mean_discordant']:.2f} "
               f"to all later comparisons.")
         if args.output:

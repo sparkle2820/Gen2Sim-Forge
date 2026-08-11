@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 from attribution_stats import (  # noqa: E402
+    compare_repeat_distributions,
     compare_files,
     repeat_run_noise,
     exact_binomial_two_sided,
@@ -253,6 +254,53 @@ def test_noise_floor_downgrades_verdicts():
     # Without a floor the same data would have been reported as a plain result.
     naive = mcnemar(weak_base, weak_cand)
     assert "UNRESOLVABLE" not in naive["verdict"]
+
+
+def test_repeat_distributions_null_on_same_checkpoint():
+    """Real data: cp1400 measured 07-31 and again 08-03, same checkpoint sha.
+
+    If this ever comes back significant, the comparison machinery is over-sensitive
+    and every downstream verdict is suspect -- these two arms differ by nothing but
+    run-to-run nondeterminism.
+    """
+    jul31 = [161, 177, 181, 162, 166]
+    aug03 = [164, 168, 162, 178, 173]
+    r = compare_repeat_distributions(jul31, aug03, trials=384)
+    assert r["permutation_p"] > 0.2, r
+    assert not r["separated"], r
+    assert "OVERLAPPING" in r["verdict"]
+
+
+def test_repeat_distributions_detects_complete_separation():
+    r = compare_repeat_distributions(
+        [100, 105, 110, 102, 108], [200, 205, 210, 202, 208], trials=384)
+    assert r["separated"], r
+    assert r["permutation_p"] <= 2.0 / 252 + 1e-9, r
+    assert r["mean_delta_pp"] > 20
+
+
+def test_repeat_distributions_reports_its_own_power_limit():
+    """A small but perfectly consistent effect must NOT be reported as absent.
+
+    Guards the caveat itself: at k=5 the minimum attainable p is 2/252, so an
+    overlapping-but-real shift can only ever be "unresolved at this k". If someone
+    drops min_attainable_p or the OVERLAPPING wording, this fails.
+    """
+    r = compare_repeat_distributions(
+        [160, 165, 170, 175, 180], [163, 168, 173, 178, 183], trials=384)
+    assert r["mean_delta_pp"] > 0                 # a real positive shift
+    assert r["permutation_p"] > 0.05              # yet not resolvable
+    assert not r["separated"]
+    assert abs(r["min_attainable_p"] - 2.0 / 252) < 1e-9
+    assert "NOT as absent" in r["verdict"]
+
+
+def test_repeat_distributions_rejects_single_repeat():
+    try:
+        compare_repeat_distributions([1], [2], trials=10)
+    except ValueError:
+        return
+    raise AssertionError("single repeat per arm must be rejected")
 
 
 def main() -> int:
