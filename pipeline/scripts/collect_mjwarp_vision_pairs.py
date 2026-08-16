@@ -20,6 +20,7 @@ sys.path.insert(0, HERE)
 from flow_mjwarp_frozen_eval import atomic_json_dump, load_task_and_inits, make_cpu_checker
 from warp_flow_observation import WarpFlowObservation
 from warp_vec_env import WarpVecEnv
+from contracts import to_policy_frame_cpu
 
 
 CAMERA_KEYS = ("agentview_image", "robot0_eye_in_hand_image")
@@ -117,7 +118,7 @@ def cpu_images(renderer, flattened_state: np.ndarray) -> np.ndarray:
     images = []
     for key in CAMERA_KEYS:
         raw = np.asarray(observation[key], dtype=np.uint8)
-        images.append(np.ascontiguousarray(raw[::-1, ::-1]))
+        images.append(to_policy_frame_cpu(raw))
     return np.stack(images)
 
 

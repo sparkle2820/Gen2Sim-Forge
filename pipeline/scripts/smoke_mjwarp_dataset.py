@@ -34,6 +34,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from paths import expand
 
 
 def parse_args() -> argparse.Namespace:
@@ -318,7 +319,9 @@ def main() -> int:
                         os.path.join(flow_root, "examples"),
                         os.path.join(flow_root, "external"),
                         os.path.join(flow_root, "external", "models")]
-        os.environ.setdefault("LIBERO_ROOT", "$PROJECT_ROOT/LIBERO")
+        os.environ.setdefault(
+            "LIBERO_ROOT",
+            expand("$PROJECT_ROOT/LIBERO", what="LIBERO_ROOT"))
         # The module also loads the dataset at import time, falling back to the
         # Hub when LIBERO_HF_LOCAL is unset. Point it at OUR dataset so the
         # import itself becomes the test: if it succeeds, the trainer can read

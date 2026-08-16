@@ -319,6 +319,7 @@ def main() -> int:
         solver_iterations=args.solver_iterations,
         ls_iterations=args.ls_iterations,
         seed=args.seed,
+        substeps=1,  # ⚠️ was the implicit default; NOT reviewed
     )
     warp_env.set_state(np.repeat(qpos0[None, :], args.physics_worlds, axis=0),
                        np.repeat(qvel0[None, :], args.physics_worlds, axis=0))

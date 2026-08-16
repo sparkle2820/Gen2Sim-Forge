@@ -174,10 +174,11 @@ results/
 assets/coacd_candidates/               我们产出的凸包 collision mesh + manifest + audit
 
 pipeline/
-  scripts/                             83 个自研脚本（含 27 个门禁/回归测试）
+  scripts/                             106 个自研脚本（含 36 个门禁/回归测试）
   rlds_builder/                        MJWarp 语料 → RLDS（派生自官方工具）
   prismatic_patches/torch_libero.py    纯 Torch LIBERO 数据路线（去 TensorFlow 依赖）
   upstream_patches/*.patch             对 moojink/openvla-oft 5 个文件的改动
+  upstream_patches/rlinf/              对 RLinf 的改动（**顶层 glob 不匹配子目录**，须单独应用）
   requirements-*.txt                   资产工具链 / 纯 Torch 训练依赖
 
 COACD_Automatical-form-main/           coacd-autofit：单物体快速探索 CLI（与 pipeline/scripts
@@ -223,9 +224,25 @@ python pipeline/scripts/check_reward_agreement.py --mode backend \
 
 ### 门禁回归测试
 
+**先跑这个**（量物理与行为，不量形状）：
+
+```bash
+cd pipeline/scripts
+python3 check_pipeline_health.py --physics-only            # 不需要 checkpoint
+python3 check_pipeline_health.py --ckpt <turbovla.pth> --dinov3 <dir> --bert <dir>
+```
+
+它把两类静默配置错误分开：末端权限（物理配错，如 `substeps`）与贪心成功率
+（观测/动作约定配错）。两条都带实测参照值；对不上就别再往下跑。
+
 ```bash
 cd pipeline/scripts
 pytest test_warp_region_predicates.py            # 奖励谓词 vs LIBERO 自己的函数
+# 在线 RL（需 GPU；部分需 rlinf-train 环境）
+pytest test_rlinf_mjwarp_env.py                  # 环境契约 + substeps/回合预算/平行光护栏
+pytest test_turbovla_residual_actor.py           # 冻结 VLA + 残差 actor + twin critic
+pytest test_rlinf_metric_fix.py                  # approx_kl 归一化修正（含防双重修正）
+pytest test_rlinf_turbovla_policy.py test_rlinf_integration.py
 python3 test_coacd_asset_pipeline.py
 python3 test_mjcf_coacd_candidate.py
 python3 test_mjcf_collision_audit.py
@@ -249,6 +266,9 @@ rg -n 'import coacd|subprocess|os\.system|Popen' \
 ```
 
 ### 应用上游 patch
+
+⚠️ 顶层 glob **只匹配 openvla-oft 的 5 个补丁**，不含子目录。RLinf 的补丁在
+`upstream_patches/rlinf/`，须对 RLinf 的 checkout 单独应用（见该目录的 README）。
 
 ```bash
 git clone https://github.com/moojink/openvla-oft.git && cd openvla-oft

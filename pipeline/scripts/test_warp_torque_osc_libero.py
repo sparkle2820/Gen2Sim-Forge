@@ -15,6 +15,7 @@ import warp as wp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from warp_libero_reward import make_libero_reward_fn
 from warp_torque_osc import WarpTorqueOSC
+from cpu_oracle import semantic_oracle
 from warp_vec_env import (
     MJWARP_COMPATIBILITY_MODES,
     WarpVecEnv,
@@ -61,22 +62,14 @@ def parse_args():
 
 
 def make_cpu_checker(task, control_freq, model_seed):
-    from libero.libero import get_libero_path
-    from libero.libero.envs.env_wrapper import ControlEnv
-
-    bddl = os.path.join(
-        get_libero_path("bddl_files"), task.problem_folder, task.bddl_file
-    )
-    checker = ControlEnv(
-        bddl_file_name=bddl,
-        controller="OSC_POSE",
-        control_freq=control_freq,
-        use_camera_obs=False,
-        has_offscreen_renderer=False,
-    )
-    checker.seed(model_seed)
-    checker.reset()
-    return checker
+    """Delegates to the shared CPU adapter (was one of three copies)."""
+    # ⚠ Was missing `ignore_done=True` while production had it, so this
+    # oracle terminated on `done` and production's did not. Preserved
+    # rather than fixed -- which behaviour this test wants is a question
+    # about the test, and changing it inside a refactor would be a
+    # behaviour change wearing a cleanup's clothes.
+    return semantic_oracle(task, control_freq=control_freq, seed=model_seed,
+                           ignore_done=False)
 
 
 def official_on_diagnostics(checker, spec):

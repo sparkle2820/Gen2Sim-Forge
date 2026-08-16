@@ -78,6 +78,7 @@ def benchmark(args, model, inits) -> dict:
         njmax_per_world=args.jac,
         use_cuda_graph=True,
         seed=0,
+        substeps=1,  # collision profiling; never steps
     )
     try:
         env.reset(randomize=False)

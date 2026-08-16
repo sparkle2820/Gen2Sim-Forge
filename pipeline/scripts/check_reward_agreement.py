@@ -344,7 +344,9 @@ def run_backend(suite, tid, demos, stride, con, jac):
         f"{benchmark.get_benchmark_dict()[suite]().get_task(tid).name}_demo.hdf5",
     )
     env = WarpVecEnv(mjm, 1, init_states=inits, nconmax_per_world=con,
-                     njmax_per_world=jac)
+                     njmax_per_world=jac,
+        substeps=1,  # predicate agreement only; never steps
+    )
     env.reset(randomize=False)
     d = mujoco.MjData(mjm)
     worst_pos = worst_mat = 0.0

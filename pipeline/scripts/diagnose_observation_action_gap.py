@@ -61,6 +61,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from contracts import to_policy_frame_cpu
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -260,6 +261,7 @@ def main() -> int:
         njmax_per_world=args.jac,
         use_cuda_graph=False,
         seed=args.seed,
+        substeps=1,  # ⚠️ was the implicit default; NOT reviewed
     )
     warp_obs = WarpFlowObservation(warp_env, resolution=args.resolution)
     WarpTorqueOSC(warp_env)  # constructed for parity of model preparation only
@@ -309,15 +311,13 @@ def main() -> int:
         """Return (main_uint8, wrist_uint8, proprio_np) at the current pinned state."""
         if variant == "official_stale":
             obs = latest_driver_observation
-            main = np.ascontiguousarray(obs["agentview_image"][::-1, ::-1])
-            wrist = np.ascontiguousarray(obs["robot0_eye_in_hand_image"][::-1, ::-1])
+            main = to_policy_frame_cpu(obs["agentview_image"])
+            wrist = to_policy_frame_cpu(obs["robot0_eye_in_hand_image"])
             return main, wrist, flow_proprio_from_observation(obs), None, None
         if variant == "cpu_fresh":
             obs = cpu_fresh_images.observations(warp_env, phase="fresh")[0]
-            main = np.ascontiguousarray(obs["agentview_image"][::-1, ::-1])
-            wrist = np.ascontiguousarray(
-                obs["robot0_eye_in_hand_image"][::-1, ::-1]
-            )
+            main = to_policy_frame_cpu(obs["agentview_image"])
+            wrist = to_policy_frame_cpu(obs["robot0_eye_in_hand_image"])
             return main, wrist, flow_proprio_from_observation(obs), None, None
         if variant == "mjwarp":
             main_t, wrist_t = warp_obs.images()

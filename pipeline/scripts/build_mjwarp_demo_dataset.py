@@ -60,6 +60,13 @@ from pathlib import Path
 
 import numpy as np
 
+from dataclasses import asdict
+
+from contracts import (
+    SCHEMA_VERSION, BuildRecord, CodeProvenance, ImageLayout, ObservationSpec, to_policy_frame_cpu, LIBERO_PROPRIO_LAYOUT
+)
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
@@ -97,6 +104,18 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--con", type=int, default=1024)
     parser.add_argument("--jac", type=int, default=1600)
     parser.add_argument("--model_seed", type=int, default=0)
+    parser.add_argument("--mixed_domain", action="store_true",
+                        help="emit each demo TWICE: one episode of MJWarp images "
+                             "and one of CPU MuJoCo images, same actions and same "
+                             "proprio. Doubles the corpus and makes the policy "
+                             "robust to both renderings instead of committing to "
+                             "one visual domain.")
+    parser.add_argument("--max_render_mae", type=float, default=20.0,
+                        help="per-task MJWarp-vs-CPU render MAE gate; healthy "
+                             "LIBERO tasks are 5-7, directional-light ones 45-50")
+    parser.add_argument("--allow_render_gap", action="store_true",
+                        help="build even when a task exceeds --max_render_mae "
+                             "(the MAE is recorded in the manifest regardless)")
     parser.add_argument("--verify_orientation", action="store_true",
                         help="render one frame on CPU too and assert the stored "
                              "MJWarp orientation matches the parquet convention")
@@ -137,6 +156,20 @@ def load_task_index_map(snapshot: str | None) -> dict:
 
 def main() -> int:
     args = parse_args()
+
+    # The two engines need DIFFERENT transforms and that is not a defect:
+    # MJWarp's raycaster emits right-side-up, CPU MuJoCo's agentview arrives
+    # flipped. A single global flag would be wrong for one of them.
+    #
+    # Built here rather than at module scope because the dimensions are real
+    # fields, not decoration -- a module-level layout would have to carry a
+    # placeholder resolution, and a placeholder in a spec field is the exact
+    # mechanism that keeps a wrong value looking plausible.
+    global MJWARP_IMAGE, CPU_IMAGE
+    MJWARP_IMAGE = ImageLayout(hflip=True, vflip=False,
+                               height=args.resolution, width=args.resolution)
+    CPU_IMAGE = ImageLayout(hflip=True, vflip=True,
+                            height=args.resolution, width=args.resolution)
     os.environ.setdefault("MUJOCO_GL", "osmesa")
 
     import h5py
@@ -164,6 +197,11 @@ def main() -> int:
     # Provenance: whatever we relaxed to make put_model accept the model has to
     # travel with the dataset, or a later reader cannot tell what was changed.
     compat_records: dict = {}
+    # Per-task MJWarp-vs-CPU render MAE. Recorded for EVERY task, and gated.
+    render_mae: dict = {}
+    # episode_index -> "mjwarp" | "cpu". Kept in the manifest rather than as a
+    # parquet column so the existing RLDS builder needs no change.
+    episode_domains: dict = {}
     (out_root / "meta").mkdir(parents=True, exist_ok=True)
 
     manifest, tasks_meta = [], []
@@ -204,9 +242,16 @@ def main() -> int:
                               nconmax_per_world=args.con,
                               njmax_per_world=args.jac,
                               use_cuda_graph=False, seed=args.model_seed,
-                              mjwarp_compatibility=args.mjwarp_compatibility)
+                              mjwarp_compatibility=args.mjwarp_compatibility,
+            substeps=1,  # sets state and renders; never steps
+        )
         compat_records[str(task_id)] = warp_env.mjwarp_compatibility
         warp_obs = WarpFlowObservation(warp_env, resolution=args.resolution)
+        # Captured here rather than read off the loop variable after the loop:
+        # `warp_obs` only survives by leaking out of scope, and if the loop
+        # never ran the manifest block would NameError instead of saying that
+        # nothing was built.
+        camera_names = (warp_obs.main_camera, warp_obs.wrist_camera)
 
         rows = {k: [] for k in ("image", "wrist_image", "state", "actions",
                                 "timestamp", "frame_index", "episode_index",
@@ -225,6 +270,7 @@ def main() -> int:
                     n = min(n, args.limit_frames_per_demo)
                 frames = range(0, n, args.frame_stride)
 
+                frame_buf, cpu_buf = [], []
                 for frame_index, t in enumerate(frames):
                     # Authoritative state -> both engines see exactly the same physics.
                     obs_cpu = cpu_env.set_init_state(states[t])
@@ -235,13 +281,32 @@ def main() -> int:
                     main_t, wrist_t = warp_obs.images()
                     to_u8 = lambda x: (x[0].permute(1, 2, 0).cpu().numpy() * 255.0
                                        ).round().clip(0, 255).astype(np.uint8)
-                    # Store policy-facing: MJWarp raw + hflip == parquet convention.
-                    main = np.ascontiguousarray(to_u8(main_t)[:, ::-1])
-                    wrist = np.ascontiguousarray(to_u8(wrist_t)[:, ::-1])
+                    # Store policy-facing. The transform now comes from the
+                    # spec rather than being spelled out here -- five call sites
+                    # wrote it by hand in two different forms, and one of them
+                    # came to be missing it, which is how a corpus got built on
+                    # mirrored images.
+                    main = MJWARP_IMAGE.apply_to(to_u8(main_t))
+                    wrist = MJWARP_IMAGE.apply_to(to_u8(wrist_t))
 
-                    if args.verify_orientation and global_index == 0:
-                        cpu_main = np.ascontiguousarray(
-                            obs_cpu["agentview_image"][::-1, ::-1])
+                    # ★ Once per TASK, not once per corpus.
+                    #
+                    # This block used to run on `global_index == 0` -- which is
+                    # initialised outside every loop, so it fired on exactly ONE
+                    # frame of the entire 1690-episode build, printed its MAE,
+                    # and gated on nothing but shape.
+                    #
+                    # The number it prints is the number that would have caught
+                    # the whole libero_10 regression: MJWarp renders scenes with
+                    # a directional light ~8x further from MuJoCo (MAE 45-50 vs
+                    # 5-7), and the 4 tasks affected are exactly the 4 the
+                    # domain fine-tune regressed (-7.2pp at 4.1 sigma). The
+                    # measurement existed, was enabled, and was a `print`.
+                    if args.verify_orientation and task_id not in render_mae:
+                        # CPU MuJoCo's agentview arrives upside down, so its
+                        # layout differs from MJWarp's by design -- see the
+                        # per-source note on `ImageLayout`.
+                        cpu_main = CPU_IMAGE.apply_to(obs_cpu["agentview_image"])
                         if cpu_main.shape != main.shape:
                             raise RuntimeError(
                                 f"orientation check: shape mismatch "
@@ -249,9 +314,26 @@ def main() -> int:
                         # Not equality -- the renderers differ by design. What must
                         # hold is that the *content* is aligned, which the fidelity
                         # audit already established (best rigid shift = (0,0)).
-                        print(f"  orientation check: shapes match {main.shape}; "
-                              f"MAE vs CPU = "
-                              f"{np.abs(cpu_main.astype(int)-main.astype(int)).mean():.2f}")
+                        mae = float(np.abs(cpu_main.astype(int)
+                                           - main.astype(int)).mean())
+                        render_mae[task_id] = mae
+                        print(f"  render parity: shapes match {main.shape}; "
+                              f"MAE vs CPU = {mae:.2f}"
+                              f"{'  <-- OVER THRESHOLD' if mae > args.max_render_mae else ''}")
+                        if mae > args.max_render_mae and not args.allow_render_gap:
+                            raise RuntimeError(
+                                f"{args.suite} task {task_id}: MJWarp render is "
+                                f"MAE {mae:.1f} from CPU MuJoCo, over the "
+                                f"{args.max_render_mae} threshold. Healthy LIBERO "
+                                f"tasks measure 5-7; the four with a directional "
+                                f"light measure 45-50 and are exactly the four "
+                                f"the domain fine-tune regressed. Training on "
+                                f"these images buys a visual domain gap that "
+                                f"CPU-strict evaluation will charge you for. "
+                                f"Pass --allow_render_gap to build anyway; the "
+                                f"per-task MAE is recorded in the manifest "
+                                f"either way."
+                            )
 
                     # proprio + action are NOT re-derived; they stay the originals.
                     proprio = np.concatenate((
@@ -260,17 +342,45 @@ def main() -> int:
                         np.asarray(obs_cpu["robot0_gripper_qpos"], dtype=np.float32),
                     ))
 
-                    rows["image"].append(png_bytes(main))
-                    rows["wrist_image"].append(png_bytes(wrist))
-                    rows["state"].append(proprio.tolist())
-                    rows["actions"].append(actions[t].tolist())
-                    rows["timestamp"].append(float(frame_index) / args.control_freq)
-                    rows["frame_index"].append(int(frame_index))
-                    rows["episode_index"].append(int(episode_counter))
-                    rows["index"].append(int(global_index))
-                    rows["task_index"].append(int(task_index))
-                    global_index += 1
-                episode_counter += 1
+                    # Buffer the frame instead of emitting it, so a second
+                    # episode with the SAME actions/proprio and CPU images can be
+                    # written after this one. Two episodes rather than
+                    # interleaved frames: chunk transition and replay are read
+                    # per episode, so alternating domains inside one trajectory
+                    # would break temporal continuity.
+                    frame_buf.append((png_bytes(main), png_bytes(wrist),
+                                      proprio.tolist(), actions[t].tolist(),
+                                      int(frame_index)))
+                    if args.mixed_domain:
+                        cpu_main_img = to_policy_frame_cpu(
+                            obs_cpu["agentview_image"])
+                        cpu_wrist_img = to_policy_frame_cpu(
+                            obs_cpu["robot0_eye_in_hand_image"])
+                        cpu_buf.append((png_bytes(cpu_main_img),
+                                        png_bytes(cpu_wrist_img),
+                                        proprio.tolist(), actions[t].tolist(),
+                                        int(frame_index)))
+
+                def _emit(buf, domain):
+                    """One episode from a buffered domain."""
+                    nonlocal episode_counter, global_index
+                    for img_b, wrist_b, pro, act, fi in buf:
+                        rows["image"].append(img_b)
+                        rows["wrist_image"].append(wrist_b)
+                        rows["state"].append(pro)
+                        rows["actions"].append(act)
+                        rows["timestamp"].append(float(fi) / args.control_freq)
+                        rows["frame_index"].append(fi)
+                        rows["episode_index"].append(int(episode_counter))
+                        rows["index"].append(int(global_index))
+                        rows["task_index"].append(int(task_index))
+                        global_index += 1
+                    episode_domains[int(episode_counter)] = domain
+                    episode_counter += 1
+
+                _emit(frame_buf, "mjwarp")
+                if args.mixed_domain:
+                    _emit(cpu_buf, "cpu")
                 print(f"  {args.suite}/task{task_id} {demo_key}: "
                       f"{len(list(frames))} frames")
 
@@ -314,12 +424,87 @@ def main() -> int:
         "\n".join(json.dumps(existing[k], ensure_ascii=False)
                   for k in sorted(existing)) + "\n", encoding="utf-8")
 
+    if not tasks_meta:
+        raise RuntimeError(
+            f"{args.suite}: no task produced any episode. Refusing to write a "
+            f"manifest that would describe an empty build as a successful one.")
+
+    # ── The typed half of the manifest ──────────────────────────────────
+    #
+    # Written THROUGH the dataclasses, not formatted by hand next to them: a
+    # writer that builds JSON by hand and a reader that parses it are two
+    # implementations of one contract, and they drift. That is the defect this
+    # whole block exists to close, so it must not be reintroduced here.
+    #
+    # ⚠ Only ObservationSpec is emitted, not ActionSpec or the success/reward
+    # contract. This script knows the cameras, the image layout and the proprio
+    # layout because it produces them; it does NOT know `substeps`,
+    # `control_freq_hz` or `chunk_len`, which are properties of the runtime that
+    # consumes the corpus rather than of the corpus. Filling them with plausible
+    # values here is precisely the mechanism that kept `substeps=1` invisible.
+    # They are supplied by the runtime and tied together in `ReleaseManifest`.
+    observation_spec = ObservationSpec(
+        main_camera=camera_names[0],
+        wrist_camera=camera_names[1],
+        image=MJWARP_IMAGE,
+        proprio_layout=list(LIBERO_PROPRIO_LAYOUT),
+    )
+    build_record = BuildRecord(
+        suite=args.suite,
+        tasks=[row["task"] for row in tasks_meta] if tasks_meta else [args.suite],
+        backend="mjwarp",
+        frame_stride=int(args.frame_stride),
+        action_source="demonstration HDF5 (unchanged)",
+        gate_results={str(k): float(v) for k, v in render_mae.items()},
+        gate_config={"render_mae_threshold": float(args.max_render_mae),
+                     "allow_render_gap": bool(args.allow_render_gap)},
+        backend_config={"mjwarp_compatibility_mode": args.mjwarp_compatibility,
+                        "resolution": int(args.resolution)},
+        mixed_domain=bool(args.mixed_domain),
+        episode_domain={str(k): str(v) for k, v in episode_domains.items()},
+    )
+
     manifest_path = out_root / f"manifest_{args.suite}.json"
     manifest_path.write_text(json.dumps({
+        "schema_version": SCHEMA_VERSION,
+        "observation_spec": asdict(observation_spec),
+        "build_record": asdict(build_record),
+        "code": asdict(CodeProvenance.capture()),
+        "spec_note": (
+            "observation_spec / build_record / code are written through the "
+            "dataclasses in contracts.py and are re-validated on load. The flat "
+            "keys below them are the pre-contract layout, kept so existing "
+            "readers keep working; twelve of them map straight onto build_record."),
         "suite": args.suite,
         "renderer": "mjwarp",
         "mjwarp_compatibility_mode": args.mjwarp_compatibility,
         "mjwarp_compatibility_per_task": compat_records,
+        "mixed_domain": bool(args.mixed_domain),
+        "episode_domain": episode_domains,
+        "episode_domain_note": (
+            "With --mixed_domain each demonstration yields TWO episodes: identical "
+            "actions and proprio, one rendered by MJWarp and one by CPU MuJoCo. "
+            "Two episodes rather than interleaved frames, because chunk transition "
+            "and replay are read per episode. Recorded here rather than as a "
+            "parquet column so the RLDS builder is unchanged."),
+        "render_mae_per_task": render_mae,
+        "render_mae_threshold": args.max_render_mae,
+        "allow_render_gap": bool(args.allow_render_gap),
+        "render_mae_note": (
+            "MJWarp-vs-CPU MuJoCo mean absolute error on the first frame of each "
+            "task. Measured per suite (2026-08-15): libero_10 non-directional 5-7, "
+            "libero_10 with a mjLIGHT_DIRECTIONAL light 45-50, libero_spatial 13.3, "
+            "libero_object 38.1. "
+            "⚠ libero_object has ZERO directional lights, so directional light is "
+            "ONE cause of the gap and not the whole of it -- the earlier '5-7 "
+            "everywhere except 4 tasks' reading came from comparing within "
+            "libero_10 and does not survive going cross-suite. "
+            "Brightness does not explain it: normalising by mean intensity "
+            "(109.4 vs 139.1) still leaves libero_object 2.3x worse than "
+            "libero_spatial. Variance WITHIN a suite is tiny (libero_object spans "
+            "37.95-38.20), so whatever drives it is scene-level, not task-level. "
+            "Recorded per task so a downstream domain-gap number can be attributed "
+            "instead of guessed."),
         "compatibility_note": (
             "Applied to a disposable runtime MjModel only; source XML/meshes are "
             "untouched. This build never steps physics (set_state -> render), so "

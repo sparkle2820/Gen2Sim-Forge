@@ -31,6 +31,13 @@ from warp_vec_env import (
     MJWARP_COMPATIBILITY_MODES,
     WarpVecEnv,
 )
+from contracts import to_policy_frame_cpu
+from cpu_oracle import semantic_oracle
+from eval_criteria import (
+    success_check_is_exact,
+    settled_success_is_not_a_policy_success,
+    wilson_interval,
+)
 
 
 DEFAULT_MAX_STEPS = {
@@ -187,7 +194,9 @@ def parse_args():
     # and two calls (encode_observation / action_chunk).  `turbovla` swaps in a
     # shim exposing that same surface; the `flow` path is untouched.
     parser.add_argument("--policy", choices=("flow", "turbovla"), default="flow")
-    parser.add_argument("--turbovla_assets", default="$TURBOVLA_ASSETS/weights",
+    parser.add_argument("--turbovla_assets",
+                        default=os.path.join(
+                            os.environ.get("TURBOVLA_ASSETS", ""), "weights"),
                         help="root holding TurboVLA/, dinov3-*/ and bert-base-uncased/")
     parser.add_argument("--turbovla_precision", default="bf16")
     # NOT --image_transform: the two policies use different vocabularies
@@ -242,23 +251,8 @@ def load_task_and_inits(suite_name, task_id):
 
 
 def make_cpu_checker(task, control_freq, model_seed):
-    from libero.libero import get_libero_path
-    from libero.libero.envs.env_wrapper import ControlEnv
-
-    bddl = os.path.join(
-        get_libero_path("bddl_files"), task.problem_folder, task.bddl_file
-    )
-    checker = ControlEnv(
-        bddl_file_name=bddl,
-        controller="OSC_POSE",
-        control_freq=control_freq,
-        use_camera_obs=False,
-        has_offscreen_renderer=False,
-        ignore_done=True,
-    )
-    checker.seed(model_seed)
-    checker.reset()
-    return checker
+    """Delegates to the shared CPU adapter (was one of three copies)."""
+    return semantic_oracle(task, control_freq=control_freq, seed=model_seed)
 
 
 class CpuMujocoFlowImages:
@@ -305,12 +299,10 @@ class CpuMujocoFlowImages:
         wrist_images = []
         for observation in self.observations(warp_env, phase=phase):
             main_images.append(
-                np.ascontiguousarray(observation["agentview_image"][::-1, ::-1])
+                to_policy_frame_cpu(observation["agentview_image"])
             )
             wrist_images.append(
-                np.ascontiguousarray(
-                    observation["robot0_eye_in_hand_image"][::-1, ::-1]
-                )
+                to_policy_frame_cpu(observation["robot0_eye_in_hand_image"])
             )
 
         def to_tensor(images):
@@ -360,11 +352,11 @@ def flow_proprio_from_observation(observation):
 def cpu_observation_tensors(observations, torch_device):
     """Convert official CPU observations into Flow policy tensors."""
     main = np.stack(
-        [np.ascontiguousarray(obs["agentview_image"][::-1, ::-1]) for obs in observations]
+        [to_policy_frame_cpu(obs["agentview_image"]) for obs in observations]
     ).astype(np.float32) / 255.0
     wrist = np.stack(
         [
-            np.ascontiguousarray(obs["robot0_eye_in_hand_image"][::-1, ::-1])
+            to_policy_frame_cpu(obs["robot0_eye_in_hand_image"])
             for obs in observations
         ]
     ).astype(np.float32) / 255.0
@@ -417,18 +409,7 @@ def paired_policy_latent(
     return torch.stack(rows, dim=0)
 
 
-def wilson_interval(successes, trials, z=1.959963984540054):
-    if trials == 0:
-        return [0.0, 1.0]
-    rate = successes / trials
-    denominator = 1.0 + z * z / trials
-    center = (rate + z * z / (2.0 * trials)) / denominator
-    radius = (
-        z
-        * math.sqrt(rate * (1.0 - rate) / trials + z * z / (4.0 * trials * trials))
-        / denominator
-    )
-    return [center - radius, center + radius]
+
 
 
 def atomic_json_dump(payload, path):
@@ -614,6 +595,7 @@ def run_cpu_rollout(
                 if settled_success:
                     episode_success[episode_index] = True
                     success_steps[episode_index] = 0
+
                     break
 
             chunk_index = 0
@@ -742,6 +724,17 @@ def run_cpu_rollout(
         "official_trials": args.num_worlds,
         "official_success_rate": success_count / args.num_worlds,
         "official_success_wilson95": wilson_interval(success_count, args.num_worlds),
+        # A sampled success check under-counts transient success, so the rate is
+        # a lower bound rather than a measurement. Recorded, because nothing
+        # downstream could otherwise tell which of the two it is holding.
+        "success_check_exact": success_check_is_exact(args.official_check_interval),
+        # Successes latched at step 0: the initial state already satisfied the
+        # goal predicate, so the policy did nothing. Derived from success_steps
+        # via the predicate rather than a parallel counter -- a counter can drift
+        # from the array it is supposed to summarise.
+        "settled_successes": sum(
+            1 for s in success_steps.tolist()
+            if s >= 0 and settled_success_is_not_a_policy_success(s)),
         "inference_chunks": inference_chunks,
         "control_calls": control_calls,
         "active_control_world_steps": control_calls,

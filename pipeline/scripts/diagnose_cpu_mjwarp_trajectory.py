@@ -21,6 +21,7 @@ sys.path.insert(0, HERE)
 from flow_mjwarp_frozen_eval import atomic_json_dump
 from warp_torque_osc import WarpTorqueOSC
 from warp_vec_env import MJWARP_COMPATIBILITY_MODES, WarpVecEnv
+from cpu_oracle import semantic_oracle
 
 
 THRESHOLDS = (1e-6, 1e-5, 1e-4, 1e-3, 1e-2)
@@ -64,23 +65,8 @@ def parse_args() -> argparse.Namespace:
 
 
 def make_cpu_env(task, control_freq, model_seed):
-    from libero.libero import get_libero_path
-    from libero.libero.envs.env_wrapper import ControlEnv
-
-    bddl = os.path.join(
-        get_libero_path("bddl_files"), task.problem_folder, task.bddl_file
-    )
-    env = ControlEnv(
-        bddl_file_name=bddl,
-        controller="OSC_POSE",
-        control_freq=control_freq,
-        use_camera_obs=False,
-        has_offscreen_renderer=False,
-        ignore_done=True,
-    )
-    env.seed(model_seed)
-    env.reset()
-    return env
+    """Delegates to the shared CPU adapter (was one of three copies)."""
+    return semantic_oracle(task, control_freq=control_freq, seed=model_seed)
 
 
 def task_and_inits(suite_name, task_id):
@@ -169,22 +155,34 @@ def main() -> None:
         cpu_model = cpu.sim.model
         if (cpu_model.nq, cpu_model.nv, cpu_model.nu) != (model.nq, model.nv, model.nu):
             raise RuntimeError("CPU and MJWarp model dimensions differ")
-        for object_type, count, cpu_names, warp_names in (
-            (
-                mujoco.mjtObj.mjOBJ_BODY,
-                model.nbody,
-                list(cpu_model.body_names),
-                names(model, mujoco.mjtObj.mjOBJ_BODY, model.nbody),
-            ),
-            (
-                mujoco.mjtObj.mjOBJ_GEOM,
-                model.ngeom,
-                list(cpu_model.geom_names),
-                names(model, mujoco.mjtObj.mjOBJ_GEOM, model.ngeom),
-            ),
+        # Index-aligned on BOTH sides. robosuite's `model.geom_names` is a tuple
+        # of the NAMED geoms only, so on any scene containing an unnamed geom it
+        # is shorter than `ngeom` and can never equal an index-ordered list --
+        # the check then fails on a pair of models that are in fact identical.
+        # Measured on libero_10: `geom_names` 156 vs `ngeom` 162, every CPU name
+        # present on the other side, and index-aligned comparison equal on all
+        # of tasks 0/2/5/8/9. It passed on libero_spatial only because those
+        # scenes happen to name every geom.
+        #
+        # 📌 So the cross-engine fidelity check (G3) was not merely un-run on
+        # libero_10 -- it was structurally incapable of running there, on the
+        # exact suite whose domain fine-tune regressed by 7.2pp.
+        raw_cpu_model = getattr(cpu_model, "_model", cpu_model)
+        for object_type, count in (
+            (mujoco.mjtObj.mjOBJ_BODY, model.nbody),
+            (mujoco.mjtObj.mjOBJ_GEOM, model.ngeom),
         ):
+            cpu_names = names(raw_cpu_model, object_type, count)
+            warp_names = names(model, object_type, count)
             if cpu_names != warp_names:
-                raise RuntimeError(f"model ordering differs for object type {object_type}")
+                first = next(
+                    (i for i, (a, b) in enumerate(zip(cpu_names, warp_names)) if a != b),
+                    None,
+                )
+                raise RuntimeError(
+                    f"model ordering differs for object type {object_type} at "
+                    f"index {first}: {cpu_names[first]!r} vs {warp_names[first]!r}"
+                )
 
         if args.dataset:
             dataset_path = Path(args.dataset).expanduser().resolve()

@@ -62,6 +62,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from contracts import to_policy_frame_cpu
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -165,7 +166,7 @@ def official_proprio(obs) -> np.ndarray:
 
 def flip180(image) -> np.ndarray:
     """get_libero_image / get_libero_wrist_image preprocessing."""
-    return np.ascontiguousarray(np.asarray(image)[::-1, ::-1])
+    return to_policy_frame_cpu(image)
 
 
 def resize_nearest(image, size) -> np.ndarray:
