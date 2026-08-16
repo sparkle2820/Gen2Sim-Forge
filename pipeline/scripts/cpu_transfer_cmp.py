@@ -7,9 +7,11 @@ The log's `running=` counter is CUMULATIVE across tasks, not per-task; per-task
 counts are recovered by differencing at task boundaries.  Reading it as per-task
 is how the earlier monitor stopped reporting after task 0.
 """
+import os, tempfile
 import re, sys
 
-LOG = "$TMP/turbovla_ft_cpu/run.log"
+LOG = os.path.join(os.environ.get("TMP", tempfile.gettempdir()),
+                   "turbovla_ft_cpu", "run.log")
 # released TurboVLA libero_spatial, from the reproduction gate (docs/08)
 BASE = {0: 50, 1: 50, 2: 50, 3: 49, 4: 49, 5: 10, 6: 50, 7: 50, 8: 47, 9: 49}
 

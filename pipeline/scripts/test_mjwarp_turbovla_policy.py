@@ -7,11 +7,12 @@ mistake lets the policy run and quietly fail every episode.
 
 Each guard test is written so that removing the guard makes it fail.
 """
+import os
 import sys
 import numpy as np
 import torch
 
-sys.path.insert(0, "$PROJECT_ROOT/scripts")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, "$SCRIPTS")
 from mjwarp_turbovla_policy import MJWarpTurboVLAPolicy   # noqa: E402
 

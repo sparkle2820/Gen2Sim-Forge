@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Which of these 75 modules is load-bearing, and which ran once?
+
+Opening `pipeline/scripts/` gives no way to tell. A one-off analysis from July
+and the module that renders the training corpus look identical: same directory,
+same style, same `argparse` main. The naming prefixes do not help either --
+measured, `diagnose_`, `audit_`, `measure_`, `probe_` and `run_` each span both
+categories.
+
+That matters more for a platform base than it sounds. Every reader, human or
+otherwise, has to re-derive load-bearingness by grepping for callers, and the
+cheap heuristics are wrong in both directions: an earlier pass here filtered on
+`if __name__ == "__main__"` and classified six live scripts as dead, because
+they execute at module level instead.
+
+## The three roles, and the evidence for each
+
+    library    something imports it
+    tool       runnable, and a doc or shell script names it
+    one-off    runnable, and nothing anywhere refers to it
+
+Evidence, not intent: a module is a tool because something points at it, and the
+moment that stops being true the classification changes on its own.
+
+⚠️ Evidence is not proof of role. A tool driven from outside the repo has no
+in-repo reference and lands in `one-off` -- correctly by the rule, wrongly by
+intent. Those cases go in `OVERRIDES` **with the reason**, so the disagreement is
+recorded rather than papered over by loosening the rule.
+
+📌 But an override is the second-best fix. `warp_upgrade_gate.py` needed one
+until `docs/15` described it; documenting the tool made the evidence true, and
+`test_every_override_is_still_needed` then flagged the override as redundant.
+**Write the doc first; reach for an override only when there is nothing to
+point at.**
+"""
+from __future__ import annotations
+
+import ast
+import glob
+import os
+import subprocess
+from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+
+# Modules the evidence classifies wrongly, and why. Each entry is a claim that
+# has to stay true; `test_scripts_index` fails if the evidence catches up and an
+# override becomes redundant.
+# Currently empty, and that is the healthy state. `warp_upgrade_gate.py` lived
+# here until `docs/15` documented it -- at which point the evidence agreed and
+# `test_every_override_is_still_needed` said so. Documenting a tool is the fix;
+# an override is what you write when you cannot.
+OVERRIDES: dict = {}
+
+
+def _module_imports() -> dict:
+    imp = defaultdict(set)
+    for path in glob.glob(os.path.join(HERE, "*.py")):
+        try:
+            tree = ast.parse(open(path, errors="ignore").read())
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            mods = []
+            if isinstance(node, ast.ImportFrom) and node.module:
+                mods.append(node.module.split(".")[0])
+            if isinstance(node, ast.Import):
+                mods += [a.name.split(".")[0] for a in node.names]
+            for m in mods:
+                imp[m].add(os.path.basename(path))
+    return imp
+
+
+def _mentioned_in_prose() -> set:
+    """Names appearing in any .md or .sh -- documentation or a runner script."""
+    # ⚠ INDEX.md is excluded, and that exclusion is load-bearing. The index
+    # lists every module by name, and it is a `.md` inside REPO -- so scanning
+    # it would make every module "mentioned", promoting all 22 one-offs to
+    # `tool` on the very next run. The classifier would have agreed with itself
+    # forever. Caught by `test_every_override_is_still_needed`, which noticed
+    # an override had become redundant for the wrong reason.
+    out = subprocess.run(
+        ["grep", "-rho", "-E", r"[a-zA-Z0-9_]+\.py",
+         "--include=*.md", "--include=*.sh",
+         "--exclude=INDEX.md", REPO],
+        capture_output=True, text=True).stdout
+    return set(out.split())
+
+
+def _is_runnable(tree: ast.Module) -> bool:
+    """`__main__` guard OR module-level calls.
+
+    The second half is what an earlier pass missed: several scripts here run
+    their work at import time, so filtering on the guard alone called them dead.
+    """
+    for node in tree.body:
+        if isinstance(node, ast.If):
+            test = node.test
+            if isinstance(test, ast.Compare) and isinstance(test.left, ast.Name) \
+                    and test.left.id == "__name__":
+                return True
+        if isinstance(node, ast.Expr) and isinstance(node.value, ast.Call):
+            return True
+    return False
+
+
+def classify() -> dict:
+    imports, prose = _module_imports(), _mentioned_in_prose()
+    result = {}
+    for path in sorted(glob.glob(os.path.join(HERE, "*.py"))):
+        name = os.path.basename(path)
+        if name.startswith("test_"):
+            continue
+        try:
+            tree = ast.parse(open(path, errors="ignore").read())
+        except SyntaxError:
+            result[name] = ("unparseable", "file does not parse")
+            continue
+        importers = imports.get(name[:-3], set()) - {name}
+        if importers:
+            role, why = "library", f"imported by {len(importers)}"
+        elif not _is_runnable(tree):
+            role, why = "dead", "no importer and nothing to run"
+        elif name in prose:
+            role, why = "tool", "named in a doc or runner"
+        else:
+            role, why = "one-off", "runnable, nothing refers to it"
+        if name in OVERRIDES:
+            role, why = OVERRIDES[name][0], "override: " + OVERRIDES[name][1]
+        result[name] = (role, why)
+    return result
+
+
+def render_index(rows: dict) -> str:
+    order = {"library": 0, "tool": 1, "one-off": 2, "dead": 3, "unparseable": 4}
+    lines = [
+        "# pipeline/scripts — what each module is",
+        "",
+        "Generated by `classify_scripts.py` from **evidence**, not intent, and kept",
+        "in sync by `test_scripts_index.py`. Adding a module without it appearing",
+        "here fails that test.",
+        "",
+        "| role | meaning |",
+        "|---|---|",
+        "| `library` | something imports it |",
+        "| `tool` | runnable, and a doc or runner script names it |",
+        "| `one-off` | runnable, and nothing refers to it — an analysis that ran |",
+        "| `dead` | not importable-from and not runnable |",
+        "",
+        "⚠️ `one-off` is not a deletion list. These produced results that are cited",
+        "elsewhere; what they are not is load-bearing. Deleting one costs the ability",
+        "to re-run its measurement.",
+        "",
+        "| module | role | evidence |",
+        "|---|---|---|",
+    ]
+    for name, (role, why) in sorted(rows.items(), key=lambda kv: (order[kv[1][0]], kv[0])):
+        lines.append(f"| `{name}` | {role} | {why} |")
+    counts = defaultdict(int)
+    for role, _ in rows.values():
+        counts[role] += 1
+    lines += ["", "| role | count |", "|---|---:|"]
+    for role in sorted(counts, key=lambda r: order[r]):
+        lines.append(f"| {role} | {counts[role]} |")
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--write", action="store_true", help="update INDEX.md")
+    a = ap.parse_args()
+    text = render_index(classify())
+    if a.write:
+        open(os.path.join(HERE, "INDEX.md"), "w").write(text)
+        print("wrote INDEX.md")
+    else:
+        print(text)

@@ -38,7 +38,12 @@ def test_wilson_known_values():
     assert wilson_interval(43, 50)[0] > wilson_interval(27, 50)[1]
     # But a single ladder rung moving 5 episodes is not; that is why we pair.
     assert wilson_interval(43, 50)[0] < wilson_interval(38, 50)[1]
-    assert wilson_interval(0, 0) == (0.0, 0.0)
+    # ⚠ This line used to assert `== (0.0, 0.0)`, pinning a zero-WIDTH interval
+    # derived from zero data -- which reads in a results table as "measured zero,
+    # with certainty". The case was not missed by the test; the wrong answer was
+    # written into it, which is worse: the value then looks verified.
+    # No data constrains nothing, so the interval is the full range.
+    assert wilson_interval(0, 0) == (0.0, 1.0)
     # At p=1 the Wilson upper bound is 1.0 only in exact arithmetic; in floating
     # point it lands one ulp below, so compare with a tolerance rather than ==.
     approx(wilson_interval(10, 10)[1], 1.0, tol=1e-12)

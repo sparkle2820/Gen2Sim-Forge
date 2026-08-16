@@ -35,20 +35,12 @@ import math
 import random
 from pathlib import Path
 from typing import Mapping, Sequence
+from eval_criteria import wilson_interval
 
 Z95 = 1.959963984540054
 
 
-def wilson_interval(successes: int, trials: int, z: float = Z95):
-    """Wilson score interval; correct at small N where the normal approximation is not."""
-    if trials <= 0:
-        return (0.0, 0.0)
-    p = successes / trials
-    denominator = 1.0 + z * z / trials
-    center = (p + z * z / (2 * trials)) / denominator
-    margin = (z * math.sqrt(p * (1 - p) / trials + z * z / (4 * trials * trials))
-              / denominator)
-    return (max(0.0, center - margin), min(1.0, center + margin))
+
 
 
 def _log_binom(n: int, k: int) -> float:

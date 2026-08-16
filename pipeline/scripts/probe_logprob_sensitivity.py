@@ -5,7 +5,7 @@ RLinf 的 approx_kl 在 token_level 下是【逐元素】平均的 -log_ratio。
 """
 import torch, math
 from turbovla_stochastic_head import tanh_normal_log_prob
-import sys; sys.path.insert(0, "$PROJECT_ROOT/scripts")
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 torch.manual_seed(0)
 B, H, A = 8, 12, 7

@@ -31,6 +31,22 @@ import tensorflow as tf
 import tqdm
 from libero.libero import benchmark
 
+
+def _project_root() -> str:
+    """Repo root, from PROJECT_ROOT or by walking up from this file.
+
+    The literal string "${PROJECT_ROOT:-$HOME/openvla-oft}" used to sit here as
+    an argparse DEFAULT -- shell syntax inside a Python string, which expands to
+    nothing. Running without the flag produced a directory with that name.
+    """
+    env = os.environ.get("PROJECT_ROOT")
+    if env:
+        return env
+    return os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                        "..", ".."))
+
+
+
 # --- Helper to auto-generate features.json per suite ---
 
 def _generate_features_json(image_size=(128, 128, 3), action_dim=7, state_dim=8):
@@ -210,9 +226,9 @@ def main():
     parser.add_argument("--suite", type=str, default=None, choices=list(SUITE_TO_CONFIG.keys()))
     parser.add_argument("--all", action="store_true", help="Convert all 5 suites")
     parser.add_argument("--hdf5_dir", type=str,
-                        default="${PROJECT_ROOT:-$HOME/openvla-oft}/LIBERO/libero/datasets")
+                        default=os.path.join(_project_root(), "LIBERO", "libero", "datasets"))
     parser.add_argument("--output_dir", type=str,
-                        default="${PROJECT_ROOT:-$HOME/openvla-oft}/datasets/rlds")
+                        default=os.path.join(_project_root(), "datasets", "rlds"))
     args = parser.parse_args()
 
     if args.all:
