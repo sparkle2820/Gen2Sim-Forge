@@ -72,7 +72,9 @@ def main():
         mjm, _ = merge_object_collision(mjm, xml)
     env = WarpVecEnv(mjm, args.worlds, init_states=inits,
                      nconmax_per_world=(64 if args.simplify else 1024),
-                     njmax_per_world=(128 if args.simplify else 1600))
+                     njmax_per_world=(128 if args.simplify else 1600),
+        substeps=1,  # viewer; stepping cadence is the GUI's own
+    )
     env.enable_render(width=args.res, height=args.res,
                       camera=args.camera, use_shadows=args.shadows)
 

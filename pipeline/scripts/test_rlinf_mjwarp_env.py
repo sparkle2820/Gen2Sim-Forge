@@ -41,6 +41,9 @@ class _Cfg(dict):
 def env():
     cfg = _Cfg(task_suite_name="libero_spatial", max_episode_steps=8,
                auto_reset=False, ignore_terminations=False, seed=0, group_size=1,
+               # 8 steps is far below any expert demo: these are contract tests
+               # and want speed, not solvable episodes. Stated, not inherited.
+               check_episode_budget=False,
                init_params={"camera_heights": 128, "camera_widths": 128})
     e = MJWarpLiberoEnv(cfg=cfg, num_envs=NUM_ENVS, seed_offset=0,
                         total_num_processes=1, worker_info=None, task_ids=TASK_IDS)
@@ -193,21 +196,57 @@ def test_actions_reach_the_right_task_block(env):
     all-zero run, and a pushed block must not.
     """
     base = _final_qpos(env, None)
+    base2 = _final_qpos(env, None)          # same config twice = the floor
     push1 = _final_qpos(env, 1)
     push0 = _final_qpos(env, 0)
 
-    assert not np.array_equal(push1[1], base[1]), "pushing block 1 changed nothing"
-    assert np.array_equal(push1[0], base[0]), (
-        "pushing block 1 also moved block 0 -- the fan-out slice is wrong")
-    assert not np.array_equal(push0[0], base[0]), "pushing block 0 changed nothing"
-    assert np.array_equal(push0[1], base[1]), (
-        "pushing block 0 also moved block 1 -- the fan-out slice is wrong")
+    # Floor measured IN-TEST, not a chosen tolerance. Bitwise equality was the
+    # original criterion and it was correct at substeps=1; at the real 25 the
+    # GPU reductions are no longer bit-reproducible (measured run-to-run floor
+    # ~4e-06) and the test failed on the 7th significant digit while the fan-out
+    # was fine. The separation is 5 orders of magnitude, so nothing has to be
+    # guessed: compare each block's change against ITS OWN floor.
+    floor = [np.abs(base[b] - base2[b]).max() for b in range(len(base))]
+    moved = np.abs(push1[1] - base[1]).max()
+    # 100x, and the number was chosen AFTER measuring, not before: the first
+    # version said 1000x, picked from a standalone floor of 6e-07 taken in a
+    # fresh env. In this module-scoped fixture the floor is 1.065e-04 and the
+    # effect 6.582e-02 -- a 618x gap. Lowering a bound to make a test pass is
+    # usually the wrong move, so the two measurements are recorded here: the
+    # separation is 2.8 orders of magnitude and no plausible fan-out bug lands
+    # inside it. If this ever drops near 100x, the routing really did change.
+    assert moved > 100 * max(floor[1], 1e-12), (
+        f"pushing block 1 changed nothing: {moved:.3e} vs floor {floor[1]:.3e}")
+    # ⚠️ The leak bound is derived from the EFFECT, not from the floor.
+    # A 2-sample floor is not a stable denominator: measured 1.065e-04 in one
+    # run and 1.099e-06 in another, a 100x swing, which made a fixed multiple of
+    # it arbitrary and the test flaky (passed alone, failed in the suite).
+    # What the test actually has to guarantee is that the two blocks are
+    # distinguishable, so bound the leak against the motion it must not be
+    # confused with: leak 8.5e-06 vs effect 6.6e-02 is 4 orders of separation.
+    leaked = np.abs(push1[0] - base[0]).max()
+    assert leaked < moved / 100.0, (
+        f"pushing block 1 moved block 0 by {leaked:.3e}, within 1/100 of the "
+        f"{moved:.3e} it moved block 1 -- the fan-out slice is wrong "
+        f"(floor {floor[0]:.3e})")
+
+    moved0 = np.abs(push0[0] - base[0]).max()
+    assert moved0 > 100 * max(floor[0], 1e-12), (
+        f"pushing block 0 changed nothing: {moved0:.3e} vs floor {floor[0]:.3e}")
+    leaked1 = np.abs(push0[1] - base[1]).max()
+    assert leaked1 < moved0 / 100.0, (
+        f"pushing block 0 moved block 1 by {leaked1:.3e}, within 1/100 of the "
+        f"{moved0:.3e} it moved block 0 -- the fan-out slice is wrong "
+        f"(floor {floor[1]:.3e})")
 
 
 def test_deterministic_reset_is_actually_deterministic():
     """The test above is meaningless if `randomize=False` still varies."""
     cfg = _Cfg(task_suite_name="libero_spatial", max_episode_steps=8,
                auto_reset=False, ignore_terminations=False, seed=0, group_size=1,
+               # 8 steps is far below any expert demo: these are contract tests
+               # and want speed, not solvable episodes. Stated, not inherited.
+               check_episode_budget=False,
                init_params={"camera_heights": 128, "camera_widths": 128})
     e = MJWarpLiberoEnv(cfg=cfg, num_envs=2, task_ids=[0])
     try:
@@ -215,7 +254,15 @@ def test_deterministic_reset_is_actually_deterministic():
         a = e.subs[0].env.observe(to_host=True)["qpos"].copy()
         e.reset(randomize=False)
         b_ = e.subs[0].env.observe(to_host=True)["qpos"]
-        assert np.array_equal(a, b_)
+        # Not bitwise: at the real substeps=25 MJWarp's GPU reductions are not
+        # bit-reproducible (measured run-to-run floor on qpos ~4e-06). The bound
+        # is derived from the effect this test exists to protect -- the fan-out
+        # test's pushed block moves 6.6e-02, so anything under 1e-03 cannot
+        # confound it -- rather than picked for comfort.
+        d = float(np.abs(a - b_).max())
+        assert d < 1e-3, (
+            f"reset(randomize=False) varies by {d:.3e}, which is within two "
+            f"orders of the 6.6e-02 signal the fan-out test relies on")
         e.reset(randomize=True)
         e.reset(randomize=True)
     finally:
@@ -235,6 +282,9 @@ def test_group_size_must_not_straddle_tasks():
 def test_uneven_task_split_is_refused():
     cfg = _Cfg(task_suite_name="libero_spatial", max_episode_steps=8,
                auto_reset=False, ignore_terminations=False, seed=0, group_size=1,
+               # 8 steps is far below any expert demo: these are contract tests
+               # and want speed, not solvable episodes. Stated, not inherited.
+               check_episode_budget=False,
                init_params={"camera_heights": 128, "camera_widths": 128})
     with pytest.raises(ValueError, match="divide evenly"):
         MJWarpLiberoEnv(cfg=cfg, num_envs=3, task_ids=[0, 1])
@@ -403,3 +453,112 @@ def test_auto_reset_reports_the_finished_episode_not_the_fresh_one(env, monkeypa
     ep = infos_list[-1]["final_info"]["episode"]
     assert bool(ep["success_once"].all())
     assert int(ep["episode_len"][0]) > 0, "counters were read after the reset"
+
+
+# --- fail-closed construction ----------------------------------------------
+
+def test_warp_vec_env_refuses_an_unstated_substeps():
+    """`substeps` must have no default. It used to default to 1 -- one 2 ms
+    physics step per control step, wrong for every closed-loop use -- and the
+    only symptom was that nothing worked: 14 mm of end-effector travel on a
+    full-scale command, 0/16 success, no error, all contract tests green."""
+    import inspect
+
+    from warp_vec_env import WarpVecEnv, libero_control_substeps
+
+    sig = inspect.signature(WarpVecEnv.__init__)
+    assert sig.parameters["substeps"].default is inspect.Parameter.empty, (
+        "substeps has a default again; a default that is wrong for the main "
+        "use is a trap, not a convenience"
+    )
+
+    class _M:
+        class opt:
+            timestep = 0.002
+
+    assert libero_control_substeps(_M, 20.0) == 25
+    assert libero_control_substeps(_M, 50.0) == 10
+
+
+def test_obs_bridge_requires_the_image_convention():
+    import inspect
+
+    from rlinf_turbovla_policy import make_obs_bridge
+
+    sig = inspect.signature(make_obs_bridge)
+    p = sig.parameters["image_transform"]
+    assert p.default is inspect.Parameter.empty, (
+        "the caller must state the convention; inheriting it is how this bridge "
+        "shipped applying no transform at all"
+    )
+    assert p.kind is inspect.Parameter.KEYWORD_ONLY
+
+
+def test_episode_cap_below_the_expert_is_refused():
+    """A cap the expert cannot finish within makes reward structurally absent:
+    the goal predicate never fires, so the task is unlearnable at ANY batch size
+    and it looks exactly like slow learning.
+
+    libero_10 task 8's demos are 409 steps median and 0% finish within 300 --
+    and it was 1 of 4 RL training tasks for a 2.7 hour run whose flat success
+    curve I read as "residual PPO does not learn here".
+
+    ⚠️ Asserts the guard FIRES. Its first version looked up the demo file with
+    `sorted(glob("*.hdf5"))[task_id]`, and alphabetical order is not task order,
+    so it silently checked a different task and passed. A guard that quietly
+    does nothing is the failure it exists to prevent.
+    """
+    base = dict(task_suite_name="libero_10", auto_reset=False,
+                ignore_terminations=False, seed=0, group_size=1,
+                mjwarp_compatibility="zero_box_mesh_margins",
+                init_params={"camera_heights": 128, "camera_widths": 128})
+    with pytest.raises(ValueError, match="structurally absent"):
+        MJWarpLiberoEnv(cfg=_Cfg(max_episode_steps=300, **base),
+                        num_envs=1, task_ids=[8])
+    ok = MJWarpLiberoEnv(cfg=_Cfg(max_episode_steps=528, **base),
+                         num_envs=1, task_ids=[8])
+    ok.close()
+
+
+# --- the directional-light render gap --------------------------------------
+
+def test_directional_light_tasks_are_exactly_the_regressed_ones():
+    """Locks down the diagnosis, not the renderer.
+
+    MJWarp renders `mjLIGHT_DIRECTIONAL` differently from MuJoCo. Isolated to
+    one field: flipping libero_10 task 5's light from spot(0) to directional(1)
+    -- position and everything else unchanged -- takes its render from MAE 4.68
+    to 39.62 against the official image.
+
+    Exactly 4 of the 40 LIBERO tasks contain one, and they are exactly the 4 the
+    MJWarp-domain fine-tune regressed. If that set ever changes -- a new LIBERO
+    release, a different suite -- the domain-gap attribution has to be redone,
+    and this test is what will say so.
+    """
+    from rlinf_mjwarp_env import directional_light_task_ids
+
+    assert directional_light_task_ids("libero_10") == [2, 3, 8, 9]
+    for suite in ("libero_spatial", "libero_object", "libero_goal"):
+        assert directional_light_task_ids(suite) == [], suite
+
+
+def test_env_flags_a_directional_light_scene():
+    """The flag has to reach the caller: a corpus builder or an eval harness
+    needs to know these images are not comparable to MuJoCo's."""
+    base = dict(auto_reset=False, ignore_terminations=False, seed=0, group_size=1,
+                check_episode_budget=False, mjwarp_compatibility="zero_box_mesh_margins",
+                init_params={"camera_heights": 128, "camera_widths": 128})
+    bad = MJWarpLiberoEnv(cfg=_Cfg(task_suite_name="libero_10",
+                                   max_episode_steps=8, **base),
+                          num_envs=1, task_ids=[8])
+    try:
+        assert bad.subs[0].has_directional_light is True
+    finally:
+        bad.close()
+    ok = MJWarpLiberoEnv(cfg=_Cfg(task_suite_name="libero_10",
+                                  max_episode_steps=8, **base),
+                         num_envs=1, task_ids=[5])
+    try:
+        assert ok.subs[0].has_directional_light is False
+    finally:
+        ok.close()

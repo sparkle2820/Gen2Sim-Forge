@@ -55,6 +55,7 @@ converges. Do not read a green suite as "online RL works".
 """
 from __future__ import annotations
 
+import math
 import os
 import sys
 from typing import Any, Mapping, Optional, Sequence
@@ -64,7 +65,14 @@ from torch import nn
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from turbovla_stochastic_head import TurboVLAStochasticHead  # noqa: E402
+from turbovla_stochastic_head import (  # noqa: E402
+    TurboVLAStochasticHead,
+    trunk_forward,
+)
+from turbovla_residual_actor import (  # noqa: E402
+    ResidualActorCritic,
+    freeze_module,
+)
 
 try:                                     # RLinf is an optional import on purpose:
     from rlinf.models.embodiment.base_policy import (  # type: ignore
@@ -82,7 +90,163 @@ except Exception:                        # noqa: BLE001 - runs standalone too
         DEFAULT = "default"
 
 
-class TurboVLAForRLActionPrediction(nn.Module, BasePolicy):
+class _RLinfPolicyCommon:
+    """Everything both RL adapters share: observation handling and `forward`.
+
+    A mixin rather than per-method aliases on the second class. Aliasing is
+    silently incomplete the moment one helper calls another, and it was: the
+    first version aliased `_unpack` without `_unpack_packed` (fails only on the
+    update path) and then omitted `forward` entirely, which surfaces as
+    `_forward_unimplemented() got an unexpected keyword argument
+    'forward_inputs'` from inside FSDP -- three layers below the omission.
+    """
+
+    @property
+    def _n_motion(self) -> int:
+        """Motion dims = everything but the gripper."""
+        return self.action_dim - 1
+
+    def _to_env_action(self, action: torch.Tensor) -> torch.Tensor:
+        """Normalized -> env action, vectorised.
+
+        Mirrors `turbovla.evaluation.policy.normalized_action_to_env_action`:
+        the arm dims get the affine map onto [ACTION_MIN, ACTION_MAX] and the
+        gripper is thresholded to +/-1. Our Bernoulli head already emits +/-1,
+        so `gripper_command_from_norm` is the identity on it -- asserted in
+        `test_env_action_matches_turbovla_row_by_row` against the real function
+        rather than assumed.
+        """
+        lo, hi = self._action_bounds(action.device, action.dtype)
+        arm = 0.5 * (action[..., :self._n_motion] + 1.0) * (hi - lo) + lo
+        grip = torch.where(action[..., self._n_motion:] > 0, 1.0, -1.0)
+        return torch.cat([arm, grip.to(arm.dtype)], dim=-1)
+
+    def _action_bounds(self, device, dtype):
+        if getattr(self, "_bounds_cache", None) is None:
+            from turbovla.evaluation.policy import ACTION_MAX, ACTION_MIN
+
+            n = self._n_motion
+            self._bounds_cache = (
+                torch.as_tensor(ACTION_MIN[:n]).to(device=device, dtype=dtype),
+                torch.as_tensor(ACTION_MAX[:n]).to(device=device, dtype=dtype),
+            )
+        return self._bounds_cache
+
+    def default_forward(self, forward_inputs=None, compute_logprobs: bool = False,
+                        compute_entropy: bool = False,
+                        compute_values: bool = False, **kwargs):
+        """Update pass: re-score the stored draw under the current residual."""
+        if forward_inputs is None:
+            raise ValueError("default_forward needs forward_inputs")
+        instructions, samples, state = self._unpack(forward_inputs)
+        pre_tanh = forward_inputs.get("pre_tanh")
+        gripper = forward_inputs.get("gripper")
+        if (pre_tanh is None or gripper is None) and (compute_logprobs or compute_entropy):
+            missing = "pre_tanh" if pre_tanh is None else "gripper"
+            raise KeyError(
+                f"forward_inputs has no {missing!r}. Both are stored at rollout "
+                f"time: pre_tanh because atanh is lossy where a trained policy "
+                f"lives, gripper because a Bernoulli draw cannot be read back "
+                f"off a squashed action at all."
+            )
+        cond = self._condition(instructions, samples)
+        u_ref, feats = self._reference(cond, state)
+
+        out = {}
+        if compute_logprobs or compute_entropy:
+            # `action` is only read for its gripper column, so the motion
+            # columns are filled from the stored draw rather than recomputed.
+            action = torch.cat([torch.tanh(pre_tanh), gripper.unsqueeze(-1)], dim=-1)
+            logprob, value = self.actor.evaluate_actions(
+                feats, None, action, pre_tanh, reduce=False, u_ref=u_ref,
+                value_features=feats.mean(dim=-2))
+            value = value.unsqueeze(-1)
+            if compute_logprobs:
+                out["logprobs"] = logprob
+            if compute_entropy:
+                # Gaussian entropy on the motion dims only, and WITHOUT the tanh
+                # Jacobian -- it overstates entropy as actions saturate. Named
+                # so nobody wires it into a bonus thinking it is exact.
+                out["entropy"] = (self.actor.log_std
+                                  + 0.5 * math.log(2 * math.pi * math.e)).sum()
+        if compute_values:
+            out["values"] = self.actor.value(feats.mean(dim=-2)).unsqueeze(-1)
+        return out
+
+    def forward(self, forward_type=ForwardType.DEFAULT, **kwargs):
+        if forward_type != ForwardType.DEFAULT:
+            raise NotImplementedError(
+                f"TurboVLA policy only implements DEFAULT, got {forward_type}"
+            )
+        return self.default_forward(**kwargs)
+
+    PACKED_KEYS = ("instruction_bytes", "samples_dinov3", "state", "pre_tanh")
+    RLINF_OBS_KEYS = ("main_images", "wrist_images", "states", "task_descriptions")
+
+    def _condition(self, instructions: Sequence[str], samples) -> torch.Tensor:
+        """The tokens the SFT head consumed."""
+        cond = self.model.encode_condition(instructions, samples)
+        dtype = self.model.action_head.decoder.action_queries.weight.dtype
+        return cond.to(dtype=dtype)
+
+
+    @staticmethod
+    def _unpack_packed(fi: Mapping[str, Any]):
+        """Undo `_pack_forward_inputs`. Kept next to the packer so the two cannot
+        drift; `test_pack_roundtrip` asserts they are inverses."""
+        return (
+            decode_instructions(fi["instruction_bytes"]),
+            {"dinov3": fi["samples_dinov3"]},
+            fi["state"],
+        )
+
+    def _unpack(self, env_obs: Mapping[str, Any]):
+        """Accept either TurboVLA-native inputs or RLinf's env observation.
+
+        RLinf's `LiberoEnv._wrap_obs` emits
+        `{main_images, wrist_images, states, task_descriptions}` with raw images
+        and RAW proprio, while TurboVLA wants `{"dinov3": [B,V,3,H,W]}` and a
+        proprio vector normalised by the dataset statistics. Feeding the raw
+        tensors straight through would be a silent distribution error -- the
+        model would run and return plausible actions, just wrong ones.
+
+        So the RLinf form is only accepted when an observation bridge has been
+        attached (`set_obs_bridge`); otherwise it raises rather than guessing.
+        """
+        if all(k in env_obs for k in ("instruction_bytes", "samples_dinov3", "state")):
+            return self._unpack_packed(env_obs)
+        if all(k in env_obs for k in ("instructions", "samples", "state")):
+            return env_obs["instructions"], env_obs["samples"], env_obs["state"]
+        if all(k in env_obs for k in self.RLINF_OBS_KEYS):
+            if self._obs_bridge is None:
+                raise RuntimeError(
+                    "got RLinf-format env_obs but no observation bridge is "
+                    "attached. Raw images and raw proprio are NOT what TurboVLA "
+                    "consumes; call set_obs_bridge(make_obs_bridge(eval_policy)) "
+                    "so preprocessing matches the SFT checkpoint exactly."
+                )
+            return self._obs_bridge(env_obs)
+        # `sorted(env_obs)` on a non-mapping raises TypeError from inside the
+        # error path, hiding the actual problem. `chunk_step` returns a LIST of
+        # per-step observations, and passing that straight back is the natural
+        # mistake -- the message should say so.
+        if not isinstance(env_obs, Mapping):
+            raise TypeError(
+                f"env_obs must be a mapping, got {type(env_obs).__name__}. "
+                f"`chunk_step` returns (obs_list, ...) -- pass `obs_list[-1]`."
+            )
+        raise KeyError(
+            "env_obs matches neither form. Expected either "
+            "(instructions, samples, state) or "
+            f"{self.RLINF_OBS_KEYS}. Got {sorted(env_obs)}"
+        )
+
+    def set_obs_bridge(self, bridge) -> None:
+        """Attach the RLinf-obs -> TurboVLA-inputs converter."""
+        self._obs_bridge = bridge
+
+
+class TurboVLAForRLActionPrediction(_RLinfPolicyCommon, nn.Module, BasePolicy):
     """TurboVLA + squashed-Gaussian head + critic, in RLinf's policy shape.
 
     Args:
@@ -131,65 +295,6 @@ class TurboVLAForRLActionPrediction(nn.Module, BasePolicy):
         self.deterministic_eval = bool(deterministic_eval)
         self._obs_bridge = None
 
-    # ---- observation -> the tokens the SFT head consumed --------------------
-
-    def _condition(self, instructions: Sequence[str], samples) -> torch.Tensor:
-        cond = self.model.encode_condition(instructions, samples)
-        dtype = self.model.action_head.decoder.action_queries.weight.dtype
-        return cond.to(dtype=dtype)
-
-    RLINF_OBS_KEYS = ("main_images", "wrist_images", "states", "task_descriptions")
-    PACKED_KEYS = ("instruction_bytes", "samples_dinov3", "state", "pre_tanh")
-
-    @staticmethod
-    def _unpack_packed(fi: Mapping[str, Any]):
-        """Undo `_pack_forward_inputs`. Kept next to the packer so the two cannot
-        drift; `test_pack_roundtrip` asserts they are inverses."""
-        return (
-            decode_instructions(fi["instruction_bytes"]),
-            {"dinov3": fi["samples_dinov3"]},
-            fi["state"],
-        )
-
-    def _unpack(self, env_obs: Mapping[str, Any]):
-        """Accept either TurboVLA-native inputs or RLinf's env observation.
-
-        RLinf's `LiberoEnv._wrap_obs` emits
-        `{main_images, wrist_images, states, task_descriptions}` with raw images
-        and RAW proprio, while TurboVLA wants `{"dinov3": [B,V,3,H,W]}` and a
-        proprio vector normalised by the dataset statistics. Feeding the raw
-        tensors straight through would be a silent distribution error -- the
-        model would run and return plausible actions, just wrong ones.
-
-        So the RLinf form is only accepted when an observation bridge has been
-        attached (`set_obs_bridge`); otherwise it raises rather than guessing.
-        """
-        if all(k in env_obs for k in ("instruction_bytes", "samples_dinov3", "state")):
-            return self._unpack_packed(env_obs)
-        if all(k in env_obs for k in ("instructions", "samples", "state")):
-            return env_obs["instructions"], env_obs["samples"], env_obs["state"]
-        if all(k in env_obs for k in self.RLINF_OBS_KEYS):
-            if self._obs_bridge is None:
-                raise RuntimeError(
-                    "got RLinf-format env_obs but no observation bridge is "
-                    "attached. Raw images and raw proprio are NOT what TurboVLA "
-                    "consumes; call set_obs_bridge(make_obs_bridge(eval_policy)) "
-                    "so preprocessing matches the SFT checkpoint exactly."
-                )
-            return self._obs_bridge(env_obs)
-        raise KeyError(
-            "env_obs matches neither form. Expected either "
-            "(instructions, samples, state) or "
-            f"{self.RLINF_OBS_KEYS}. Got {sorted(env_obs)}"
-        )
-
-    def set_obs_bridge(self, bridge) -> None:
-        """Attach the RLinf-obs -> TurboVLA-inputs converter."""
-        self._obs_bridge = bridge
-
-    # ---- RLinf contract -----------------------------------------------------
-
-    @torch.no_grad()
     def predict_action_batch(
         self,
         env_obs: Optional[Mapping[str, Any]] = None,
@@ -213,6 +318,16 @@ class TurboVLAForRLActionPrediction(nn.Module, BasePolicy):
         action, pre_tanh, logprob, value = self.policy_head.act(
             cond, state, deterministic=deterministic, reduce=False
         )
+        # ★ Normalized -> env action. This adapter shipped WITHOUT it while the
+        # residual one had it: the two drifted, and the full path emitted
+        # normalized [-1,1] values to an env expecting
+        # [ACTION_MIN, ACTION_MAX]. It scored 0/32 on libero_10 [2,3,8,9] where
+        # the same checkpoint reaches ~51% through the residual adapter.
+        #
+        # Neither the shape tests nor the two-axis code review caught it -- only
+        # running an experiment through this path did. Hence: the conversion
+        # lives on the shared mixin now, not on one class.
+        env_action = self._to_env_action(action)
         rollout_mu = None
         if ALIGNMENT_PROBE:
             rollout_mu = self.policy_head._trunk(cond, state)[0].detach().float()
@@ -227,7 +342,7 @@ class TurboVLAForRLActionPrediction(nn.Module, BasePolicy):
             "forward_inputs": _pack_forward_inputs(
                 instructions, samples, state, pre_tanh, rollout_mu),
         }
-        return action, result
+        return env_action, result
 
     def default_forward(
         self,
@@ -314,13 +429,6 @@ class TurboVLAForRLActionPrediction(nn.Module, BasePolicy):
             values = None
         return {"logprobs": logprobs, "entropy": entropy, "values": values}
 
-    def forward(self, forward_type=ForwardType.DEFAULT, **kwargs):
-        if forward_type != ForwardType.DEFAULT:
-            raise NotImplementedError(
-                f"TurboVLA policy only implements DEFAULT, got {forward_type}"
-            )
-        return self.default_forward(**kwargs)
-
     # ---- parameter groups ---------------------------------------------------
 
     def rl_parameters(self):
@@ -348,6 +456,20 @@ def build_from_cfg(cfg, torch_dtype=None):
     """
     import inspect
 
+    # Validated BEFORE anything is constructed: a typo here should not cost a
+    # checkpoint load first. `policy_kind` selects which step of the route's §4
+    # sequence to build; the default is the residual BASELINE, not the full
+    # unlock, because the route puts "先冻结大 VLA, 训练 compact residual actor
+    # + twin critic" first and the deeper unlocking after it -- so what you get
+    # by forgetting a flag should be the earlier, cheaper-to-be-wrong step.
+    kind = str(cfg.get("policy_kind", "residual")).lower()
+    if kind not in ("residual", "full"):
+        raise ValueError(
+            f"policy_kind={kind!r}; expected 'residual' (route §4 baseline: "
+            f"frozen VLA + bounded residual + twin critic) or 'full' "
+            f"(the deeper unlock, which the route places after that baseline)"
+        )
+
     from turbovla.evaluation.policy import TurboVLAPolicy
 
     ckpt = cfg.get("ckpt_path", None)
@@ -358,16 +480,29 @@ def build_from_cfg(cfg, torch_dtype=None):
     kw["ckpt_path"] = ckpt
     eval_policy = TurboVLAPolicy(**kw)
 
-    policy = TurboVLAForRLActionPrediction(
-        eval_policy.model,
-        init_log_std=cfg.get("init_log_std", None),
-        mean_clamp=cfg.get("mean_clamp", None),
-        state_dependent_std=cfg.get("state_dependent_std", False),
-        add_value_head=cfg.get("add_value_head", True),
-    )
+    if kind == "residual":
+        policy = TurboVLAResidualForRL(
+            eval_policy.model,
+            residual_scale=cfg.get("residual_scale", 0.3),
+            init_log_std=cfg.get("init_log_std", -1.0),
+            hidden=cfg.get("residual_hidden", 256),
+            twin_critic=cfg.get("twin_critic", True),
+            squash=cfg.get("squash_actions", True),
+        )
+    elif kind == "full":
+        policy = TurboVLAForRLActionPrediction(
+            eval_policy.model,
+            init_log_std=cfg.get("init_log_std", None),
+            mean_clamp=cfg.get("mean_clamp", None),
+            state_dependent_std=cfg.get("state_dependent_std", False),
+            add_value_head=cfg.get("add_value_head", True),
+        )
+    else:                                    # unreachable: validated above
+        raise AssertionError(kind)
     # the bridge holds the SAME processor/statistics the checkpoint was trained
     # under; building a fresh one would silently shift the input distribution
-    policy.set_obs_bridge(make_obs_bridge(eval_policy))
+    policy.set_obs_bridge(make_obs_bridge(
+        eval_policy, image_transform=cfg.get("image_transform", "mjwarp_hflip")))
     if torch_dtype is not None:
         # Everything to one dtype, INCLUDING the critic and log_std.
         # A fp32 critic on a bf16 trunk is numerically nicer, but FSDP flattens
@@ -474,8 +609,15 @@ def row_fingerprint(x: torch.Tensor) -> torch.Tensor:
 
 
 def _pack_forward_inputs(instructions, samples, state, pre_tanh,
-                         rollout_mu=None) -> dict:
-    """Everything the update pass needs, as flat tensors keyed at the top level."""
+                         rollout_mu=None, gripper=None) -> dict:
+    """Everything the update pass needs, as flat tensors keyed at the top level.
+
+    `gripper` is only set by the residual policy, whose last dim is a Bernoulli
+    draw rather than a squashed Gaussian: `pre_tanh` covers the 6 motion dims
+    and says nothing about which of +/-1 was sampled. Leaving it out would make
+    the update pass re-score a coin flip it never saw -- a wrong ratio on
+    exactly the dimension that decides when the gripper closes.
+    """
     dinov3 = samples["dinov3"] if isinstance(samples, Mapping) else samples
     packed = {
         "instruction_bytes": encode_instructions(instructions).to(dinov3.device),
@@ -483,6 +625,8 @@ def _pack_forward_inputs(instructions, samples, state, pre_tanh,
         "state": state,
         "pre_tanh": pre_tanh,
     }
+    if gripper is not None:
+        packed["gripper"] = gripper
     if ALIGNMENT_PROBE:
         # Carried alongside the data so the update pass can ask "is the row I am
         # scoring the row that produced this sample?". Two failures look the same
@@ -499,7 +643,131 @@ def _pack_forward_inputs(instructions, samples, state, pre_tanh,
     return packed
 
 
-def make_obs_bridge(eval_policy):
+
+class TurboVLAResidualForRL(_RLinfPolicyCommon, nn.Module, BasePolicy):
+    """The route's step one: a FROZEN TurboVLA plus a compact residual actor.
+
+    Differs from `TurboVLAForRLActionPrediction` in exactly the ways
+    `tasks.pdf` §4 sequences: the big VLA does not move, the policy is a bounded
+    residual in pre-squash space, and there are twin critics. That module stays
+    for the "更深解锁" step which the route places after a passing baseline.
+
+    ★ `u_ref` comes from the head's own pre-tanh `mean`, not from `atanh(action)`.
+    They are equal by construction (the SFT action is `tanh(mean)`), so the
+    round trip buys nothing and loses precision exactly where the policy
+    saturates -- and on the gripper, where `|a| == 1` for 100% of the corpus,
+    `atanh` is not even defined.
+    """
+
+    def __init__(self, model: nn.Module, residual_scale: float = 0.3,
+                 init_log_std: float = -1.0, hidden: int = 256,
+                 twin_critic: bool = True, squash: bool = True,
+                 deterministic_eval: bool = True) -> None:
+        super().__init__()
+        head = getattr(model, "action_head", None)
+        if head is None:
+            raise AttributeError("model has no .action_head; expected a TurboVLA")
+        decoder = head.decoder
+        hidden_dim = decoder.action_queries.weight.shape[1]
+        horizon = decoder.action_queries.weight.shape[0]
+        action_dim = decoder.action_projection.layers[-1].out_features
+
+        # Assert on the COUNT: a wrong module path freezes nothing, and the run
+        # then looks completely normal until the reference starts drifting --
+        # at which point the residual is no longer a residual on anything fixed.
+        n_frozen = freeze_module(model)
+        if n_frozen == 0:
+            raise RuntimeError(
+                "freeze_module froze 0 tensors; the backbone would train. This "
+                "is the one thing the residual baseline is defined by."
+            )
+        self.n_frozen = n_frozen
+
+        self.model = model
+        self.det_head = head
+        self.actor = ResidualActorCritic(
+            feature_dim=hidden_dim, action_dim=action_dim,
+            n_motion=action_dim - 1, residual_scale=residual_scale,
+            init_log_std=init_log_std, hidden=hidden, twin_critic=twin_critic,
+            squash=squash,
+        )
+        self.action_dim = action_dim
+        self.num_action_chunks = horizon
+        self.deterministic_eval = bool(deterministic_eval)
+        self._obs_bridge = None
+
+    def _reference(self, cond: torch.Tensor, state: torch.Tensor):
+        """`(a_ref, features)` from the frozen trunk. No grad ever flows here.
+
+        ★ Returns the PRE-TANH value, which is what `u_ref` wants.
+        `ACTDecoder.forward` ends with `torch.tanh(self.action_projection(h))`,
+        so the SFT action is `tanh(mean)` and `u_ref == mean` exactly -- no
+        atanh round trip, and nothing to clamp.
+
+        ⚠️ Read `ACTDecoder.forward`, not just `TurboVLAActionHead.forward`.
+        The head is `return self.decoder(cat(tokens, state_tokens))`, which
+        looks like it applies no squashing; the tanh is one level down. I
+        concluded "no tanh" from the head alone, switched the actor to
+        `squash=False`, and then "confirmed" it by comparing this pre-tanh value
+        against `predict_normalized`'s post-tanh output -- two quantities that
+        SHOULD differ. `tanh(-9.375) = -1.0` and `tanh(0.8945) = 0.7136` are
+        exactly the numbers the official path reported.
+        """
+        with torch.no_grad():
+            mean, hidden = trunk_forward(self.det_head, cond, state)
+        # Left in the trunk's dtype on purpose: FSDP casts the residual net to
+        # the same dtype, and forcing fp32 here gives
+        # `mat1 and mat2 must have the same dtype`. `ResidualActorCritic`
+        # returns fp32 from its heads, so the distribution maths is still fp32.
+        return mean, hidden
+
+    # RLinf stacks per-step values into `[num_chunk+1, bsz, chunk_size]` and
+    # then `transpose(1, 2).reshape((num_chunk+1) * chunk_size, bsz)`
+    # (`algorithms/utils.py:116`). With `logprob_type: chunk_level` that
+    # chunk_size is 1, so each call must return `[bsz, 1]`:
+    #   per-slot `[bsz, horizon]` -> "shape '[19, 2]' invalid for input of 456"
+    #   squeezed  `[bsz]`         -> "Dimension out of range ... but got 2"
+    # Neither message mentions the critic or the horizon.
+    def predict_action_batch(self, env_obs=None, calculate_logprobs: bool = True,
+                             calculate_values: bool = True,
+                             do_sample: bool = True, **kwargs):
+        if env_obs is None:
+            raise ValueError("predict_action_batch needs env_obs")
+        instructions, samples, state = self._unpack(env_obs)
+        cond = self._condition(instructions, samples)
+        u_ref, feats = self._reference(cond, state)
+        deterministic = (not do_sample) and self.deterministic_eval
+        action, pre_tanh, logprob, value = self.actor.act(
+            feats, u_ref=u_ref, deterministic=deterministic, reduce=False,
+            value_features=feats.mean(dim=-2),
+        )
+        value = value.unsqueeze(-1)
+        # ★ The policy lives in NORMALIZED action space; the env does not.
+        # `TurboVLABatchPolicy.act` ends with `normalized_action_to_env_action`
+        # and this adapter originally skipped it, handing raw [-1,1] values to
+        # an env expecting [ACTION_MIN, ACTION_MAX]. Measured cost: 0/16
+        # successes at 300 steps from a checkpoint that scores ~90% CPU-strict.
+        # Keep `pre_tanh` and `logprob` in normalized space -- that is where the
+        # distribution is defined and where the update pass re-scores.
+        env_action = self._to_env_action(action)
+        result = {
+            "prev_logprobs": logprob if calculate_logprobs else None,
+            "prev_values": value if calculate_values else torch.zeros_like(value),
+            "forward_inputs": _pack_forward_inputs(
+                instructions, samples, state, pre_tanh, None,
+                gripper=action[..., self.actor.n_motion].detach()),
+        }
+        return env_action, result
+
+    def policy_parameters(self):
+        return self.actor.policy_parameters()
+
+    # RLinf asks for `rl_parameters`; for the residual baseline every trainable
+    # tensor IS new, so the two lists coincide.
+    rl_parameters = policy_parameters
+
+
+def make_obs_bridge(eval_policy, *, image_transform: str):
     """RLinf env observation -> TurboVLA inputs, via TurboVLA's OWN preprocessing.
 
     Calls `TurboVLAPolicy._build_batch` / `_prepare_model_inputs` rather than
@@ -507,12 +775,40 @@ def make_obs_bridge(eval_policy):
     DINOv3 processor's resize/normalise and the proprio statistics are part of
     what the SFT checkpoint was trained under, and a bridge that drifts from them
     produces a model that runs fine and is quietly wrong.
+
+    ★ `image_transform` is NOT optional in practice. MJWarp's renderer and
+    LIBERO's differ in orientation; the validated batch path defaults to
+    `mjwarp_hflip` and this bridge originally applied nothing. Measured cost of
+    that omission: **0/16 successes at 300 steps** with a checkpoint that scores
+    ~90% CPU-strict on the same suite. The transform table's own comment says
+    it exists "so a caller states the convention instead of inheriting whatever
+    happened to work once" -- and inheriting silence is exactly what happened.
+    A default would just move the silence one level up: the caller who feeds CPU
+    frames would inherit the MJWarp convention without noticing.
+
+    📌 The failure is exactly the one `build_mjwarp_demo_dataset.py` warns about
+    for the dataset: wrong orientation leaves "plausible actions, every episode
+    failing". It says nothing in the logs.
     """
     import numpy as np
 
+    from turbovla_batch_policy import IMAGE_TRANSFORMS
+
+    if image_transform not in IMAGE_TRANSFORMS:
+        raise ValueError(
+            f"unknown image_transform {image_transform!r}; "
+            f"choose from {sorted(IMAGE_TRANSFORMS)}"
+        )
+    xform = IMAGE_TRANSFORMS[image_transform]
+
+    def _batch_xform(frames):
+        """The table's transforms take a batched `(N, H, W, 3)` array."""
+        arr = np.stack(frames)
+        return list(np.ascontiguousarray(xform(arr)))
+
     def bridge(env_obs):
-        primary = [_to_hwc_uint8(x) for x in env_obs["main_images"]]
-        wrist = [_to_hwc_uint8(x) for x in env_obs["wrist_images"]]
+        primary = _batch_xform([_to_hwc_uint8(x) for x in env_obs["main_images"]])
+        wrist = _batch_xform([_to_hwc_uint8(x) for x in env_obs["wrist_images"]])
         states = [
             np.asarray(s.detach().cpu() if hasattr(s, "detach") else s, dtype=np.float32)
             for s in env_obs["states"]

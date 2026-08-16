@@ -13,6 +13,11 @@ num_action_chunks: 12     # TurboVLA 的 chunk 是 12
 chunk_size: 12
 state_dim: 8
 
+# ★ 显式写出，不吃默认值。build_from_cfg 的默认是 'residual'（路线 §4 第一步），
+# 而这份配置的 algorithm 段是 GRPO + token_level，配的是直出头。
+# 不写就会静默构建残差 actor + Bernoulli 夹爪。
+policy_kind: full
+
 # RL 头
 add_value_head: True
 state_dependent_std: False

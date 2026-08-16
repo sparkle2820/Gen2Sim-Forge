@@ -184,6 +184,16 @@ def libero_model_and_inits(suite: str, task_id: int, model_seed: Optional[int] =
 # The batched environment.
 # ---------------------------------------------------------------------------
 
+def libero_control_substeps(model, control_freq: float = 20.0) -> int:
+    """Physics steps per control interval: `(1/control_freq) / timestep`.
+
+    20 Hz over MuJoCo's 0.002 s gives 25. Use this rather than a literal, so a
+    model with a different timestep cannot silently halve the arm's authority.
+    """
+    n = max(1, round((1.0 / float(control_freq)) / float(model.opt.timestep)))
+    return int(n)
+
+
 class WarpVecEnv:
     """Batched GPU LIBERO env. Gym-vector-style reset()/step()."""
 
@@ -193,7 +203,7 @@ class WarpVecEnv:
         num_worlds: int,
         *,
         init_states: Optional[np.ndarray] = None,
-        substeps: int = 1,
+        substeps: int,          # keyword-only, no default: see below
         nconmax_per_world: int = 1024,
         njmax_per_world: int = 1600,
         reward_fn: Optional[Callable[["WarpVecEnv"], tuple]] = None,
@@ -208,6 +218,19 @@ class WarpVecEnv:
         self.mjm = mjm
         self.N = int(num_worlds)
         self.nq, self.nv, self.nu = mjm.nq, mjm.nv, mjm.nu
+        # ⚠️ `substeps` deliberately has NO default.
+        #
+        # It used to default to 1, i.e. one 2 ms physics step per control step.
+        # LIBERO runs 20 Hz control over a 0.002 s timestep, so a control
+        # interval is 25 steps -- the default was wrong for every closed-loop
+        # use and right only for "set state and render". Getting it by omission
+        # cost a full day: a full-scale command held for 48 control steps moved
+        # the end effector 14 mm instead of 440 mm, every rollout scored 0/16,
+        # and nothing raised. Shapes, keys and action routing all tested green.
+        #
+        # A default that is wrong for the main use is a trap, not a convenience.
+        # Callers must now say what they mean; `libero_control_substeps(model)`
+        # computes the right value for closed-loop LIBERO.
         self.substeps = max(1, int(substeps))
         self._reward_fn = reward_fn
         self._rng = np.random.default_rng(seed)

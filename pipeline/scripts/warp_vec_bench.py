@@ -157,7 +157,9 @@ def main():
         import mujoco
         wenv = WarpVecEnv(mjm, 1, init_states=inits,
                           nconmax_per_world=args.con, njmax_per_world=args.jac,
-                          mjwarp_compatibility=args.mjwarp_compatibility)
+                          mjwarp_compatibility=args.mjwarp_compatibility,
+            substeps=1,  # ⚠️ was the implicit default; NOT reviewed against this benchmark's loop
+        )
         q0 = inits[0, 1:1 + mjm.nq].astype(np.float64)
         wenv.set_state(q0.astype(np.float32))
         md = mujoco.MjData(mjm); md.qpos[:] = q0
@@ -175,7 +177,9 @@ def main():
         import mujoco
         wenv = WarpVecEnv(mjm, 1, init_states=inits,
                           nconmax_per_world=args.con, njmax_per_world=args.jac,
-                          mjwarp_compatibility=args.mjwarp_compatibility)
+                          mjwarp_compatibility=args.mjwarp_compatibility,
+            substeps=1,  # ⚠️ was the implicit default; NOT reviewed against this benchmark's loop
+        )
         q0 = inits[0, 1:1 + mjm.nq].astype(np.float64)
         v0 = inits[0, 1 + mjm.nq:1 + mjm.nq + mjm.nv].astype(np.float64)
         wenv.set_state(q0.astype(np.float32), v0.astype(np.float32))
@@ -223,6 +227,7 @@ def main():
         nconmax_per_world=args.con,
         njmax_per_world=args.jac,
         mjwarp_compatibility=args.mjwarp_compatibility,
+        substeps=1,  # ⚠️ was the implicit default; NOT reviewed against this benchmark's loop
     )
     print(f"MJWarp compatibility: {envc.mjwarp_compatibility}")
     q0 = inits[0, 1 : 1 + mjm.nq]
@@ -242,7 +247,9 @@ def main():
           f"(contacts={'off' if args.no_contacts else 'on'})")
     for N in world_list:
         try:
-            env = WarpVecEnv(mjm, N, init_states=inits, **env_kw)
+            env = WarpVecEnv(mjm, N, init_states=inits, **env_kw,
+                substeps=1,  # ⚠️ was the implicit default; NOT reviewed against this benchmark's loop
+            )
             env.reset(randomize=False)
             act = np.zeros((N, mjm.nu), dtype=np.float32)
             for _ in range(3):

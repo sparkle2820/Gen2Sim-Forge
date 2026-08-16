@@ -59,6 +59,7 @@ def main():
         reward_fn=reward_fn,
         nconmax_per_world=args.con,
         njmax_per_world=args.jac,
+        substeps=1,  # ⚠️ was the implicit default; NOT reviewed
     )
 
     first = states[0]

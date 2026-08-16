@@ -42,3 +42,13 @@ if os.environ.get("RLINF_KL_PROBE", "0") == "1":
     except Exception as _e:                    # noqa: BLE001
         print(f"[klprobe] install failed: {type(_e).__name__}: {_e}",
               file=sys.stderr, flush=True)
+
+# Report approx_kl / clip_fraction at their true per-element scale. Unlike the
+# probe above this is ON by default: the whole point is that the number we read
+# by habit should be the one that means what its name says.
+try:
+    import rlinf_metric_fix as _mf
+    _mf.install(verbose=False)
+except Exception as _e:                        # noqa: BLE001
+    print(f"[metricfix] install failed: {type(_e).__name__}: {_e}",
+          file=sys.stderr, flush=True)

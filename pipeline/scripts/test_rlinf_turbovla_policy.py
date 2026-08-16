@@ -123,14 +123,29 @@ def test_flags_are_honoured():
 
 
 def test_do_sample_false_is_the_sft_policy():
+    """Still the SFT head -- but compared in ENV space, since that is what the
+    adapter now returns.
+
+    The reference is de-normalized with TurboVLA's OWN
+    `normalized_action_to_env_action`, not with our `_to_env_action`: using the
+    implementation under test as its own oracle would pass no matter what the
+    conversion did.
+    """
+    from turbovla.evaluation.policy import normalized_action_to_env_action
+
     p, obs = _policy(), _obs()
     a1, _ = p.predict_action_batch(env_obs=obs, do_sample=False)
     a2, _ = p.predict_action_batch(env_obs=obs, do_sample=False)
     cond = p._condition(obs["instructions"], obs["samples"])
     with torch.no_grad():
-        reference = p.model.action_head(cond, obs["state"])
+        norm = p.model.action_head(cond, obs["state"])
     assert torch.equal(a1, a2)
-    assert torch.equal(a1, reference), "deterministic rollout drifted from the SFT head"
+    flat = norm.reshape(-1, norm.shape[-1])
+    want = torch.stack([torch.from_numpy(normalized_action_to_env_action(r.numpy()))
+                        for r in flat]).reshape(norm.shape)
+    assert torch.allclose(a1, want, atol=1e-5), (
+        "deterministic rollout drifted from the SFT head (compared in env space)"
+    )
 
 
 def test_sampling_is_live():
@@ -292,3 +307,241 @@ def test_defaults_live_in_one_place():
     p2 = _policy(init_log_std=-2.5, mean_clamp=3.0)
     assert p2.policy_head.mean_clamp == 3.0
     assert torch.allclose(p2.policy_head.log_std, torch.full_like(p2.policy_head.log_std, -2.5))
+
+
+# --- the residual baseline (route §4 step one) -----------------------------
+
+from rlinf_turbovla_policy import TurboVLAResidualForRL  # noqa: E402
+
+
+@pytest.fixture()
+def residual_policy():
+    return TurboVLAResidualForRL(_Model())
+
+
+def test_residual_policy_freezes_the_backbone(residual_policy):
+    """The property the whole baseline is defined by. Asserted on the COUNT and
+    not just on a flag: a wrong module path freezes nothing and the run then
+    looks completely normal until the reference starts drifting."""
+    assert residual_policy.n_frozen > 0
+    assert not any(p.requires_grad for p in residual_policy.model.parameters())
+
+
+def test_residual_policy_trains_only_the_new_tensors(residual_policy):
+    backbone = {id(p) for p in residual_policy.model.parameters()}
+    trainable = list(residual_policy.policy_parameters())
+    assert trainable, "nothing to train"
+    assert all(p.requires_grad for p in trainable)
+    assert not any(id(p) in backbone for p in trainable), (
+        "a frozen backbone tensor reached the optimizer list"
+    )
+
+
+def test_residual_policy_accepts_an_already_frozen_model():
+    """`TurboVLAPolicy` is an EVALUATION policy: it hands over a model whose
+    parameters are already `requires_grad=False`. The first version of the guard
+    counted only newly-flipped tensors, so it rejected exactly the correct case
+    -- and would have passed a typo'd module path, which is the case it exists
+    to catch. Found by the guard firing on the real trainer run."""
+    model = _Model()
+    for p in model.parameters():
+        p.requires_grad_(False)
+    policy = TurboVLAResidualForRL(model)
+    assert policy.n_frozen > 0
+    assert not any(p.requires_grad for p in policy.model.parameters())
+
+
+def test_residual_policy_refuses_a_model_with_no_parameters():
+    """0 now means one thing only: the module path resolved to nothing."""
+    class _Empty(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.action_head = _Model().action_head
+
+        def parameters(self, recurse: bool = True):
+            return iter(())
+
+    with pytest.raises(RuntimeError, match="froze 0 tensors"):
+        TurboVLAResidualForRL(_Empty())
+
+
+def _residual_rollout(policy, obs):
+    action, result = policy.predict_action_batch(env_obs=obs)
+    return action, result["forward_inputs"], result["prev_logprobs"]
+
+
+def test_residual_update_pass_reproduces_the_rollout_logprob(residual_policy):
+    """Same weights, same stored draw -> the same log-prob. A mismatch is a PPO
+    ratio that is already wrong on step one, which reads as a KL problem."""
+    obs = _obs()
+    torch.manual_seed(11)
+    _, fwd, lp_roll = _residual_rollout(residual_policy, obs)
+    out = residual_policy.default_forward(fwd, compute_logprobs=True,
+                                          compute_values=True)
+    assert torch.allclose(lp_roll, out["logprobs"], atol=1e-5), (
+        (lp_roll - out["logprobs"]).abs().max()
+    )
+    assert "values" in out
+
+
+def test_residual_forward_inputs_carry_the_gripper_draw(residual_policy):
+    """`pre_tanh` covers the 6 motion dims only. Without the gripper column the
+    update pass re-scores a coin flip it never saw -- on the one dimension that
+    decides when the gripper closes."""
+    obs = _obs()
+    _, fwd, _ = _residual_rollout(residual_policy, obs)
+    assert "gripper" in fwd
+    assert torch.isin(fwd["gripper"], torch.tensor([-1.0, 1.0])).all()
+    del fwd["gripper"]
+    # Match the NAME of the missing key, not the prose that explains why it
+    # matters -- `match="gripper"` also matches the explanation, so a version
+    # that misidentifies which key is absent still passes. Found by mutation.
+    with pytest.raises(KeyError, match=r"has no 'gripper'"):
+        residual_policy.default_forward(fwd, compute_logprobs=True)
+
+
+def test_residual_forward_inputs_are_tensors_only(residual_policy):
+    """RLinf splits every value along dim 0 to shard it; a list or nested dict
+    raises deep inside `_split_policy_output`."""
+    obs = _obs()
+    _, fwd, _ = _residual_rollout(residual_policy, obs)
+    for k, v in fwd.items():
+        assert torch.is_tensor(v), f"{k} is {type(v).__name__}, not a tensor"
+
+
+def test_policy_kind_defaults_to_the_residual_baseline():
+    """Forgetting the flag must give the EARLIER step of the route's sequence.
+    The full unlock trains the whole VLA; getting that by omission is the
+    expensive direction to be wrong in."""
+    import inspect
+
+    import rlinf_turbovla_policy as mod
+    src = inspect.getsource(mod.build_from_cfg)
+    assert 'cfg.get("policy_kind", "residual")' in src
+    assert "TurboVLAResidualForRL(" in src and "TurboVLAForRLActionPrediction(" in src
+
+
+def test_unknown_policy_kind_is_refused_before_any_model_is_built():
+    """A typo must not cost a checkpoint load first. The first version validated
+    after `TurboVLAPolicy(**kw)`, so the error you actually saw was about a
+    missing dinov3_path -- which says nothing about the real mistake."""
+    import rlinf_turbovla_policy as mod
+
+    class _Cfg(dict):
+        __getattr__ = dict.get
+
+    with pytest.raises(ValueError, match="policy_kind"):
+        mod.build_from_cfg(_Cfg(ckpt_path="/nonexistent", policy_kind="typo"))
+
+
+def test_residual_values_have_the_shape_rlinf_stacks(residual_policy):
+    """`[bsz, 1]`. RLinf stacks these into `[T, bsz, chunk_size]` and reshapes;
+    with `logprob_type: chunk_level` that chunk_size is 1. Per-slot values gave
+    "shape '[19, 2]' is invalid for input of size 456" and a squeezed `[bsz]`
+    gave "Dimension out of range" -- both from inside advantage preprocessing,
+    neither naming the critic."""
+    obs = _obs()
+    _, result = residual_policy.predict_action_batch(env_obs=obs)
+    v = result["prev_values"]
+    assert v.dim() == 2 and v.shape[-1] == 1, tuple(v.shape)
+    out = residual_policy.default_forward(result["forward_inputs"],
+                                          compute_values=True)
+    assert out["values"].shape == v.shape
+
+
+@pytest.mark.parametrize("cls_name", ["TurboVLAForRLActionPrediction",
+                                      "TurboVLAResidualForRL"])
+def test_both_adapters_expose_the_rlinf_entry_points(cls_name):
+    """FSDP calls the module, which routes to `forward`. Omitting it on one
+    adapter surfaces as `_forward_unimplemented() got an unexpected keyword
+    argument 'forward_inputs'` from inside FSDP -- three layers below the
+    omission. Same for the helpers `_unpack` reaches through."""
+    import rlinf_turbovla_policy as mod
+
+    cls = getattr(mod, cls_name)
+    for name in ("forward", "default_forward", "predict_action_batch",
+                 "_unpack", "_unpack_packed", "_condition", "set_obs_bridge",
+                 "rl_parameters"):
+        assert callable(getattr(cls, name, None)), f"{cls_name} lacks {name}"
+
+
+def test_non_mapping_env_obs_says_what_to_pass():
+    """The error path must not raise its own error. `sorted(env_obs)` on a list
+    of dicts gives `'<' not supported between instances of 'dict' and 'dict'`,
+    which says nothing about the real mistake -- passing `chunk_step`'s obs_list
+    instead of its last element."""
+    p = _policy()
+    with pytest.raises(TypeError, match=r"obs_list\[-1\]"):
+        p.predict_action_batch(env_obs=[{"a": 1}, {"b": 2}])
+
+
+def test_env_action_matches_turbovla_row_by_row(residual_policy):
+    """Checked against TurboVLA's OWN `normalized_action_to_env_action`, not a
+    re-derivation of the formula. A vectorised copy that agrees with the maths
+    in my head and not with the function the validated path calls is the whole
+    failure mode here: the first version skipped de-normalisation entirely and
+    scored 0/16 at 300 steps with a ~90% CPU-strict checkpoint."""
+    from turbovla.evaluation.policy import normalized_action_to_env_action
+
+    torch.manual_seed(5)
+    norm = torch.rand(3, 4, ACTION_DIM) * 2 - 1
+    norm[..., ACTION_DIM - 1] = torch.where(norm[..., ACTION_DIM - 1] > 0, 1.0, -1.0)
+    got = residual_policy._to_env_action(norm)
+    for i in range(norm.shape[0]):
+        for j in range(norm.shape[1]):
+            want = normalized_action_to_env_action(norm[i, j].numpy())
+            assert torch.allclose(got[i, j], torch.from_numpy(want), atol=1e-5), (
+                f"row ({i},{j}): {got[i, j].tolist()} != {want.tolist()}"
+            )
+
+
+def test_predict_returns_env_space_but_scores_normalized(residual_policy):
+    """The env gets de-normalised actions; the log-prob and `pre_tanh` stay in
+    normalized space, which is where the distribution is defined. Mixing the two
+    would make the PPO ratio compare probabilities under different variables."""
+    obs = _obs()
+    env_action, result = residual_policy.predict_action_batch(env_obs=obs)
+    fwd = result["forward_inputs"]
+    assert torch.tanh(fwd["pre_tanh"]).abs().max() <= 1.0 + 1e-6
+    # the env action is NOT the tanh output any more
+    assert not torch.allclose(env_action[..., :ACTION_DIM - 1],
+                              torch.tanh(fwd["pre_tanh"]), atol=1e-4)
+
+
+@pytest.mark.parametrize("cls_name", ["TurboVLAForRLActionPrediction",
+                                      "TurboVLAResidualForRL"])
+def test_both_adapters_emit_env_space_actions(cls_name):
+    """Both, not one.
+
+    `_to_env_action` lived on the residual adapter only. The full adapter
+    returned normalized [-1,1] values to an env expecting
+    [ACTION_MIN, ACTION_MAX] and scored 0/32 on libero_10 [2,3,8,9], where the
+    same checkpoint reaches ~51% through the residual path.
+
+    Nothing caught it: the shape tests pass either way, and a two-axis code
+    review of the same diff did not flag it. It surfaced only when an
+    experiment was run through the neglected path. That is why the conversion
+    now lives on the shared mixin -- and why this test is parameterized over
+    both classes rather than written once against whichever one is in hand.
+    """
+    import rlinf_turbovla_policy as mod
+
+    cls = getattr(mod, cls_name)
+    policy = cls(_Model())
+    obs = _obs()
+    action, _ = policy.predict_action_batch(env_obs=obs, do_sample=False)
+
+    from turbovla.evaluation.policy import ACTION_MAX, ACTION_MIN
+
+    lo = torch.as_tensor(ACTION_MIN[: ACTION_DIM - 1])
+    hi = torch.as_tensor(ACTION_MAX[: ACTION_DIM - 1])
+    arm = action[..., : ACTION_DIM - 1]
+    # Env space, not normalized space: every arm value must sit inside the
+    # de-normalized range, and the range must not be [-1, 1] or this is vacuous.
+    assert not torch.allclose(lo, -torch.ones_like(lo)), "bounds are [-1,1]; test is vacuous"
+    assert (arm >= lo - 1e-4).all() and (arm <= hi + 1e-4).all(), (
+        f"{cls_name} emitted values outside [ACTION_MIN, ACTION_MAX]: "
+        f"[{float(arm.min()):.4f}, {float(arm.max()):.4f}] vs "
+        f"[{float(lo.min()):.4f}, {float(hi.max()):.4f}]"
+    )
+    assert torch.isin(action[..., ACTION_DIM - 1], torch.tensor([-1.0, 1.0])).all()

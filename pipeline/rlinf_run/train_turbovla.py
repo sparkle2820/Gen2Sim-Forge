@@ -22,4 +22,4 @@ if __name__ == "__main__":
     inner = _rlinf_main.__wrapped__
     hydra.main(version_base="1.1",
                config_path=os.path.join(os.environ["RLINF_RUN_DIR"], "config"),
-               config_name="turbovla_ppo_libero_tiny")(inner)()
+               config_name=os.environ.get("RLINF_CONFIG_NAME", "turbovla_ppo_libero_tiny"))(inner)()

@@ -1,0 +1,43 @@
+# 残差 PPO 基线（路线 §4 第一步）。与 tiny 的差别只有 episode 长度和 group_size。
+env_type: libero
+task_suite_name: libero_10
+# MJWarp compiles one model per task, so tasks map to fixed world blocks.
+# Each block must be a multiple of group_size (GRPO groups consecutive envs).
+task_ids: [2, 3, 8, 9]
+total_num_envs: null
+auto_reset: False
+ignore_terminations: False
+max_steps_per_rollout_epoch: 528
+# 220 是项目契约里 LIBERO 的 episode 上限。tiny 用的 24 步 @20Hz 只有 1.2 秒，
+# 任何任务都完不成 → reward 恒 0 → 优势恒 0 → 实测 grad_norm=0。
+# 216 而不是契约里的 220：RLinf 断言 max_steps_per_rollout_epoch 必须能被
+# num_action_chunks(=12) 整除，216 是 220 以下最近的倍数（18 个 chunk）。
+# 演示 p90：task2=306 task3=284 task8=467 task9=365。
+# 300 步时 task 8 有 0% 的专家演示能完成 —— 奖励结构性缺失，任何 batch
+# 都学不会。528 = 12 的倍数且 >= 所有 p90。`_check_episode_budget` 现在
+# 会在构造时按这条拒绝。
+max_episode_steps: 528
+use_fixed_reset_state_ids: True
+use_ordered_reset_state_ids: True
+use_rel_reward: True
+reward_coef: 5.0
+reset_gripper_open: True
+is_eval: False
+seed: 0
+group_size: 1   # GAE 不分组
+video_cfg:
+  save_video: False
+  info_on_video: False
+  video_base_dir: ${runner.logger.log_path}/video/train
+init_params:
+  camera_heights: 256
+  camera_widths: 256
+
+# libero_10 task 9 (microwave) cannot be put into MJWarp under `strict`:
+# 7 microwave geoms carry a 1 mm margin that MULTICCD rejects.
+# `zero_box_mesh_margins` zeroes those 7 margins; the alternative
+# `disable_multiccd_nativeccd` switches off two collision algorithms for
+# the WHOLE scene, a far larger blast radius.
+# ⚠️ Cost, recorded rather than hidden: task 9's RL physics then differs
+# from the CPU-strict judge by those 1 mm margins.
+mjwarp_compatibility: zero_box_mesh_margins

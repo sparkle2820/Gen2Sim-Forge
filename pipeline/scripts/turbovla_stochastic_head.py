@@ -55,6 +55,36 @@ def tanh_normal_log_prob(pre_tanh: torch.Tensor, mean: torch.Tensor,
     return normal - jacobian
 
 
+def trunk_forward(det_head, vision_language_tokens: torch.Tensor,
+                  state: torch.Tensor):
+    """Reproduce `TurboVLAActionHead.forward` but keep the hidden state.
+
+    Deliberately mirrors the wrapped module step for step instead of calling it:
+    the value head, a state-dependent sigma and the residual actor all need
+    `hidden`, which the original discards.
+    `test_deterministic_matches_sft_head_bitwise` guards the copy against
+    drifting from the original.
+
+    Returns `(mean, hidden)` where `mean` is the PRE-TANH action -- the SFT
+    action is `tanh(mean)`. That makes `mean` exactly the `u_ref` the route's
+    action contract wants, with no atanh round trip.
+
+    Module-level so the residual-actor adapter shares this one implementation:
+    a second hand-written copy is how two versions of the same forward pass end
+    up quietly disagreeing.
+    """
+    state = state.to(device=vision_language_tokens.device,
+                     dtype=vision_language_tokens.dtype)
+    state_tokens = det_head.state_projection(state)
+    memory = torch.cat([vision_language_tokens, state_tokens], dim=1)
+    queries = det_head.decoder.action_queries.weight.unsqueeze(0).expand(
+        memory.shape[0], -1, -1
+    )
+    hidden = det_head.decoder.decoder(tgt=queries, memory=memory)
+    mean = det_head.decoder.action_projection(hidden)
+    return mean, hidden
+
+
 class TurboVLAStochasticHead(nn.Module):
     """Squashed-Gaussian policy + value head around a `TurboVLAActionHead`.
 
@@ -155,24 +185,9 @@ class TurboVLAStochasticHead(nn.Module):
     # ---- shared trunk -----------------------------------------------------
 
     def _trunk(self, vision_language_tokens: torch.Tensor, state: torch.Tensor):
-        """Reproduce `TurboVLAActionHead.forward` but keep the hidden state.
-
-        Deliberately mirrors the wrapped module step for step instead of calling
-        it: the value head and a state-dependent sigma both need `hidden`, which
-        the original discards. `test_deterministic_matches_sft_head_bitwise`
-        guards the copy against drifting from the original.
-        """
-        det = self.det_head
-        state = state.to(device=vision_language_tokens.device,
-                         dtype=vision_language_tokens.dtype)
-        state_tokens = det.state_projection(state)
-        memory = torch.cat([vision_language_tokens, state_tokens], dim=1)
-        queries = det.decoder.action_queries.weight.unsqueeze(0).expand(
-            memory.shape[0], -1, -1
-        )
-        hidden = det.decoder.decoder(tgt=queries, memory=memory)
-        mean = det.decoder.action_projection(hidden)        # pre-tanh mean
-        return mean, hidden
+        """See `trunk_forward`. Kept as a method so existing callers and the
+        bitwise guard test are unchanged."""
+        return trunk_forward(self.det_head, vision_language_tokens, state)
 
     def _dist_mean(self, mean: torch.Tensor) -> torch.Tensor:
         """The mean the DISTRIBUTION uses -- clamped; the greedy action is not.

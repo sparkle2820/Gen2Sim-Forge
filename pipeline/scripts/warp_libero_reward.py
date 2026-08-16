@@ -966,7 +966,9 @@ if __name__ == "__main__":
     print(f"goal specs: {[(s['pred'], s['A'], s['B'], round(s['xy_tol'],3)) for s in rfn.specs]}")
 
     env = WarpVecEnv(mjm, 4, init_states=inits, reward_fn=rfn,
-                     nconmax_per_world=256, njmax_per_world=512)
+                     nconmax_per_world=256, njmax_per_world=512,
+        substeps=1,  # predicate evaluation only; never steps
+    )
     env.reset(randomize=False)
     _, r, done, _ = env.step(np.zeros((4, mjm.nu), dtype=np.float32))
     print(f"at start (bowl NOT on plate): success={done.tolist()} reward={np.round(r,3).tolist()}")
