@@ -45,15 +45,47 @@ OUT_DIR = os.environ.get("WARP_GATE_DIR", "/root/warp_upgrade")
 
 # Identical arguments in both phases. Any drift here invalidates the pairing, so
 # they live in one place rather than in two invocations.
-TRAJECTORY_ARGS = [
-    "--suite", "libero_spatial", "--task_id", "0", "--demo_id", "0",
-    "--control_steps", "100", "--control_freq", "20.0",
-    "--model_seed", "0", "--con", "1024", "--jac", "1600",
-]
+_BASE = ["--suite", "libero_spatial", "--task_id", "0", "--demo_id", "0",
+         "--control_freq", "20.0", "--model_seed", "0",
+         "--con", "1024", "--jac", "1600"]
 
-# From docs/05, measured on warp 1.14. Used as the ABSOLUTE floor; the paired
-# before/after difference is the real signal.
-ABS_LIMITS = {"qpos": 2e-5, "qvel": 2e-4}
+# Two probes, because one measurement cannot do both jobs.
+#
+# ## Why the long probe cannot be the gate
+#
+# The first version of this gate ran 100 control steps and compared the peak
+# divergence against limits copied from `docs/05`. Both halves were wrong:
+#
+#   * `docs/05`'s 1.00e-05 is a different measurement (short-horizon, same
+#     actions). Against a 100-step CLOSED LOOP it is off by ~5000x, so the gate
+#     would have failed before and after regardless of the upgrade -- a
+#     permanently red light, which is as useless as a permanently green one.
+#   * measured, that run is **not repeatable**: the same binary, same seed,
+#     twice, moved `qpos_max_abs` by 8.7% and `qvel_max_abs` by 24.1%. A
+#     before/after difference smaller than that says nothing at all.
+#
+# Chaos needs steps to amplify. At one control step (25 physics substeps) the
+# same comparison is deterministic: 38 non-zero quantities repeated exactly,
+# including the MJWarp-vs-CPU divergences this gate is actually about.
+DETERMINISTIC_ARGS = _BASE + ["--control_steps", "1"]
+CHAOTIC_ARGS = _BASE + ["--control_steps", "100"]
+
+# Gated on. Deterministic across repeats, and each is an MJWarp-vs-CPU physics
+# divergence -- the thing a Warp change would move.
+#
+# ⚫ Their SENSITIVITY to a Warp change is reasoned, not measured: they are the
+# engine-vs-engine error itself, so a physics change has to move them. It cannot
+# be verified without performing the upgrade, which is what the gate guards.
+GATED_KEYS = ("max_errors.body_position", "max_errors.eef_position",
+              "max_errors.qpos", "max_errors.qvel")
+
+# Measured repeat noise at one control step: 0.00% on three of the four,
+# 0.03% on `qpos`. 1e-3 sits above that and far below any behavioural change.
+GATE_REL_TOL = 1e-3
+
+# Reported, never adjudicated. 8.7-24.1% repeat noise (see above).
+REPORTED_KEYS = ("qpos_max_abs", "qvel_max_abs", "final_qpos_max_abs",
+                 "final_qvel_max_abs")
 
 
 def _busy() -> str | None:
@@ -63,7 +95,24 @@ def _busy() -> str | None:
             ["pgrep", "-af", "build_mjwarp_demo_dataset"], text=True)
     except subprocess.CalledProcessError:
         return None
-    lines = [l for l in out.splitlines() if "pgrep" not in l]
+    # Exclude our own process tree by PID, not by filtering on "pgrep".
+    #
+    # `pgrep -f` matches the command line of whatever invoked us, and a shell
+    # whose command line happens to mention the build would make this gate
+    # refuse a perfectly idle machine. That trap has cost this project three
+    # separate incidents (`CLAUDE.md` §4), and the first version of this filter
+    # -- dropping lines containing "pgrep" -- did not cover it: the offending
+    # line was a `bash -c` with no "pgrep" in it.
+    mine = {str(os.getpid()), str(os.getppid())}
+    lines = []
+    for line in out.splitlines():
+        pid = line.split(None, 1)[0] if line.split() else ""
+        if pid in mine or "pgrep" in line:
+            continue
+        # a shell echoing the pattern is not a build
+        if " -c " in line and "python" not in line.split(" -c ")[0]:
+            continue
+        lines.append(line)
     return lines[0] if lines else None
 
 
@@ -91,64 +140,90 @@ def run_phase(phase: str, allow_busy: bool) -> int:
         return 2
 
     os.makedirs(OUT_DIR, exist_ok=True)
-    dst = os.path.join(OUT_DIR, f"trajectory_{phase}.json")
     here = os.path.dirname(os.path.abspath(__file__))
-    cmd = [sys.executable, os.path.join(here, "diagnose_cpu_mjwarp_trajectory.py"),
-           *TRAJECTORY_ARGS, "--output", dst]
-    print("running:", " ".join(cmd), flush=True)
-    rc = subprocess.call(cmd, cwd=here)
+    env = _child_env(here)
 
-    meta = {"phase": phase, "versions": _versions(), "rc": rc,
-            "ran_under_load": bool(busy), "args": TRAJECTORY_ARGS}
+    results = {}
+    for probe, args in (("det", DETERMINISTIC_ARGS), ("chaotic", CHAOTIC_ARGS)):
+        dst = os.path.join(OUT_DIR, f"{probe}_{phase}.json")
+        cmd = [sys.executable,
+               os.path.join(here, "diagnose_cpu_mjwarp_trajectory.py"),
+               *args, "--output", dst]
+        print(f"running {probe}:", " ".join(cmd[-6:]), flush=True)
+        rc = subprocess.call(cmd, cwd=here, env=env)
+        results[probe] = rc
+        if rc != 0:
+            print(f"{probe} probe failed rc={rc}", file=sys.stderr)
+
+    meta = {"phase": phase, "versions": _versions(), "rc": results,
+            "ran_under_load": bool(busy),
+            "det_args": DETERMINISTIC_ARGS, "chaotic_args": CHAOTIC_ARGS}
     with open(os.path.join(OUT_DIR, f"meta_{phase}.json"), "w") as fh:
         json.dump(meta, fh, indent=2)
     print(json.dumps(meta["versions"], indent=2))
-    return rc
+    return 0 if all(v == 0 for v in results.values()) else 1
 
 
-def _peak(doc: dict) -> dict:
-    """Pull the qpos/qvel divergence out of whatever shape the tool wrote.
+def _child_env(here: str) -> dict:
+    """The tool resolves its own import path instead of trusting the caller's.
 
-    Searched rather than indexed by a fixed key path: the tool's schema is not
-    ours, and a hard-coded path that silently misses would report 0.0 -- a clean
-    pass produced by not finding the number.
+    The first automated run of this gate failed on `No module named 'libero'`
+    because the watcher invoked it without PYTHONPATH -- the baseline never ran
+    and (correctly) nothing was upgraded. A gate that needs its caller to set up
+    the environment will fail on the one unattended run that matters.
     """
-    found = {}
-    def walk(node):
-        if isinstance(node, dict):
-            for k, v in node.items():
-                kl = k.lower()
-                if isinstance(v, (int, float)):
-                    if "qpos" in kl:
-                        found["qpos"] = max(found.get("qpos", 0.0), abs(float(v)))
-                    elif "qvel" in kl:
-                        found["qvel"] = max(found.get("qvel", 0.0), abs(float(v)))
-                walk(v)
-        elif isinstance(node, list):
-            for v in node:
-                walk(v)
-    walk(doc)
-    if not found:
-        raise ValueError(
-            "no qpos/qvel figure found in the tool output -- refusing to report "
-            "a pass built on a value that was never located")
-    return found
+    env = dict(os.environ)
+    roots = [here, os.path.abspath(os.path.join(here, "..", "..")),
+             os.environ.get("LIBERO_REPO", ""),
+             os.path.abspath(os.path.join(here, "..", "..", "LIBERO"))]
+    for guess in ("/root/openvla-oft", "/root/openvla-oft/LIBERO"):
+        if os.path.isdir(guess):
+            roots.append(guess)
+    roots = [r for r in roots if r and os.path.isdir(r)]
+    env["PYTHONPATH"] = os.pathsep.join(
+        roots + [env.get("PYTHONPATH", "")]).rstrip(os.pathsep)
+    env.setdefault("MUJOCO_GL", "osmesa")
+    return env
+
+
+def _flat(doc: dict, prefix: str = "") -> dict:
+    """Flatten to `a.b.c -> float`.
+
+    Named paths rather than a search: the earlier version walked the tree
+    looking for any key containing "qpos", which silently conflated
+    `max_errors.qpos` with `qpos_max_abs` -- two different quantities, one
+    deterministic and one not.
+    """
+    out = {}
+    for k, v in (doc.items() if isinstance(doc, dict) else []):
+        if isinstance(v, bool):
+            continue
+        if isinstance(v, (int, float)):
+            out[prefix + k] = float(v)
+        elif isinstance(v, dict):
+            out.update(_flat(v, prefix + k + "."))
+    return out
 
 
 def compare() -> int:
-    paths = {p: os.path.join(OUT_DIR, f"trajectory_{p}.json")
-             for p in ("before", "after")}
-    for p, path in paths.items():
-        if not os.path.isfile(path):
-            print(f"missing {p} phase at {path}", file=sys.stderr)
-            return 2
-    docs = {p: json.load(open(path)) for p, path in paths.items()}
-    metas = {p: json.load(open(os.path.join(OUT_DIR, f"meta_{p}.json")))
-             for p in paths}
+    """Gate on the deterministic probe; report the chaotic one.
 
-    if metas["before"]["versions"].get("warp") == metas["after"]["versions"].get("warp"):
-        print("REFUSED: both phases ran on the same Warp version. Nothing was "
-              "upgraded between them, so this comparison measures nothing.",
+    The separation is the whole design. A verdict built on a measurement with a
+    24% repeat noise floor is not a verdict.
+    """
+    metas = {}
+    for phase in ("before", "after"):
+        mp = os.path.join(OUT_DIR, f"meta_{phase}.json")
+        if not os.path.isfile(mp):
+            print(f"missing {phase} phase at {mp}", file=sys.stderr)
+            return 2
+        metas[phase] = json.load(open(mp))
+
+    wb = metas["before"]["versions"].get("warp")
+    wa = metas["after"]["versions"].get("warp")
+    if wb == wa:
+        print(f"REFUSED: both phases ran on Warp {wb}. Nothing was upgraded "
+              f"between them, so this comparison measures nothing.",
               file=sys.stderr)
         return 2
     if metas["before"]["ran_under_load"] != metas["after"]["ran_under_load"]:
@@ -156,21 +231,54 @@ def compare() -> int:
               "difference would be the load.", file=sys.stderr)
         return 2
 
-    peaks = {p: _peak(d) for p, d in docs.items()}
-    print(f"warp {metas['before']['versions']['warp']} -> "
-          f"{metas['after']['versions']['warp']}\n")
-    bad = False
-    for key, limit in ABS_LIMITS.items():
-        b, a = peaks["before"].get(key), peaks["after"].get(key)
+    det = {}
+    for phase in ("before", "after"):
+        path = os.path.join(OUT_DIR, f"det_{phase}.json")
+        if not os.path.isfile(path):
+            print(f"missing deterministic probe: {path}", file=sys.stderr)
+            return 2
+        det[phase] = _flat(json.load(open(path)))
+
+    print(f"warp {wb} -> {wa}\n")
+    print("GATE (deterministic probe, 1 control step)")
+    failed, missing = [], []
+    for key in GATED_KEYS:
+        b, a = det["before"].get(key), det["after"].get(key)
         if b is None or a is None:
-            print(f"  {key}: missing on one side"); bad = True; continue
-        ratio = a / b if b else float("inf")
-        over = a > limit
-        print(f"  {key}: {b:.3e} -> {a:.3e}   x{ratio:.2f}   "
-              f"absolute limit {limit:.1e} {'EXCEEDED' if over else 'ok'}")
-        bad = bad or over
-    print("\nVERDICT:", "FAIL" if bad else "PASS")
-    return 1 if bad else 0
+            missing.append(key)
+            continue
+        rel = abs(a - b) / max(abs(b), 1e-15)
+        ok = rel <= GATE_REL_TOL
+        print(f"  {key:32s} {b:13.6g} -> {a:13.6g}   {rel:9.3%}  "
+              f"{'ok' if ok else 'MOVED'}")
+        if not ok:
+            failed.append((key, b, a, rel))
+    if missing:
+        # Absent is not passing. A renamed key would otherwise turn the gate
+        # green by producing nothing to compare.
+        print(f"\n  REFUSED: gated keys absent from the probe output: {missing}",
+              file=sys.stderr)
+        return 2
+
+    chaotic = {}
+    for phase in ("before", "after"):
+        path = os.path.join(OUT_DIR, f"chaotic_{phase}.json")
+        chaotic[phase] = _flat(json.load(open(path))) if os.path.isfile(path) else {}
+    if all(chaotic.values()):
+        print("\nREPORTED ONLY (100 control steps; repeat noise 8.7-24.1%, "
+              "so these do NOT adjudicate)")
+        for key in REPORTED_KEYS:
+            b, a = chaotic["before"].get(key), chaotic["after"].get(key)
+            if b is None or a is None:
+                continue
+            rel = abs(a - b) / max(abs(b), 1e-15)
+            print(f"  {key:32s} {b:13.6g} -> {a:13.6g}   {rel:9.3%}")
+
+    print("\nVERDICT:", "FAIL" if failed else "PASS")
+    if failed:
+        print("  A deterministic engine-vs-engine divergence moved. That is a "
+              "physics change, not noise -- these repeat exactly.")
+    return 1 if failed else 0
 
 
 def main() -> int:
