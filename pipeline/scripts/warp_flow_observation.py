@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import os
 from typing import Optional, Sequence
 
 import mujoco
@@ -59,6 +60,7 @@ class WarpFlowObservation:
         render_kwargs: Optional[dict] = None,
         image_gain: float = 1.0,
         image_bias: float = 0.0,
+        gl_clamp_order: bool = None,
     ):
         if resolution <= 0:
             raise ValueError("resolution must be positive")
@@ -111,6 +113,48 @@ class WarpFlowObservation:
         self._render_kwargs = dict(render_kwargs or {})
         self.image_gain = float(image_gain)
         self.image_bias = float(image_bias)
+        # Compose shading the way MuJoCo's rasteriser does -- clamp the light
+        # sum to [0,1] BEFORE modulating the texture -- instead of MJWarp's
+        # multiply-then-clamp. The two are the same expression wherever the
+        # light sum stays under 1; they differ only on over-lit surfaces, and
+        # that difference is what libero_10 t2/3/8/9's render gap is made of
+        # (`mjwarp_gl_clamp.py` carries the measurement).
+        #
+        # ⚠️ DEFAULT OFF, and that is a rollout decision, not a verdict on the
+        # measurement. The evidence below says it should be on. It is off
+        # because an online RL run was already in flight when this landed
+        # (`train_turbovla.py` started 2026-08-20 16:31 UTC, three minutes
+        # before this file changed), and it could not be shown that its rollout
+        # workers would not re-import this module part-way through and end up
+        # rendering the same run with two different shaders. Flipping a
+        # renderer under a live job is the silent-inconsistency shape this repo
+        # keeps paying for.
+        #
+        # To turn it on: `MJWARP_GL_CLAMP_ORDER=1`, or pass
+        # `gl_clamp_order=True`, or change the default below to "1".
+        #
+        # The measurement, over all 40 LIBERO tasks,
+        # 4 initial states each, whole-image MAE against the CPU MuJoCo
+        # agentview at the same state:
+        #
+        #     libero_10 t2  44.52 -> 8.15      the four mjLIGHT_DIRECTIONAL
+        #     libero_10 t3  40.80 -> 6.45      tasks; their `table_visual`
+        #     libero_10 t8  46.00 -> 8.22      goes 71.8-72.8 -> 4.2-4.6
+        #     libero_10 t9  40.65 -> 6.84
+        #     the other 36  unchanged to two decimals (libero_object moves
+        #                   38.31 -> 38.29, i.e. a handful of pixels)
+        #
+        # The 36 are unchanged because below the clamp the two compositions are
+        # the same expression; there is no regime where this trades one task
+        # off against another. The wrist camera on the four moves
+        # 51.3-58.0 -> 7.3-15.0.
+        #
+        # ⚠️ Corpora built before and after are NOT image-for-image comparable
+        # on those four tasks. Provenance should record which composition
+        # produced a set of images.
+        if gl_clamp_order is None:
+            gl_clamp_order = os.environ.get("MJWARP_GL_CLAMP_ORDER", "0") not in ("0", "", "false", "False")
+        self.gl_clamp_order = bool(gl_clamp_order)
         self._render_context = None
         self._rgb_outputs = None
 
@@ -186,7 +230,11 @@ class WarpFlowObservation:
         """Return paired ``(N, 3, H, W)`` bf16-ready float CUDA tensors."""
         self._ensure_render_context()
         mjw.refit_bvh(self.env._m, self.env._d, self._render_context)
-        mjw.render(self.env._m, self.env._d, self._render_context)
+        if self.gl_clamp_order:
+            import mjwarp_gl_clamp
+            mjwarp_gl_clamp.render(self.env._m, self.env._d, self._render_context)
+        else:
+            mjw.render(self.env._m, self.env._d, self._render_context)
         mjw.get_rgb(self._render_context, 0, self._rgb_outputs[0])
         mjw.get_rgb(self._render_context, 1, self._rgb_outputs[1])
         main = wp.to_torch(self._rgb_outputs[0])

@@ -88,7 +88,7 @@ def semantic_oracle(task, *, control_freq: float, seed: int,
 
 
 def render_oracle(task, *, resolution: int, model_xml: Optional[str] = None,
-                  seed: Optional[int] = None):
+                  seed: Optional[int] = None, depth: bool = False):
     """The image reference: cameras on.
 
     `model_xml` re-compiles the scene from an explicit XML, which is how a
@@ -101,6 +101,10 @@ def render_oracle(task, *, resolution: int, model_xml: Optional[str] = None,
         bddl_file_name=bddl_path(task),
         camera_heights=resolution,
         camera_widths=resolution,
+        # Off by default: depth costs a second render pass, and the judge does
+        # not need it. Cross-engine geometry checks do -- depth isolates pose
+        # and geometry from lighting, which RGB cannot.
+        camera_depths=depth,
     )
     if seed is not None:
         env.seed(seed)
