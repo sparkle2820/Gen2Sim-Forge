@@ -194,3 +194,21 @@ _Avoid_: 死代码 —— 那是「既不可 import 也不可运行」，目前�
 📌 判据是**证据不是意图**：一个模块是工具因为有东西指向它，那个指向消失时
 分类自己就变。命名前缀不编码这个区别（实测 `diagnose_`/`audit_`/`measure_`/
 `probe_`/`run_` 每一个都横跨工具与一次性分析）。
+
+### 训练通道 (training lane)
+
+**参考通道 (reference lane)**:
+复用官方 recipe、算法、调度与 checkpoint 语义，跑 RLinf 自带的 CPU LIBERO。
+它的数字用途是**与上游可比**，仅此而已。
+
+**规模通道 (scale lane)**:
+MJWarp GPU 环境 + Torch adapter + device-resident chunk data。
+**只有这条通道的数字能支撑关于扩展的结论。**
+
+⚠️ **通道从日志读，不由声明得来。** 一次本意是 scale、实际回落到 CPU LIBERO 的跑
+照样完成、照样报出漂亮曲线，而声明会说 `scale`——因为那是启动方的本意。
+日志显示的是实际加载了什么。日志无法分类时**拒绝**，不默认为任一通道。
+
+_Avoid_: 「跑了一次」「结果是」——不带通道的数字在这个项目里没有意义，
+**两条通道发的指标键完全相同**（`actor/approx_kl_norm`、`success_once`…），
+所以混进一张表之后没有任何东西看得出来。

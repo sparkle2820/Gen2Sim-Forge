@@ -1,6 +1,14 @@
 ---
-status: accepted
+status: superseded
+superseded-by: 0002-mixed-domain-superseded-by-route-change
 ---
+
+> ⚠️ **SUPERSEDED（2026-08-16）。** 本 ADR 的前提在它被写下之前就已失效：
+> 路线在 **2026-08-08** 转向在线 RL 并弃用 Qwen 流匹配，而本 ADR 是 **08-15** 接受的。
+> 它的判据以 Flow-Qwen 的 **−7.2pp** 为分母，唯一能消费这份语料的训练入口也全是
+> Flow-Qwen。**评测不执行。** 见 [ADR-0002](0002-mixed-domain-superseded-by-route-change.md)。
+>
+> 下面的内容保留原样，因为它记录的渲染差事实与实测仍然有效，只是那个决定不再适用。
 
 > **accepted 覆盖的是「建混域语料并按下述判据评测」这个决定**（2026-08-15 用户同意），
 > **不是**「混域已成为管线的数据形态」。后者由下面的判据裁决：达标则本 ADR 维持
