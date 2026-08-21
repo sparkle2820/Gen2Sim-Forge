@@ -105,7 +105,36 @@ def directional_light_task_ids(suite: str) -> list:
     light back to spot recovers 48.0 -> 33.2, not to ~5, so that scene has
     other divergence sources too. The clean direction is the additive one.
 
-    This does not fix the renderer -- it says which numbers to distrust.
+    ★★ 2026-08-20: the MECHANISM above is superseded, the TASK LIST is not.
+    MJWarp does not mis-handle `mjLIGHT_DIRECTIONAL`; `L = -light_dir` matches
+    MuJoCo, and negating the direction moves both engines identically. What
+    differs is WHERE THE CLAMP GOES:
+
+        MuJoCo (fixed-function GL)   min(sum light, 1) * base_color + specular
+        MJWarp (as shipped)          min(base_color * sum light + specular, 1)
+
+    Identical wherever `sum light <= 1`, which is why 36 of 40 tasks were never
+    affected. The directional light matters only because it is a THIRD light,
+    diffuse 0.8, aimed straight down (0,0,-1) at a tabletop whose normal is
+    straight up -- `ndotl == 1`, so it is what pushes the sum past 1 and blows
+    the table out to pure white. Measured on t8 `table_visual`: MuJoCo sits at
+    198 for every light scale from 0.6 to 2.0 (clamped, then modulated by the
+    wood texture) and is exactly linear below; MJWarp is linear until it hits
+    255. `mjwarp_gl_clamp.py` carries the sweep and the fix.
+
+    ⚠️ Read the whole-image MAE quoted above with care: on these four tasks
+    **87% of the total absolute error sat on one geom, `table_visual`**, which
+    covers 41-57% of the frame. The object-region MAE was 17.8-30.8 against
+    7.0-13.2 on the healthy tasks -- a real gap, but 2-3x, not 8x.
+
+    With `WarpFlowObservation(gl_clamp_order=True)` these four measure 6.45-8.22
+    whole-image and the other 36 are unchanged. That flag is **off by default**
+    (`MJWARP_GL_CLAMP_ORDER=1` turns it on) -- see the note at its definition
+    for why the rollout was left to a deliberate act. Until it is on, the
+    numbers here are still the ones to distrust. Keep this list either way: it
+    names the only
+    tasks whose shading can leave the regime where the two engines agree, which
+    is what a corpus builder or eval harness wants to know.
     """
     import mujoco
     from libero.libero import benchmark
@@ -150,6 +179,22 @@ class _TaskWorlds:
 
         self.task_id = int(task_id)
         self.n = int(num_worlds)
+        # Both of the following were DECLARED AND NEVER CALLED.
+        #
+        # `_check_episode_budget` documents its own failure mode -- "a guard
+        # that silently does nothing is the exact failure it exists to prevent"
+        # -- and was doing precisely that one level up, because no call site
+        # existed. Its test caught it: `DID NOT RAISE`, with every input it
+        # needs present (libero_10 task 8: 0% of 50 demos finish within 300).
+        #
+        # Called BEFORE `libero_model_and_inits`: an unlearnable cap should be
+        # refused in milliseconds, not after the MJWarp model compiles.
+        self._check_episode_budget(cfg, suite)
+        # Whether this scene's render is comparable to MuJoCo's at all. The
+        # module-level `directional_light_task_ids()` knew the answer; nothing
+        # put it where a caller could read it, so the flag a corpus builder or
+        # eval harness needs did not exist on the object it would ask.
+        self.has_directional_light = self.task_id in directional_light_task_ids(suite)
         mjm, inits, task, _ = libero_model_and_inits(suite, self.task_id)
         self.language = task.language
         self.mjm = mjm
@@ -196,7 +241,49 @@ class _TaskWorlds:
             seed=seed,
         )
         resolution = int(cfg.get("init_params", {}).get("camera_heights", 256))
+        # ⚠ Restored 2026-08-17. A slice-based edit ("find two markers, delete
+        # everything between") removed this line along with the block it was
+        # meant to remove. Nothing caught it: `py_compile` passes, the unit
+        # tests pass, and a missing attribute only surfaces at runtime -- the
+        # RL launch died at step 0 on `'_TaskWorlds' object has no attribute
+        # 'controller'`. Both `settle()` and the real step path need it.
+        # WarpTorqueOSC, matching the step path this class actually uses.
+        #
+        # ⚠ Restoring this took three wrong attempts, all from the same mistake:
+        # copying an older revision instead of reading what the current code
+        # needs. 007bd78 had `WarpOSCAdapter` because it called
+        # `step_with_controller`, which drives `begin_action`/`substep_targets`.
+        # `step()` here calls `step_with_split_controller`, which needs
+        # `substep_controls` -- and only `WarpTorqueOSC` implements that.
+        # The old comment saying "adapter, not TorqueOSC" was true for the old
+        # step path and is the opposite of true for this one.
+        self.controller = WarpTorqueOSC(self.env)
+
         self.obs_builder = WarpFlowObservation(self.env, resolution=resolution)
+
+        # ⚠ `settle()` read this and nothing ever assigned it -- I added the
+        # method in this session and shipped it, so every `reset()` raised
+        # `AttributeError: '_TaskWorlds' object has no attribute '_settle_steps'`
+        # and the RL run died at step 0. The default is not invented: it is the
+        # validated eval's own value (`flow_mjwarp_frozen_eval.py`,
+        # `--settle_steps` default 10), which is what the docstring points at.
+        self._settle_steps = int(cfg.get("settle_steps", 10))
+        if self._settle_steps < 0:
+            raise ValueError(f"settle_steps must be >= 0, got {self._settle_steps}")
+
+        # Domain randomisation. Seeded from this env's seed so a run is
+        # reproducible, and separate from the physics generator so turning
+        # jitter on does not shift the physics stream -- otherwise an A/B of
+        # "jitter on vs off" would also be an A/B of different rollouts.
+        from domain_randomization import from_config as _dr_from_config
+        self._jitter = _dr_from_config(cfg)
+        self._jitter_gen = None
+        if self._jitter.enabled:
+            import torch as _torch
+            self._jitter_gen = _torch.Generator(device=self.obs_builder.torch_device)
+            self._jitter_gen.manual_seed(int(seed) + 0x5EED)
+            print(f"[mjwarp-env] domain randomisation ON: {self._jitter.describe()}",
+                  flush=True)
 
         # Declare what this env produces, in the same type the corpus builder
         # writes and `ReleaseManifest` embeds. Training against a corpus whose
@@ -323,7 +410,7 @@ class _TaskWorlds:
                 f"chunk), or drop this task from the set and say so."
             )
 
-    def settle(self) -> None:
+    def settle(self, only=None) -> None:
         """Let the scene come to rest before the policy sees it.
 
         The validated eval does this (`flow_mjwarp_frozen_eval.py:1083-1088`):
@@ -335,14 +422,57 @@ class _TaskWorlds:
         """
         if self._settle_steps <= 0:
             return
+
+        # `only` 给定时，只有这些 world 该被沉降。
+        #
+        # MJWarp 是批处理的：`mjw.step` 推进**所有** world，没有「只推进其中几个」的
+        # 接口。原来的 `_reset_indices()` 调用无参数 `settle()`，于是一个 world 因
+        # 发散被 guard 重置时，同 block 的健康 world 也被偷偷推进 `_settle_steps` 个
+        # 零动作控制步 —— 而这些步不进 `_elapsed`、不进 reward、不进 trajectory。
+        # 实测 peer world 的 qpos 被推进 1.4e-2。任何 guard 触发过的跑因此都不是
+        # 严格受控实验。
+        #
+        # 旧测试 `test_partial_reset_only_touches_the_named_worlds` 一直是绿的，
+        # 因为它只查 `_elapsed` —— 而 `_elapsed` 恰恰是唯一没被污染的量
+        # （由 `_reset_indices` 显式维护）。查的是那个不会变的字段。
+        #
+        # 所以只能：快照其余 world → 全体沉降 → 把其余 world 还原回去。
+        keep = None
+        if only is not None:
+            sel = np.asarray(only, dtype=np.int64).ravel()
+            keep = np.setdiff1d(np.arange(self.n, dtype=np.int64), sel)
+        snap = ctl_snap = None
+        if keep is not None and keep.size:
+            snap = self.env.snapshot_worlds(keep)
+            # 控制器的 per-world 状态同样会被 dummy 动作改写，必须一起还原。
+            kt = torch.as_tensor(keep, dtype=torch.long,
+                                 device=self.controller._gripper_command.device)
+            ctl_snap = (kt,
+                        self.controller._gripper_command.index_select(0, kt).clone(),
+                        self.controller._initial_arm_qpos.index_select(0, kt).clone())
+
         dummy = np.zeros((self.n, 7), dtype=np.float32)
         dummy[:, -1] = -1.0
         for _ in range(self._settle_steps):
             self.env.step_with_split_controller(dummy, self.controller,
                                                 return_obs=False)
 
+        if snap is not None:
+            self.env.restore_worlds(snap, keep)
+            kt, grip, nsref = ctl_snap
+            self.controller._gripper_command.index_copy_(0, kt, grip)
+            self.controller._initial_arm_qpos.index_copy_(0, kt, nsref)
+
     def observe(self) -> dict:
         main, wrist = self.obs_builder.images()
+        # Photometric jitter, off unless the config asks for it. Applied HERE --
+        # on the way out of the env -- so the policy, the replay buffer and any
+        # logging all see the same perturbed image. Applying it inside the
+        # policy adapter instead would leave the recorded observation and the
+        # trained-on observation different, which is the shape of defect this
+        # pipeline keeps paying for.
+        main = self._jitter.apply(main, generator=self._jitter_gen)
+        wrist = self._jitter.apply(wrist, generator=self._jitter_gen)
         return {"main_images": main, "wrist_images": wrist,
                 "states": self.obs_builder.proprio()}
 
@@ -420,6 +550,69 @@ class MJWarpLiberoEnv:
         self.ignore_terminations = bool(cfg.get("ignore_terminations", False))
         self._seed = int(cfg.get("seed", 0)) + int(seed_offset)
         self.group_size = int(cfg.get("group_size", 1) or 1)
+
+        # Non-finite guard. On by default because the alternative is silent:
+        # MJWarp deliberately ships without CPU MuJoCo's `mj_checkPos/Vel/Acc`
+        # (upstream mujoco_warp#1307, closed as "an intentional design choice to
+        # reduce overhead and expose potential future bugs"), so a world whose
+        # state goes non-finite keeps integrating and its NaN flows straight into
+        # the observation, the policy, and the batch -- with no warning anywhere.
+        # We saw exactly that: `advantages_mean` NaN from step 27 on, no log line.
+        #
+        # Configurable so its cost and its firing rate can be measured; a guard
+        # that cannot be switched off cannot be A/B'd against.
+        self._nonfinite_guard = bool(cfg.get("nonfinite_guard", True))
+        # DETECTION and HANDLING are separate switches, and they have to be.
+        #
+        # The run-level A/B (guard on vs off, "did a NaN appear") turned out to
+        # be the wrong instrument: NaN shows up in roughly 3-4 of ~20 runs, so
+        # separating a 20% rate from a 5% one needs tens of 4-hour runs. Worse,
+        # turning the guard off to get a control arm ALSO turned off detection,
+        # so that arm could not report whether divergence had even occurred --
+        # a control that cannot measure the thing it is a control for.
+        #
+        # `detect_only` scans and counts every step but never resets, so
+        # divergence becomes a COUNT (events per 1000 control steps) observable
+        # in both arms. A count comparison needs far fewer runs than a binary.
+        self._nonfinite_detect_only = bool(cfg.get("nonfinite_detect_only", False))
+        self._nonfinite_hits = 0
+        self._nonfinite_worlds = set()
+        self._nonfinite_reported = 0
+        # ONSETS are the comparable quantity across the two arms; `hits` is not.
+        #
+        # With handling on, a diverged world is reset and is finite again next
+        # step, so it contributes one hit. With detect-only it is left diverged
+        # and contributes a hit on EVERY subsequent step until the episode ends.
+        # Comparing `hits` between the arms would therefore show the control arm
+        # "diverging more", when all it measures is that nothing cleaned up.
+        # An onset is a transition finite -> non-finite, which counts the event
+        # once in both arms.
+        self._nonfinite_onsets = 0
+        self._prev_nonfinite = set()
+        # Denominator for the rate. Deliberately NOT `_elapsed`, which resets
+        # with the episode; a rate needs a monotonic denominator.
+        self._control_steps = 0
+        # The summary CANNOT live only in `close()`: RLinf never calls it
+        # (`grep -c '.close()'` over its env_worker.py is 0, and the runner has
+        # no finalize path either). The detect-only arm therefore completed
+        # 40/40 steps and emitted the onset rate exactly ZERO times -- the
+        # instrument existed, ran nowhere, and its silence read as "nothing to
+        # report". Same shape as the probe that sat in a file the run never
+        # executes. So emit periodically as well. 0 disables.
+        #
+        # It also fixes the other blind spot: the per-event print is capped at
+        # 40 lines, after which `onsets` stops being visible in the log even
+        # though it keeps incrementing.
+        self._nonfinite_summary_every = int(cfg.get("nonfinite_summary_every", 5000))
+        # Worlds whose OBSERVATION went non-finite while qpos/qvel stayed clean.
+        # The qpos/qvel scan is the right primary check and it is what actually
+        # caught the one real divergence we have observed. But the critic is fed
+        # main_images/wrist_images/states, so a NaN born in the raycaster or the
+        # proprio math is invisible to it. PREVENTIVE: this has never been seen
+        # in a real run. It is here so that if it ever happens it is reported
+        # rather than silently feeding prev_values.
+        self._nonfinite_obs_only = 0
+        self._nonfinite_obs_reported = 0
 
         if task_ids is None:
             task_ids = cfg.get("task_ids", None)
@@ -577,20 +770,139 @@ class MJWarpLiberoEnv:
         if indices is None:
             for sub in self.subs:
                 sub.env.reset(randomize=randomize)
+                # ⚠️ 在 settle() **之前**取参考，这一点是实测逼出来的。
+                #
+                # 先写的版本放在 settle() 之后，理由是「settle 后的 qpos 才是策略真正
+                # 看到的起点」。`test_deterministic_reset_is_actually_deterministic`
+                # 立刻变红：`reset(randomize=False)` 的变异从 ~0 涨到 6.2e-3。
+                #
+                # 根因：settle 后的 qpos 带着**世界间 1.6e-5 的差异**，那是 CUDA 并行
+                # 归约次序造成的（同一实验在 warp CPU 后端上是 bit-identical，所以不是
+                # 内在的）。放在 settle 之后，等于把这点浮点噪声**固化**成每个世界各自
+                # 的控制目标，再由 nullspace_kp=10 持续放大。
+                #
+                # 放在 settle 之前，取到的是刚写入的标称初始姿态：确定、无归约噪声，
+                # 而作为冗余自由度的姿态偏好，它不需要精确到 1e-5。
+                sub.controller.reset()
                 sub.settle()
+                # 零空间参考必须跟上本 episode 的真实初始姿态。
+                #
+                # `WarpTorqueOSC.__init__` 快照的是**构造那一刻**的 qpos，而控制器在
+                # `_TaskWorlds.__init__` 里、`WarpVecEnv` 还没 reset 时就构造了 ——
+                # 那时 qpos 还是 `mjm.qpos0`。RL 主线又从不调用 `controller.reset()`
+                # （调用它的全是 flow_* / diagnose_* / bench_*），这个快照于是永不更新。
+                #
+                # 实测：libero_10 的 t2/t3/t8/t9 参考与真实初始姿态差 2.42-2.47 rad
+                # ≈ 139°-142°，而参考与 qpos0 逐位相等。nullspace_kp=10.0 的零空间力矩
+                # 因此每一步都在把手臂拉向一个不属于本 episode 的姿态。
+                #
+                # 必须在 settle() **之后**：settle 让状态落定，此刻的 qpos 才是策略
+                # 真正看到的起点。
+                sub.controller.reset()
             self._elapsed.zero_()
             self._reset_metrics()
         else:
-            idx = np.asarray(sorted(indices), dtype=np.int64)
-            for sl, sub in zip(self.slices, self.subs):
-                local = idx[(idx >= sl.start) & (idx < sl.stop)] - sl.start
-                if len(local):
-                    sub.env.reset_worlds(local)
-                    sub.settle()
-            tidx = torch.as_tensor(idx, dtype=torch.long)
-            self._elapsed[tidx] = 0
-            self._reset_metrics(tidx)
+            self._reset_indices(indices)
         return self._observe(), self._infos(self._success())
+
+    def _reset_indices(self, indices: Sequence[int]) -> None:
+        """Reset the given global world indices in place.
+
+        Split out of `reset` so the non-finite guard reuses it rather than
+        keeping a second copy of "which pieces of per-world state have to be
+        rolled back". Three hand-copied lists of that kind is how the curb
+        source ended up leaking in the other repo -- the copies drift, and the
+        one that is missed fails silently.
+        """
+        idx = np.asarray(sorted(indices), dtype=np.int64)
+        for sl, sub in zip(self.slices, self.subs):
+            local = idx[(idx >= sl.start) & (idx < sl.stop)] - sl.start
+            if len(local):
+                sub.env.reset_worlds(local)
+                # 同样在 settle 之前，理由见 `reset()` 里的长注释。
+                # 只换这批世界的参考 —— 其它世界还在自己的 episode 中途，
+                # 动它们等于在半路改变它们的控制目标。
+                sub.controller.reset(indices=local)
+                # 只沉降被重置的 world；其余 world 还在自己的 episode 中途。
+                sub.settle(only=local)
+        tidx = torch.as_tensor(idx, dtype=torch.long)
+        self._elapsed[tidx] = 0
+        self._reset_metrics(tidx)
+
+    def _nonfinite_world_indices(self) -> list:
+        """Global indices of worlds whose physics state is no longer finite.
+
+        Reads `qpos`/`qvel` rather than the rendered observation: an image can
+        still look plausible while the state behind it has already gone, and by
+        the time the NaN reaches the image it has also reached the reward and
+        the value target.
+        """
+        bad = []
+        for sl, sub in zip(self.slices, self.subs):
+            st = sub.env.observe(to_host=True)
+            ok = (np.isfinite(st["qpos"]).all(axis=1)
+                  & np.isfinite(st["qvel"]).all(axis=1))
+            if not ok.all():
+                bad.extend((sl.start + np.nonzero(~ok)[0]).tolist())
+        return bad
+
+    def _record_nonfinite(self, bad: Sequence[int], onsets: int = 0) -> None:
+        """Count and announce a divergence event. Does NOT touch the worlds.
+
+        Runs in both modes, so the event rate is measurable with handling on or
+        off. `DETECT-ONLY` appears in the line when nothing was reset, because a
+        log line that reads the same in both modes would make the two arms
+        indistinguishable in the logs -- which is how the previous A/B lost its
+        control arm.
+        """
+        self._nonfinite_hits += len(bad)
+        self._nonfinite_worlds.update(int(i) for i in bad)
+        if self._nonfinite_reported < 40:
+            self._nonfinite_reported += 1
+            action = ("resetting them; their episodes end here"
+                      if self._nonfinite_guard
+                      else "DETECT-ONLY: leaving them diverged, nothing reset")
+            print(f"[mjwarp-env] NON-FINITE physics in worlds {sorted(bad)} -- "
+                  f"{action}. "
+                  f"(hit {self._nonfinite_hits}, onsets {self._nonfinite_onsets}, "
+                  f"distinct worlds {len(self._nonfinite_worlds)}, control step "
+                  f"{self._control_steps}) "
+                  f"See mujoco_warp#1307 (no state check by design) and #1415 "
+                  f"(newton-solver Cholesky lacks a pivot floor).", flush=True)
+
+    def _check_obs_blind_spot(self, obs: dict, state_bad: set) -> None:
+        """Report worlds whose observation is non-finite while physics is not.
+
+        `state_bad` is what the qpos/qvel scan just found, so anything flagged
+        here is by construction OUTSIDE that scan's reach -- which is the whole
+        point of the check.
+        """
+        bad = None
+        for key in ("main_images", "wrist_images", "states"):
+            v = obs.get(key)
+            if not torch.is_tensor(v) or not v.is_floating_point():
+                continue
+            flat = v.detach().reshape(v.shape[0], -1)
+            good = torch.isfinite(flat).all(dim=1)
+            bad = (~good) if bad is None else (bad | ~good)
+        if bad is None or not bool(bad.any()):
+            return
+        only = [i for i in torch.nonzero(bad).flatten().tolist()
+                if i not in state_bad]
+        if not only:
+            return              # already reported by the qpos/qvel scan
+        self._nonfinite_obs_only += len(only)
+        if self._nonfinite_obs_reported < 20:
+            self._nonfinite_obs_reported += 1
+            print(f"[mjwarp-env] OBS-BLIND-SPOT worlds {sorted(only)} have a "
+                  f"non-finite OBSERVATION while qpos/qvel are finite -- the "
+                  f"state scan cannot see this, and it feeds prev_values and "
+                  f"prev_logprobs directly. (total {self._nonfinite_obs_only}, "
+                  f"control step {self._control_steps})", flush=True)
+
+    def _handle_nonfinite(self, bad: Sequence[int]) -> None:
+        """Reset the diverged worlds. Only called when handling is enabled."""
+        self._reset_indices(bad)
 
     def chunk_step(self, chunk_actions):
         """Execute a chunk of actions, one env step per chunk entry.
@@ -628,6 +940,25 @@ class MJWarpLiberoEnv:
             for sl, sub in zip(self.slices, self.subs):
                 sub.step(actions[sl, t].cpu().numpy())
             self._elapsed += 1
+            self._control_steps += 1
+            if (self._nonfinite_summary_every
+                    and self._control_steps % self._nonfinite_summary_every == 0):
+                self._emit_nonfinite_summary(f"step {self._control_steps}")
+            # Before anything reads the state. Checking after `_observe()` would
+            # be too late: the NaN is already in the images handed to the policy.
+            #
+            # Detection runs if EITHER switch is on; handling only if the guard
+            # proper is on. That split is the whole point -- see `__init__`.
+            _detect = self._nonfinite_guard or self._nonfinite_detect_only
+            diverged = self._nonfinite_world_indices() if _detect else []
+            _cur = {int(i) for i in diverged}
+            _onsets = _cur - self._prev_nonfinite
+            self._prev_nonfinite = _cur
+            if diverged:
+                self._nonfinite_onsets += len(_onsets)
+                self._record_nonfinite(diverged, len(_onsets))
+                if self._nonfinite_guard:
+                    self._handle_nonfinite(diverged)
             success = self._success()
             step_reward = self._calc_step_reward(success)
             # RAW success, before any ignore_terminations suppression
@@ -635,7 +966,21 @@ class MJWarpLiberoEnv:
             rewards[:, t] = step_reward
             terms[:, t] = success if not self.ignore_terminations else False
             truncs[:, t] = self._elapsed >= self.max_episode_steps
-            obs_list.append(self._observe())
+            # AFTER the column assignment above, which writes the whole column
+            # and silently erased this flag when it was set earlier in the loop.
+            # A reset world was teleported to a fresh initial state, so the rest
+            # of this episode belongs to a different trajectory; marking it
+            # truncated stops the two being spliced together.
+            # ONLY when we actually reset. In detect-only mode the episode was
+            # not interrupted, so marking it truncated would fabricate an
+            # episode boundary that never happened and change the very rollout
+            # the control arm exists to leave untouched.
+            if diverged and self._nonfinite_guard:
+                truncs[diverged, t] = True
+            _obs = self._observe()
+            if _detect:
+                self._check_obs_blind_spot(_obs, _cur)
+            obs_list.append(_obs)
             infos_list.append(self._infos(success))
 
         if self.auto_reset or self.ignore_terminations:
@@ -666,7 +1011,40 @@ class MJWarpLiberoEnv:
                 infos_list[-1]["final_observation"] = final_obs
         return obs_list, rewards, terms, truncs, infos_list
 
+    def _emit_nonfinite_summary(self, reason: str) -> None:
+        """Print the counts AND the rate. Callable from anywhere, by design."""
+        # 条件是「探测有没有开」，不是「有没有发生过发散」。
+        #
+        # 原来写的是 `hits or detect_only`，于是 guard 开着、但这一跑干净时，
+        # 汇总一次都不出声 —— 「仪器安静」和「仪器坏了」再次不可区分。这是同一
+        # 形状的第三次：探针装在从不执行的文件里、汇总装在上游从不调用的钩子里、
+        # 现在是汇总被「必须先出事」挡住。
+        #
+        # `hits=0` 本身就是测量结果，而且是周期路径仍然活着的唯一证据 ——
+        # 恰恰是一次干净的跑最需要报出来的东西。
+        if not (self._nonfinite_guard or self._nonfinite_detect_only):
+            return
+        mode = "DETECT-ONLY (nothing reset)" if not self._nonfinite_guard else "handling"
+        per_k = (1000.0 * self._nonfinite_hits / self._control_steps
+                 if self._control_steps else float("nan"))
+        onset_k = (1000.0 * self._nonfinite_onsets / self._control_steps
+                   if self._control_steps else float("nan"))
+        # The rate, not just the count: the count is not comparable across runs
+        # of different length, and comparing counts is what made the previous
+        # arms look different when they were not.
+        print(f"[mjwarp-env] NONFINITE-SUMMARY ({reason}) mode={mode} "
+              f"hits={self._nonfinite_hits} "
+              f"distinct_worlds={len(self._nonfinite_worlds)} "
+              f"{sorted(self._nonfinite_worlds)} "
+              f"control_steps={self._control_steps} "
+              f"hits_per_1k_steps={per_k:.4f} "
+              f"ONSETS={self._nonfinite_onsets} "
+              f"onsets_per_1k_steps={onset_k:.4f} "
+              f"obs_only_blind_spot={self._nonfinite_obs_only}  "
+              f"<-- compare ONSETS across arms, not hits", flush=True)
+
     def close(self) -> None:
+        self._emit_nonfinite_summary("close")
         for sub in self.subs:
             sub.close()
 

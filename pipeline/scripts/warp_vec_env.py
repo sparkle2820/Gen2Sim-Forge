@@ -385,6 +385,15 @@ class WarpVecEnv:
             qpos = np.tile(self.mjm.qpos0.astype(np.float32), (self.N, 1))
             qvel = np.zeros((self.N, self.nv), dtype=np.float32)
         self.set_state(qpos, qvel)
+        # Full reset has to clear the carried-over fields too, not just qpos/qvel.
+        #
+        # `reset_worlds` already did this; this path did not, and the asymmetry
+        # was silent: qpos/qvel come back clean, so the state LOOKS reset, while
+        # a NaN left in qacc_warmstart/act/ctrl is pulled straight back in by the
+        # next `forward`/settle. The guard's entire remedy is "reset the world",
+        # so half its reset surface was not actually cleaning up.
+        self._clear_persistent(np.arange(self.N, dtype=np.int64))
+        mjw.forward(self._m, self._d)
         self._steps[:] = 0
         if self._reward_fn is not None and hasattr(self._reward_fn, "reset"):
             self._reward_fn.reset(self)
@@ -406,10 +415,80 @@ class WarpVecEnv:
             qpos[idx] = self.mjm.qpos0.astype(np.float32)
             qvel[idx] = 0.0
         self._write_qpos(qpos); self._write_qvel(qvel)
+        self._clear_persistent(idx)
         mjw.forward(self._m, self._d)
         self._steps[idx] = 0
         if self._reward_fn is not None and hasattr(self._reward_fn, "reset"):
             self._reward_fn.reset(self, idx)
+
+
+    # Fields `mjw.forward` does NOT recompute from qpos/qvel. Everything else in
+    # Data (M, cdof, xpos, qfrc_*, ...) is derived and comes back clean; these
+    # four carry across a step on purpose.
+    #
+    # Measured, not assumed: injecting a NaN into one world, stepping, then
+    # calling `reset_worlds` left 33 Data fields non-finite for that world --
+    # including `qpos` itself. `reset_worlds` did write finite qpos, but the
+    # settle steps that follow start the Newton solver from a NaN
+    # `qacc_warmstart` and re-apply a NaN `ctrl`, so the world is poisoned again
+    # within a few steps. A partial reset that leaves these is not a reset.
+    _PERSISTENT_ACROSS_STEP = ("ctrl", "qacc_warmstart", "qacc", "act")
+
+    def snapshot_worlds(self, idx: np.ndarray) -> dict:
+        """把 `idx` 这些 world 的完整可变状态取回主机。
+
+        存在的理由：MJWarp 是批处理的，`mjw.step` 推进**所有** world，没有「只推进
+        其中几个」的接口。所以「只让被重置的 world 沉降」只能靠：全体沉降 → 把其余
+        world 还原回沉降前。
+
+        必须覆盖 qpos/qvel **以及** `_PERSISTENT_ACROSS_STEP` —— 后者不会被
+        `mjw.forward` 从 qpos/qvel 重算，漏掉它们会得到「看起来还原了其实没有」的
+        状态（`_clear_persistent` 那条缺陷就是这么来的）。
+        """
+        idx = np.asarray(idx, dtype=np.int64)
+        snap = {"qpos": self._d.qpos.numpy()[idx].copy(),
+                "qvel": self._d.qvel.numpy()[idx].copy()}
+        for name in self._PERSISTENT_ACROSS_STEP:
+            arr = getattr(self._d, name, None)
+            if arr is None:
+                continue
+            host = arr.numpy()
+            if host.ndim < 1 or host.shape[0] != self.N:
+                continue
+            snap[name] = host[idx].copy()
+        return snap
+
+    def restore_worlds(self, snap: dict, idx: np.ndarray) -> None:
+        """把 `snapshot_worlds` 取回的状态写回 `idx` 这些 world。"""
+        idx = np.asarray(idx, dtype=np.int64)
+        qpos = self._d.qpos.numpy(); qpos[idx] = snap["qpos"]
+        qvel = self._d.qvel.numpy(); qvel[idx] = snap["qvel"]
+        self._write_qpos(qpos); self._write_qvel(qvel)
+        for name, val in snap.items():
+            if name in ("qpos", "qvel"):
+                continue
+            arr = getattr(self._d, name, None)
+            if arr is None:
+                continue
+            host = arr.numpy()
+            host[idx] = val
+            wp.copy(arr, wp.array(np.ascontiguousarray(host, dtype=host.dtype),
+                                  dtype=arr.dtype))
+        mjw.forward(self._m, self._d)
+
+    def _clear_persistent(self, idx: np.ndarray) -> None:
+        """Zero the carried-over rows for `idx`. Missing fields are skipped:
+        `act` only exists on models with actuator activation states."""
+        for name in self._PERSISTENT_ACROSS_STEP:
+            arr = getattr(self._d, name, None)
+            if arr is None:
+                continue
+            host = arr.numpy()
+            if host.ndim < 1 or host.shape[0] != self.N:
+                continue          # not world-major; not ours to touch
+            host[idx] = 0.0
+            wp.copy(arr, wp.array(np.ascontiguousarray(host, dtype=host.dtype),
+                                  dtype=arr.dtype))
 
     # ---- stepping --------------------------------------------------------
 

@@ -562,3 +562,388 @@ def test_env_flags_a_directional_light_scene():
         assert ok.subs[0].has_directional_light is False
     finally:
         ok.close()
+
+
+def _inject_nonfinite(env, world: int) -> None:
+    """Put a NaN in one world's `qpos`, through the documented state API.
+
+    MJWarp will not clean this up on its own: `forward.step()` still has
+    `mj_checkPos/Vel/Acc` as TODOs, and upstream closed the request for them
+    (mujoco_warp#1307) as an intentional choice. So once this is in, it stays in
+    and spreads -- which is precisely what the guard is for.
+    """
+    for sl, sub in zip(env.slices, env.subs):
+        if sl.start <= world < sl.stop:
+            st = sub.env.observe(to_host=True)
+            qpos, qvel = st["qpos"].copy(), st["qvel"].copy()
+            qpos[world - sl.start, 0] = float("nan")
+            sub.env.set_state(qpos, qvel)
+            return
+    raise AssertionError(f"world {world} is in no task block")
+
+
+def test_nonfinite_world_is_caught_reset_and_truncated(env):
+    """The guard's whole contract, on one world.
+
+    ⚠️ The `guard off` half is not decoration: without it this test would pass
+    against a build where the guard never runs, because a passing assertion on
+    "state is finite" is also what a NaN-free run produces. The off case pins
+    that this scenario really does produce a NaN.
+    """
+    env.reset()
+    actions = torch.zeros(NUM_ENVS, CHUNK, ACTION_DIM)
+
+    # --- guard off: the NaN survives and reaches the observation
+    env._nonfinite_guard = False
+    try:
+        _inject_nonfinite(env, world=1)
+        obs_list, _r, _t, truncs_off, _i = env.chunk_step(actions)
+        states_off = obs_list[-1]["states"]
+        assert not torch.isfinite(states_off[1]).all(), (
+            "injecting a NaN did not produce a non-finite observation, so the "
+            "'guard on' half below would prove nothing")
+        assert env._nonfinite_hits == 0
+    finally:
+        env._nonfinite_guard = True
+
+    # --- guard on: caught, reset, episode truncated, observation clean again
+    env.reset()
+    before_hits = env._nonfinite_hits
+    _inject_nonfinite(env, world=1)
+    obs_list, _r, _t, truncs_on, _i = env.chunk_step(actions)
+
+    assert env._nonfinite_hits > before_hits, "guard did not fire"
+    assert 1 in env._nonfinite_worlds
+    assert truncs_on[1].any(), "the diverged world's episode was not truncated"
+    assert not truncs_on[0].any(), "a healthy world was truncated too"
+    assert torch.isfinite(obs_list[-1]["states"]).all(), (
+        "the guard fired but a non-finite value still reached the observation")
+
+
+def test_guard_leaves_healthy_worlds_alone(env):
+    """It must not reset worlds that are fine -- a guard that trips constantly
+    would silently shorten every episode and look like a task-difficulty result."""
+    env.reset()
+    hits = env._nonfinite_hits
+    actions = torch.zeros(NUM_ENVS, CHUNK, ACTION_DIM)
+    _obs, _r, _t, truncs, _i = env.chunk_step(actions)
+    assert env._nonfinite_hits == hits, "guard fired on a healthy batch"
+    assert not truncs.any()
+
+
+def test_detect_only_counts_but_does_not_reset(env):
+    """`detect_only` must COUNT the divergence and change nothing else.
+
+    That is the entire contract of a control arm, and both halves are load
+    bearing. If it resets the world it is not a control arm; if it does not
+    count, it cannot measure the thing it exists to measure. The previous
+    guard-off control arm failed the second half silently -- switching the
+    guard off also switched detection off, so the arm reported `guard=0` and
+    that number meant "not looking", not "nothing happened".
+    """
+    env.reset()
+    actions = torch.zeros(NUM_ENVS, CHUNK, ACTION_DIM)
+
+    env._nonfinite_guard = False
+    env._nonfinite_detect_only = True
+    try:
+        before_hits = env._nonfinite_hits
+        before_steps = env._control_steps
+        _inject_nonfinite(env, world=1)
+        obs_list, _r, _t, truncs, _i = env.chunk_step(actions)
+
+        # counted ...
+        assert env._nonfinite_hits > before_hits, (
+            "detect-only did not record the event, so the control arm would "
+            "report zero divergences and that would read as 'none happened'")
+        assert 1 in env._nonfinite_worlds
+        # ... and the denominator advanced, or the rate is meaningless
+        assert env._control_steps > before_steps
+
+        # ... but nothing was reset: the NaN must still be there
+        assert not torch.isfinite(obs_list[-1]["states"][1]).all(), (
+            "detect-only reset the world -- then it is not a control arm, it "
+            "is the treatment with a different name")
+        # ... and no episode boundary was fabricated
+        assert not truncs[1].any(), (
+            "detect-only marked a truncation; that invents an episode boundary "
+            "which never happened and perturbs the very rollout this arm exists "
+            "to leave alone")
+    finally:
+        env._nonfinite_guard = True
+        env._nonfinite_detect_only = False
+
+
+def test_detect_only_off_by_default_scans_nothing(env):
+    """Default config must keep the old behaviour exactly.
+
+    With both switches off the env must not even scan -- otherwise every
+    existing run pays the scan cost and the flag is not really off.
+    """
+    env.reset()
+    actions = torch.zeros(NUM_ENVS, CHUNK, ACTION_DIM)
+    env._nonfinite_guard = False
+    env._nonfinite_detect_only = False
+    try:
+        before = env._nonfinite_hits
+        _inject_nonfinite(env, world=2)
+        env.chunk_step(actions)
+        assert env._nonfinite_hits == before, (
+            "something scanned with both switches off")
+    finally:
+        env._nonfinite_guard = True
+        # This test deliberately injects a NaN that NOTHING will clean up (both
+        # switches off, by construction). Leaving it behind hands the next test
+        # a pre-diverged world, which showed up as a bogus extra onset. A test
+        # that creates unhandled damage has to clear it.
+        env.reset()
+
+
+def test_detect_only_counts_each_divergence_once_not_once_per_step(env):
+    """ONSETS, not hits, is what the two arms can be compared on.
+
+    With handling on, a diverged world is reset and is finite again next step,
+    so it contributes one hit. With detect-only it stays diverged and
+    contributes a hit on every later step. Comparing `hits` would show the
+    control arm "diverging more" when all that differs is that nothing cleaned
+    up -- an artefact that would have inverted the experiment's conclusion.
+    """
+    env.reset()
+    actions = torch.zeros(NUM_ENVS, CHUNK, ACTION_DIM)
+
+    # Precondition, asserted rather than assumed: a leftover diverged world
+    # from an earlier test would read as an extra onset here and make the
+    # failure look like a counting bug in the code under test.
+    assert torch.isfinite(env._observe()["states"]).all(), (
+        "reset did not leave every world finite, so this test's premise "
+        "does not hold and its onset count would be meaningless")
+
+    env._nonfinite_guard = False
+    env._nonfinite_detect_only = True
+    try:
+        onsets_before = env._nonfinite_onsets
+        _inject_nonfinite(env, world=1)
+        env.chunk_step(actions)          # first sighting -> exactly one onset
+        after_first = env._nonfinite_onsets
+        assert after_first == onsets_before + 1, (
+            f"expected exactly 1 onset, got {after_first - onsets_before}")
+
+        hits_after_first = env._nonfinite_hits
+        env.chunk_step(actions)          # still diverged, must NOT re-onset
+        assert env._nonfinite_onsets == after_first, (
+            "the same unresolved divergence was counted as a second onset; "
+            "the control arm would then appear to diverge more than the "
+            "treatment purely because nothing reset it")
+        assert env._nonfinite_hits > hits_after_first, (
+            "hits should keep accruing while the world stays diverged -- "
+            "that is exactly why hits is not the comparable quantity")
+    finally:
+        env._nonfinite_guard = True
+        env._nonfinite_detect_only = False
+
+
+def test_full_reset_clears_a_diverged_world(env):
+    """A full `reset()` must clear a diverged world, exactly as a partial one does.
+
+    `_clear_persistent` was added to `WarpVecEnv.reset_worlds`, which is the
+    path the non-finite guard uses. The full-reset path is different --
+    `MJWarpLiberoEnv.reset(indices=None)` -> `WarpVecEnv.reset()` ->
+    `set_state()` -- and it was never given the same treatment. So qpos/qvel get
+    overwritten while the NaN survives in `qacc_warmstart`/`act`/`ctrl`, and the
+    next settle/step pulls it straight back into the state.
+
+    This matters beyond tidiness: the guard's whole remedy is "reset the world",
+    and half the reset surface did not actually clean up.
+    """
+    env.reset()
+    env._nonfinite_guard = False
+    env._nonfinite_detect_only = False
+    try:
+        _inject_nonfinite(env, world=1)
+        # step once with the guard off so the NaN propagates into the
+        # carried-over fields, which is the situation being tested
+        env.chunk_step(torch.zeros(NUM_ENVS, CHUNK, ACTION_DIM))
+    finally:
+        env._nonfinite_guard = True
+
+    obs, _infos = env.reset()
+    assert torch.isfinite(obs["states"]).all(), (
+        "a full reset() left a non-finite observation behind: qpos/qvel were "
+        "rewritten but the persistent fields still carry the NaN")
+
+
+def test_nonfinite_summary_is_emitted_without_close(env, capsys):
+    """The summary must appear from stepping alone, not only from `close()`.
+
+    `close()` is never called: `grep -c '\.close()'` over RLinf's env_worker.py
+    is 0, and the runner has no finalize path either. So the whole
+    NONFINITE-SUMMARY line -- the only place the onset RATE is reported -- was
+    written into a hook upstream never triggers, and the detect-only arm
+    finished 40/40 steps having emitted it exactly zero times.
+
+    Same shape as the probe that sat in a file the run never executed: the
+    instrument existed, ran nowhere, and its silence read as "nothing to say".
+    """
+    env.reset()
+    env._nonfinite_guard = False
+    env._nonfinite_detect_only = True
+    env._nonfinite_summary_every = 2      # CHUNK=3 steps -> must cross it
+    try:
+        capsys.readouterr()               # drop anything buffered
+        env.chunk_step(torch.zeros(NUM_ENVS, CHUNK, ACTION_DIM))
+        out = capsys.readouterr().out
+        assert "NONFINITE-SUMMARY" in out, (
+            "no periodic summary: the onset RATE is unobservable for the whole "
+            "run, exactly as it was in the detect-only arm")
+        assert "onsets_per_1k_steps" in out, "summary lacks the comparable rate"
+    finally:
+        env._nonfinite_guard = True
+        env._nonfinite_detect_only = False
+        env._nonfinite_summary_every = 0
+
+
+def test_guard_reports_observation_blind_spot(env, capsys):
+    """A NaN born DOWNSTREAM of qpos/qvel must not pass unreported.
+
+    `_nonfinite_world_indices` scans qpos/qvel, and its docstring argues for
+    that over scanning the image -- correctly, as far as it goes: the run that
+    finally caught a real divergence caught it on qpos/qvel. But the critic is
+    fed `main_images`/`wrist_images`/`states`, so a NaN originating in the
+    raycaster or the proprio math is invisible to that scan while flowing
+    straight into `prev_values` and `prev_logprobs`.
+
+    This blind spot has never been OBSERVED -- it is prevention, not a fix for
+    a seen failure, and it is labelled as such. What must not happen is that it
+    stays undetectable.
+    """
+    env.reset()
+    actions = torch.zeros(NUM_ENVS, CHUNK, ACTION_DIM)
+    real_observe = env._observe
+
+    def poisoned_observe():
+        obs = real_observe()
+        obs["states"] = obs["states"].clone()
+        obs["states"][2] = float("nan")   # physics stays finite; obs does not
+        return obs
+
+    env._observe = poisoned_observe
+    try:
+        capsys.readouterr()
+        env.chunk_step(actions)
+        out = capsys.readouterr().out
+        assert "OBS-BLIND-SPOT" in out, (
+            "a non-finite observation with finite qpos/qvel passed unreported; "
+            "the guard cannot see the channel that actually feeds the critic")
+        assert env._nonfinite_obs_only > 0, "blind-spot counter did not move"
+    finally:
+        env._observe = real_observe
+
+
+def test_periodic_summary_speaks_even_with_zero_divergences(env, capsys):
+    """A clean run must still emit the summary, saying zero.
+
+    Third time this exact shape has bitten: a probe in a file the run never
+    executed; a summary in a hook upstream never calls; and now a summary
+    guarded by `hits or detect_only`, so a run with the guard ON and no
+    divergence emits nothing at all. In every case "the instrument is quiet"
+    and "the instrument is dead" produce identical output.
+
+    `hits=0` IS the measurement. It is also the only proof the periodic path
+    still runs, which is exactly what a clean run needs to report.
+    """
+    env.reset()
+    env._nonfinite_guard = True            # 处理模式，且不注入任何发散
+    env._nonfinite_detect_only = False
+    env._nonfinite_summary_every = 2
+    # 计数器是累计量，前面注入过 NaN 的测试会把它抬高。本测试问的是
+    # 「本次窗口零发散时还出不出声」，所以窗口内清零，跑完还原 —— 否则
+    # ONSETS=0 会被上一个测试的残留否掉（单跑绿、全套红）。
+    saved = (env._nonfinite_hits, env._nonfinite_onsets, set(env._prev_nonfinite))
+    env._nonfinite_hits = 0
+    env._nonfinite_onsets = 0
+    env._prev_nonfinite = set()
+    try:
+        capsys.readouterr()
+        env.chunk_step(torch.zeros(NUM_ENVS, CHUNK, ACTION_DIM))
+        out = capsys.readouterr().out
+        assert "NONFINITE-SUMMARY" in out, (
+            "clean run emitted no summary at all, so a silent run and a broken "
+            "instrument are once again indistinguishable")
+        assert "ONSETS=0" in out, "summary should report zero explicitly"
+    finally:
+        env._nonfinite_summary_every = 0
+        env._nonfinite_hits, env._nonfinite_onsets, env._prev_nonfinite = saved
+
+
+def test_nullspace_reference_tracks_the_actual_initial_pose(env):
+    """OSC 的零空间参考必须是 episode 的真实初始姿态，不是 `mjm.qpos0`。
+
+    `WarpTorqueOSC.__init__` 把**构造那一刻**的 qpos 快照成 `_initial_arm_qpos`，
+    而 `_TaskWorlds.__init__` 在 `WarpVecEnv` 还没 reset 时就构造了控制器 ——
+    那时 qpos 仍是 `mjm.qpos0`。RL 主线又从不调用 `controller.reset()`
+    （调用它的全是 `flow_*` / `diagnose_*` / `bench_*`），所以这个快照永不更新。
+
+    实测后果：libero_10 的 t2/t3/t8/t9 参考与真实初始姿态差 **2.42–2.47 rad
+    ≈ 139°–142°**，而参考与 `mjm.qpos0` 逐位相等（0.000000）。
+    `nullspace_kp=10.0` 的零空间力矩因此每一步都在把手臂拉向一个差约 140° 的姿态，
+    策略必须持续对抗它。
+
+    与 `_gripper_command` 跨 episode 不清零同源：都是「RL 主线从不 reset 控制器」。
+    """
+    import numpy as np
+    env.reset()
+    worst = 0.0
+    for sub in env.subs:
+        c = sub.controller
+        ref = c._initial_arm_qpos.detach().cpu().numpy()[0]
+        arm_idx = c._arm_qpos.detach().cpu().numpy()
+        cur = sub.env.observe(to_host=True)["qpos"][0][arm_idx]
+        worst = max(worst, float(np.abs(ref - cur).max()))
+    assert worst < 1e-3, (
+        f"零空间参考与真实初始姿态最大差 {worst:.4f} rad = {np.degrees(worst):.1f}°；"
+        f"控制器在把手臂拉向一个不属于本 episode 的姿态")
+
+
+def test_partial_reset_does_not_advance_peer_worlds(env):
+    """部分 reset 绝不能推进同 task block 里其它 world 的物理状态。
+
+    `settle()` 构造 `dummy = np.zeros((self.n, 7))` —— `self.n` 是**整个 task
+    block** 的 world 数，而 `step_with_split_controller` 推进所有 world。
+    `_reset_indices()` 调用的是无参数的 `sub.settle()`，于是一个 world 因发散被
+    guard 重置时，同 block 的健康 world 也被偷偷推进 `_settle_steps` 个零动作控制步
+    —— 而这些步不进 `_elapsed`、不进 reward、不进 trajectory。
+
+    后果：任何 guard 触发过的跑都不是严格受控实验，因为对照组被动过。
+
+    已有的 `test_partial_reset_only_touches_the_named_worlds` 只检查 `_elapsed`，
+    而 `_elapsed` 恰恰是**唯一没有被污染**的量（它由 `_reset_indices` 显式维护）。
+    测试查的是那个不会变的字段，所以它一直是绿的。
+    """
+    import numpy as np
+    env.reset()
+    env.chunk_step(torch.zeros(NUM_ENVS, CHUNK, ACTION_DIM))
+
+    # world 0 与 1 同属 block 0；只重置 0，检查 1 有没有被推进
+    sub = env.subs[0]
+    st_before = sub.env.observe(to_host=True)
+    qpos_before = st_before["qpos"][1].copy()
+    qvel_before = st_before["qvel"][1].copy()
+    grip_before = sub.controller._gripper_command.detach().cpu().numpy()[1].copy()
+    nsref_before = sub.controller._initial_arm_qpos.detach().cpu().numpy()[1].copy()
+    elapsed_before = env._elapsed[1].clone()
+
+    env.reset(indices=[0])
+
+    st_after = sub.env.observe(to_host=True)
+    dq = float(np.abs(st_after["qpos"][1] - qpos_before).max())
+    dv = float(np.abs(st_after["qvel"][1] - qvel_before).max())
+    dg = float(np.abs(sub.controller._gripper_command.detach().cpu().numpy()[1]
+                      - grip_before).max())
+    dn = float(np.abs(sub.controller._initial_arm_qpos.detach().cpu().numpy()[1]
+                      - nsref_before).max())
+
+    assert env._elapsed[1] == elapsed_before, "peer world 的 _elapsed 被改了"
+    assert dq < 1e-9, f"peer world 的 qpos 被推进了 {dq:.3e}"
+    assert dv < 1e-9, f"peer world 的 qvel 被推进了 {dv:.3e}"
+    assert dg < 1e-9, f"peer world 的夹爪累加器被改了 {dg:.3e}"
+    assert dn < 1e-9, f"peer world 的零空间参考被改了 {dn:.3e}"
