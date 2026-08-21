@@ -49,9 +49,17 @@ loss 照样从 0.346 降到 0.121、checkpoint 完全有效，**7 小时后 0/50
 标量，已对 `num_chunks × action_dim`（这里 84）求和。要逐元素请除以
 `actor/metric_width`。键最初就叫 `_elem`，那个名字本身是个谎。
 
-上游把「广播后张量的求和」除以「未广播的 mask 计数」，本配置下放大 **84 倍**
-（12 chunk × 7 动作维）。`rlinf_metric_fix.py` 默认加载，**保留**上游原值、
-另发一组正确尺度的：
+上游把「广播后张量的求和」除以「未广播的 mask 计数」，在
+`logprob_type` 与 `reward_type` **不对齐**时放大 84 倍（12 chunk × 7 动作维）。
+
+⚠️ **残差配置里这个放大不发生**，实测证实：`turbovla_ppo_libero_residual.yaml`
+两者都是 `chunk_level` → mask 与 ratio 形状一致 → 无广播。
+真实跑的 tfevents 里 `actor/metric_inflation = 1`、`actor/metric_width = 84`，
+`approx_kl` 与 `approx_kl_norm` 数值相同。
+**这不是修正没生效，是这个配置下没有需要修正的东西**（配置注释早写着，见 #1471）。
+tiny 配置用 `logprob_type: token_level`，那里才会放大。
+
+`rlinf_metric_fix.py` 默认加载，**保留**上游原值、另发一组正确尺度的：
 
 | 键 | 含义 |
 |---|---|
