@@ -179,8 +179,33 @@ class ResidualActorCritic(nn.Module):
                 nn.Linear(hidden, 1),
             )
 
-        self.critic_1 = _critic()
-        self.critic_2 = _critic() if twin_critic else None
+        # REGISTERED name must contain `value_head`; the ATTRIBUTE name stays
+        # `.critic_*`.
+        #
+        # Upstream `FSDPModelManager.build_optimizer` decides which parameters
+        # go into the critic group -- and therefore take `optim.value_lr` --
+        # by asking whether the PARAMETER NAME contains `value_head`.
+        # Registered as `critic_1/critic_2`, not one parameter matched: the
+        # critic group came out empty, every critic parameter fell into the
+        # actor group and took `optim.lr`.
+        #
+        # Measured: the optimizer had exactly 1 parameter group with
+        # lr=[1e-06], and `critic/lr` appears 0 times in 40 training steps
+        # because that key is only emitted when there is more than one group.
+        # The evidence was in the log the whole time, as an ABSENCE -- which is
+        # the third time in this investigation that a silent instrument read as
+        # a clean result.
+        #
+        # Only the `_modules` key moves. `object.__setattr__` keeps
+        # `.critic_1/.critic_2` working, so `values_both()` and every other
+        # call site are untouched.
+        _c1 = _critic()
+        _c2 = _critic() if twin_critic else None
+        self.value_head_1 = _c1
+        object.__setattr__(self, "critic_1", _c1)
+        if _c2 is not None:
+            self.value_head_2 = _c2
+        object.__setattr__(self, "critic_2", _c2)
 
     # -- pieces ------------------------------------------------------------
 

@@ -696,6 +696,37 @@ class TurboVLAResidualForRL(_RLinfPolicyCommon, nn.Module, BasePolicy):
         self.deterministic_eval = bool(deterministic_eval)
         self._obs_bridge = None
 
+    def train(self, mode: bool = True):
+        """Keep the frozen trunk in eval whatever the trainer does to us.
+
+        `freeze_module` does call `.eval()`, but the two halves of "frozen" do
+        not have the same durability: `requires_grad_(False)` is state on the
+        parameters and survives, while `.eval()` is a flag any later
+        `.train()` walks straight over. Both FSDP actor workers open every
+        training round with `self.model.train()`, which is *this* module, so
+        the backbone came back to life on the update pass.
+
+        Measured cost of not doing this (single obs, identical inputs):
+
+            eval  vs eval    0.000e+00     control -- kernels are deterministic
+            train vs train   1.43          14 dropout layers resampling
+            eval  vs train   mean 0.110    on |cond| mean 0.557  = ~20%
+
+        Rollout samples in eval and records `prev_logprobs`; the update pass
+        re-scored the same `pre_tanh` against a condition perturbed by 20%. So
+        the PPO ratio was never 1 even before the first optimizer step:
+        `approx_kl` 0.966 at step 0, mean ratio 0.81, 42% of samples clipped,
+        and success flat across 40 steps.
+
+        TurboVLA already does exactly this for the frozen BERT
+        (`TextEncoder.train` forces `self.bert.eval()`), which is why the text
+        half looked fine and the other 14 -- `vision_projection` and the
+        action-head decoder -- did not.
+        """
+        super().train(mode)
+        self.model.eval()
+        return self
+
     def _reference(self, cond: torch.Tensor, state: torch.Tensor):
         """`(a_ref, features)` from the frozen trunk. No grad ever flows here.
 

@@ -149,8 +149,12 @@ def test_gradients_reach_residual_and_critics(actor):
     grads = {n: p.grad for n, p in actor.named_parameters()}
     assert grads["log_std"] is not None and grads["log_std"].abs().sum() > 0
     assert grads["residual_net.4.weight"].abs().sum() > 0, "residual head got no gradient"
-    assert grads["critic_1.4.weight"].abs().sum() > 0
-    assert grads["critic_2.4.weight"].abs().sum() > 0, "second critic is dead weight"
+    # `value_head_*`, not `critic_*`: the REGISTERED name has to contain
+    # `value_head` or upstream's optimizer never puts these parameters in the
+    # critic group and they silently take the actor lr. Indexing by that name
+    # here means these two tests also guard the name from drifting back.
+    assert grads["value_head_1.4.weight"].abs().sum() > 0
+    assert grads["value_head_2.4.weight"].abs().sum() > 0, "second critic is dead weight"
 
 
 def test_both_critics_are_trained_at_a_SINGLE_state():
@@ -167,7 +171,7 @@ def test_both_critics_are_trained_at_a_SINGLE_state():
     feats = torch.randn(1, FEAT)
     a.value(feats).sum().backward()
     g = {n: p.grad for n, p in a.named_parameters()}
-    for head in ("critic_1.4.weight", "critic_2.4.weight"):
+    for head in ("value_head_1.4.weight", "value_head_2.4.weight"):
         assert g[head] is not None and g[head].abs().sum() > 0, (
             f"{head} received no gradient at a single state -- not a twin critic"
         )
@@ -420,3 +424,50 @@ def test_unsquashed_residual_is_still_bounded():
                 nn.init.normal_(layer.bias, std=5.0)
     delta, _ = a._heads(torch.randn(B, FEAT) * 10, torch.randn(B, NMOT) * 4)
     assert delta.abs().max() <= a.residual_scale + 1e-6
+
+
+def test_critics_register_under_a_value_head_name():
+    """Critic submodules must REGISTER under a name containing `value_head`.
+
+    Upstream `FSDPModelManager.build_optimizer` splits the critic parameter
+    group by asking whether the PARAMETER NAME contains `value_head`. Registered
+    as `critic_1/critic_2`, not one parameter matches, so the critic group is
+    empty, every critic parameter falls into the actor group and takes
+    `optim.lr` (1e-6) instead of `optim.value_lr` (1e-4).
+
+    Measured before this fix: 1 parameter group, lr=[1e-06], and `critic/lr`
+    appearing 0 times in 40 steps of training logs -- the key is only emitted
+    when there is more than one group, so the evidence was in the log all along.
+
+    The attribute name stays `.critic_1/.critic_2` so `values_both()` is
+    untouched; only the registration key moves.
+    """
+    import torch
+    from turbovla_residual_actor import ResidualActorCritic
+
+    ac = ResidualActorCritic(feature_dim=32, action_dim=7, twin_critic=True)
+
+    names = [n for n, _ in ac.named_parameters()]
+    critic_named = [n for n in names if "value_head" in n]
+    assert critic_named, (
+        "no parameter name contains 'value_head', so upstream builds an empty "
+        "critic group and value_lr is silently never applied")
+
+    # every critic parameter must be reachable under the matching name
+    n_head = sum(p.numel() for n, p in ac.named_parameters() if "value_head" in n)
+    n_c1 = sum(p.numel() for p in ac.critic_1.parameters())
+    n_c2 = sum(p.numel() for p in ac.critic_2.parameters())
+    assert n_head == n_c1 + n_c2, (
+        f"value_head-named params ({n_head}) != critic params ({n_c1 + n_c2}); "
+        "part of the critic would still take the actor lr")
+
+    # the attribute API must be unchanged -- values_both() depends on it
+    assert ac.critic_1 is not None and ac.critic_2 is not None
+    v1, v2 = ac.values_both(torch.zeros(2, 4, 32))
+    assert v1.shape == (2, 4) and v2.shape == (2, 4)
+    assert torch.isfinite(v1).all() and torch.isfinite(v2).all()
+
+    # and nothing should still be registered under the old key
+    assert "critic_1" not in ac._modules, (
+        "critic_1 is still a registered submodule; its params would be named "
+        "critic_1.* and land in the actor group again")
