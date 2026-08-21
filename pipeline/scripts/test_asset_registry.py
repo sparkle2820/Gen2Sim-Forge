@@ -214,7 +214,17 @@ def test_find_similar_matches_a_re_export_and_rejects_a_new_shape():
 def test_find_similar_does_not_guess_for_entries_without_a_descriptor():
     with tempfile.TemporaryDirectory() as d:
         r = AssetRegistry(os.path.join(d, "reg.json"))
-        r.add("hash_only", source="libero", upstream_lineage=["LIBERO"], license="undeclared")
+        # ⚠ lineage corrected 2026-08-20. This used to read `["LIBERO"]`, i.e. it
+        # asserted LIBERO is a ROOT. It is not, and that is now measured rather
+        # than argued: three GSO models hash EXACTLY to LIBERO assets at
+        # descriptor distance 0.00000 (Threshold_Porcelain_Coffee_Mug ->
+        # porcelain_mug, Threshold_Bead_Cereal_Bowl -> red_bowl,
+        # Threshold_Bistro_Ceramic_Dinner_Plate -> plate). LIBERO's
+        # stable_scanned_objects ARE Google Scanned Objects, so recording
+        # "LIBERO" as the root would dedup our own baseline per packager.
+        r.add("hash_only", source="libero",
+              upstream_lineage=["Google Scanned Objects", "LIBERO"],
+              license="undeclared")
         assert r.find_similar(np.zeros(19), n_vertices=4000) is None
 
 
@@ -311,7 +321,9 @@ def test_hit_returns_the_existing_entry_rather_than_overwriting():
     with tempfile.TemporaryDirectory() as d:
         r = AssetRegistry(os.path.join(d, "reg.json"))
         first = r.add("abc123", source="ycb", upstream_lineage=["YCB"], license="CC-BY-4.0")
-        again = r.add("abc123", source="libero", upstream_lineage=["LIBERO"], license="unknown")
+        again = r.add("abc123", source="libero",
+                      upstream_lineage=["Google Scanned Objects", "LIBERO"],
+                      license="unknown")
         assert again is first
         assert again["source"] == "ycb"
         assert len(r.entries) == 1

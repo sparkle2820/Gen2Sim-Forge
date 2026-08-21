@@ -264,12 +264,32 @@ def scene_key(fixture_names: Iterable[str], fixture_positions=None) -> str:
     called `layout_positions` with no such restriction, which would have keyed a
     kitchen by where the mug happened to be and minted a new scene per episode --
     the code contradicting the glossary written alongside it.
+
+    ⚠️ Names and positions are sorted TOGETHER, as pairs. The first version
+    sorted the names and left `fixture_positions` in the caller's order, which
+    broke the pairing: `scene_key(["counter","sink"], [pA,pB])` and
+    `scene_key(["sink","counter"], [pB,pA])` are the same room and produced
+    DIFFERENT keys, while `(["sink","counter"], [pA,pB])` -- a genuinely
+    different room, sink where the counter was -- produced the SAME key as the
+    first. Both directions were wrong at once.
+
+    📌 The test that should have caught it asserted the wrong thing: it compared
+    two orderings while passing the SAME position list, so it demanded equality
+    for a pair that ought to differ. `docs/15 §4`: a test that pins a wrong
+    value is worse than no test, because the value then looks verified.
     """
-    names = sorted(set(str(n) for n in fixture_names))
-    payload: Any = names
-    if fixture_positions is not None:
+    names = [str(n) for n in fixture_names]
+    if fixture_positions is None:
+        payload: Any = sorted(set(names))
+    else:
         pos = np.round(np.asarray(fixture_positions, dtype=np.float64), 2)
-        payload = [names, pos.tolist()]
+        if len(pos) != len(names):
+            raise ValueError(
+                f"{len(names)} fixture names but {len(pos)} positions; a scene "
+                f"key over a mismatched pairing is not an identity")
+        paired = sorted(zip(names, [list(map(float, p)) for p in pos.tolist()]),
+                        key=lambda t: (t[0], t[1]))
+        payload = [[n for n, _ in paired], [q for _, q in paired]]
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -283,6 +303,142 @@ def robot_key(robot: str, gripper: str, wrist_camera_pose=None) -> str:
     ).hexdigest()[:16]
 
 
+# --- variant / overlay / lineage: the three things P1 needs and the registry
+# --- did not have ---------------------------------------------------------
+#
+# Measured 2026-08-20 against the P1 principles before writing any of this:
+#
+#   geometry_hash collapses scale / rotation / texture to one key   ✅ works
+#     sphere, sphere x2, sphere rotated 0.7 rad, sphere re-textured
+#     -> all four hash to 8007c740df327494
+#   AssetRegistry.add returns the existing entry on a hit           ✅ works
+#     two adds of the same shape -> one entry
+#   the SECOND asset's distinguishing attributes                    ❌ DISCARDED
+#     add(gh, scale=1.0) then add(gh, scale=2.0) keeps scale=1.0 and the 2.0 is
+#     gone. That is not "variant is unimplemented", it is variant data being
+#     silently dropped -- the same shape as every other defect this layer exists
+#     to stop.
+#   'variant' / 'overlay' in the module                             ❌ 0 occurrences
+#
+# So: a variant records what makes a copy different, an overlay records what
+# makes a scene's dressing different, and neither opens a lineage. `CONTEXT.md`
+# fixes both definitions and this is their executable form.
+
+# Keys reserved in the registry file. Deliberately NOT 16-hex, so they can never
+# collide with a geometry_hash and the file stays readable by older code that
+# treats the whole dict as assets.
+RESERVED_KEYS = ("__overlays__", "__meta__")
+
+# Projects that RE-PACKAGE other people's geometry, and what they re-package.
+# `docs/14 §2`. Recording a re-packager as the root of a lineage makes dedup
+# happen per packager instead of per geometry, which is the one thing the
+# lineage field exists to prevent -- so it is refused, by name.
+REPACKAGERS = {
+    "dexart": ["PartNet-Mobility"],
+    "dexycb": ["YCB"],
+    "maniskill": ["RoboCasa", "ReplicaCAD", "AI2-THOR"],
+    "peract": ["RLBench"],
+    "peract2": ["RLBench"],
+    "robocasa365": ["RoboCasa"],
+    "robocasa": ["Objaverse", "Luma.ai"],
+    "vlabench": ["Objaverse", "RoboCasa", "Tripo.ai"],
+    "bi-dexhands": ["YCB", "PartNet-Mobility"],
+    "habitat": ["ReplicaCAD", "AI2-THOR", "HSSD"],
+    "homerobot": ["ReplicaCAD", "AI2-THOR"],
+    # docs/13 §2.1: LIBERO ships 14 HOPE + 11 scanned + 17 TurboSquid meshes and
+    # produced none of them. Recording "LIBERO" as a root would dedup our own
+    # baseline per packager -- and the scanned group is exactly where an overlap
+    # with Google Scanned Objects would show up.
+    "libero": ["HOPE", "Google Scanned Objects", "TurboSquid"],
+    "omnigibson": ["BEHAVIOR-1K"],
+}
+
+# What makes one copy of a mesh a different VARIANT. CONTEXT.md: 同一 mesh 的
+# 不同纹理、尺度、姿态或灯光 —— 不是新物体，不建立新 lineage.
+VARIANT_ATTRS = ("scale", "texture_sha256", "pose", "lighting")
+
+# What makes one dressing of a scene a different OVERLAY. CONTEXT.md: 同一场景的
+# 不同语言、任务、reward、随机种子或相机设置 —— 不是新场景.
+OVERLAY_ATTRS = ("language", "task", "reward", "seed", "camera")
+
+
+def _looks_like_key(k: str) -> bool:
+    """Reject only names in the reserved NAMESPACE that we do not know.
+
+    An earlier version demanded every key be a 16-hex geometry_hash. That looked
+    tighter and was wrong: `test_asset_registry.test_roundtrip_through_disk`
+    stores an entry under the key 'k', and nothing in this codebase ever
+    promised registry keys are hashes. The rule only has to keep the reserved
+    names from colliding with asset keys, so it only polices the `__` namespace.
+    """
+    return not (k.startswith("__") and k not in RESERVED_KEYS)
+
+
+def _norm(value):
+    if isinstance(value, (list, tuple, np.ndarray)):
+        return [round(float(x), 6) for x in np.asarray(value, dtype=np.float64).ravel()]
+    if isinstance(value, float):
+        return round(value, 6)
+    return value
+
+
+def variant_key(geometry_hash_: str, **attrs) -> str:
+    """Identity of one variant of a shape. Unknown attribute names are refused.
+
+    Refused rather than accepted-and-ignored: a caller passing `texture=` instead
+    of `texture_sha256=` would otherwise mint one key for every call and the
+    variant table would grow without bound while looking correct.
+    """
+    unknown = [k for k in attrs if k not in VARIANT_ATTRS]
+    if unknown:
+        raise ValueError(
+            f"unknown variant attributes {unknown}; a variant is defined by "
+            f"{list(VARIANT_ATTRS)} (CONTEXT.md). Anything else is either a new "
+            f"asset or a derived asset, and both take a different code path.")
+    payload = {k: _norm(v) for k, v in sorted(attrs.items()) if v is not None}
+    if not payload:
+        raise ValueError(
+            "a variant with no distinguishing attribute is the asset itself; "
+            "recording it would make every re-import look like a new variant")
+    return hashlib.sha256(
+        json.dumps([geometry_hash_, payload], sort_keys=True).encode()
+    ).hexdigest()[:16]
+
+
+def overlay_key(scene_key_: str, **attrs) -> str:
+    """Identity of one overlay on a scene. Same refusal rule as `variant_key`."""
+    unknown = [k for k in attrs if k not in OVERLAY_ATTRS]
+    if unknown:
+        raise ValueError(
+            f"unknown overlay attributes {unknown}; an overlay is defined by "
+            f"{list(OVERLAY_ATTRS)} (CONTEXT.md)")
+    payload = {k: _norm(v) for k, v in sorted(attrs.items()) if v is not None}
+    if not payload:
+        raise ValueError("an overlay with no distinguishing attribute is the scene itself")
+    return hashlib.sha256(
+        json.dumps([scene_key_, payload], sort_keys=True).encode()
+    ).hexdigest()[:16]
+
+
+def assert_lineage_is_rooted(source: str, upstream_lineage: list) -> None:
+    """The first element must be a ROOT, not a project that re-packaged one.
+
+    `docs/14 §2` maps the re-packagers. This is the check that makes
+    `upstream_lineage` a chain rather than a label: recording `["ManiSkill"]`
+    dedups per packager and re-imports RoboCasa's geometry under a new name.
+    """
+    if not upstream_lineage:
+        raise ValueError(f"{source}: upstream_lineage is required")
+    root = str(upstream_lineage[0]).strip().lower()
+    if root in REPACKAGERS:
+        raise ValueError(
+            f"{source}: upstream_lineage starts at {upstream_lineage[0]!r}, which "
+            f"RE-PACKAGES {REPACKAGERS[root]} rather than producing geometry. "
+            f"Record the original root first, e.g. "
+            f"{[REPACKAGERS[root][0], upstream_lineage[0]]} -- otherwise dedup "
+            f"happens per packager instead of per geometry (docs/14 §2).")
+
+
 class AssetRegistry:
     """Append-only record of what we already own, keyed by shape.
 
@@ -294,8 +450,18 @@ class AssetRegistry:
     def __init__(self, path: str):
         self.path = path
         self.entries: Dict[str, dict] = {}
+        self.overlays: Dict[str, dict] = {}
         if os.path.isfile(path):
-            self.entries = json.load(open(path))
+            raw = json.load(open(path))
+            self.overlays = raw.pop("__overlays__", {}) or {}
+            raw.pop("__meta__", None)
+            bad = [k for k in raw if not _looks_like_key(k)]
+            if bad:
+                raise ValueError(
+                    f"{path}: unknown reserved-namespace keys {bad[:5]}. Names "
+                    f"starting with '__' belong to the registry format; refusing "
+                    f"to load one this version does not understand.")
+            self.entries = raw
 
     def lookup(self, gh: str) -> Optional[dict]:
         return self.entries.get(gh)
@@ -315,17 +481,141 @@ class AssetRegistry:
                 f"(ManiSkill, BEHAVIOR, OmniGibson) must record the ORIGINAL "
                 f"source, or dedup happens per packager instead of per geometry."
             )
+        assert_lineage_is_rooted(source, upstream_lineage)
         if gh in self.entries:
-            return self.entries[gh]
+            # ⚠ The old behaviour returned here and DROPPED everything the caller
+            # passed. Measured: add(gh, scale=1.0) then add(gh, scale=2.0) kept
+            # 1.0 and lost 2.0 without a word. CONTEXT.md calls the second one a
+            # variant, so it is recorded as one instead of discarded.
+            existing = self.entries[gh]
+            # ⚠ Derived from VARIANT_ATTRS, never hand-listed. The hand-listed
+            # version covered "scale" and "texture_sha256" only, so a second
+            # copy differing in `pose` or `lighting` -- both declared supported
+            # right there in VARIANT_ATTRS -- was silently discarded.
+            # `test_duplicate_path_covers_VARIANT_ATTRS` fails if this drifts again.
+            incoming = dict(extra)
+            incoming["scale"] = scale
+            attrs = {k: incoming.get(k) for k in VARIANT_ATTRS
+                     if incoming.get(k) is not None}
+            if any(existing.get(k) != v for k, v in attrs.items()):
+                self.add_variant(gh, source=source, **attrs)
+            # ⚠ A second SOURCE for one geometry is not a variant -- the shape is
+            # identical, the provenance is not. Dropping it lost real, measured
+            # information: three GSO models hash bit-for-bit to LIBERO assets
+            # (descriptor distance 0.00000), and before this the registry kept
+            # only whichever source happened to arrive first. `license` in
+            # particular cannot be inherited from the other source: LIBERO's
+            # asset licence is UNDECLARED while GSO's is CC BY 4.0, and which
+            # one applies depends on which copy you actually redistribute.
+            self._record_source_alias(gh, source, license, upstream_lineage)
+            return existing
         self.entries[gh] = {
             "source": source,
             "upstream_lineage": list(upstream_lineage),
             "license": license,
             "derived_from": derived_from,
             "scale": scale,
+            "variants": {},
+            # Every provenance this geometry has been seen under, first-seen
+            # first. The top-level source/license/upstream_lineage stay as the
+            # first one so existing readers keep working; anything that needs
+            # the whole picture reads this.
+            "source_aliases": [{"source": source, "license": license,
+                                "upstream_lineage": list(upstream_lineage)}],
             **extra,
         }
         return self.entries[gh]
+
+    def _record_source_alias(self, gh: str, source: str, license: str,
+                             upstream_lineage: list) -> bool:
+        """Append a provenance we have not seen for this geometry. Returns True if new."""
+        e = self.entries[gh]
+        aliases = e.setdefault("source_aliases", [
+            {"source": e.get("source"), "license": e.get("license"),
+             "upstream_lineage": list(e.get("upstream_lineage") or [])}])
+        cand = {"source": source, "license": license,
+                "upstream_lineage": list(upstream_lineage)}
+        if cand in aliases:
+            return False
+        aliases.append(cand)
+        return True
+
+    def sources_of(self, gh: str) -> list:
+        """Every provenance recorded for one geometry."""
+        if gh not in self.entries:
+            raise ValueError(f"unknown geometry_hash {gh!r}")
+        e = self.entries[gh]
+        return list(e.get("source_aliases") or
+                    [{"source": e.get("source"), "license": e.get("license"),
+                      "upstream_lineage": list(e.get("upstream_lineage") or [])}])
+
+    # ---- variant / overlay / lineage -------------------------------------
+
+    def add_variant(self, gh: str, *, source: str = "", **attrs) -> str:
+        """Record a texture/scale/pose/lighting variant of a shape we already own.
+
+        Raises when the shape is unknown: a variant of nothing is a new asset,
+        and letting it through here would create a variant table whose parents
+        do not exist -- unresolvable later, and it looks like data.
+        """
+        if gh not in self.entries:
+            raise ValueError(
+                f"variant of unknown geometry_hash {gh!r}: a variant attaches to a "
+                f"shape already in the registry. Call add() first, or this is a "
+                f"new asset rather than a variant.")
+        vk = variant_key(gh, **attrs)
+        self.entries[gh].setdefault("variants", {})
+        self.entries[gh]["variants"].setdefault(
+            vk, {"source": source, **{k: _norm(v) for k, v in attrs.items()}})
+        return vk
+
+    def add_overlay(self, scene: str, *, source: str = "", **attrs) -> str:
+        """Record a language/task/reward/seed/camera overlay on a scene.
+
+        Overlays live beside the assets rather than inside one, because a scene
+        is not a geometry_hash. `CONTEXT.md`: 一个"新任务"通常只是 overlay.
+        """
+        ok = overlay_key(scene, **attrs)
+        self.overlays.setdefault(scene, {})
+        self.overlays[scene].setdefault(
+            ok, {"source": source, **{k: _norm(v) for k, v in attrs.items()}})
+        return ok
+
+    def lineage_chain(self, gh: str, _seen=None) -> list:
+        """Walk `derived_from` back to the root asset, refusing cycles.
+
+        A CoACD decomposition, a watertight repair and a decimation are all
+        derived (`CONTEXT.md`), so this is how one asks "what shape is this
+        really" without trusting the name it was stored under.
+        """
+        _seen = _seen or []
+        if gh in _seen:
+            raise ValueError(f"derived_from cycle: {_seen + [gh]}")
+        if gh not in self.entries:
+            raise ValueError(f"lineage broken: {gh!r} is not in the registry")
+        chain = _seen + [gh]
+        parent = self.entries[gh].get("derived_from")
+        if not parent:
+            return chain
+        return self.lineage_chain(parent, chain)
+
+    def variants_of(self, gh: str) -> dict:
+        if gh not in self.entries:
+            raise ValueError(f"unknown geometry_hash {gh!r}")
+        return dict(self.entries[gh].get("variants", {}))
+
+    def accept_if_new(self, gh: str, **kw):
+        """The P1 rule '只接收几何 hash 未命中的' as one call.
+
+        Returns (accepted: bool, entry). A hit is NOT an error -- it is the rule
+        working -- but the caller has to be told which happened, because
+        "recorded a new asset" and "recognised one we own" have different
+        downstream consequences and the old `add()` returned the same thing for
+        both.
+        """
+        hit = gh in self.entries
+        entry = self.add(gh, **kw)
+        return (not hit), entry
 
     def find_similar(self, descriptor, n_vertices: int = 0, tol: float = None):
         """Tolerant lookup. Returns (gh, entry, verdict) or None.
@@ -360,9 +650,12 @@ class AssetRegistry:
         return (*best, verdict) if verdict in ("SAME", "UNCERTAIN") else None
 
     def save(self) -> None:
+        payload = dict(self.entries)
+        if self.overlays:
+            payload["__overlays__"] = self.overlays
         tmp = self.path + ".tmp"
         with open(tmp, "w") as fh:
-            json.dump(self.entries, fh, indent=2, sort_keys=True)
+            json.dump(payload, fh, indent=2, sort_keys=True)
         os.replace(tmp, self.path)
 
 
