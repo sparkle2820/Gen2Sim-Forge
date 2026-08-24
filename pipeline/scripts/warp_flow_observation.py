@@ -152,9 +152,13 @@ class WarpFlowObservation:
         # ⚠️ Corpora built before and after are NOT image-for-image comparable
         # on those four tasks. Provenance should record which composition
         # produced a set of images.
+        clamp_source = "argument"
         if gl_clamp_order is None:
+            clamp_source = "environment"
             gl_clamp_order = os.environ.get("MJWARP_GL_CLAMP_ORDER", "0") not in ("0", "", "false", "False")
         self.gl_clamp_order = bool(gl_clamp_order)
+        print(f"[warp-flow-observation] gl_clamp_order={int(self.gl_clamp_order)} "
+              f"source={clamp_source}", flush=True)
         self._render_context = None
         self._rgb_outputs = None
 

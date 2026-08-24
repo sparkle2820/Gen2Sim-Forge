@@ -212,7 +212,8 @@ class ResidualActorCritic(nn.Module):
     def _net_dtype(self) -> torch.dtype:
         return self.residual_net[0].weight.dtype
 
-    def _heads(self, features: torch.Tensor, u_ref: torch.Tensor):
+    def _heads(self, features: torch.Tensor, u_ref: torch.Tensor,
+               motion_identity_mask: Optional[torch.Tensor] = None):
         """`u_ref` may carry the gripper's reference pre-tanh in its last slot."""
         """Run the net in ITS dtype, return float32.
 
@@ -228,6 +229,22 @@ class ResidualActorCritic(nn.Module):
         raw = self.residual_net(
             torch.cat([features.to(d), motion_ref.to(d)], dim=-1)).float()
         delta = self.residual_scale * torch.tanh(raw[..., :self.n_motion])
+        if motion_identity_mask is not None:
+            # The gate owns whole environments, while `delta` is normally
+            # [batch, horizon, motion].  A learned near-zero correction is not
+            # an identity after hundreds of closed-loop steps, so selected rows
+            # are zeroed exactly in pre-squash space.
+            identity = torch.as_tensor(
+                motion_identity_mask, device=delta.device, dtype=torch.bool
+            )
+            if identity.ndim != 1 or identity.shape[0] != delta.shape[0]:
+                raise ValueError(
+                    "motion_identity_mask must be [batch], got "
+                    f"{tuple(identity.shape)} for delta {tuple(delta.shape)}"
+                )
+            while identity.ndim < delta.ndim:
+                identity = identity.unsqueeze(-1)
+            delta = delta.masked_fill(identity, 0.0)
         # ★ The gripper is a residual too. Its base is the REFERENCE's pre-tanh
         # value, so a zeroed output layer reproduces the frozen policy's gripper
         # decision instead of a constant +1.
@@ -303,7 +320,8 @@ class ResidualActorCritic(nn.Module):
     def act(self, features: torch.Tensor, a_ref: Optional[torch.Tensor] = None,
             deterministic: bool = False, reduce: bool = True,
             u_ref: Optional[torch.Tensor] = None,
-            value_features: Optional[torch.Tensor] = None):
+            value_features: Optional[torch.Tensor] = None,
+            motion_identity_mask: Optional[torch.Tensor] = None):
         """Returns `(action, pre_tanh, log_prob, value)`.
 
         `pre_tanh` is returned rather than left to be recovered: `atanh(action)`
@@ -323,7 +341,9 @@ class ResidualActorCritic(nn.Module):
         u_ref = self._u_ref(a_ref, u_ref)
         dtype = u_ref.dtype
         motion_ref = u_ref[..., :self.n_motion]
-        delta, grip_logit = self._heads(features, u_ref)
+        delta, grip_logit = self._heads(
+            features, u_ref, motion_identity_mask=motion_identity_mask
+        )
         mean = motion_ref + delta
 
         if deterministic:
@@ -344,7 +364,8 @@ class ResidualActorCritic(nn.Module):
                          a_ref: Optional[torch.Tensor], action: torch.Tensor,
                          pre_tanh: torch.Tensor, reduce: bool = True,
                          u_ref: Optional[torch.Tensor] = None,
-                         value_features: Optional[torch.Tensor] = None):
+                         value_features: Optional[torch.Tensor] = None,
+                         motion_identity_mask: Optional[torch.Tensor] = None):
         """Re-score a stored action. `pre_tanh` must come from the rollout buffer.
 
         Recovering it with `atanh(action)` is lossy exactly where the policy
@@ -352,7 +373,9 @@ class ResidualActorCritic(nn.Module):
         stochastic head documents.
         """
         u_ref = self._u_ref(a_ref, u_ref)
-        delta, grip_logit = self._heads(features, u_ref)
+        delta, grip_logit = self._heads(
+            features, u_ref, motion_identity_mask=motion_identity_mask
+        )
         mean = u_ref[..., :self.n_motion] + delta
         grip = action[..., self.n_motion]
         lp = self._log_prob(pre_tanh, mean, grip_logit, grip)
@@ -381,6 +404,37 @@ class ResidualActorCritic(nn.Module):
         `freeze_module` is applied to it by the caller, so there is no way for a
         trunk parameter to reach an optimizer through here."""
         return list(self.parameters())
+
+    def optimizer_parameter_roles(self) -> dict[str, tuple[str, ...]]:
+        """Return a complete, explicit actor/critic optimizer partition.
+
+        RLinf used to infer the critic group from ``"value_head"`` appearing in
+        a parameter name. A module rename therefore silently changed its
+        learning rate. Ownership decides the role here; names only identify the
+        parameters to the runtime installer.
+        """
+        critic_ids = {
+            id(param)
+            for head in (self.critic_1, self.critic_2)
+            if head is not None
+            for param in head.parameters()
+        }
+        actor_names, critic_names = [], []
+        for name, param in self.named_parameters():
+            if not param.requires_grad:
+                continue
+            (critic_names if id(param) in critic_ids else actor_names).append(name)
+        actor_set, critic_set = set(actor_names), set(critic_names)
+        trainable = {
+            name for name, param in self.named_parameters() if param.requires_grad
+        }
+        if actor_set & critic_set or actor_set | critic_set != trainable:
+            raise RuntimeError(
+                "optimizer parameter roles are not a disjoint complete partition"
+            )
+        if not actor_names or not critic_names:
+            raise RuntimeError("both actor and critic optimizer roles must be non-empty")
+        return {"actor": tuple(actor_names), "critic": tuple(critic_names)}
 
 
 def freeze_module(module: nn.Module) -> int:

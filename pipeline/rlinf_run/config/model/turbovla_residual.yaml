@@ -23,6 +23,10 @@ residual_scale: 0.3
 # -2.0 是不显著损失成功率下探索量最大的一档。
 init_log_std: -2.0
 residual_hidden: 256
+# 可选：从已审计的 compact residual checkpoint 初始化。loader 会在复制任何
+# tensor 前核对 SFT 基座、结构、尺度、runtime task-id 契约和 raw-gripper 行。
+# t2/t3/t8/t9 修复版可用 Hydra override 指向它，不在通用配置里硬编码任务子集。
+residual_init_checkpoint: null
 twin_critic: True
 add_value_head: True
 state_dependent_std: False

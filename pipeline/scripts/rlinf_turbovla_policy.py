@@ -132,6 +132,34 @@ class _RLinfPolicyCommon:
             )
         return self._bounds_cache
 
+    def set_motion_identity_gate(self, gate):
+        """Install a deterministic language -> identity-mask callable.
+
+        The callable receives ``(instructions, device=...)`` and returns a bool
+        tensor shaped ``[batch]``.  The policy owns this seam because it still
+        owns the language strings; the action head only sees fused features.
+        Rollout and update both call it, so PPO re-scores the same distribution.
+        """
+        if gate is not None and not callable(gate):
+            raise TypeError("motion identity gate must be callable or None")
+        self._motion_identity_gate_fn = gate
+        return self
+
+    def _motion_identity_mask(self, instructions, device):
+        gate = getattr(self, "_motion_identity_gate_fn", None)
+        if gate is None:
+            return None
+        mask = torch.as_tensor(
+            gate(instructions, device=device), device=device, dtype=torch.bool
+        )
+        expected = (len(instructions),)
+        if tuple(mask.shape) != expected:
+            raise ValueError(
+                f"motion identity gate returned {tuple(mask.shape)}, "
+                f"expected {expected}"
+            )
+        return mask
+
     def default_forward(self, forward_inputs=None, compute_logprobs: bool = False,
                         compute_entropy: bool = False,
                         compute_values: bool = False, **kwargs):
@@ -151,6 +179,9 @@ class _RLinfPolicyCommon:
             )
         cond = self._condition(instructions, samples)
         u_ref, feats = self._reference(cond, state)
+        motion_identity_mask = self._motion_identity_mask(
+            instructions, device=u_ref.device
+        )
 
         out = {}
         if compute_logprobs or compute_entropy:
@@ -159,7 +190,8 @@ class _RLinfPolicyCommon:
             action = torch.cat([torch.tanh(pre_tanh), gripper.unsqueeze(-1)], dim=-1)
             logprob, value = self.actor.evaluate_actions(
                 feats, None, action, pre_tanh, reduce=False, u_ref=u_ref,
-                value_features=feats.mean(dim=-2))
+                value_features=feats.mean(dim=-2),
+                motion_identity_mask=motion_identity_mask)
             value = value.unsqueeze(-1)
             if compute_logprobs:
                 out["logprobs"] = logprob
@@ -340,7 +372,8 @@ class TurboVLAForRLActionPrediction(_RLinfPolicyCommon, nn.Module, BasePolicy):
             # tensors only: RLinf splits every value along dim 0 to hand each
             # actor shard its slice, so a list or a nested dict raises there
             "forward_inputs": _pack_forward_inputs(
-                instructions, samples, state, pre_tanh, rollout_mu),
+                instructions, samples, state, pre_tanh, rollout_mu,
+                training_task_slot=env_obs.get("training_task_slot")),
         }
         return env_action, result
 
@@ -445,6 +478,164 @@ class TurboVLAForRLActionPrediction(_RLinfPolicyCommon, nn.Module, BasePolicy):
         return [p for p in self.parameters() if id(p) not in rl]
 
 
+class FrozenBertPrototypeIdentityGate:
+    """Classify instructions from frozen BERT features, without task ids.
+
+    The gate may only choose whether the motion residual is exactly zero.  It
+    never selects an action or a task-specific residual, which keeps the
+    policy's runtime input contract at ``(images, proprioception, language)``.
+    """
+
+    def __init__(self, text_encoder, payload: Mapping[str, Any]) -> None:
+        if payload.get("kind") != "frozen_bert_nearest_prototype":
+            raise ValueError(
+                f"unsupported language gate: {payload.get('kind')!r}"
+            )
+        if payload.get("runtime_inputs") != "language_strings_only":
+            raise ValueError("language gate is not certified language-only")
+        labels = [int(label) for label in payload.get("labels", ())]
+        prototypes = torch.as_tensor(payload.get("prototypes")).float()
+        if prototypes.ndim != 2 or prototypes.shape[0] != len(labels):
+            raise ValueError(
+                "language gate prototypes must be [labels, hidden], got "
+                f"{tuple(prototypes.shape)} for {len(labels)} labels"
+            )
+        identity_labels = frozenset(
+            int(label) for label in payload.get("identity_labels", ())
+        )
+        if not identity_labels or not identity_labels.issubset(labels):
+            raise ValueError("language gate identity labels are not in labels")
+        min_margin = float(payload.get("prototype_min_margin", 0.0))
+        if not math.isfinite(min_margin) or min_margin <= 0.0:
+            raise ValueError("language gate prototype margin must be finite and > 0")
+
+        self.text_encoder = text_encoder
+        self.labels = torch.tensor(labels, dtype=torch.long)
+        self.identity_labels = identity_labels
+        self.prototypes = torch.nn.functional.normalize(prototypes, dim=-1)
+        self.required_margin = 0.5 * min_margin
+        self.cache = {}
+        self.runtime_labels = {}
+        self.runtime_margins = {}
+
+    @torch.inference_mode()
+    def _classify(self, instructions, device):
+        hidden, token_mask, _ = self.text_encoder.encode_bert_hidden(
+            instructions, device=device
+        )
+        weight = token_mask.to(hidden.dtype).unsqueeze(-1)
+        pooled = (hidden.float() * weight).sum(1) / weight.sum(1).clamp_min(1.0)
+        embeddings = torch.nn.functional.normalize(pooled, dim=-1)
+        similarities = embeddings @ self.prototypes.to(device).T
+        if similarities.shape[1] < 2:
+            raise ValueError("language gate needs at least two prototypes")
+        top = similarities.topk(k=2, dim=1)
+        margin = top.values[:, 0] - top.values[:, 1]
+        if not bool((margin >= self.required_margin).all()):
+            raise ValueError(
+                "language gate confidence below certified margin: "
+                f"got {margin.cpu().tolist()}, required {self.required_margin}"
+            )
+        labels = self.labels.to(device)[top.indices[:, 0]]
+        return labels.cpu().tolist(), margin.cpu().tolist()
+
+    def __call__(self, instructions, *, device):
+        normalized = [str(text) for text in instructions]
+        missing = list(
+            dict.fromkeys(text for text in normalized if text not in self.cache)
+        )
+        if missing:
+            labels, margins = self._classify(missing, device)
+            for text, label, margin in zip(missing, labels, margins):
+                self.cache[text] = int(label) in self.identity_labels
+                self.runtime_labels[text] = int(label)
+                self.runtime_margins[text] = float(margin)
+        return torch.tensor(
+            [self.cache[text] for text in normalized],
+            dtype=torch.bool,
+            device=device,
+        )
+
+
+def load_residual_initialization(
+    policy, checkpoint, *, expected_base_checkpoint: str
+):
+    """Load a certified residual initialization without partial mutation.
+
+    All metadata, keys, shapes and the raw-gripper identity row are checked
+    before the first tensor is copied into ``policy``.  This prevents a wrong
+    checkpoint from leaving a half-loaded actor after ``load_state_dict``
+    raises.
+    """
+    payload = torch.load(checkpoint, map_location="cpu", weights_only=False)
+    schema = payload.get("schema")
+    allowed = {
+        "t2389-routed-residual-v1",
+        "t2389-routed-residual-language-gate-v1",
+    }
+    if schema not in allowed:
+        raise ValueError(f"unsupported residual initialization schema: {schema!r}")
+    if payload.get("runtime_task_ids") is not False:
+        raise ValueError("residual initialization is not task-id-free")
+    if payload.get("gripper") != "raw_identity":
+        raise ValueError("residual initialization does not preserve raw gripper")
+    got_base = os.path.normpath(str(payload.get("base_checkpoint", "")))
+    want_base = os.path.normpath(str(expected_base_checkpoint))
+    if got_base != want_base:
+        raise ValueError(
+            f"residual base checkpoint {got_base!r} != configured base "
+            f"checkpoint {want_base!r}"
+        )
+    if float(payload.get("residual_scale", math.nan)) != float(
+        policy.actor.residual_scale
+    ):
+        raise ValueError("residual scale does not match the configured actor")
+    expected_hidden = policy.actor.residual_net[0].out_features
+    if int(payload.get("hidden", -1)) != expected_hidden:
+        raise ValueError("residual hidden size does not match the configured actor")
+
+    candidate = payload.get("residual_state_dict")
+    if not isinstance(candidate, Mapping):
+        raise ValueError("residual checkpoint has no residual_state_dict mapping")
+    current = policy.actor.residual_net.state_dict()
+    if set(candidate) != set(current):
+        missing = sorted(set(current) - set(candidate))
+        extra = sorted(set(candidate) - set(current))
+        raise ValueError(
+            f"residual state keys mismatch: missing={missing}, extra={extra}"
+        )
+    for key, expected in current.items():
+        value = candidate[key]
+        if not torch.is_tensor(value) or tuple(value.shape) != tuple(expected.shape):
+            shape = tuple(value.shape) if torch.is_tensor(value) else type(value).__name__
+            raise ValueError(
+                f"residual state shape mismatch for {key}: {shape} != "
+                f"{tuple(expected.shape)}"
+            )
+
+    final_name, _ = list(policy.actor.residual_net.named_children())[-1]
+    gripper_weight = candidate[f"{final_name}.weight"][-1]
+    gripper_bias = candidate[f"{final_name}.bias"][-1]
+    if not torch.equal(gripper_weight, torch.zeros_like(gripper_weight)) or not torch.equal(
+        gripper_bias, torch.zeros_like(gripper_bias)
+    ):
+        raise ValueError("residual initialization changes the raw gripper row")
+
+    gate = None
+    if schema == "t2389-routed-residual-language-gate-v1":
+        text_encoder = getattr(policy.model, "text_encoder", None)
+        if text_encoder is None:
+            raise ValueError("language-gated residual needs model.text_encoder")
+        gate = FrozenBertPrototypeIdentityGate(
+            text_encoder, payload.get("language_identity_gate", {})
+        )
+
+    policy.actor.residual_net.load_state_dict(candidate, strict=True)
+    policy.set_motion_identity_gate(gate)
+    policy._residual_init_checkpoint = str(checkpoint)
+    policy._residual_init_schema = schema
+    return policy
+
 def build_from_cfg(cfg, torch_dtype=None):
     """RLinf `ModelBuilder`: (model_cfg, torch_dtype) -> policy.
 
@@ -468,6 +659,11 @@ def build_from_cfg(cfg, torch_dtype=None):
             f"policy_kind={kind!r}; expected 'residual' (route §4 baseline: "
             f"frozen VLA + bounded residual + twin critic) or 'full' "
             f"(the deeper unlock, which the route places after that baseline)"
+        )
+    residual_init_checkpoint = cfg.get("residual_init_checkpoint", None)
+    if residual_init_checkpoint and kind != "residual":
+        raise ValueError(
+            "residual_init_checkpoint requires policy_kind='residual'"
         )
 
     from turbovla.evaluation.policy import TurboVLAPolicy
@@ -499,6 +695,12 @@ def build_from_cfg(cfg, torch_dtype=None):
         )
     else:                                    # unreachable: validated above
         raise AssertionError(kind)
+    if residual_init_checkpoint:
+        load_residual_initialization(
+            policy,
+            residual_init_checkpoint,
+            expected_base_checkpoint=ckpt,
+        )
     # the bridge holds the SAME processor/statistics the checkpoint was trained
     # under; building a fresh one would silently shift the input distribution
     policy.set_obs_bridge(make_obs_bridge(
@@ -609,7 +811,8 @@ def row_fingerprint(x: torch.Tensor) -> torch.Tensor:
 
 
 def _pack_forward_inputs(instructions, samples, state, pre_tanh,
-                         rollout_mu=None, gripper=None) -> dict:
+                         rollout_mu=None, gripper=None,
+                         training_task_slot=None) -> dict:
     """Everything the update pass needs, as flat tensors keyed at the top level.
 
     `gripper` is only set by the residual policy, whose last dim is a Bernoulli
@@ -627,6 +830,14 @@ def _pack_forward_inputs(instructions, samples, state, pre_tanh,
     }
     if gripper is not None:
         packed["gripper"] = gripper
+    if training_task_slot is not None:
+        slot = torch.as_tensor(training_task_slot, device=dinov3.device)
+        if slot.ndim != 1 or slot.shape[0] != dinov3.shape[0]:
+            raise ValueError(
+                "training_task_slot must be [batch], got "
+                f"{tuple(slot.shape)} for batch={dinov3.shape[0]}"
+            )
+        packed["training_task_slot"] = slot.to(torch.long)
     if ALIGNMENT_PROBE:
         # Carried alongside the data so the update pass can ask "is the row I am
         # scoring the row that produced this sample?". Two failures look the same
@@ -767,10 +978,14 @@ class TurboVLAResidualForRL(_RLinfPolicyCommon, nn.Module, BasePolicy):
         instructions, samples, state = self._unpack(env_obs)
         cond = self._condition(instructions, samples)
         u_ref, feats = self._reference(cond, state)
+        motion_identity_mask = self._motion_identity_mask(
+            instructions, device=u_ref.device
+        )
         deterministic = (not do_sample) and self.deterministic_eval
         action, pre_tanh, logprob, value = self.actor.act(
             feats, u_ref=u_ref, deterministic=deterministic, reduce=False,
             value_features=feats.mean(dim=-2),
+            motion_identity_mask=motion_identity_mask,
         )
         value = value.unsqueeze(-1)
         # ★ The policy lives in NORMALIZED action space; the env does not.
@@ -786,12 +1001,30 @@ class TurboVLAResidualForRL(_RLinfPolicyCommon, nn.Module, BasePolicy):
             "prev_values": value if calculate_values else torch.zeros_like(value),
             "forward_inputs": _pack_forward_inputs(
                 instructions, samples, state, pre_tanh, None,
-                gripper=action[..., self.actor.n_motion].detach()),
+                gripper=action[..., self.actor.n_motion].detach(),
+                training_task_slot=env_obs.get("training_task_slot")),
         }
         return env_action, result
 
     def policy_parameters(self):
         return self.actor.policy_parameters()
+
+    def optimizer_parameter_roles(self) -> dict[str, tuple[str, ...]]:
+        """Explicit optimizer roles in this policy's ``named_parameters`` space."""
+        roles = self.actor.optimizer_parameter_roles()
+        prefixed = {
+            role: tuple(f"actor.{name}" for name in names)
+            for role, names in roles.items()
+        }
+        trainable = {
+            name for name, param in self.named_parameters() if param.requires_grad
+        }
+        covered = set(prefixed["actor"]) | set(prefixed["critic"])
+        if covered != trainable or set(prefixed["actor"]) & set(prefixed["critic"]):
+            raise RuntimeError(
+                "policy optimizer roles do not cover trainable parameters exactly"
+            )
+        return prefixed
 
     # RLinf asks for `rl_parameters`; for the residual baseline every trainable
     # tensor IS new, so the two lists coincide.

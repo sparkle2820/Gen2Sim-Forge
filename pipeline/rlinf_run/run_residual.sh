@@ -18,13 +18,32 @@ export RLINF_REGISTER_TURBOVLA=1
 export RLINF_CONFIG_NAME=turbovla_ppo_libero_residual
 CFG=/root/rlinf_run/config/turbovla_ppo_libero_residual.yaml
 BUDGET=$(grep -oP '^\s*max_steps:\s*\K\d+' "$CFG" | head -1)
+BUDGET_SOURCE=config
+# Hydra overrides are part of the run contract too.  Previously a diagnostic
+# launched with `++runner.max_steps=1` really stopped after one step, while this
+# wrapper still compared it with the YAML's 40-step budget and mislabeled the
+# deliberate short run STOPPED_EARLY.  Derive the adjudication budget from the
+# exact argv that Hydra sees, refusing malformed values instead of guessing.
+for override in "${@:2}"; do
+  case "$override" in
+    runner.max_steps=*|+runner.max_steps=*|++runner.max_steps=*)
+      candidate=${override#*=}
+      [[ "$candidate" =~ ^[1-9][0-9]*$ ]] || {
+        echo "invalid runner.max_steps override: $override" >&2
+        exit 2
+      }
+      BUDGET=$candidate
+      BUDGET_SOURCE=argv
+      ;;
+  esac
+done
 cd /root/rlinf_run
 # 环境变量不会进 hydra 的 config.yaml 快照。`MJWARP_GL_CLAMP_ORDER` 决定用哪个
 # 着色器合成顺序，是会改变观测分布的 arm 变量 —— 不记进日志头的话，「这一跑用的
 # 哪个着色器」事后只能靠记得当时怎么启动的。本次调查已经因为「arm 靠记忆而非产物」
 # 差点跑废一次 4 小时的实验（漏了 rollout.model.precision）。argv 一并记下，
 # 这样 hydra override 也留在产物里。
-{ echo "### budget max_steps=$BUDGET  start=$(date -Is)"
+{ echo "### budget max_steps=$BUDGET source=$BUDGET_SOURCE  start=$(date -Is)"
   echo "### env: MJWARP_GL_CLAMP_ORDER=${MJWARP_GL_CLAMP_ORDER:-0} MUJOCO_GL=${MUJOCO_GL:-} CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-}"
   echo "### argv: ${*:-（无 override）}"
   # 代码级改动（例如零空间参考修复、gl clamp）不会进 hydra 的 config.yaml 快照，
@@ -32,11 +51,24 @@ cd /root/rlinf_run
   # 环境/控制器代码」是从产物读出来的，而不是靠记得当时同步过什么。
   echo "### code md5:"
   for f in rlinf_mjwarp_env.py warp_vec_env.py warp_torque_osc.py \
-           turbovla_residual_actor.py mjwarp_gl_clamp.py; do
+           turbovla_residual_actor.py rlinf_turbovla_policy.py \
+           warp_flow_observation.py mjwarp_gl_clamp.py; do
     if [ -f "/root/openvla-oft/scripts/$f" ]; then
       echo "###   $(md5sum "/root/openvla-oft/scripts/$f" | cut -c1-12)  $f"
     fi
   done; } > "$LOG"
+VENDOR_ACTOR=/root/vendor/RLinf/rlinf/workers/actor/fsdp_actor_worker.py
+if [ -f "$VENDOR_ACTOR" ]; then
+  METRIC_PATCHER=/root/rlinf_run/install_embodied_metric_validity_fix.py
+  if [ -f "$METRIC_PATCHER" ]; then
+    /root/miniconda3/envs/rlinf-train/bin/python \
+      "$METRIC_PATCHER" "$VENDOR_ACTOR" >> "$LOG" 2>&1
+  else
+    echo "valid-only metric installer missing: $METRIC_PATCHER" >&2
+    exit 10
+  fi
+  echo "###   $(md5sum "$VENDOR_ACTOR" | cut -c1-12)  vendor/fsdp_actor_worker.py" >> "$LOG"
+fi
 set +e
 # $1 is the log path; everything after it is forwarded verbatim to hydra.
 # Overrides go through hydra rather than being edited into the shared

@@ -249,6 +249,40 @@ def test_forward_inputs_are_all_tensors():
         assert v.shape[0] == 3, f"{k} must be splittable along dim 0, got {v.shape}"
 
 
+def test_training_task_slot_is_transported_but_not_used_as_policy_input():
+    """Task identity is sampler/normalizer metadata, never a policy feature.
+
+    Changing it must not change actions or log-probabilities at fixed RNG state,
+    while the exact slot still has to survive in ``forward_inputs`` for GAE.
+    """
+    p = _policy()
+    p.set_obs_bridge(lambda env_obs: (
+        list(env_obs["task_descriptions"]),
+        env_obs["states"],
+        env_obs["states"],
+    ))
+    obs_a = _rlinf_obs(batch=2)
+    obs_a["training_task_slot"] = torch.tensor([3, 7], dtype=torch.long)
+    obs_b = dict(obs_a)
+    obs_b["training_task_slot"] = torch.tensor([101, 103], dtype=torch.long)
+
+    torch.manual_seed(99)
+    action_a, result_a = p.predict_action_batch(env_obs=obs_a)
+    torch.manual_seed(99)
+    action_b, result_b = p.predict_action_batch(env_obs=obs_b)
+
+    assert torch.equal(action_a, action_b)
+    assert torch.equal(result_a["prev_logprobs"], result_b["prev_logprobs"])
+    assert torch.equal(
+        result_a["forward_inputs"]["training_task_slot"],
+        torch.tensor([3, 7]),
+    )
+    assert torch.equal(
+        result_b["forward_inputs"]["training_task_slot"],
+        torch.tensor([101, 103]),
+    )
+
+
 def test_instruction_tensor_roundtrip_is_exact():
     from rlinf_turbovla_policy import decode_instructions, encode_instructions
     texts = ["pick up the black bowl", "put the cream cheese in the bowl",
@@ -384,6 +418,147 @@ def test_residual_update_pass_reproduces_the_rollout_logprob(residual_policy):
     assert "values" in out
 
 
+def test_language_identity_gate_is_shared_by_rollout_and_update(residual_policy):
+    """A gate applied only after sampling would silently corrupt the PPO ratio."""
+    with torch.no_grad():
+        residual_policy.actor.residual_net[-1].bias[: ACTION_DIM - 1].fill_(2.0)
+
+    calls = []
+
+    def gate(instructions, *, device):
+        calls.append(tuple(instructions))
+        return torch.tensor(
+            [text == "identity" for text in instructions], device=device
+        )
+
+    residual_policy.set_motion_identity_gate(gate)
+    obs = _obs(batch=3)
+    obs["instructions"] = ["identity", "residual", "identity"]
+    torch.manual_seed(17)
+    _, result = residual_policy.predict_action_batch(env_obs=obs)
+    out = residual_policy.default_forward(
+        result["forward_inputs"], compute_logprobs=True
+    )
+    assert len(calls) == 2, "rollout and update must both evaluate the gate"
+    assert torch.allclose(
+        result["prev_logprobs"], out["logprobs"], atol=1e-5
+    )
+
+
+def test_language_identity_gate_refuses_wrong_batch_shape(residual_policy):
+    residual_policy.set_motion_identity_gate(
+        lambda instructions, *, device: torch.zeros(
+            len(instructions), 1, dtype=torch.bool, device=device
+        )
+    )
+    with pytest.raises(ValueError, match="expected"):
+        residual_policy.predict_action_batch(env_obs=_obs())
+
+
+class _GateTextEncoder:
+    """Two orthogonal language embeddings, enough to test the loader seam."""
+
+    def encode_bert_hidden(self, instructions, device):
+        rows = []
+        for text in instructions:
+            if text == "residual task":
+                rows.append([1.0, 0.0])
+            elif text == "identity task":
+                rows.append([0.0, 1.0])
+            else:
+                rows.append([1.0, 1.0])
+        hidden = torch.tensor(rows, device=device).unsqueeze(1)
+        mask = torch.ones(len(rows), 1, dtype=torch.bool, device=device)
+        return hidden, mask, None
+
+
+def _language_gate_payload(policy, *, base_checkpoint="base.pt"):
+    state = {
+        key: torch.full_like(value, 0.125)
+        for key, value in policy.actor.residual_net.state_dict().items()
+    }
+    # The production checkpoint guarantees raw-policy gripper identity.
+    state["4.weight"][-1].zero_()
+    state["4.bias"][-1].zero_()
+    return {
+        "schema": "t2389-routed-residual-language-gate-v1",
+        "base_checkpoint": base_checkpoint,
+        "runtime_task_ids": False,
+        "gripper": "raw_identity",
+        "residual_scale": policy.actor.residual_scale,
+        "hidden": policy.actor.residual_net[0].out_features,
+        "residual_state_dict": state,
+        "language_identity_gate": {
+            "kind": "frozen_bert_nearest_prototype",
+            "runtime_inputs": "language_strings_only",
+            "labels": [2, 3],
+            "identity_labels": [3],
+            "prototypes": torch.eye(2),
+            "prototype_min_margin": 1.0,
+        },
+    }
+
+
+def test_residual_initialization_loads_weights_and_language_gate(
+    residual_policy, tmp_path
+):
+    import rlinf_turbovla_policy as mod
+
+    residual_policy.model.text_encoder = _GateTextEncoder()
+    payload = _language_gate_payload(residual_policy)
+    checkpoint = tmp_path / "residual.pt"
+    torch.save(payload, checkpoint)
+
+    mod.load_residual_initialization(
+        residual_policy, checkpoint, expected_base_checkpoint="base.pt"
+    )
+    assert torch.equal(
+        residual_policy.actor.residual_net.state_dict()["0.weight"],
+        payload["residual_state_dict"]["0.weight"],
+    )
+    mask = residual_policy._motion_identity_mask(
+        ["residual task", "identity task"], device=torch.device("cpu")
+    )
+    assert mask.tolist() == [False, True]
+
+
+def test_residual_initialization_refuses_the_wrong_base_before_loading(
+    residual_policy, tmp_path
+):
+    import rlinf_turbovla_policy as mod
+
+    before = {
+        key: value.clone()
+        for key, value in residual_policy.actor.residual_net.state_dict().items()
+    }
+    checkpoint = tmp_path / "wrong-base.pt"
+    torch.save(
+        _language_gate_payload(residual_policy, base_checkpoint="other.pt"),
+        checkpoint,
+    )
+    with pytest.raises(ValueError, match="base checkpoint"):
+        mod.load_residual_initialization(
+            residual_policy, checkpoint, expected_base_checkpoint="base.pt"
+        )
+    for key, value in residual_policy.actor.residual_net.state_dict().items():
+        assert torch.equal(value, before[key]), key
+
+
+def test_residual_initialization_refuses_a_nonidentity_gripper_row(
+    residual_policy, tmp_path
+):
+    import rlinf_turbovla_policy as mod
+
+    payload = _language_gate_payload(residual_policy)
+    payload["residual_state_dict"]["4.bias"][-1] = 0.5
+    checkpoint = tmp_path / "bad-gripper.pt"
+    torch.save(payload, checkpoint)
+    with pytest.raises(ValueError, match="gripper"):
+        mod.load_residual_initialization(
+            residual_policy, checkpoint, expected_base_checkpoint="base.pt"
+        )
+
+
 def test_residual_forward_inputs_carry_the_gripper_draw(residual_policy):
     """`pre_tanh` covers the 6 motion dims only. Without the gripper column the
     update pass re-scores a coin flip it never saw -- on the one dimension that
@@ -407,6 +582,17 @@ def test_residual_forward_inputs_are_tensors_only(residual_policy):
     _, fwd, _ = _residual_rollout(residual_policy, obs)
     for k, v in fwd.items():
         assert torch.is_tensor(v), f"{k} is {type(v).__name__}, not a tensor"
+
+
+def test_residual_policy_exposes_complete_optimizer_roles(residual_policy):
+    roles = residual_policy.optimizer_parameter_roles()
+    actor_names, critic_names = set(roles["actor"]), set(roles["critic"])
+    trainable = {
+        name for name, param in residual_policy.named_parameters()
+        if param.requires_grad
+    }
+    assert actor_names and critic_names and not actor_names & critic_names
+    assert actor_names | critic_names == trainable
 
 
 def test_policy_kind_defaults_to_the_residual_baseline():

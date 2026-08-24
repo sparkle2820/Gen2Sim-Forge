@@ -106,6 +106,36 @@ def test_residual_is_bounded_by_construction(actor):
     assert delta.abs().max() <= actor.residual_scale + 1e-6
 
 
+def test_motion_identity_mask_is_exact_in_pre_squash_space(actor):
+    """A learned near-zero correction is not identity over a long rollout."""
+    with torch.no_grad():
+        actor.residual_net[-1].bias[:NMOT].fill_(2.0)
+    u_ref = torch.randn(B, ADIM)
+    features = torch.randn(B, FEAT)
+    identity = torch.tensor([True, False, True, False, False])
+    delta, _ = actor._heads(
+        features, u_ref, motion_identity_mask=identity
+    )
+    assert torch.equal(delta[identity], torch.zeros_like(delta[identity]))
+    assert delta[~identity].abs().sum() > 0
+    action, _, _, _ = actor.act(
+        features, u_ref=u_ref, deterministic=True,
+        motion_identity_mask=identity,
+    )
+    assert torch.equal(
+        action[identity, :NMOT], torch.tanh(u_ref[identity, :NMOT])
+    )
+
+
+def test_motion_identity_mask_refuses_a_per_slot_shape(actor):
+    with pytest.raises(ValueError, match=r"must be \[batch\]"):
+        actor._heads(
+            torch.randn(B, FEAT),
+            torch.randn(B, ADIM),
+            motion_identity_mask=torch.zeros(B, 1, dtype=torch.bool),
+        )
+
+
 # --- freezing --------------------------------------------------------------
 
 def test_freeze_module_reports_the_total_not_the_delta():
@@ -140,6 +170,19 @@ def test_no_trunk_parameter_can_reach_the_optimizer(actor):
     owned = {id(p) for p in actor.policy_parameters()}
     assert not any(id(p) in owned for p in trunk.parameters())
     assert all(p.requires_grad for p in actor.policy_parameters())
+
+
+def test_optimizer_parameter_roles_are_explicit_disjoint_and_complete(actor):
+    """A rename must not silently route critic weights through actor LR."""
+    roles = actor.optimizer_parameter_roles()
+    trainable = {name for name, p in actor.named_parameters() if p.requires_grad}
+    actor_names = set(roles["actor"])
+    critic_names = set(roles["critic"])
+    assert actor_names and critic_names
+    assert not actor_names & critic_names
+    assert actor_names | critic_names == trainable
+    assert all(name.startswith("value_head_") for name in critic_names)
+    assert all(not name.startswith("value_head_") for name in actor_names)
 
 
 def test_gradients_reach_residual_and_critics(actor):

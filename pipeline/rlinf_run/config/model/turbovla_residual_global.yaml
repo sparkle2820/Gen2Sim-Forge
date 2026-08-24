@@ -1,0 +1,31 @@
+# Global RLinf policy: frozen TurboVLA + compact residual actor + twin critic.
+# Main parameters stay fp32. The measured bf16+1e-6 combination discarded
+# almost every actor update at the parameter ULP and is therefore forbidden in
+# this lane.
+model_type: "turbovla"
+precision: "fp32"
+
+model_path: ${actor.model.ckpt_path}
+ckpt_path: /root/mujoco_warp_artifacts/turbovla_mjwarp_ft_20260809/ckpt/turbovla_step_2200.pth
+dinov3_path: /root/turbovla_assets/weights/dinov3-vitb16-pretrain-lvd1689m
+bert_path: /root/turbovla_assets/weights/bert-base-uncased
+
+action_dim: 7
+num_action_chunks: 12
+chunk_size: 12
+state_dim: 8
+
+policy_kind: residual
+residual_scale: 0.3
+init_log_std: -2.0
+residual_hidden: 256
+# A task-selected residual checkpoint is not a legal global initializer.
+residual_init_checkpoint: null
+twin_critic: True
+add_value_head: True
+state_dependent_std: False
+
+is_lora: False
+lora_path: null
+load_to_device: True
+value_type: action_level

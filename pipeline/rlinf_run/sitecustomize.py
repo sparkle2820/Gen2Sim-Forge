@@ -52,3 +52,14 @@ try:
 except Exception as _e:                        # noqa: BLE001
     print(f"[metricfix] install failed: {type(_e).__name__}: {_e}",
           file=sys.stderr, flush=True)
+
+# Registry-wide training is an explicit lane. Importing this module in a
+# diagnostic t2/t3/t8/t9 evaluator must not alter its GAE semantics.
+if os.environ.get("RLINF_GLOBAL_TRAINING", "0") == "1":
+    try:
+        import rlinf_global_runtime as _global_runtime
+
+        _global_runtime.install()
+    except Exception as _e:                    # noqa: BLE001
+        print(f"[global-gae] install failed: {type(_e).__name__}: {_e}",
+              file=sys.stderr, flush=True)

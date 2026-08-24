@@ -81,6 +81,8 @@ from typing import Any, Optional, Sequence
 import numpy as np
 import torch
 
+from osc_mass_solve import MassMatrixSolveError
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -157,6 +159,34 @@ def _to_tensor(x, device=None) -> torch.Tensor:
     return torch.as_tensor(np.asarray(x), device=device)
 
 
+def apply_solver_override(mjm, requested: str) -> tuple[int, int]:
+    """Apply one explicit, benchmark-wide MuJoCo solver policy.
+
+    ``benchmark`` is the conservative default: preserve the solver declared by
+    the source MJCF.  ``cg`` and ``newton`` are global experiment arms applied
+    uniformly to every registered task.  Task names/IDs deliberately never
+    enter this seam; a solver choice that only fixes a hand-picked task cannot
+    become a reusable RL training contract.
+    """
+    import mujoco
+
+    mode = str(requested).strip().lower()
+    original = int(mjm.opt.solver)
+    if mode in {"", "benchmark", "inherit"}:
+        effective = original
+    elif mode == "cg":
+        effective = int(mujoco.mjtSolver.mjSOL_CG)
+    elif mode == "newton":
+        effective = int(mujoco.mjtSolver.mjSOL_NEWTON)
+    else:
+        raise ValueError(
+            "physics_solver must be one of benchmark, cg, or newton; "
+            f"got {requested!r}"
+        )
+    mjm.opt.solver = effective
+    return original, effective
+
+
 class _TaskWorlds:
     """One task's slice of the batch: its own MJWarp model, observer, reward.
 
@@ -177,6 +207,7 @@ class _TaskWorlds:
         )
         from contracts import ACTION_RUNTIME_KEYS, ImageLayout, ObservationSpec, LIBERO_PROPRIO_LAYOUT
 
+        self.suite = str(suite)
         self.task_id = int(task_id)
         self.n = int(num_worlds)
         # Both of the following were DECLARED AND NEVER CALLED.
@@ -190,12 +221,33 @@ class _TaskWorlds:
         # Called BEFORE `libero_model_and_inits`: an unlearnable cap should be
         # refused in milliseconds, not after the MJWarp model compiles.
         self._check_episode_budget(cfg, suite)
-        # Whether this scene's render is comparable to MuJoCo's at all. The
-        # module-level `directional_light_task_ids()` knew the answer; nothing
-        # put it where a caller could read it, so the flag a corpus builder or
-        # eval harness needs did not exist on the object it would ask.
-        self.has_directional_light = self.task_id in directional_light_task_ids(suite)
         mjm, inits, task, _ = libero_model_and_inits(suite, self.task_id)
+        requested_solver = str(cfg.get("physics_solver", "benchmark"))
+        original_solver, effective_solver = apply_solver_override(
+            mjm, requested_solver
+        )
+        import mujoco
+        solver_names = {
+            int(mujoco.mjtSolver.mjSOL_CG): "CG",
+            int(mujoco.mjtSolver.mjSOL_NEWTON): "NEWTON",
+        }
+        print(
+            "[mjwarp-env] "
+            f"physics_solver={solver_names.get(effective_solver, effective_solver)} "
+            f"source={'benchmark' if requested_solver.lower() in {'', 'benchmark', 'inherit'} else 'override'} "
+            f"original={solver_names.get(original_solver, original_solver)} "
+            f"task={suite}:{self.task_id}",
+            flush=True,
+        )
+        # Read this from the model we already own.  Calling
+        # `directional_light_task_ids(suite)` here scans and loads every task
+        # in the benchmark once per sub-environment, turning K registered
+        # tasks into K^2 XML/model loads before the first rollout.  The flag is
+        # a property of this exact compiled model, so a registry-wide trainer
+        # must not rediscover it through a suite-wide side channel.
+        self.has_directional_light = bool(
+            (np.asarray(mjm.light_type) == 1).any()
+        )
         self.language = task.language
         self.mjm = mjm
         # ★★ `substeps` is NOT optional. `WarpVecEnv` defaults to 1, i.e. one
@@ -257,7 +309,10 @@ class _TaskWorlds:
         # `substep_controls` -- and only `WarpTorqueOSC` implements that.
         # The old comment saying "adapter, not TorqueOSC" was true for the old
         # step path and is the opposite of true for this one.
-        self.controller = WarpTorqueOSC(self.env)
+        self.controller = WarpTorqueOSC(
+            self.env,
+            diagnostic_context=f"{suite} task={self.task_id}",
+        )
 
         self.obs_builder = WarpFlowObservation(self.env, resolution=resolution)
 
@@ -340,6 +395,20 @@ class _TaskWorlds:
         self._needs_contact = any(
             x.get("contact_masks") is not None for x in self.specs
         )
+        self._predicate_progress = None
+        self._substep_failures_reported = 0
+        if str(cfg.get("reward_mode", "sparse")) == "predicate_progress":
+            from predicate_progress import (
+                NormalizedPredicateProgress,
+                infer_predicate_dependencies,
+            )
+
+            self._predicate_progress = NormalizedPredicateProgress(
+                len(self.specs),
+                dependencies=infer_predicate_dependencies(self.specs),
+                gamma=float(cfg.get("predicate_progress_gamma", 0.99)),
+                coefficient=float(cfg.get("predicate_progress_coef", 1.0)),
+            )
 
     def _check_episode_budget(self, cfg, suite: str) -> None:
         """Refuse an episode cap the EXPERT could not finish within.
@@ -476,7 +545,8 @@ class _TaskWorlds:
         return {"main_images": main, "wrist_images": wrist,
                 "states": self.obs_builder.proprio()}
 
-    def success(self) -> torch.Tensor:
+    def predicate_measurements(self) -> tuple[np.ndarray, np.ndarray]:
+        """Return per-world, per-predicate truth and gap from one state snapshot."""
         from warp_libero_reward import evaluate_goal_predicates
 
         if self._static_xpos is None:
@@ -486,15 +556,50 @@ class _TaskWorlds:
             mujoco.mj_forward(self.mjm, d0)
             self._static_xpos = d0.xpos.copy()
         state = self.env.observe(to_host=True)
-        done, *_ = evaluate_goal_predicates(
-            self.specs, state["qpos"], self._static_xpos,
-            self.env.site_xpos() if self._needs_site else None,
-            self.env.site_xmat() if self._needs_site else None,
-            *(self.env.contact_pairs() if self._needs_contact else (None, None)),
+        site_xpos = self.env.site_xpos() if self._needs_site else None
+        site_xmat = self.env.site_xmat() if self._needs_site else None
+        contact_world, contact_geom = (
+            self.env.contact_pairs() if self._needs_contact else (None, None)
         )
-        return torch.from_numpy(np.asarray(done))
+        truths, gaps = [], []
+        for spec in self.specs:
+            done, xy, z, articulation = evaluate_goal_predicates(
+                [spec], state["qpos"], self._static_xpos,
+                site_xpos, site_xmat, contact_world, contact_geom,
+            )
+            truths.append(np.asarray(done, dtype=bool))
+            gap = articulation if spec["pred"] in (
+                "open", "close", "turnon", "turnoff"
+            ) else (xy + z)
+            gaps.append(np.asarray(gap, dtype=np.float32))
+        return np.stack(truths, axis=1), np.stack(gaps, axis=1)
 
-    def step(self, actions_np) -> None:
+    def reset_predicate_progress(self, indices=None) -> None:
+        if self._predicate_progress is None:
+            return
+        done, gap = self.predicate_measurements()
+        self._predicate_progress.reset(done, gap, indices=indices)
+
+    def success_and_progress(self) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        done, gap = self.predicate_measurements()
+        success = done.all(axis=1)
+        if self._predicate_progress is None:
+            zeros = np.zeros(self.n, dtype=np.float32)
+            return (
+                torch.from_numpy(success), torch.from_numpy(zeros),
+                torch.from_numpy(zeros.copy()),
+            )
+        dense, potential = self._predicate_progress.step(done, gap)
+        return (
+            torch.from_numpy(success), torch.from_numpy(dense),
+            torch.from_numpy(potential),
+        )
+
+    def success(self) -> torch.Tensor:
+        done, _ = self.predicate_measurements()
+        return torch.from_numpy(done.all(axis=1))
+
+    def step(self, actions_np) -> tuple[int, ...]:
         """`step_with_split_controller`, not `step_with_controller`.
 
         `warp_vec_env.py` says of the split path: "Unlike the earlier
@@ -514,8 +619,35 @@ class _TaskWorlds:
         that scores ~90% CPU-strict. Same shape as the STALE-vs-FRESH finding
         in `audit_observation_parity.py`.
         """
-        self.env.step_with_split_controller(
-            actions_np, self.controller, return_obs=False)
+        try:
+            self.env.step_with_split_controller(
+                actions_np, self.controller, return_obs=False)
+        except MassMatrixSolveError as exc:
+            # A finite singular mass matrix is a model/controller contract
+            # failure and must remain fatal.  A non-finite matrix is the
+            # mid-control-step version of the divergence the outer env guard
+            # already owns; return its world ids before the next OSC solve can
+            # crash the entire Ray job.
+            if not exc.nonfinite or not exc.worlds:
+                raise
+            if self._substep_failures_reported < 8:
+                self._substep_failures_reported += 1
+                state = self.env.observe(to_host=True)
+                qpos = np.asarray(state["qpos"])[list(exc.worlds)]
+                qvel = np.asarray(state["qvel"])[list(exc.worlds)]
+                action = np.asarray(actions_np)[list(exc.worlds)]
+                print(
+                    "[osc-substep-nonfinite] "
+                    f"context={self.suite} "
+                    f"task={self.task_id} worlds={list(exc.worlds)} "
+                    f"substep={self.controller._action_substep} "
+                    f"action={action.tolist()} "
+                    f"qpos_finite={np.isfinite(qpos).all(axis=1).tolist()} "
+                    f"qvel_finite={np.isfinite(qvel).all(axis=1).tolist()}",
+                    flush=True,
+                )
+            return exc.worlds
+        return ()
 
     def close(self) -> None:
         self.obs_builder.close()
@@ -572,7 +704,7 @@ class MJWarpLiberoEnv:
         # a control that cannot measure the thing it is a control for.
         #
         # `detect_only` scans and counts every step but never resets, so
-        # divergence becomes a COUNT (events per 1000 control steps) observable
+        # divergence becomes a COUNT (events per 1000 world-control steps) observable
         # in both arms. A count comparison needs far fewer runs than a binary.
         self._nonfinite_detect_only = bool(cfg.get("nonfinite_detect_only", False))
         self._nonfinite_hits = 0
@@ -589,8 +721,9 @@ class MJWarpLiberoEnv:
         # once in both arms.
         self._nonfinite_onsets = 0
         self._prev_nonfinite = set()
-        # Denominator for the rate. Deliberately NOT `_elapsed`, which resets
-        # with the episode; a rate needs a monotonic denominator.
+        # Basis for the rate. Deliberately NOT `_elapsed`, which resets with the
+        # episode; the emitted denominator is `_control_steps * num_envs`, so
+        # changing global parallelism cannot manufacture a different rate.
         self._control_steps = 0
         # The summary CANNOT live only in `close()`: RLinf never calls it
         # (`grep -c '.close()'` over its env_worker.py is 0, and the runner has
@@ -613,6 +746,15 @@ class MJWarpLiberoEnv:
         # rather than silently feeding prev_values.
         self._nonfinite_obs_only = 0
         self._nonfinite_obs_reported = 0
+        # A task block shares one compiled MJWarp model.  If one world becomes
+        # non-finite during a control interval, the controller raises before
+        # the remaining substeps run, so every peer in that block has advanced
+        # only a fraction of the nominal interval.  Count the physical failure
+        # separately from the worlds conservatively quarantined because their
+        # control interval was incomplete.
+        self._osc_substep_aborts = 0
+        self._osc_quarantined_worlds = 0
+        self._osc_quarantine_reported = 0
 
         if task_ids is None:
             task_ids = cfg.get("task_ids", None)
@@ -643,6 +785,20 @@ class MJWarpLiberoEnv:
         self.slices = [
             slice(i * per_task, (i + 1) * per_task) for i in range(k)
         ]
+        configured_slots = cfg.get("training_task_slots", None)
+        if configured_slots is None:
+            configured_slots = list(range(k))
+        configured_slots = [int(slot) for slot in configured_slots]
+        if len(configured_slots) != k or len(set(configured_slots)) != k:
+            raise ValueError(
+                "training_task_slots must contain one unique global slot for "
+                f"each of the {k} task_ids, got {configured_slots}"
+            )
+        self.training_task_slots = tuple(configured_slots)
+        self._training_task_slot_per_env = torch.tensor(
+            [slot for slot in self.training_task_slots for _ in range(per_task)],
+            dtype=torch.long,
+        )
         self.action_dim = 7
         self.language_per_env = [
             sub.language for sub in self.subs for _ in range(per_task)
@@ -656,6 +812,12 @@ class MJWarpLiberoEnv:
         self.reward_coef = float(cfg.get("reward_coef", 1.0))
         self.use_rel_reward = bool(cfg.get("use_rel_reward", False))
         self.use_step_penalty = bool(cfg.get("use_step_penalty", False))
+        self.reward_mode = str(cfg.get("reward_mode", "sparse"))
+        if self.reward_mode not in ("sparse", "predicate_progress"):
+            raise ValueError(
+                "reward_mode must be 'sparse' or 'predicate_progress', got "
+                f"{self.reward_mode!r}"
+            )
 
         self._elapsed = torch.zeros(self.num_envs, dtype=torch.long)
         self._is_start = True
@@ -675,6 +837,7 @@ class MJWarpLiberoEnv:
         self._returns = torch.zeros(n, dtype=torch.float32)
         self._success_episode_len = torch.zeros(n, dtype=torch.long)
         self._prev_step_reward = torch.zeros(n, dtype=torch.float32)
+        self._last_predicate_potential = torch.zeros(n, dtype=torch.float32)
 
     def _reset_metrics(self, idx: Optional[torch.Tensor] = None) -> None:
         if idx is None:
@@ -684,15 +847,20 @@ class MJWarpLiberoEnv:
         self._returns[idx] = 0.0
         self._success_episode_len[idx] = 0
         self._prev_step_reward[idx] = 0.0
+        self._last_predicate_potential[idx] = 0.0
 
-    def _calc_step_reward(self, terminations: torch.Tensor) -> torch.Tensor:
+    def _calc_step_reward(
+        self, terminations: torch.Tensor, dense_reward: Optional[torch.Tensor] = None
+    ) -> torch.Tensor:
         penalty = -1.0 if self.use_step_penalty else 0.0
-        reward = penalty + self.reward_coef * terminations.float()
-        if not self.use_rel_reward:
-            return reward
-        diff = reward - self._prev_step_reward
-        self._prev_step_reward = reward
-        return diff
+        sparse = penalty + self.reward_coef * terminations.float()
+        if self.use_rel_reward:
+            diff = sparse - self._prev_step_reward
+            self._prev_step_reward = sparse
+            sparse = diff
+        if dense_reward is None:
+            return sparse
+        return sparse + dense_reward.float()
 
     def _record_metrics(self, step_reward: torch.Tensor,
                         terminations: torch.Tensor) -> None:
@@ -799,6 +967,7 @@ class MJWarpLiberoEnv:
                 # 必须在 settle() **之后**：settle 让状态落定，此刻的 qpos 才是策略
                 # 真正看到的起点。
                 sub.controller.reset()
+                sub.reset_predicate_progress()
             self._elapsed.zero_()
             self._reset_metrics()
         else:
@@ -825,6 +994,7 @@ class MJWarpLiberoEnv:
                 sub.controller.reset(indices=local)
                 # 只沉降被重置的 world；其余 world 还在自己的 episode 中途。
                 sub.settle(only=local)
+                sub.reset_predicate_progress(indices=local)
         tidx = torch.as_tensor(idx, dtype=torch.long)
         self._elapsed[tidx] = 0
         self._reset_metrics(tidx)
@@ -904,6 +1074,48 @@ class MJWarpLiberoEnv:
         """Reset the diverged worlds. Only called when handling is enabled."""
         self._reset_indices(bad)
 
+    def _step_task_blocks(
+        self, actions: torch.Tensor
+    ) -> tuple[set[int], set[int]]:
+        """Advance every task block and classify mid-substep failures.
+
+        The first set contains only worlds directly reported non-finite by the
+        controller.  The second contains every world whose shared task block
+        stopped before completing the nominal control interval.  Keeping the
+        sets separate prevents conservative quarantine from inflating the
+        measured physical-divergence rate.
+        """
+        substep_bad: set[int] = set()
+        incomplete_blocks: set[int] = set()
+        for sl, sub in zip(self.slices, self.subs):
+            local_bad = sub.step(actions[sl].cpu().numpy())
+            if not local_bad:
+                continue
+            physical = {sl.start + int(i) for i in local_bad}
+            block = set(range(sl.start, sl.stop))
+            substep_bad.update(physical)
+            incomplete_blocks.update(block)
+            self._osc_substep_aborts += 1
+            self._osc_quarantined_worlds += len(block)
+            if self._osc_quarantine_reported < 20:
+                self._osc_quarantine_reported += 1
+                handling = (
+                    "reset-and-truncate-block"
+                    if self._nonfinite_guard
+                    else (
+                        "detect-only-no-reset"
+                        if self._nonfinite_detect_only
+                        else "uninstrumented-no-reset"
+                    )
+                )
+                print(
+                    "[mjwarp-env] OSC-SUBSTEP-ABORT "
+                    f"task={sub.task_id} physical_bad={sorted(physical)} "
+                    f"incomplete_block={sorted(block)} handling={handling}",
+                    flush=True,
+                )
+        return substep_bad, incomplete_blocks
+
     def chunk_step(self, chunk_actions):
         """Execute a chunk of actions, one env step per chunk entry.
 
@@ -937,8 +1149,7 @@ class MJWarpLiberoEnv:
         truncs = torch.zeros(self.num_envs, n_chunk, dtype=torch.bool)
 
         for t in range(n_chunk):
-            for sl, sub in zip(self.slices, self.subs):
-                sub.step(actions[sl, t].cpu().numpy())
+            substep_bad, incomplete_blocks = self._step_task_blocks(actions[:, t])
             self._elapsed += 1
             self._control_steps += 1
             if (self._nonfinite_summary_every
@@ -950,17 +1161,39 @@ class MJWarpLiberoEnv:
             # Detection runs if EITHER switch is on; handling only if the guard
             # proper is on. That split is the whole point -- see `__init__`.
             _detect = self._nonfinite_guard or self._nonfinite_detect_only
-            diverged = self._nonfinite_world_indices() if _detect else []
-            _cur = {int(i) for i in diverged}
+            scanned_bad = set(self._nonfinite_world_indices()) if _detect else set()
+            # A typed mid-substep failure is already a direct physical
+            # observation, including the case where qpos/qvel still look finite
+            # but another persistent dynamics field has become non-finite.
+            # It must not disappear merely because the outer state scan has a
+            # narrower field of view.
+            physical_bad = set()
+            if _detect:
+                physical_bad.update(substep_bad)
+                physical_bad.update(scanned_bad)
+            diverged = sorted(physical_bad)
+            _cur = set(physical_bad)
             _onsets = _cur - self._prev_nonfinite
             self._prev_nonfinite = _cur
             if diverged:
                 self._nonfinite_onsets += len(_onsets)
                 self._record_nonfinite(diverged, len(_onsets))
                 if self._nonfinite_guard:
-                    self._handle_nonfinite(diverged)
-            success = self._success()
-            step_reward = self._calc_step_reward(success)
+                    # A normal post-step scan resets only the worlds that are
+                    # physically bad: their peers completed the full interval.
+                    # A mid-substep exception is different: the whole shared
+                    # task block stopped early, so every peer is quarantined.
+                    # Otherwise a short, unrecorded control interval would be
+                    # inserted into a supposedly fixed-rate trajectory.
+                    quarantine = sorted(physical_bad | incomplete_blocks)
+                    self._handle_nonfinite(quarantine)
+                else:
+                    quarantine = []
+            else:
+                quarantine = []
+            success, dense_reward, potential = self._task_signal()
+            self._last_predicate_potential = potential
+            step_reward = self._calc_step_reward(success, dense_reward)
             # RAW success, before any ignore_terminations suppression
             self._record_metrics(step_reward, success)
             rewards[:, t] = step_reward
@@ -975,8 +1208,8 @@ class MJWarpLiberoEnv:
             # not interrupted, so marking it truncated would fabricate an
             # episode boundary that never happened and change the very rollout
             # the control arm exists to leave untouched.
-            if diverged and self._nonfinite_guard:
-                truncs[diverged, t] = True
+            if quarantine:
+                truncs[quarantine, t] = True
             _obs = self._observe()
             if _detect:
                 self._check_obs_blind_spot(_obs, _cur)
@@ -1025,10 +1258,11 @@ class MJWarpLiberoEnv:
         if not (self._nonfinite_guard or self._nonfinite_detect_only):
             return
         mode = "DETECT-ONLY (nothing reset)" if not self._nonfinite_guard else "handling"
-        per_k = (1000.0 * self._nonfinite_hits / self._control_steps
-                 if self._control_steps else float("nan"))
-        onset_k = (1000.0 * self._nonfinite_onsets / self._control_steps
-                   if self._control_steps else float("nan"))
+        world_control_steps = self._control_steps * self.num_envs
+        per_k = (1000.0 * self._nonfinite_hits / world_control_steps
+                 if world_control_steps else float("nan"))
+        onset_k = (1000.0 * self._nonfinite_onsets / world_control_steps
+                   if world_control_steps else float("nan"))
         # The rate, not just the count: the count is not comparable across runs
         # of different length, and comparing counts is what made the previous
         # arms look different when they were not.
@@ -1037,10 +1271,13 @@ class MJWarpLiberoEnv:
               f"distinct_worlds={len(self._nonfinite_worlds)} "
               f"{sorted(self._nonfinite_worlds)} "
               f"control_steps={self._control_steps} "
-              f"hits_per_1k_steps={per_k:.4f} "
+              f"world_control_steps={world_control_steps} "
+              f"hits_per_1k_world_steps={per_k:.4f} "
               f"ONSETS={self._nonfinite_onsets} "
-              f"onsets_per_1k_steps={onset_k:.4f} "
+              f"onsets_per_1k_world_steps={onset_k:.4f} "
               f"obs_only_blind_spot={self._nonfinite_obs_only}  "
+              f"osc_substep_aborts={self._osc_substep_aborts} "
+              f"osc_quarantined_worlds={self._osc_quarantined_worlds}  "
               f"<-- compare ONSETS across arms, not hits", flush=True)
 
     def close(self) -> None:
@@ -1060,10 +1297,24 @@ class MJWarpLiberoEnv:
             # env_id); a single shared string would silently condition every
             # world on the first task's instruction
             "task_descriptions": list(self.language_per_env),
+            # Sampler/normalizer metadata only. The policy adapter transports it
+            # unchanged but never passes it to TurboVLA's encoders.
+            "training_task_slot": self._training_task_slot_per_env.clone(),
         }
 
     def _success(self) -> torch.Tensor:
         return torch.cat([sub.success() for sub in self.subs], dim=0)
+
+    def _task_signal(self) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        if self.reward_mode == "sparse":
+            success = self._success()
+            zeros = torch.zeros(self.num_envs, dtype=torch.float32)
+            return success, zeros, zeros.clone()
+        parts = [sub.success_and_progress() for sub in self.subs]
+        return tuple(
+            torch.cat([part[index] for part in parts], dim=0)
+            for index in range(3)
+        )
 
     def _infos(self, success: torch.Tensor) -> dict:
         return {
@@ -1074,6 +1325,7 @@ class MJWarpLiberoEnv:
                 [t for sl, t in zip(self.slices, self.task_ids)
                  for _ in range(sl.stop - sl.start)], dtype=torch.long
             ),
+            "predicate_progress": self._last_predicate_potential.clone(),
         }
 
 

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "benchmarks": ["libero_10"],
+  "adapter_modules": ["rlinf_libero_adapter"],
+  "task_scope": "all_registered",
+  "total_envs": 20,
+  "group_size": 1,
+  "world_size": 2,
+  "physics_solver": "cg",
+  "checkpoint": {
+    "scope": "all_registered",
+    "task_keys": [],
+    "unknown_task_behavior": "reject"
+  }
+}

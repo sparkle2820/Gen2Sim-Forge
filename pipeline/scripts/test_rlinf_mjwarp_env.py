@@ -55,12 +55,17 @@ def test_reset_returns_rlinf_observation_keys(env):
     """These exact keys are what every RLinf model adapter reads; renaming one
     would fail deep inside a policy rather than here."""
     obs, infos = env.reset()
-    assert set(obs) == {"main_images", "wrist_images", "states", "task_descriptions"}
+    assert set(obs) == {
+        "main_images", "wrist_images", "states", "task_descriptions",
+        "training_task_slot",
+    }
     assert obs["main_images"].shape[0] == NUM_ENVS
     assert obs["wrist_images"].shape[0] == NUM_ENVS
     assert obs["states"].shape == (NUM_ENVS, 8), obs["states"].shape
     assert len(obs["task_descriptions"]) == NUM_ENVS
     assert isinstance(obs["task_descriptions"][0], str)
+    assert obs["training_task_slot"].dtype == torch.long
+    assert obs["training_task_slot"].tolist() == [0, 0, 1, 1]
     assert "success" in infos
 
 
@@ -72,8 +77,10 @@ def test_chunk_step_returns_the_five_tuple_per_step(env):
     assert rewards.shape == (NUM_ENVS, CHUNK)
     assert terms.shape == (NUM_ENVS, CHUNK) and terms.dtype == torch.bool
     assert truncs.shape == (NUM_ENVS, CHUNK) and truncs.dtype == torch.bool
-    assert set(obs_list[-1]) == {"main_images", "wrist_images", "states",
-                                 "task_descriptions"}
+    assert set(obs_list[-1]) == {
+        "main_images", "wrist_images", "states", "task_descriptions",
+        "training_task_slot",
+    }
 
 
 def test_truncation_fires_at_max_episode_steps(env):
@@ -118,6 +125,34 @@ def test_partial_reset_only_touches_the_named_worlds(env):
     assert env._elapsed[1] == before[1] and env._elapsed[3] == before[3]
 
 
+def test_restore_worlds_restores_solver_state_after_forward(env):
+    """A rollback is incomplete when ``forward`` overwrites its warm start.
+
+    ``qacc_warmstart`` and ``qacc`` are inputs to the next Newton solve.  They
+    must therefore be copied back *after* ``mjw.forward`` has reconstructed
+    kinematics from qpos/qvel.  Checking only qpos/qvel would let this defect
+    stay invisible until a long contact-rich rollout diverges.
+    """
+    sub = env.subs[0].env
+    env.reset(randomize=False)
+    actions = torch.zeros(NUM_ENVS, CHUNK, ACTION_DIM)
+    actions[:, :, 0] = 0.4
+    env.chunk_step(actions)
+
+    worlds = np.arange(sub.N, dtype=np.int64)
+    snap = sub.snapshot_worlds(worlds)
+    assert "qacc_warmstart" in snap and "qacc" in snap
+
+    # Move far enough away that forward cannot coincidentally reconstruct the
+    # saved solver state, then demand a complete round trip.
+    sub._clear_persistent(worlds)
+    sub.restore_worlds(snap, worlds)
+    got_warmstart = sub._d.qacc_warmstart.numpy()
+    got_qacc = sub._d.qacc.numpy()
+    assert np.array_equal(got_warmstart, snap["qacc_warmstart"])
+    assert np.array_equal(got_qacc, snap["qacc"])
+
+
 def test_bad_action_shape_is_refused(env):
     with pytest.raises(ValueError, match="num_envs, chunk, action_dim"):
         env.chunk_step(torch.zeros(NUM_ENVS, ACTION_DIM))
@@ -160,6 +195,35 @@ def test_task_descriptions_differ_per_env(env):
     half = NUM_ENVS // len(TASK_IDS)
     assert descs[0] == descs[half - 1] and descs[half] == descs[-1]
     assert descs[0] != descs[half]
+
+
+def test_predicate_progress_mode_runs_on_t3_and_t8_without_task_id_rules():
+    """Real GPU integration for the generic signal, including both target tasks."""
+    cfg = _Cfg(
+        task_suite_name="libero_10", max_episode_steps=12,
+        auto_reset=False, ignore_terminations=False, seed=11, group_size=1,
+        check_episode_budget=False, settle_steps=1,
+        reward_mode="predicate_progress", predicate_progress_gamma=0.99,
+        predicate_progress_coef=1.0,
+        init_params={"camera_heights": 64, "camera_widths": 64},
+    )
+    probe = MJWarpLiberoEnv(
+        cfg=cfg, num_envs=2, seed_offset=0, total_num_processes=1,
+        worker_info=None, task_ids=[3, 8],
+    )
+    try:
+        obs, _ = probe.reset(randomize=False)
+        assert obs["training_task_slot"].tolist() == [0, 1]
+        # Dependencies are inferred from predicate arguments: no branch on 3/8.
+        assert probe.subs[0]._predicate_progress.dependencies
+        assert probe.subs[1]._predicate_progress.dependencies
+        _, rewards, _, _, infos = probe.chunk_step(
+            torch.zeros(2, 1, ACTION_DIM)
+        )
+        assert torch.isfinite(rewards).all()
+        assert torch.isfinite(infos[-1]["predicate_progress"]).all()
+    finally:
+        probe.close()
 
 
 def test_worlds_are_partitioned_into_contiguous_task_blocks(env):
@@ -542,9 +606,23 @@ def test_directional_light_tasks_are_exactly_the_regressed_ones():
         assert directional_light_task_ids(suite) == [], suite
 
 
-def test_env_flags_a_directional_light_scene():
+def test_env_flags_a_directional_light_scene(monkeypatch):
     """The flag has to reach the caller: a corpus builder or an eval harness
-    needs to know these images are not comparable to MuJoCo's."""
+    needs to know these images are not comparable to MuJoCo's.
+
+    Construction must derive it from the model being constructed.  Calling
+    the suite-wide helper here makes K task worlds load K complete benchmark
+    models each, an O(K^2) startup path that is unusable for a growing global
+    registry.
+    """
+    import rlinf_mjwarp_env as module
+
+    def suite_scan_is_forbidden(_suite):
+        raise AssertionError("task construction rescanned the whole suite")
+
+    monkeypatch.setattr(
+        module, "directional_light_task_ids", suite_scan_is_forbidden
+    )
     base = dict(auto_reset=False, ignore_terminations=False, seed=0, group_size=1,
                 check_episode_budget=False, mjwarp_compatibility="zero_box_mesh_margins",
                 init_params={"camera_heights": 128, "camera_widths": 128})
@@ -615,7 +693,15 @@ def test_nonfinite_world_is_caught_reset_and_truncated(env):
     assert env._nonfinite_hits > before_hits, "guard did not fire"
     assert 1 in env._nonfinite_worlds
     assert truncs_on[1].any(), "the diverged world's episode was not truncated"
-    assert not truncs_on[0].any(), "a healthy world was truncated too"
+    # The exception happened at OSC substep 0/25. Worlds 0 and 1 share one
+    # compiled task block, so world 0 also completed only a fraction of the
+    # control interval. Keeping its episode would silently insert a short step
+    # into fixed-rate PPO data. Quarantine the incomplete block, while the
+    # independent task block (worlds 2 and 3) remains untouched.
+    assert truncs_on[0].any(), (
+        "the healthy peer in the aborted task block kept a partial control step"
+    )
+    assert not truncs_on[2:].any(), "an independent healthy task block was truncated"
     assert torch.isfinite(obs_list[-1]["states"]).all(), (
         "the guard fired but a non-finite value still reached the observation")
 
@@ -795,7 +881,9 @@ def test_nonfinite_summary_is_emitted_without_close(env, capsys):
         assert "NONFINITE-SUMMARY" in out, (
             "no periodic summary: the onset RATE is unobservable for the whole "
             "run, exactly as it was in the detect-only arm")
-        assert "onsets_per_1k_steps" in out, "summary lacks the comparable rate"
+        assert "onsets_per_1k_world_steps" in out, (
+            "summary lacks the parallelism-invariant comparable rate"
+        )
     finally:
         env._nonfinite_guard = True
         env._nonfinite_detect_only = False

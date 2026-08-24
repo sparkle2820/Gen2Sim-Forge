@@ -422,9 +422,10 @@ class WarpVecEnv:
             self._reward_fn.reset(self, idx)
 
 
-    # Fields `mjw.forward` does NOT recompute from qpos/qvel. Everything else in
-    # Data (M, cdof, xpos, qfrc_*, ...) is derived and comes back clean; these
-    # four carry across a step on purpose.
+    # Integration state that is not reconstructed solely from qpos/qvel.
+    # ``time`` is included even though current LIBERO models do not use a
+    # time-dependent actuator: snapshot/restore is a public primitive and must
+    # remain correct when a later benchmark does.
     #
     # Measured, not assumed: injecting a NaN into one world, stepping, then
     # calling `reset_worlds` left 33 Data fields non-finite for that world --
@@ -432,7 +433,14 @@ class WarpVecEnv:
     # settle steps that follow start the Newton solver from a NaN
     # `qacc_warmstart` and re-apply a NaN `ctrl`, so the world is poisoned again
     # within a few steps. A partial reset that leaves these is not a reset.
-    _PERSISTENT_ACROSS_STEP = ("ctrl", "qacc_warmstart", "qacc", "act")
+    _PERSISTENT_ACROSS_STEP = (
+        "time", "ctrl", "qacc_warmstart", "qacc", "act",
+    )
+    # ``mjw.forward`` reconstructs qacc and may update solver workspace.  These
+    # fields are inputs to the *next* solve, so a rollback has to put their
+    # saved values back after forward.  Restoring them before forward only looks
+    # complete when callers inspect qpos/qvel.
+    _RESTORE_AFTER_FORWARD = frozenset(("qacc_warmstart", "qacc"))
 
     def snapshot_worlds(self, idx: np.ndarray) -> dict:
         """把 `idx` 这些 world 的完整可变状态取回主机。
@@ -464,17 +472,32 @@ class WarpVecEnv:
         qpos = self._d.qpos.numpy(); qpos[idx] = snap["qpos"]
         qvel = self._d.qvel.numpy(); qvel[idx] = snap["qvel"]
         self._write_qpos(qpos); self._write_qvel(qvel)
-        for name, val in snap.items():
-            if name in ("qpos", "qvel"):
-                continue
-            arr = getattr(self._d, name, None)
-            if arr is None:
-                continue
-            host = arr.numpy()
-            host[idx] = val
-            wp.copy(arr, wp.array(np.ascontiguousarray(host, dtype=host.dtype),
-                                  dtype=arr.dtype))
+
+        def restore_rows(names) -> None:
+            for name in names:
+                if name not in snap:
+                    continue
+                val = snap[name]
+                arr = getattr(self._d, name, None)
+                if arr is None:
+                    continue
+                host = arr.numpy()
+                host[idx] = val
+                wp.copy(
+                    arr,
+                    wp.array(
+                        np.ascontiguousarray(host, dtype=host.dtype),
+                        dtype=arr.dtype,
+                    ),
+                )
+
+        pre_forward = (
+            name for name in snap
+            if name not in {"qpos", "qvel"} | self._RESTORE_AFTER_FORWARD
+        )
+        restore_rows(pre_forward)
         mjw.forward(self._m, self._d)
+        restore_rows(self._RESTORE_AFTER_FORWARD)
 
     def _clear_persistent(self, idx: np.ndarray) -> None:
         """Zero the carried-over rows for `idx`. Missing fields are skipped:

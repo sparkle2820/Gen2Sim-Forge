@@ -14,6 +14,7 @@ import warp as wp
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from warp_libero_reward import make_libero_reward_fn
+from rlinf_mjwarp_env import apply_solver_override
 from warp_torque_osc import WarpTorqueOSC
 from cpu_oracle import semantic_oracle
 from warp_vec_env import (
@@ -45,6 +46,12 @@ def parse_args():
     parser.add_argument("--min_world_success_rate", type=float, default=0.0)
     parser.add_argument("--require_all", action="store_true")
     parser.add_argument("--diagnose_failures", action="store_true")
+    parser.add_argument(
+        "--physics_solver",
+        choices=("benchmark", "cg", "newton"),
+        default="benchmark",
+        help="one solver policy for the whole replay invocation",
+    )
     parser.add_argument(
         "--mjwarp_compatibility",
         choices=MJWARP_COMPATIBILITY_MODES,
@@ -143,6 +150,9 @@ def main():
         )
         collision_variant = "coacd"
         print(f"CoACD runtime candidate: {coacd_stats}")
+    original_solver, effective_solver = apply_solver_override(
+        model, args.physics_solver
+    )
     if args.dataset is None:
         from libero.libero import get_libero_path
 
@@ -307,6 +317,8 @@ def main():
         f"fixed_body_position_error={fixed_body_position_error:.3e} "
         f"fixed_body_quaternion_error={fixed_body_quaternion_error:.3e} "
         f"fixed_body_atol={fixed_body_atol:.1e} "
+        f"physics_solver={args.physics_solver} "
+        f"solver_original={original_solver} solver_effective={effective_solver} "
         f"mjwarp_compatibility={args.mjwarp_compatibility} "
         f"reward_adapter={'disabled' if reward_fn is None else 'staged'}"
     )

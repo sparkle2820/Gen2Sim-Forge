@@ -18,6 +18,7 @@ import torch
 import warp as wp
 
 from warp_libero_reward import _resolve_manipulator_parts
+from osc_mass_solve import solve_mass_system
 from warp_osc_adapter import (
     _auto_eef_site,
     _gather_point,
@@ -74,6 +75,7 @@ class WarpTorqueOSC:
         gripper_action_step: float = 0.01,
         gripper_open_targets: Optional[Sequence[float]] = None,
         gripper_closed_targets: Optional[Sequence[float]] = None,
+        diagnostic_context: str = "",
     ):
         if not all(hasattr(mjw, name) for name in ("jac", "mul_m")):
             raise RuntimeError("WarpTorqueOSC requires mujoco-warp>=3.10.0.2,<4")
@@ -101,6 +103,11 @@ class WarpTorqueOSC:
         self.matrix_damping = float(matrix_damping)
         self.uncouple_pos_ori = bool(uncouple_pos_ori)
         self.gripper_action_step = float(gripper_action_step)
+        self.diagnostic_context = str(diagnostic_context)
+        self._force_public_mass_matrix = False
+        self._mass_fallback_reported = False
+        self._last_normalized_action = None
+        self._action_substep = 0
 
         explicit_gripper = tuple(gripper_joints) if gripper_joints is not None else None
         resolved_eef, _, resolved_gripper = _resolve_manipulator_parts(
@@ -447,6 +454,8 @@ class WarpTorqueOSC:
 
     def begin_action(self, actions):
         action = self._normalize_actions(actions)
+        self._last_normalized_action = action.detach().clone()
+        self._action_substep = 0
         position, rotation = self._current_pose()
         if self._next_reference_position is not None:
             reference_position = self._next_reference_position
@@ -475,7 +484,7 @@ class WarpTorqueOSC:
 
     def _arm_mass_matrix(self):
         """Gather the symmetric arm block from MJWarp's current sparse inertia."""
-        if not self._arm_mass_gather_supported:
+        if self._force_public_mass_matrix or not self._arm_mass_gather_supported:
             return self._arm_mass_matrix_mul_m()
         size = len(self.arm_dof_ids)
         mass = self._mass_matrix.index_select(
@@ -502,7 +511,25 @@ class WarpTorqueOSC:
         desired_wrench = self.kp * pose_error - self.kd * task_velocity
 
         mass_matrix = self._arm_mass_matrix()
-        minv_jt = torch.linalg.solve(mass_matrix, jacobian.transpose(1, 2))
+        mass_solve = solve_mass_system(
+            mass_matrix,
+            jacobian.transpose(1, 2),
+            self._arm_mass_matrix_mul_m,
+            context=self.diagnostic_context,
+        )
+        minv_jt = mass_solve.solution
+        mass_matrix = mass_solve.effective_mass
+        if mass_solve.fallback_worlds:
+            self._force_public_mass_matrix = True
+            if not self._mass_fallback_reported:
+                self._mass_fallback_reported = True
+                print(
+                    "[osc-mass-fallback] "
+                    f"context={self.diagnostic_context or 'unspecified'} "
+                    f"worlds={list(mass_solve.fallback_worlds)} "
+                    "source=mujoco_warp.mul_m future_substeps=public",
+                    flush=True,
+                )
         lambda_inv = jacobian @ minv_jt
         if self.uncouple_pos_ori:
             pos_inv = lambda_inv[:, :3, :3]
@@ -551,6 +578,7 @@ class WarpTorqueOSC:
             self._gripper_bias[None]
             + self._gripper_weight[None] * self._gripper_command
         )
+        self._action_substep += 1
         return torch.maximum(
             torch.minimum(controls, self._ctrl_upper[None]), self._ctrl_lower[None]
         )
