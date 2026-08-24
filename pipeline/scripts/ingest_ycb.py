@@ -58,7 +58,8 @@ import asset_registry as AR
 from ingest_contracts import (
     CollisionProvenance, GateResult, IngestedAsset, LiberoInterfaceBinding,
     PhysicsProvenance, RenderAvailability, SourceIngestManifest, SourceRef,
-    UnitsFrame, assert_ingested, sha256_file,
+    REQUIRED_CPU_GATES, UnitsFrame, assert_ingested, frozen_gate_threshold,
+    passed_gate_set, sha256_file,
 )
 
 # ---------------------------------------------------------------------------
@@ -273,6 +274,7 @@ def compiled_mesh_extents(model, mesh_name: str) -> np.ndarray:
 
 
 def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
+               identity_ledger: AR.IdentityLedger,
                archive_sha: str) -> IngestedAsset:
     import mujoco
     import trimesh
@@ -385,7 +387,8 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
             GateResult(gate="coacd", passed=False,
                        measured={"measurement": "REFUSED", "part_count": len(parts),
                                  "old_surface_hausdorff": nh_old},
-                       threshold={"containment_floor": CSM.MIN_CONTAINMENT_AGREEMENT},
+                       threshold=frozen_gate_threshold(
+                           {"containment_floor": CSM.MIN_CONTAINMENT_AGREEMENT}),
                        detail=("fidelity could not be measured: " + solid_err +
                                " -- this is 'not adjudicable', NOT 'the asset is bad'")))),
         ("collision", lambda: AG.check_collision(
@@ -429,6 +432,21 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
         gates=gates, n_vertices=facts["n_vertices"],
         extents_m=tuple(float(x) for x in facts["extents"]))
 
+    # Identity admission is the authoritative seam.  Do it before mutating the
+    # compatibility registry so a refused identity cannot leak into its saved
+    # output when the caller catches the exception and continues the batch.
+    AR.record_ingested_asset_identity(
+        identity_ledger,
+        record_prefix=f"ycb:{ycb_id}",
+        source="ycb",
+        benchmark="YCB",
+        upstream_lineage=["YCB"],
+        geometry_hash=gh,
+        collision_hash=asset.collision.collision_hash,
+        object_id_namespace="YCB",
+        canonical_object_id=ycb_id,
+        source_object_id=ycb_id,
+    )
     registry.add(gh, source="ycb", upstream_lineage=["YCB"], license=YCB_LICENSE,
                  derived_from=None, scale=1.0, name=name,
                  n_vertices=facts["n_vertices"],
@@ -445,12 +463,18 @@ def main():
     ap.add_argument("--ycb-root", required=True)
     ap.add_argument("--work", required=True)
     ap.add_argument("--registry", required=True)
+    ap.add_argument(
+        "--identity-ledger",
+        help="unified identity ledger (default: REGISTRY.identity.json)",
+    )
     ap.add_argument("--out", required=True)
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
 
     work = Path(a.work).expanduser().resolve(); work.mkdir(parents=True, exist_ok=True)
     reg = AR.AssetRegistry(a.registry)
+    identity_path = AR.identity_ledger_path(a.registry, a.identity_ledger)
+    identity_ledger = AR.IdentityLedger(identity_path)
     tgzs = sorted(Path(a.ycb_root).expanduser().glob("*_google_16k.tgz"))
     if a.limit:
         tgzs = tgzs[:a.limit]
@@ -459,17 +483,20 @@ def main():
     for t in tgzs:
         sha = sha256_file(str(t))
         try:
-            asset = ingest_one(t, work, reg, sha)
+            asset = ingest_one(t, work, reg, identity_ledger, sha)
             man.assets[asset.name] = asset
         except Exception as exc:                                   # noqa: BLE001
             print(f"  !! {t.name}: {type(exc).__name__}: {exc}", flush=True)
             failures.append((t.name, f"{type(exc).__name__}: {exc}"))
     reg.save()
+    print(f"identity ledger: {identity_path}")
     man.notes = json.dumps({"failures": failures}, ensure_ascii=False)
     man.to_json(a.out)
     print(f"\ningested {len(man.assets)} / {len(tgzs)};  failures: {len(failures)}")
     for n, a2 in man.assets.items():
-        bad = [g for g, r in a2.gates.items() if not r.passed]
+        bad = ([f"MISSING:{g}" for g in REQUIRED_CPU_GATES if g not in a2.gates]
+               + [g for g, r in a2.gates.items() if not r.passed])
+        assert (not bad) == passed_gate_set(a2.gates, REQUIRED_CPU_GATES)
         print(f"  {n:<26} gates 1-7: {'ALL PASS' if not bad else 'FAIL ' + str(bad)}")
 
 

@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "scope": "cross-source identity fixtures; hashes are fixed executable examples, not claims of full upstream mesh coverage",
+  "records": [
+    {
+      "record_id": "ycb-003",
+      "kind": "OBJECT",
+      "source": "YCB",
+      "benchmark": "YCB",
+      "upstream_lineage": ["YCB"],
+      "geometry_hash": "aaaaaaaaaaaaaaaa",
+      "object_id_namespace": "YCB",
+      "canonical_object_id": "003_cracker_box",
+      "source_object_id": "003_cracker_box",
+      "expected_status": "DISTINCT"
+    },
+    {
+      "record_id": "dexycb-003",
+      "kind": "OBJECT",
+      "source": "DexYCB",
+      "benchmark": "DexYCB",
+      "upstream_lineage": ["YCB", "DexYCB"],
+      "geometry_hash": "aaaaaaaaaaaaaaaa",
+      "object_id_namespace": "YCB",
+      "canonical_object_id": "003_cracker_box",
+      "source_object_id": "master_chef_can_slot_03",
+      "expected_status": "SAME_FAMILY"
+    },
+    {
+      "record_id": "bidexhands-003",
+      "kind": "OBJECT",
+      "source": "Bi-DexHands",
+      "benchmark": "Bi-DexHands",
+      "upstream_lineage": ["YCB", "Bi-DexHands"],
+      "geometry_hash": "aaaaaaaaaaaaaaaa",
+      "object_id_namespace": "YCB",
+      "canonical_object_id": "003_cracker_box",
+      "source_object_id": "ycb_obj_003",
+      "expected_status": "SAME_FAMILY"
+    },
+    {
+      "record_id": "dexgraspnet-003",
+      "kind": "OBJECT",
+      "source": "DexGraspNet",
+      "benchmark": "DexGraspNet",
+      "upstream_lineage": ["YCB", "DexGraspNet"],
+      "geometry_hash": "aaaaaaaaaaaaaaaa",
+      "object_id_namespace": "YCB",
+      "canonical_object_id": "003_cracker_box",
+      "source_object_id": "object_003",
+      "expected_status": "SAME_FAMILY"
+    },
+    {
+      "record_id": "graspnet-003",
+      "kind": "OBJECT",
+      "source": "GraspNet-1Billion",
+      "benchmark": "GraspNet-1Billion",
+      "upstream_lineage": ["YCB", "GraspNet-1Billion"],
+      "geometry_hash": "aaaaaaaaaaaaaaaa",
+      "object_id_namespace": "YCB",
+      "canonical_object_id": "003_cracker_box",
+      "source_object_id": "scene_object_003",
+      "expected_status": "SAME_FAMILY"
+    },
+    {
+      "record_id": "ycb-id-hash-conflict",
+      "kind": "OBJECT",
+      "source": "DexYCB",
+      "benchmark": "DexYCB",
+      "upstream_lineage": ["YCB", "DexYCB"],
+      "geometry_hash": "bbbbbbbbbbbbbbbb",
+      "object_id_namespace": "YCB",
+      "canonical_object_id": "003_cracker_box",
+      "source_object_id": "bad_reexport",
+      "expected_status": "REFUSED"
+    },
+    {
+      "record_id": "ycb-explicit-canonical-alias",
+      "kind": "OBJECT",
+      "source": "DexYCB",
+      "benchmark": "DexYCB",
+      "upstream_lineage": ["YCB", "DexYCB"],
+      "geometry_hash": "aaaaaaaaaaaaaaaa",
+      "object_id_namespace": "YCB",
+      "canonical_object_id": "003_cracker_box_legacy",
+      "source_object_id": "legacy_slot_03",
+      "object_id_alias_of": "YCB:003_cracker_box",
+      "expected_status": "SAME_FAMILY"
+    },
+    {
+      "record_id": "ai2thor-cabinet",
+      "kind": "OBJECT",
+      "source": "AI2-THOR",
+      "benchmark": "AI2-THOR",
+      "upstream_lineage": ["AI2-THOR"],
+      "geometry_hash": "cccccccccccccccc",
+      "expected_status": "DISTINCT"
+    },
+    {
+      "record_id": "behavior-ai2thor-cabinet",
+      "kind": "OBJECT",
+      "source": "BEHAVIOR",
+      "benchmark": "BEHAVIOR",
+      "upstream_lineage": ["AI2-THOR", "BEHAVIOR"],
+      "geometry_hash": "cccccccccccccccc",
+      "expected_status": "SAME_FAMILY"
+    },
+    {
+      "record_id": "omnigibson-ai2thor-cabinet",
+      "kind": "OBJECT",
+      "source": "OmniGibson",
+      "benchmark": "OmniGibson",
+      "upstream_lineage": ["AI2-THOR", "BEHAVIOR", "OmniGibson"],
+      "geometry_hash": "cccccccccccccccc",
+      "expected_status": "SAME_FAMILY"
+    },
+    {
+      "record_id": "omnigibson-as-root",
+      "kind": "OBJECT",
+      "source": "OmniGibson",
+      "benchmark": "OmniGibson",
+      "upstream_lineage": ["OmniGibson"],
+      "geometry_hash": "dddddddddddddddd",
+      "expected_status": "REFUSED"
+    },
+    {
+      "record_id": "replicacad-table",
+      "kind": "OBJECT",
+      "source": "ReplicaCAD",
+      "benchmark": "ReplicaCAD",
+      "upstream_lineage": ["ReplicaCAD"],
+      "geometry_hash": "eeeeeeeeeeeeeeee",
+      "expected_status": "DISTINCT"
+    },
+    {
+      "record_id": "maniskill-replicacad-table",
+      "kind": "OBJECT",
+      "source": "ManiSkill",
+      "benchmark": "ManiSkill",
+      "upstream_lineage": ["ReplicaCAD", "ManiSkill"],
+      "geometry_hash": "eeeeeeeeeeeeeeee",
+      "expected_status": "SAME_FAMILY"
+    },
+    {
+      "record_id": "rlbench-drawer",
+      "kind": "OBJECT",
+      "source": "RLBench",
+      "benchmark": "RLBench",
+      "upstream_lineage": ["RLBench"],
+      "geometry_hash": "ffffffffffffffff",
+      "expected_status": "DISTINCT"
+    },
+    {
+      "record_id": "peract-rlbench-drawer",
+      "kind": "OBJECT",
+      "source": "PerAct",
+      "benchmark": "PerAct",
+      "upstream_lineage": ["RLBench", "PerAct"],
+      "geometry_hash": "ffffffffffffffff",
+      "expected_status": "SAME_FAMILY"
+    },
+    {
+      "record_id": "peract2-rlbench-drawer",
+      "kind": "OBJECT",
+      "source": "PerAct2",
+      "benchmark": "PerAct2",
+      "upstream_lineage": ["RLBench", "PerAct2"],
+      "geometry_hash": "ffffffffffffffff",
+      "expected_status": "SAME_FAMILY"
+    },
+    {
+      "record_id": "coacd-collision",
+      "kind": "COLLISION",
+      "source": "pipeline",
+      "geometry_hash": "aaaaaaaaaaaaaaaa",
+      "collision_hash": "aaaaaaaaaaaaaaaa",
+      "expected_status": "DISTINCT"
+    },
+    {
+      "record_id": "coacd-collision-copy",
+      "kind": "COLLISION",
+      "source": "LIBERO",
+      "geometry_hash": "aaaaaaaaaaaaaaaa",
+      "collision_hash": "aaaaaaaaaaaaaaaa",
+      "expected_status": "SAME_FAMILY"
+    },
+    {
+      "record_id": "coacd-derived",
+      "kind": "DERIVED",
+      "source": "pipeline",
+      "derivation": "coacd",
+      "artifact_hash": "1111111111111111",
+      "derived_from": "geometry:aaaaaaaaaaaaaaaa",
+      "expected_status": "DERIVED"
+    },
+    {
+      "record_id": "simplified-without-parent",
+      "kind": "DERIVED",
+      "source": "pipeline",
+      "derivation": "mesh_simplification",
+      "artifact_hash": "2222222222222222",
+      "expected_status": "INCOMPLETE"
+    },
+    {
+      "record_id": "libero-kitchen-scene",
+      "kind": "SCENE",
+      "source": "LIBERO",
+      "scene_key": "3333333333333333",
+      "expected_status": "DISTINCT"
+    },
+    {
+      "record_id": "libero-plus-same-layout",
+      "kind": "SCENE",
+      "source": "LIBERO-plus",
+      "scene_key": "3333333333333333",
+      "expected_status": "SAME_FAMILY"
+    },
+    {
+      "record_id": "libero-plus-texture",
+      "kind": "VARIANT",
+      "source": "LIBERO-plus",
+      "geometry_hash": "aaaaaaaaaaaaaaaa",
+      "attributes": {"texture_sha256": "4444444444444444444444444444444444444444444444444444444444444444"},
+      "expected_status": "VARIANT"
+    },
+    {
+      "record_id": "libero-language-seed",
+      "kind": "OVERLAY",
+      "source": "LIBERO-plus",
+      "scene_key": "3333333333333333",
+      "attributes": {"language": "pick up the box", "seed": 7},
+      "expected_status": "OVERLAY"
+    },
+    {
+      "record_id": "rlbench-room",
+      "kind": "SCENE",
+      "source": "RLBench",
+      "scene_key": "5555555555555555",
+      "expected_status": "DISTINCT"
+    },
+    {
+      "record_id": "peract-task",
+      "kind": "OVERLAY",
+      "source": "PerAct",
+      "scene_key": "5555555555555555",
+      "attributes": {"task": "open drawer", "reward": "rlbench", "seed": 1},
+      "expected_status": "OVERLAY"
+    },
+    {
+      "record_id": "peract2-task",
+      "kind": "OVERLAY",
+      "source": "PerAct2",
+      "scene_key": "5555555555555555",
+      "attributes": {"task": "open drawer bimanual", "reward": "rlbench", "seed": 2},
+      "expected_status": "OVERLAY"
+    },
+    {
+      "record_id": "rh20t-trajectories",
+      "kind": "OVERLAY",
+      "source": "RH20T",
+      "metadata_only": true,
+      "base": "RH20T-data-contract",
+      "expected_status": "OVERLAY"
+    },
+    {
+      "record_id": "panda-wrist-a",
+      "kind": "ROBOT",
+      "source": "robosuite",
+      "robot": "panda",
+      "gripper": "panda_gripper",
+      "wrist_camera_pose": [0.1, 0.0, 0.05, 1.0, 0.0, 0.0, 0.0],
+      "expected_status": "DISTINCT"
+    },
+    {
+      "record_id": "panda-wrist-b",
+      "kind": "ROBOT",
+      "source": "robosuite",
+      "robot": "panda",
+      "gripper": "panda_gripper",
+      "wrist_camera_pose": [0.1, 0.0, 0.09, 1.0, 0.0, 0.0, 0.0],
+      "expected_status": "DISTINCT"
+    },
+    {
+      "record_id": "droid-episode-as-scene",
+      "kind": "REAL_DATA_SCENE",
+      "source": "DROID",
+      "location_id": "lab-a",
+      "episode_id": "17",
+      "expected_status": "REFUSED"
+    },
+    {
+      "record_id": "licensed-reconstruction",
+      "kind": "REAL_DATA_SCENE",
+      "source": "licensed-capture",
+      "scene_key": "6666666666666666",
+      "reconstruction_3d": {"method": "photogrammetry", "artifact_sha256": "7777777777777777777777777777777777777777777777777777777777777777"},
+      "asset_license": {"scope": "assets", "code": "CC-BY-4.0"},
+      "expected_status": "DISTINCT"
+    },
+    {
+      "record_id": "missing-object-bytes",
+      "kind": "OBJECT",
+      "source": "unknown-benchmark",
+      "benchmark": "unknown-benchmark",
+      "expected_status": "INCOMPLETE"
+    },
+    {
+      "record_id": "catalog-parse-error",
+      "kind": "OVERLAY",
+      "source": "broken-source",
+      "declared_status": "ERROR",
+      "metadata_only": true,
+      "base": "none",
+      "expected_status": "ERROR"
+    }
+  ]
+}

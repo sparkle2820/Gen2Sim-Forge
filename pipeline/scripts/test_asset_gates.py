@@ -40,7 +40,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asset_gates as AG
 from asset_gates import GateRejection, THRESHOLDS
 from ingest_contracts import (
-    MUJOCO_DEFAULT_FRICTION, REQUIRED_GATES, UnitsFrame,
+    GATE_SUITE_SEMANTIC_SHA256, GATE_SUITE_SEMANTIC_SHA256_KEY,
+    GATE_SUITE_VERSION, GATE_SUITE_VERSION_KEY, MUJOCO_DEFAULT_FRICTION,
+    REQUIRED_CPU_GATES, REQUIRED_GATES, GateResult, UnitsFrame,
+    assert_gate_result_current, passed_gate_set,
 )
 
 WORK = os.environ.get("ASSET_GATE_WORK") or tempfile.mkdtemp(prefix="asset_gates_")
@@ -513,7 +516,6 @@ def test_friction_rejects_value_the_solver_is_not_using():
         AG.gate_friction((0.95, 0.3, 0.1), "libero_convention",
                          slide_below=lo, slide_above=hi)
     assert "BELOW" in r.result.detail, r.result.detail
-    return lo, hi
 
 
 def test_friction_accepts_good():
@@ -523,7 +525,6 @@ def test_friction_accepts_good():
     res = AG.gate_friction((0.95, 0.3, 0.1), "libero_convention",
                            slide_below=lo, slide_above=hi)
     assert res.passed, f"{res.detail} (lo={lo:.6f} hi={hi:.6f})"
-    return lo, hi
 
 
 def mutate_friction():
@@ -599,12 +600,70 @@ def test_every_threshold_has_a_provenance():
 
 
 def test_gate_result_refuses_empty_threshold():
-    from ingest_contracts import GateResult
     try:
         GateResult(gate="x", passed=True, measured={}, threshold={})
     except ValueError:
         return
     raise AssertionError("a GateResult with no threshold recorded was accepted")
+
+
+def test_gate_result_refuses_unversioned_nonempty_threshold():
+    try:
+        GateResult(gate="x", passed=True, measured={}, threshold={"limit": 1.0})
+    except ValueError as exc:
+        assert "suite version" in str(exc)
+        return
+    raise AssertionError("an unversioned GateResult was accepted")
+
+
+def test_gate_results_carry_frozen_suite_identity():
+    result = AG.check_scale((0.1, 0.1, 0.1))
+    assert result.threshold[GATE_SUITE_VERSION_KEY] == GATE_SUITE_VERSION
+    assert (result.threshold[GATE_SUITE_SEMANTIC_SHA256_KEY]
+            == GATE_SUITE_SEMANTIC_SHA256)
+    assert_gate_result_current(result)
+
+
+def test_stale_gate_result_is_refused():
+    result = GateResult(
+        gate="scale", passed=True, measured={"longest_edge_m": 0.1},
+        threshold={
+            "min_longest_edge_m": 0.03,
+            GATE_SUITE_VERSION_KEY: GATE_SUITE_VERSION - 1,
+            GATE_SUITE_SEMANTIC_SHA256_KEY: GATE_SUITE_SEMANTIC_SHA256,
+        })
+    try:
+        assert_gate_result_current(result)
+    except ValueError as exc:
+        assert "not current" in str(exc)
+        return
+    raise AssertionError("a stale gate result was accepted")
+
+
+def test_gate_suite_semantics_match_frozen_hash():
+    manifest = AG.gate_suite_manifest()
+    assert manifest["version"] == GATE_SUITE_VERSION
+    assert manifest["actual_semantic_sha256"] == GATE_SUITE_SEMANTIC_SHA256
+    AG.assert_gate_suite_frozen()
+
+
+def test_empty_or_partial_gate_set_is_not_success():
+    assert not passed_gate_set({}, REQUIRED_CPU_GATES)
+    one = {"scale": AG.check_scale((0.1, 0.1, 0.1))}
+    assert not passed_gate_set(one, REQUIRED_CPU_GATES)
+
+
+def test_complete_cpu_gate_set_is_success_only_when_all_pass():
+    template = AG.check_scale((0.1, 0.1, 0.1))
+    gates = {
+        gate: GateResult(gate=gate, passed=True, measured={},
+                         threshold=dict(template.threshold))
+        for gate in REQUIRED_CPU_GATES
+    }
+    assert passed_gate_set(gates, REQUIRED_CPU_GATES)
+    gates["mass"] = GateResult(
+        gate="mass", passed=False, measured={}, threshold=dict(template.threshold))
+    assert not passed_gate_set(gates, REQUIRED_CPU_GATES)
 
 
 # ==========================================================================

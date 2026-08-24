@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Executed-path proofs for the render verifier's stock/clamp dispatch."""
+from __future__ import annotations
+
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import mjwarp_gl_clamp as CLAMP  # noqa: E402
+import verify_ycb_mjwarp as VERIFY  # noqa: E402
+
+
+class _FakeMJWarp:
+    def __init__(self):
+        self.stock_calls = 0
+
+    def render(self, *_args):
+        self.stock_calls += 1
+        return "stock"
+
+
+def test_clamp_arm_calls_patched_renderer_and_never_stock(monkeypatch):
+    fake = _FakeMJWarp()
+    patched_calls = []
+    monkeypatch.setattr(
+        CLAMP, "render",
+        lambda *args: patched_calls.append(args) or "patched",
+    )
+    VERIFY._RENDER_CALLS.update(stock=0, gl_clamp=0)
+
+    result = VERIFY.dispatch_render(fake, "m", "d", "rc", True)
+
+    assert result == "patched"
+    assert len(patched_calls) == 1
+    assert fake.stock_calls == 0
+    assert VERIFY._RENDER_CALLS == {"stock": 0, "gl_clamp": 1}
+
+
+def test_stock_arm_calls_stock_renderer_and_never_patch(monkeypatch):
+    fake = _FakeMJWarp()
+    patched_calls = []
+    monkeypatch.setattr(
+        CLAMP, "render",
+        lambda *args: patched_calls.append(args) or "patched",
+    )
+    VERIFY._RENDER_CALLS.update(stock=0, gl_clamp=0)
+
+    result = VERIFY.dispatch_render(fake, "m", "d", "rc", False)
+
+    assert result == "stock"
+    assert patched_calls == []
+    assert fake.stock_calls == 1
+    assert VERIFY._RENDER_CALLS == {"stock": 1, "gl_clamp": 0}
+
+
+def test_renderer_arm_rejects_typo_instead_of_guessing():
+    assert VERIFY.requested_gl_clamp_order("1") is True
+    assert VERIFY.requested_gl_clamp_order("true") is True
+    assert VERIFY.requested_gl_clamp_order("0") is False
+    assert VERIFY.requested_gl_clamp_order("false") is False
+    try:
+        VERIFY.requested_gl_clamp_order("tru")
+    except ValueError as exc:
+        assert "must be one of" in str(exc)
+    else:
+        raise AssertionError("misspelled renderer arm must be refused")
+
+
+def test_nonfinite_simulation_is_a_failure_even_if_render_is_available():
+    verdict = VERIFY.simulation_verdict({
+        "finite": False,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": float("nan"),
+        "qvel_absmax": float("inf"),
+    })
+
+    assert verdict["passed"] is False
+    assert "cannot override" in verdict["detail"]
+
+
+def test_finite_simulation_is_a_positive_record():
+    verdict = VERIFY.simulation_verdict({
+        "finite": True,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 1.0,
+        "qvel_absmax": 0.1,
+    })
+
+    assert verdict["passed"] is True
+    assert verdict["measured"]["nworld"] == 64

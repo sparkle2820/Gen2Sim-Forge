@@ -1,0 +1,207 @@
+{
+  "mjcf_collision_library": {
+    "collision_family_groups": {
+      "0f86d39f550e75a4": [
+        "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/scenes/libero_kitchen_tabletop_base_style.xml",
+        "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/scenes/libero_tabletop_base_style.xml",
+        "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/scenes/libero_tabletop_blue_style.xml"
+      ],
+      "1e5210b4b698356e": [
+        "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/red_bowl/red_bowl.xml",
+        "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/white_bowl/white_bowl.xml"
+      ],
+      "3da45d4db5256036": [
+        "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_cabinet_base/wooden_cabinet_base.xml",
+        "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_shelf/wooden_shelf.xml"
+      ],
+      "598f761eb0f3995f": [
+        "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/white_cabinet.xml",
+        "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet.xml"
+      ],
+      "613ff3215efbd45c": [
+        "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/scenes/libero_coffee_table_base_style.xml",
+        "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/scenes/libero_coffee_table_blue_style.xml"
+      ],
+      "f8880b83b4b280c4": [
+        "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/moka_pot/moka_pot.xml",
+        "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/moka_pot/moka_pot_handle.xml"
+      ],
+      "f90bfd31a61f6ba1": [
+        "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/scenes/libero_floor_base_style.xml",
+        "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/scenes/libero_floor_blue_style.xml",
+        "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/scenes/libero_floor_coffee_style.xml"
+      ]
+    },
+    "collision_mesh_sources": 13,
+    "coverage_boundary": "A family is one successfully compiled MJCF collision scheme. Loose *_col files are inventory only and never become families.",
+    "distinct_collision_families": 72,
+    "failed_schemes": 25,
+    "failures": [
+      {
+        "error": "ValueError: Error: Error opening file '/home/yifengz/workspace/robosuite-master/robosuite/models/assets/textures/ceramic.png'",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/basin_faucet/basin_faucet_base/basin_faucet_base.xml"
+      },
+      {
+        "error": "ValueError: Error: Error opening file '/home/yifengz/workspace/robosuite-master/robosuite/models/assets/textures/ceramic.png'",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/basin_faucet/basin_faucet_movable/basin_faucet_movable.xml"
+      },
+      {
+        "error": "ValueError: Error: mass and inertia of moving bodies must be larger than mjMINVAL\nElement name 'faucet_link2', id 3, line 37",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/faucet.xml"
+      },
+      {
+        "error": "ValueError: XML Error: Error: repeated name 'tex-stove_knob' in texture\nElement 'texture', line 8\n",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/flat_stove.xml"
+      },
+      {
+        "error": "ValueError: Error: mass and inertia of moving bodies must be larger than mjMINVAL\nElement name 'microdoorroot', id 3, line 44",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/microwave.xml"
+      },
+      {
+        "error": "ValueError: Error: Error opening file 'template.png'",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/short_cabinet/drawer_high/drawer_high.xml"
+      },
+      {
+        "error": "ValueError: Error: Error opening file 'template.png'",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/short_cabinet/drawer_low/drawer_low.xml"
+      },
+      {
+        "error": "ValueError: Error: Error opening file 'template.png'",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/short_cabinet/drawer_middle/drawer_middle.xml"
+      },
+      {
+        "error": "ValueError: XML Error: Schema violation: unrecognized element\nElement 'region', line 53\n",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/short_fridge.xml"
+      },
+      {
+        "error": "ValueError: Error: Error opening file 'template.png'",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/short_fridge/base/base.xml"
+      },
+      {
+        "error": "ValueError: Error: Error opening file 'template.png'",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/short_fridge/door/door.xml"
+      },
+      {
+        "error": "ValueError: Error: mass and inertia of moving bodies must be larger than mjMINVAL\nElement name 'slidelink', id 3, line 37",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/slide_cabinet.xml"
+      },
+      {
+        "error": "ValueError: Error: mass and inertia of moving bodies must be larger than mjMINVAL\nElement name 'windowb_a', id 3, line 50",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/window.xml"
+      },
+      {
+        "error": "ValueError: Error: Error opening file 'dark_fine_wood.jpeg'",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_base/wooden_cabinet_base.xml"
+      },
+      {
+        "error": "ValueError: Error: unsupported content type: 'model/obj'\nElement name 'tex-kitchen_background_hot_pot', id 0, line 3",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/scenes/kitchen_background_hot_pot/kitchen_background_hot_pot.xml"
+      },
+      {
+        "error": "ValueError: Error: Error opening file '../textures/linen_wall_texture.png'",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/scenes/libero_coffee_table_warm_style.xml"
+      },
+      {
+        "error": "ValueError: Error: Error opening file '../textures/linen_wall_texture.png'",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/scenes/libero_floor_warm_style.xml"
+      },
+      {
+        "error": "ValueError: Error: Error opening file '../textures/linen_wall_texture.png'",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/scenes/libero_tabletop_warm_style.xml"
+      },
+      {
+        "error": "ValueError: Error: material 'MatRedWood' not found in site 3\nElement name 'plate', id 3, line 7",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/serving_region.xml"
+      },
+      {
+        "error": "ValueError: Error: Error opening file '/home/yifengz/workspace/robosuite-master/robosuite/models/assets/textures/ceramic.png'",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basin_faucet_base/basin_faucet_base.xml"
+      },
+      {
+        "error": "ValueError: Error: Error opening file '/home/yifengz/workspace/robosuite-master/robosuite/models/assets/textures/ceramic.png'",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basin_faucet_movable/basin_faucet_movable.xml"
+      },
+      {
+        "error": "ValueError: XML Error: Schema violation: unrecognized attribute: 'mesh'\nElement 'site', line 9\n",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/desk_caddy/desk_caddy_site.xml"
+      },
+      {
+        "error": "ValueError: Error: Error opening file 'template.png'",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle_red_main.xml"
+      },
+      {
+        "error": "ValueError: Error: Error opening file 'template.png'",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack/wine_rack_stoppers.xml"
+      },
+      {
+        "error": "ValueError: Error: material 'MatDarkWood' not found in geom 0\nElement name 'obstacle', id 0, line 7",
+        "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/wall.xml"
+      }
+    ],
+    "input_mjcf_files": 106,
+    "loose_collision_part_files": 56,
+    "loose_parts_referenced_by_mjcf": 0,
+    "loose_parts_unreferenced": 56,
+    "measured_schemes": 81,
+    "same_family_merges": 9,
+    "unreferenced_loose_parts": [
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/basin_faucet/basin_faucet_base/basin_faucet_base_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/basin_faucet/basin_faucet_movable/basin_faucet_movable_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/flat_stove/stove_knob_base/stove_knob_base_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/flat_stove/stove_knob_button/stove_knob_button_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/short_cabinet/base/base_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/short_cabinet/drawer_high/drawer_high_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/short_cabinet/drawer_low/drawer_low_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/short_cabinet/drawer_middle/drawer_middle_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/short_fridge/base/base_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/short_fridge/door/door_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_base/wooden_cabinet_base_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_bottom/wooden_cabinet_bottom_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_bottom_handle/wooden_cabinet_bottom_handle_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_middle/wooden_cabinet_middle_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_middle_handle/wooden_cabinet_middle_handle_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_top/wooden_cabinet_top_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_top_handle/wooden_cabinet_top_handle_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/scenes/desk/desk_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/scenes/living_room_table/living_room_table_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/alphabet_soup/alphabet_soup_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/chocolate_pudding/chocolate_pudding_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/ketchup/ketchup_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/macaroni_and_cheese/macaroni_and_cheese_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/milk/milk_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/new_salad_dressing/salad_dressing_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/orange_juice/orange_juice_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/salad_dressing/salad_dressing_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/tomato_sauce_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/akita_black_bowl_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basin_faucet_base/basin_faucet_base_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basin_faucet_movable/basin_faucet_movable_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basket/basket_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/chefmate_8_frypan/chefmate_8_frypan_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/glazed_rim_porcelain_ramekin_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/plate/plate_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/red_bowl/ceramic_bowl_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/simple_rack/simple_rack_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/white_bowl/ceramic_bowl_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/black_book/black_book_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/bowl_drainer/bowl_drainer_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/desk_caddy/desk_caddy_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/moka_pot/moka_pot_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/red_coffee_mug/red_coffee_mug_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/white_storage_box/white_storage_box_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/white_yellow_mug/white_yellow_mug_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle_red_main_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack/wine_rack_planes_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack/wine_rack_stand_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack/wine_rack_stoppers_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack_stand/wine_rack_stand_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_cabinet_base/wooden_cabinet_base_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_shelf/wooden_shelf_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_tray/wooden_tray_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_two_layer_shelf/wooden_two_layer_shelf_col.obj",
+      "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/yellow_book/yellow_book_col.obj"
+    ],
+    "unresolved_collision_mesh_names": []
+  }
+}

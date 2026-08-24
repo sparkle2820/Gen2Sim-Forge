@@ -55,7 +55,8 @@ import ingest_ycb as IY
 from ingest_contracts import (
     CollisionProvenance, GateResult, IngestedAsset, LiberoInterfaceBinding,
     PhysicsProvenance, RenderAvailability, SourceIngestManifest, SourceRef,
-    UnitsFrame, sha256_file,
+    REQUIRED_CPU_GATES, UnitsFrame, frozen_gate_threshold, passed_gate_set,
+    sha256_file,
 )
 
 # GSO ships OBJ in METRES, Z up, from the Fuel SDF convention. Both are verified
@@ -99,6 +100,7 @@ def dedup_verdict(reg: AR.AssetRegistry, gh: str, descriptor, n_vertices: int) -
 
 
 def ingest_one(zip_path: Path, work: Path, reg: AR.AssetRegistry,
+               identity_ledger: AR.IdentityLedger,
                archive_sha: str, sample: str):
     import mujoco
     from coacd_surface_metrics import measure_surface_hausdorff
@@ -200,7 +202,8 @@ def ingest_one(zip_path: Path, work: Path, reg: AR.AssetRegistry,
             GateResult(gate="coacd", passed=False,
                        measured={"measurement": "REFUSED", "part_count": len(parts),
                                  "old_surface_hausdorff": nh_old},
-                       threshold={"containment_floor": CSM.MIN_CONTAINMENT_AGREEMENT},
+                       threshold=frozen_gate_threshold(
+                           {"containment_floor": CSM.MIN_CONTAINMENT_AGREEMENT}),
                        detail=("fidelity could not be measured: " + solid_err +
                                " -- 'not adjudicable', NOT 'the asset is bad'")))),
         ("collision", lambda: AG.check_collision(
@@ -244,6 +247,18 @@ def ingest_one(zip_path: Path, work: Path, reg: AR.AssetRegistry,
         gates=gates, n_vertices=facts["n_vertices"],
         extents_m=tuple(float(x) for x in facts["extents"]))
 
+    # Identity admission is the authoritative seam.  Do it before mutating the
+    # compatibility registry so a refused identity cannot leak into its saved
+    # output when the caller catches the exception and continues the batch.
+    AR.record_ingested_asset_identity(
+        identity_ledger,
+        record_prefix=f"gso:{gid}",
+        source="gso",
+        benchmark="Google Scanned Objects",
+        upstream_lineage=["Google Scanned Objects"],
+        geometry_hash=gh,
+        collision_hash=asset.collision.collision_hash,
+    )
     reg.add(gh, source="gso", upstream_lineage=["Google Scanned Objects"],
             license=GSO_LICENSE, derived_from=None, scale=1.0, name=name,
             n_vertices=facts["n_vertices"], descriptor=desc.tolist(),
@@ -259,12 +274,18 @@ def main():
     ap.add_argument("--selection", required=True)
     ap.add_argument("--work", required=True)
     ap.add_argument("--registry", required=True)
+    ap.add_argument(
+        "--identity-ledger",
+        help="unified identity ledger (default: REGISTRY.identity.json)",
+    )
     ap.add_argument("--out", required=True)
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
 
     work = Path(a.work).expanduser().resolve(); work.mkdir(parents=True, exist_ok=True)
     reg = AR.AssetRegistry(a.registry)
+    identity_path = AR.identity_ledger_path(a.registry, a.identity_ledger)
+    identity_ledger = AR.IdentityLedger(identity_path)
     print(f"registry starts with {len(reg.entries)} assets "
           f"({sum(1 for e in reg.entries.values() if 'descriptor' in e)} carry a descriptor)")
     sel = json.load(open(a.selection))
@@ -281,7 +302,8 @@ def main():
                 failures.append((n, "zip missing")); continue
             try:
                 sha = sha256_file(str(z))
-                asset, dd = ingest_one(z, work, reg, sha, sample)
+                asset, dd = ingest_one(
+                    z, work, reg, identity_ledger, sha, sample)
                 dd["sample"] = sample
                 dedups[n] = dd
                 if asset is None:
@@ -292,6 +314,7 @@ def main():
                 print(f"  !! {n}: {type(exc).__name__}: {exc}", flush=True)
                 failures.append((n, f"{type(exc).__name__}: {exc}"))
     reg.save()
+    print(f"identity ledger: {identity_path}")
     man.notes = json.dumps({"failures": failures, "skipped_as_duplicate": skipped,
                             "dedup": dedups}, ensure_ascii=False)
     man.to_json(a.out)
@@ -310,11 +333,13 @@ def main():
                      ("sample_b", "SAMPLE B（按名字定向，仅验机制，不可当作率）")):
         n, ex, tol = tally(s)
         print(f"{label}\n  n={n}  精确 hash 命中={ex}  容差判决={tol}")
-    ok = [k for k, v in man.assets.items() if all(g.passed for g in v.gates.values())]
+    ok = [k for k, v in man.assets.items()
+          if passed_gate_set(v.gates, REQUIRED_CPU_GATES)]
     print(f"\n接入 {len(man.assets)}；按 P1 规则跳过（已拥有）{len(skipped)}；失败 {len(failures)}")
     print(f"过全部 7 项 CPU 门禁：{len(ok)}/{len(man.assets)}")
     for name, asset in sorted(man.assets.items()):
-        bad = [g for g, r in asset.gates.items() if not r.passed]
+        bad = ([f"MISSING:{g}" for g in REQUIRED_CPU_GATES if g not in asset.gates]
+               + [g for g, r in asset.gates.items() if not r.passed])
         print(f"  {name:<52} {'ALL PASS' if not bad else 'FAIL ' + str(bad)}")
 
 

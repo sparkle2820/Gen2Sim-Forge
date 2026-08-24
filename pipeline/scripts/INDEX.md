@@ -17,8 +17,8 @@ to re-run its measurement.
 
 | module | role | evidence |
 |---|---|---|
-| `asset_gates.py` | library | imported by 4 |
-| `asset_registry.py` | library | imported by 5 |
+| `asset_gates.py` | library | imported by 7 |
+| `asset_registry.py` | library | imported by 10 |
 | `attribution_stats.py` | library | imported by 1 |
 | `classify_scripts.py` | library | imported by 1 |
 | `coacd_all_assets_curve.py` | library | imported by 2 |
@@ -27,7 +27,7 @@ to re-run its measurement.
 | `coacd_hull_cap_report.py` | library | imported by 1 |
 | `coacd_mcts_sweep_report.py` | library | imported by 1 |
 | `coacd_pareto_sweep.py` | library | imported by 2 |
-| `coacd_solid_metrics.py` | library | imported by 3 |
+| `coacd_solid_metrics.py` | library | imported by 4 |
 | `coacd_surface_metrics.py` | library | imported by 8 |
 | `contracts.py` | library | imported by 12 |
 | `cpu_oracle.py` | library | imported by 6 |
@@ -37,27 +37,35 @@ to re-run its measurement.
 | `export_flow_mjwarp_checkpoint.py` | library | imported by 1 |
 | `flow_mjwarp_frozen_eval.py` | library | imported by 12 |
 | `flow_mjwarp_ppo.py` | library | imported by 1 |
+| `gate_libero_baseline.py` | library | imported by 1 |
 | `golden_fixtures.py` | library | imported by 2 |
-| `ingest_contracts.py` | library | imported by 4 |
+| `ingest_contracts.py` | library | imported by 6 |
+| `ingest_duobench.py` | library | imported by 1 |
 | `ingest_summary.py` | library | imported by 1 |
 | `ingest_ycb.py` | library | imported by 1 |
 | `mjcf_coacd_candidate.py` | library | imported by 6 |
 | `mjcf_collision_audit.py` | library | imported by 1 |
-| `mjwarp_gl_clamp.py` | library | imported by 1 |
+| `mjwarp_gl_clamp.py` | library | imported by 3 |
 | `mjwarp_turbovla_policy.py` | library | imported by 2 |
 | `mujoco_live.py` | library | imported by 5 |
+| `osc_mass_solve.py` | library | imported by 3 |
 | `paths.py` | library | imported by 1 |
+| `predicate_progress.py` | library | imported by 2 |
+| `rlinf_global_training.py` | library | imported by 3 |
+| `rlinf_libero_adapter.py` | library | imported by 1 |
 | `rlinf_metric_fix.py` | library | imported by 1 |
-| `rlinf_mjwarp_env.py` | library | imported by 2 |
+| `rlinf_mjwarp_env.py` | library | imported by 4 |
 | `rlinf_turbovla_policy.py` | library | imported by 4 |
 | `setup_robosuite_macros.py` | library | imported by 1 |
 | `shape_stage2.py` | library | imported by 1 |
+| `source_catalog.py` | library | imported by 2 |
 | `summarize_section53_runs.py` | library | imported by 1 |
 | `train_mjwarp_vision_adapter.py` | library | imported by 1 |
 | `training_lane.py` | library | imported by 2 |
 | `turbovla_batch_policy.py` | library | imported by 4 |
 | `turbovla_residual_actor.py` | library | imported by 2 |
 | `turbovla_stochastic_head.py` | library | imported by 5 |
+| `verify_ycb_mjwarp.py` | library | imported by 1 |
 | `warp_collision_simplify.py` | library | imported by 4 |
 | `warp_flow_observation.py` | library | imported by 15 |
 | `warp_libero_reward.py` | library | imported by 15 |
@@ -107,12 +115,11 @@ to re-run its measurement.
 | `run_single_task_transfer.py` | one-off | runnable, nothing refers to it |
 | `smoke_mjwarp_dataset.py` | one-off | runnable, nothing refers to it |
 | `train_mjwarp_vision_bypass.py` | one-off | runnable, nothing refers to it |
-| `verify_ycb_mjwarp.py` | one-off | runnable, nothing refers to it |
 | `view_libero_demo.py` | one-off | runnable, nothing refers to it |
 | `warp_policy_cpu_eval.py` | one-off | runnable, nothing refers to it |
 
 | role | count |
 |---|---:|
-| library | 49 |
+| library | 57 |
 | tool | 20 |
-| one-off | 24 |
+| one-off | 23 |

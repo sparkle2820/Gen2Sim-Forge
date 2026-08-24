@@ -1,0 +1,590 @@
+{
+  "schema_version": 1,
+  "catalog": "DATA",
+  "accessed_utc": "2026-08-23",
+  "sources": [
+    {
+      "source_id": "droid",
+      "scope": "DATA",
+      "status": "PASS",
+      "licenses": {
+        "code": "UNDECLARED",
+        "data": "CC-BY-4.0 (pinned dataset card linked by the official project site)"
+      },
+      "official_evidence": [
+        {
+          "url": "https://github.com/droid-dataset/droid/blob/33ae6a67274f36d2e29525b86f23a56616ef43a7/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "33ae6a67274f36d2e29525b86f23a56616ef43a7",
+          "sha256": "9a36b4fafef078dbb2405755c8fae758257a123e1edb499b8cd9ba700b380a47",
+          "claim": "official platform README identifies demonstration collection, hardware setup, and camera calibration workflows"
+        },
+        {
+          "url": "https://droid-dataset.github.io",
+          "accessed_utc": "2026-08-23",
+          "revision": "content-sha256:48a8b13232c263e72d857f0bf12934771c0f56ec985e7c4be17ff910f3e3c173",
+          "sha256": "48a8b13232c263e72d857f0bf12934771c0f56ec985e7c4be17ff910f3e3c173",
+          "claim": "official site documents Franka, two external stereo cameras, wrist stereo camera, Quest teleoperation, calibrated viewpoints, and RLDS fields"
+        },
+        {
+          "url": "https://huggingface.co/datasets/KarlP/droid/blob/cbbf1ac257dc0ce856843b8b61b219aabe2513e1/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "cbbf1ac257dc0ce856843b8b61b219aabe2513e1",
+          "sha256": "8f0c7e5b67cd5f155f6570a713fd5f75ed8202614734e37df3566efa045460d2",
+          "claim": "pinned dataset card linked from the official project site declares CC-BY-4.0"
+        }
+      ],
+      "components": [
+        {
+          "name": "demonstration-episodes",
+          "layer": "DATA",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "data",
+          "content_kinds": ["real_trajectory", "camera_calibration", "teleoperation_data"],
+          "geometry_policy": "no_sim_geometry",
+          "evidence_refs": [1, 2],
+          "data_contract": {
+            "embodiment": ["Franka Panda 7DoF", "parallel gripper"],
+            "robot_interface": "portable DROID platform with Oculus Quest 2 teleoperation",
+            "camera_config": ["two adjustable ZED 2 stereo cameras", "wrist-mounted ZED Mini stereo camera"],
+            "action_schema": "preserve the upstream RLDS action field and its dataset version; no implicit MuJoCo normalization",
+            "modalities": ["stereo RGB", "calibration", "proprioception", "action", "language/task metadata"],
+            "temporal_alignment": "RLDS episode steps and upstream timestamps",
+            "provenance": "official DROID episodes; project-site-linked pinned dataset card",
+            "license_policy": "single pinned dataset card"
+          }
+        },
+        {
+          "name": "platform-source-code",
+          "layer": "DATA",
+          "counts_toward_scope": false,
+          "status": "BLOCKED",
+          "blocker": "the official platform repository has no repository-level licence declaration",
+          "unblock_action": "obtain an upstream code licence statement before copying implementation; metadata references remain usable",
+          "license_scope": "code",
+          "content_kinds": ["robot_interface"],
+          "geometry_policy": "no_sim_geometry",
+          "evidence_refs": [0],
+          "data_contract": {
+            "embodiment": ["Franka Panda 7DoF"],
+            "robot_interface": "DROID collection platform",
+            "camera_config": ["external stereo", "wrist stereo"],
+            "action_schema": "collection interface only; episodes use the pinned dataset schema",
+            "modalities": ["robot state", "camera calibration"],
+            "temporal_alignment": "collection timestamps",
+            "provenance": "official repository",
+            "license_policy": "code licence undeclared"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "bridgedata-v2",
+      "scope": "DATA",
+      "status": "PASS",
+      "licenses": {"data_and_code": "MIT repository licence"},
+      "official_evidence": [
+        {
+          "url": "https://github.com/rail-berkeley/bridge_data_v2/blob/bc60a35b701a12021c8c95e9d8601274d3acd928/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "bc60a35b701a12021c8c95e9d8601274d3acd928",
+          "sha256": "495f26dbfea53876db3f470e7b8a04901962e9e86b170d65aa7408536945ff7b",
+          "claim": "official README documents raw demonstrations, TFRecord/RLDS conversion, WidowX robot interface, and dataset download paths"
+        }
+      ],
+      "components": [
+        {
+          "name": "widowx-demonstrations-and-rlds",
+          "layer": "DATA",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "data_and_code",
+          "content_kinds": ["real_trajectory", "robot_interface", "rlds_dataset"],
+          "geometry_policy": "no_sim_geometry",
+          "evidence_refs": [0],
+          "data_contract": {
+            "embodiment": ["WidowX mobile manipulator configurations"],
+            "robot_interface": "bridge_data_robot server-client controller",
+            "camera_config": ["workspace RGB cameras as recorded per environment"],
+            "action_schema": "preserve raw control fields or pinned RLDS conversion; record absolute/delta semantics before normalization",
+            "modalities": ["RGB", "robot state", "action", "task metadata"],
+            "temporal_alignment": "trajectory frames in raw data and RLDS episode steps",
+            "provenance": "official demos/scripted archives and official converters",
+            "license_policy": "repository MIT; retain archive provenance"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "open-x-embodiment",
+      "scope": "DATA",
+      "status": "BLOCKED",
+      "blocker": "the aggregate contains many datasets with different licences and action semantics; no subset selection has been pinned",
+      "unblock_action": "select explicit subsets, pin each dataset card/revision/licence, and instantiate one data contract per subset",
+      "licenses": {
+        "code": "Apache-2.0",
+        "data": "PER_SUBSET_UNRESOLVED"
+      },
+      "official_evidence": [
+        {
+          "url": "https://github.com/google-deepmind/open_x_embodiment/blob/9eeb68b989efbcf474e8fb9019e01d02b962a604/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "9eeb68b989efbcf474e8fb9019e01d02b962a604",
+          "sha256": "e7dbf6bb04559e981b7eab2e0f4510579bf82b09948a0fe6471ba1794f86ae59",
+          "claim": "official README defines RLDS aggregation, per-dataset metadata, and heterogeneous absolute/delta/velocity action semantics"
+        }
+      ],
+      "components": [
+        {
+          "name": "rlds-subsets",
+          "layer": "DATA",
+          "counts_toward_scope": true,
+          "status": "BLOCKED",
+          "blocker": "per-subset licence and embodiment/action semantics are unresolved",
+          "unblock_action": "materialize a selected-subsets manifest before any episode is admitted",
+          "license_scope": "data",
+          "content_kinds": ["real_trajectory", "rlds_dataset", "multi_embodiment_alignment"],
+          "geometry_policy": "no_sim_geometry",
+          "evidence_refs": [0],
+          "data_contract": {
+            "embodiment": ["per subset; must not be collapsed to one robot"],
+            "robot_interface": "per-subset metadata",
+            "camera_config": ["per-subset workspace/wrist camera declarations"],
+            "action_schema": "7-variable end-effector/gripper family with absolute, delta, or velocity semantics recorded per subset",
+            "modalities": ["RGB", "task string", "robot state/action; optional modalities per subset"],
+            "temporal_alignment": "RLDS episode steps per source dataset",
+            "provenance": "original dataset -> Open X repackaging; original source remains root",
+            "license_policy": "per_subset"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "agibot-world",
+      "scope": "DATA",
+      "status": "PASS",
+      "licenses": {
+        "data": "CC-BY-NC-SA-4.0 (official README badge)",
+        "code": "UNDECLARED"
+      },
+      "official_evidence": [
+        {
+          "url": "https://github.com/OpenDriveLab/AgiBot-World/blob/98f136ea6b345db1a08451a2f543d67c1789a809/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "98f136ea6b345db1a08451a2f543d67c1789a809",
+          "sha256": "4ee72fc2161e3c66d93638f99ece0479c90bda996abe54f7070e4e08208b1acc",
+          "claim": "official README declares CC-BY-NC-SA-4.0 and describes multi-robot, bimanual, tactile, camera, and action-text data"
+        }
+      ],
+      "components": [
+        {
+          "name": "beta-alpha-trajectories",
+          "layer": "DATA",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "data",
+          "content_kinds": ["real_trajectory", "bimanual_data", "tactile_data", "multi_robot_alignment"],
+          "geometry_policy": "no_sim_geometry",
+          "evidence_refs": [0],
+          "data_contract": {
+            "embodiment": ["mobile dual-arm robots", "dexterous hands", "multiple robot configurations"],
+            "robot_interface": "record per-episode robot/end-effector type from official task catalog",
+            "camera_config": ["multi-camera configuration per release metadata"],
+            "action_schema": "preserve embodiment-specific joint/end-effector action fields and text-action descriptions",
+            "modalities": ["RGB", "tactile", "robot state", "action", "language/task metadata"],
+            "temporal_alignment": "release episode timestamps; no cross-embodiment resampling without an adapter manifest",
+            "provenance": "AgiBot World release and task catalog",
+            "license_policy": "non-commercial share-alike"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "rh20t",
+      "scope": "DATA",
+      "status": "PASS",
+      "licenses": {
+        "code": "MIT",
+        "data_c": "CC-BY-SA-4.0 for scene_0001..scene_0005",
+        "data_nc": "CC-BY-NC-4.0 for scene_0006..scene_0010"
+      },
+      "official_evidence": [
+        {
+          "url": "https://github.com/rh20t/rh20t_api/blob/aa3124434729ed622109a29b2cbb9f3bbb1c5eeb/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "aa3124434729ed622109a29b2cbb9f3bbb1c5eeb",
+          "sha256": "87e1a73d9f5df592691ad1bbc3313e9a19b0405586c00381b19eb1356077faba",
+          "claim": "official API README documents RGB-D extraction, calibrated intrinsics/extrinsics, and timestamped scene loading"
+        },
+        {
+          "url": "https://rh20t.github.io",
+          "accessed_utc": "2026-08-23",
+          "revision": "content-sha256:01db2d2b766b10f3f84a04b897d9e85c75426dfec5c918625dfa39cfbe1cbd10",
+          "sha256": "01db2d2b766b10f3f84a04b897d9e85c75426dfec5c918625dfa39cfbe1cbd10",
+          "claim": "official site specifies visual, force/torque, audio, tactile, infrared/depth, action modalities and split dataset licences"
+        }
+      ],
+      "components": [
+        {
+          "name": "commercial-subset-scene-0001-to-0005",
+          "layer": "DATA",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "data_c",
+          "content_kinds": ["real_trajectory", "multimodal_sensor_data", "human_demonstration"],
+          "geometry_policy": "no_sim_geometry",
+          "evidence_refs": [0, 1],
+          "data_contract": {
+            "embodiment": ["multiple 6/7-DoF robot configurations"],
+            "robot_interface": "joint angle/torque, gripper Cartesian pose, action information",
+            "camera_config": ["1-2 in-hand cameras", "8-10 global RGB-D cameras", "calibrated intrinsics/extrinsics"],
+            "action_schema": "preserve robot-configuration-specific joint/gripper/action fields",
+            "modalities": ["RGB", "depth", "infrared", "joint torque", "6-DoF force/torque", "audio", "optional fingertip tactile", "human video"],
+            "temporal_alignment": "per-sensor high/low-frequency timestamp arrays",
+            "provenance": "RH20T-C scene-name subset rule",
+            "license_policy": "subset_by_scene_name"
+          }
+        },
+        {
+          "name": "noncommercial-subset-scene-0006-to-0010",
+          "layer": "DATA",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "data_nc",
+          "content_kinds": ["real_trajectory", "multimodal_sensor_data", "human_demonstration"],
+          "geometry_policy": "no_sim_geometry",
+          "evidence_refs": [0, 1],
+          "data_contract": {
+            "embodiment": ["multiple 6/7-DoF robot configurations"],
+            "robot_interface": "joint angle/torque, gripper Cartesian pose, action information",
+            "camera_config": ["1-2 in-hand cameras", "8-10 global RGB-D cameras", "calibrated intrinsics/extrinsics"],
+            "action_schema": "preserve robot-configuration-specific joint/gripper/action fields",
+            "modalities": ["RGB", "depth", "infrared", "joint torque", "6-DoF force/torque", "audio", "optional fingertip tactile", "human video"],
+            "temporal_alignment": "per-sensor high/low-frequency timestamp arrays",
+            "provenance": "RH20T-NC scene-name subset rule",
+            "license_policy": "subset_by_scene_name_noncommercial"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "aloha-lerobot",
+      "scope": "DATA",
+      "status": "PASS",
+      "licenses": {
+        "aloha_code": "MIT",
+        "lerobot_code": "Apache-2.0",
+        "datasets": "PER_DATASET_CARD"
+      },
+      "official_evidence": [
+        {
+          "url": "https://github.com/tonyzhaozh/aloha/blob/06369f03cd8e0a47e16d3a90167853fd33af7557/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "06369f03cd8e0a47e16d3a90167853fd33af7557",
+          "sha256": "cd9acec866f2f0aef55d88ca99da085fd75b9dc90e81faa3611317f60571e47b",
+          "claim": "official ALOHA README documents four robots, four cameras, bilateral teleoperation, and recording configuration"
+        },
+        {
+          "url": "https://github.com/huggingface/lerobot/blob/7427f31801f944f5ec9ce53cda02862ce7d1638b/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "7427f31801f944f5ec9ce53cda02862ce7d1638b",
+          "sha256": "ba1a9487ce72d9018743997285a1ae29ba1f26c5656c2d97b038bc094b5ef9b2",
+          "claim": "official LeRobot README defines robot control plus the Parquet/video LeRobotDataset recording, replay, and training interface"
+        }
+      ],
+      "components": [
+        {
+          "name": "aloha-bimanual-teleoperation",
+          "layer": "DATA",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "aloha_code",
+          "content_kinds": ["robot_interface", "teleoperation_data", "bimanual_data"],
+          "geometry_policy": "no_sim_geometry",
+          "evidence_refs": [0],
+          "data_contract": {
+            "embodiment": ["ALOHA dual-arm master-puppet setup"],
+            "robot_interface": "four Interbotix arms with bilateral master/puppet mapping",
+            "camera_config": ["four configured cameras"],
+            "action_schema": "record left/right arm joints and gripper commands without collapsing sides",
+            "modalities": ["RGB", "joint state", "bimanual action"],
+            "temporal_alignment": "ROS collection timestamps",
+            "provenance": "official ALOHA collection configuration",
+            "license_policy": "code/interface only; datasets require their own card"
+          }
+        },
+        {
+          "name": "lerobot-dataset-interface",
+          "layer": "DATA",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "lerobot_code",
+          "content_kinds": ["dataset_schema", "recording_interface", "replay_interface", "training_interface"],
+          "geometry_policy": "no_sim_geometry",
+          "evidence_refs": [1],
+          "data_contract": {
+            "embodiment": ["schema supports multiple robots; pin robot per dataset"],
+            "robot_interface": "LeRobot robot/control abstraction",
+            "camera_config": ["typed camera features per dataset"],
+            "action_schema": "typed LeRobotDataset feature schema; preserve original feature names and units",
+            "modalities": ["Parquet features", "MP4 or images", "robot state", "action"],
+            "temporal_alignment": "dataset fps and episode/frame indices",
+            "provenance": "LeRobotDataset repository ID, revision, and card",
+            "license_policy": "framework Apache-2.0; every hosted dataset separately pinned"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "umi-dexumi",
+      "scope": "DATA",
+      "status": "PASS",
+      "licenses": {
+        "umi_code": "MIT",
+        "dexumi_code": "MIT",
+        "datasets": "PER_RELEASE_OR_UNDECLARED; no dataset bytes admitted by this catalog"
+      },
+      "official_evidence": [
+        {
+          "url": "https://github.com/real-stanford/universal_manipulation_interface/blob/d095ba9590df789df5189eea5ee7e431689038a6/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "d095ba9590df789df5189eea5ee7e431689038a6",
+          "sha256": "3cab084378ba7781c2766e410e53812db65aee22fba4d2144a285230d1c737f2",
+          "claim": "official UMI README documents wrist-camera SLAM, gripper/robot mapping, replay-buffer generation, and multi-arm camera support"
+        },
+        {
+          "url": "https://github.com/real-stanford/DexUMI/blob/acddb8f8a89a8f0186868bbec44306eb7808114a/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "acddb8f8a89a8f0186868bbec44306eb7808114a",
+          "sha256": "f7b5576094e356ab6bf4254106fc2fd61bfb90ad03d9de2cc1804310a657102d",
+          "claim": "official DexUMI README documents iPhone/ARKit wrist pose, exoskeleton-to-dexterous-hand replay, cameras, and optional force sensing"
+        }
+      ],
+      "components": [
+        {
+          "name": "umi-interface",
+          "layer": "DATA",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "umi_code",
+          "content_kinds": ["teleoperation_interface", "camera_calibration", "replay_buffer_schema"],
+          "geometry_policy": "no_sim_geometry",
+          "evidence_refs": [0],
+          "data_contract": {
+            "embodiment": ["parallel-gripper robot; one or two arms"],
+            "robot_interface": "wrist-mounted UMI gripper mapped to deployment robot",
+            "camera_config": ["wrist/handheld cameras plus optional non-gripper cameras"],
+            "action_schema": "SLAM-derived end-effector pose and gripper command; preserve coordinate frame",
+            "modalities": ["RGB video", "camera pose", "gripper/action", "robot replay"],
+            "temporal_alignment": "video/SLAM timestamps into generated replay buffer",
+            "provenance": "session -> SLAM pipeline -> zarr replay buffer",
+            "license_policy": "interface code only; external dataset releases separately pinned"
+          }
+        },
+        {
+          "name": "dexumi-interface",
+          "layer": "DATA",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "dexumi_code",
+          "content_kinds": ["dexterous_teleoperation_interface", "camera_data", "force_sensor_data"],
+          "geometry_policy": "no_sim_geometry",
+          "evidence_refs": [1],
+          "data_contract": {
+            "embodiment": ["exoskeleton hand", "dexterous robot hand"],
+            "robot_interface": "replay exoskeleton hand actions on a dexterous hand",
+            "camera_config": ["iPhone ARKit wrist pose", "exo and dex camera videos"],
+            "action_schema": "exoskeleton hand state -> robot hand action mapping, with mapping version pinned",
+            "modalities": ["RGB video", "wrist pose", "hand action", "optional force sensing"],
+            "temporal_alignment": "collection and replay timestamps",
+            "provenance": "raw exoskeleton session -> replay -> robot-hand dataset",
+            "license_policy": "interface code only; generated/third-party data separately pinned"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "roboturk",
+      "scope": "DATA",
+      "status": "PASS",
+      "licenses": {"data_and_code": "MIT (official repository README and repository licence)"},
+      "official_evidence": [
+        {
+          "url": "https://github.com/RoboTurk-Platform/roboturk_real_dataset/blob/5ec129ae3363d9e9254637a686c65467e77e8f41/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "5ec129ae3363d9e9254637a686c65467e77e8f41",
+          "sha256": "ccf88847d51aeeaa7a4f0ed00738a2e8b3e9c22ccb84bcd4ccf82f3f320ab512",
+          "claim": "official repository declares dataset and code MIT and documents aligned HDF5/video parsing"
+        }
+      ],
+      "components": [
+        {
+          "name": "real-robot-demonstrations",
+          "layer": "DATA",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "data_and_code",
+          "content_kinds": ["real_trajectory", "teleoperation_data", "aligned_video"],
+          "geometry_policy": "no_sim_geometry",
+          "evidence_refs": [0],
+          "data_contract": {
+            "embodiment": ["Sawyer real robot"],
+            "robot_interface": "crowdsourced remote RoboTurk control",
+            "camera_config": ["task video aligned with HDF5"],
+            "action_schema": "user control and robot joint data preserved with timestamps",
+            "modalities": ["video", "control", "joint state", "task identity"],
+            "temporal_alignment": "aligned HDF5 and video timestamps",
+            "provenance": "official task archive -> parser output",
+            "license_policy": "MIT dataset and code"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "dexycb",
+      "scope": "DATA",
+      "status": "PASS",
+      "licenses": {
+        "data": "CC-BY-NC-4.0",
+        "toolkit": "GPL-3.0",
+        "geometry": "YCB upstream; do not re-root through DexYCB"
+      },
+      "official_evidence": [
+        {
+          "url": "https://dex-ycb.github.io",
+          "accessed_utc": "2026-08-23",
+          "revision": "content-sha256:6b1fca2867f911d140ae6ddf8e831c4b73c41d6ad7db82c6e3b8cac6c3f87bfe",
+          "sha256": "6b1fca2867f911d140ae6ddf8e831c4b73c41d6ad7db82c6e3b8cac6c3f87bfe",
+          "claim": "official project site declares CC-BY-NC-4.0 and defines hand/object pose and robot-grasp evaluation"
+        },
+        {
+          "url": "https://github.com/NVlabs/dex-ycb-toolkit/blob/64551b001d360ad83bc383157a559ec248fb9100/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "64551b001d360ad83bc383157a559ec248fb9100",
+          "sha256": "e19797f352bb5615b43b5a3ed4a6a193cee4eee2cd1cd1f5859615165081bb7c",
+          "claim": "official toolkit identifies dataset/evaluation scope and GPL-3.0 toolkit licensing"
+        }
+      ],
+      "components": [
+        {
+          "name": "hand-object-capture-and-grasp-annotations",
+          "layer": "DATA",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "data",
+          "content_kinds": ["hand_pose", "object_pose", "grasp_annotation", "rgbd_observation"],
+          "geometry_policy": "reference_existing_geometry",
+          "geometry_lineage": ["YCB", "DexYCB"],
+          "evidence_refs": [0, 1],
+          "data_contract": {
+            "embodiment": ["human hand capture; robot handover grasp evaluator"],
+            "robot_interface": "no control trajectory; annotations/evaluation only",
+            "camera_config": ["calibrated multi-view RGB-D capture"],
+            "action_schema": "none (static pose and grasp annotations, not temporal robot actions)",
+            "modalities": ["RGB-D", "hand pose", "object 6D pose", "grasp labels"],
+            "temporal_alignment": "synchronized capture frames",
+            "provenance": "YCB geometry -> DexYCB observations/annotations",
+            "license_policy": "non-commercial data; toolkit licence separate"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "dexgraspnet",
+      "scope": "DATA",
+      "status": "PASS",
+      "licenses": {
+        "data": "CC-BY-NC-4.0 (official project page)",
+        "code": "UNDECLARED",
+        "geometry": "upstream object datasets; never a new pipeline geometry root"
+      },
+      "official_evidence": [
+        {
+          "url": "https://github.com/PKU-EPIC/DexGraspNet/blob/bd1b13d7248729af117e1d46aaa6266b147a3c7b/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "bd1b13d7248729af117e1d46aaa6266b147a3c7b",
+          "sha256": "c553ce950cd36fe70e547b75a6aae7254de31f5e6742f474154b7d9e85535f2c",
+          "claim": "official README defines simulated dexterous grasp synthesis, hands, object count, and validation"
+        },
+        {
+          "url": "https://pku-epic.github.io/DexGraspNet/",
+          "accessed_utc": "2026-08-23",
+          "revision": "content-sha256:07f4874e341c7a5fad8243b5045c1d48eb304077258620637ec49ea521d75b03",
+          "sha256": "07f4874e341c7a5fad8243b5045c1d48eb304077258620637ec49ea521d75b03",
+          "claim": "official project page declares the work and dataset CC-BY-NC-4.0"
+        }
+      ],
+      "components": [
+        {
+          "name": "dexterous-grasp-poses",
+          "layer": "DATA",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "data",
+          "content_kinds": ["grasp_annotation", "dexterous_hand_pose", "simulation_validated_label"],
+          "geometry_policy": "reference_existing_geometry",
+          "geometry_lineage": ["upstream ShapeNet/other object source", "DexGraspNet"],
+          "evidence_refs": [0, 1],
+          "data_contract": {
+            "embodiment": ["ShadowHand", "Allegro branch", "MANO branch"],
+            "robot_interface": "static object-centric grasp synthesis/evaluation",
+            "camera_config": ["none (object-centric grasp data)"],
+            "action_schema": "none (static hand configuration and object-relative grasp pose)",
+            "modalities": ["object identifier", "hand configuration", "grasp pose", "simulation validation"],
+            "temporal_alignment": "not temporal",
+            "provenance": "upstream object geometry -> synthesized grasp labels",
+            "license_policy": "non-commercial; geometry licence remains upstream-specific"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "graspnet-1billion",
+      "scope": "DATA",
+      "status": "PASS",
+      "licenses": {
+        "api_code": "MIT",
+        "data": "CC-BY-NC-SA (official dataset page; non-commercial)"
+      },
+      "official_evidence": [
+        {
+          "url": "https://github.com/graspnet/graspnetAPI/blob/eb57dd2092d8dbe05312a29c3d0c22f3226efbfc/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "eb57dd2092d8dbe05312a29c3d0c22f3226efbfc",
+          "sha256": "6ecfd75b894127032baa50bdf43eaf8a6de5f2ed69e8694b54003d19924e00d1",
+          "claim": "official API README defines grasp labels, loading, conversion, and evaluation interfaces"
+        },
+        {
+          "url": "https://graspnet.net/datasets.html",
+          "accessed_utc": "2026-08-23",
+          "revision": "content-sha256:e424256a3861f55a41da12ebd11142c1969162ec79d11a37497085e9acc63645",
+          "sha256": "e424256a3861f55a41da12ebd11142c1969162ec79d11a37497085e9acc63645",
+          "claim": "official dataset page defines RGB-D cameras, 6D object poses, dense grasp labels, calibration, and non-commercial CC licensing"
+        }
+      ],
+      "components": [
+        {
+          "name": "rgbd-grasp-annotations-and-evaluation",
+          "layer": "DATA",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "data",
+          "content_kinds": ["rgbd_observation", "grasp_annotation", "grasp_evaluation"],
+          "geometry_policy": "no_sim_geometry",
+          "evidence_refs": [0, 1],
+          "data_contract": {
+            "embodiment": ["parallel-jaw grasp evaluator"],
+            "robot_interface": "no temporal control trajectory; grasp candidates/evaluation only",
+            "camera_config": ["Kinect Azure", "RealSense D435", "camera intrinsics/poses"],
+            "action_schema": "none (static 6D/rectangle grasp annotations)",
+            "modalities": ["RGB", "depth", "object masks", "6D object pose", "dense grasp labels"],
+            "temporal_alignment": "scene/frame indices; calibrated camera-pose sequence",
+            "provenance": "official scene/object/grasp-label release",
+            "license_policy": "non-commercial share-alike dataset; API licence separate"
+          }
+        }
+      ]
+    }
+  ]
+}

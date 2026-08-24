@@ -68,6 +68,16 @@ from typing import Any, Dict, List, Optional, Tuple
 
 SCHEMA_VERSION = 1
 
+# A GateResult is only meaningful together with the exact suite that produced
+# it.  Bump the version and replace the semantic hash whenever the executable
+# gate semantics change.  `asset_gates.assert_gate_suite_frozen()` proves the
+# hash against the module AST at import time; these keys make the proof travel
+# with every persisted verdict.
+GATE_SUITE_VERSION = 1
+GATE_SUITE_SEMANTIC_SHA256 = "6a41800f1d4c6c379ee5ebcbc576622f9c89d216b665a483d982199c7a2e1f46"
+GATE_SUITE_VERSION_KEY = "_gate_suite_version"
+GATE_SUITE_SEMANTIC_SHA256_KEY = "_gate_suite_semantic_sha256"
+
 _HEX64 = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -467,6 +477,35 @@ class GateResult:
             raise ValueError(
                 f"{self.gate}: a gate result with no threshold recorded cannot be "
                 f"re-judged later; store what it was compared against")
+        if GATE_SUITE_VERSION_KEY not in self.threshold:
+            raise ValueError(
+                f"{self.gate}: gate result has no suite version; an unversioned "
+                f"PASS cannot be distinguished from a verdict made under old "
+                f"thresholds or measurement semantics")
+        if GATE_SUITE_SEMANTIC_SHA256_KEY not in self.threshold:
+            raise ValueError(
+                f"{self.gate}: gate result has no suite semantic hash")
+
+
+def frozen_gate_threshold(values: Dict[str, Any]) -> Dict[str, Any]:
+    """Attach the immutable gate-suite identity to a threshold payload."""
+    out = dict(values)
+    out[GATE_SUITE_VERSION_KEY] = GATE_SUITE_VERSION
+    out[GATE_SUITE_SEMANTIC_SHA256_KEY] = GATE_SUITE_SEMANTIC_SHA256
+    return out
+
+
+def assert_gate_result_current(result: GateResult) -> None:
+    """Refuse a verdict made by any suite other than the current frozen one."""
+    if result.threshold.get(GATE_SUITE_VERSION_KEY) != GATE_SUITE_VERSION:
+        raise ValueError(
+            f"{result.gate}: gate suite version "
+            f"{result.threshold.get(GATE_SUITE_VERSION_KEY)!r} is not current "
+            f"version {GATE_SUITE_VERSION}")
+    if (result.threshold.get(GATE_SUITE_SEMANTIC_SHA256_KEY)
+            != GATE_SUITE_SEMANTIC_SHA256):
+        raise ValueError(
+            f"{result.gate}: gate suite semantic hash is stale; re-run the gate")
 
 
 # The eight gates, named once. `asset_gates.py` implements exactly these and
@@ -482,6 +521,15 @@ REQUIRED_GATES = (
     "friction",
     "render",
 )
+REQUIRED_CPU_GATES = tuple(gate for gate in REQUIRED_GATES if gate != "render")
+
+
+def passed_gate_set(gates: Dict[str, GateResult],
+                    required=REQUIRED_GATES) -> bool:
+    """True only when every required gate is present, no extra is substituted,
+    and every verdict passes.  In particular, the empty set is never success.
+    """
+    return set(gates) == set(required) and all(gates[g].passed for g in required)
 
 
 @dataclass
@@ -557,6 +605,17 @@ def assert_ingested(asset: IngestedAsset) -> None:
     failed = [g for g in REQUIRED_GATES if not asset.gates[g].passed]
     if failed:
         raise ValueError(f"{asset.name}: gates failed: {failed}")
+    stale = []
+    for gate in REQUIRED_GATES:
+        try:
+            assert_gate_result_current(asset.gates[gate])
+        except ValueError:
+            stale.append(gate)
+    if stale:
+        raise ValueError(
+            f"{asset.name}: gate verdicts were produced by a different suite: "
+            f"{stale}. Re-run them; a historical PASS is evidence, not a current "
+            f"admission decision.")
     extra = [g for g in asset.gates if g not in REQUIRED_GATES]
     if extra:
         raise ValueError(

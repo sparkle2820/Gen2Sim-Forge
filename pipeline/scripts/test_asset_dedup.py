@@ -143,7 +143,9 @@ def test_variant_key_is_stable_and_discriminating():
 def test_overlays_do_not_mint_new_scenes():
     """CONTEXT.md: 一个"新任务"通常只是 overlay."""
     reg = _reg("ov.json")
-    sk = AR.scene_key(["counter", "sink", "cabinet"])
+    # An overlay now requires its scene to be registered first (OVERLAY phase:
+    # `add_overlay` used to setdefault the scene into existence).
+    sk = reg.register_scene(["counter", "sink", "cabinet"])
     for lang, seed in (("pick up the mug", 0), ("拿起杯子", 0), ("pick up the mug", 7)):
         reg.add_overlay(sk, language=lang, seed=seed)
     assert len(reg.overlays) == 1, "overlays created more than one scene"
@@ -254,12 +256,13 @@ def test_second_source_keeps_its_own_licence():
 
 def test_overlays_survive_a_disk_round_trip():
     reg = _reg("ov2.json")
-    sk = AR.scene_key(["table"])
+    sk = reg.register_scene(["table"])
     reg.add_overlay(sk, language="x", seed=1)
     reg.add("f" * 16, source="s", upstream_lineage=["YCB"], license="L")
     reg.save()
     back = AR.AssetRegistry(reg.path)
     assert back.overlays == reg.overlays, "overlays lost on reload"
+    assert back.scenes == reg.scenes, "scenes lost on reload"
     assert "__overlays__" not in back.entries, "the reserved key leaked into assets"
     assert set(back.entries) == {"f" * 16}
     return {"assets": list(back.entries), "scenes": list(back.overlays)}

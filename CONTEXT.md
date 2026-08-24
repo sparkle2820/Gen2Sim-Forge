@@ -160,6 +160,34 @@ _Avoid_: 来源, source —— 那两个词也被用来指 benchmark 或数据�
 了别人几何的项目，必须记到最初的那一层（AI2-THOR、ReplicaCAD 等），否则会按打包方
 去重而不是按几何去重。
 
+**身份候选 (identity candidate)**:
+已完成 SAME_FAMILY / DISTINCT / DERIVED / VARIANT / OVERLAY 等身份裁决、但尚未通过八项
+门禁的记录。`DISTINCT` 只表示没有命中已有身份，绝不表示资产已经接入。
+_Avoid_: 新资产、已接入资产（在八项门禁通过前）。
+
+**身份裁决 (identity verdict)**:
+对一条候选记录作出的 `SAME_FAMILY / DERIVED / VARIANT / OVERLAY / DISTINCT / REFUSED /
+INCOMPLETE / ERROR` 之一。缺字段是 `INCOMPLETE`，解析或执行故障是 `ERROR`；两者都不
+得折成 `DISTINCT`。
+_Avoid_: 去重成功、检查通过 —— 两者都会掩盖裁决到底是哪一种。
+
+**canonical object id**:
+上游对象族稳定命名空间里的对象编号，必须与 `geometry_hash` 成对使用。同一 id 对应
+不同 hash 是冲突；来源局部名字只作为 alias 保留，不能凭名字合并。
+_Avoid_: object name、文件名（作为跨来源身份时）。
+
+**碰撞族 (collision family)**:
+共享一个 `collision_hash` 的碰撞方案。它可以服务一个或多个视觉资产族，但不会因此与
+这些视觉资产族合成一个身份；二者必须保留不同命名空间。
+碰撞方案以**编译后的、可接触 geom 全集**为单位；散落的 `*_col.obj` 只是候选部件，
+在证明被某个 MJCF 引用并完成组合前不得单独计作碰撞族。
+_Avoid_: 物体族（指碰撞方案时）。
+
+**真实采集记录 (real capture record)**:
+真实 DATA 中的地点、视频或 episode。它默认不是可复用模拟场景；只有同时存在明确的
+3D 重建和覆盖资产的许可时，才成为 scene 身份候选，且仍须走正常门禁。
+_Avoid_: 真实场景资产（没有重建和资产许可时）。
+
 **资产来源 (asset source)**:
 外部项目提供的、可能进入我们资产库的几何 —— LIBERO、YCB、RoboCasa 等。
 ⚠️ 它**不是**上面「数据artifacts」里的任何一个：那四个词专指本项目自己的产物。

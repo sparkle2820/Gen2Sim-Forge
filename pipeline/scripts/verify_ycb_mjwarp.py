@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
 import json
 import os
 import sys
@@ -37,6 +38,99 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+
+_RENDER_CALLS = {"stock": 0, "gl_clamp": 0}
+
+
+def requested_gl_clamp_order(raw=None):
+    """Resolve the renderer arm without accepting misspelled truthy values."""
+    value = os.environ.get("MJWARP_GL_CLAMP_ORDER", "0") if raw is None else str(raw)
+    normalized = value.strip().lower()
+    if normalized in ("", "0", "false"):
+        return False
+    if normalized in ("1", "true"):
+        return True
+    raise ValueError(
+        "MJWARP_GL_CLAMP_ORDER must be one of 0/1/false/true, "
+        f"got {value!r}"
+    )
+
+
+def _sha256_path(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def prepare_renderer(gl_clamp_order):
+    """Build the selected implementation and return auditable provenance."""
+    import mujoco_warp as mjw
+
+    if gl_clamp_order:
+        import mjwarp_gl_clamp
+        mjwarp_gl_clamp.build()
+        # Warp decorators make inspect.getsourcefile(module.render) point at
+        # warp_util.py.  Record the exact on-disk source that Adjoint actually
+        # re-reads instead; this is the artifact whose patched anchors matter.
+        source_path = mjwarp_gl_clamp.generated_source_path()
+        implementation = "mjwarp_gl_clamp.render"
+    else:
+        import mjwarp_gl_clamp
+        source_path = mjwarp_gl_clamp.upstream_source_path()
+        implementation = "mujoco_warp.render"
+    if not source_path or not os.path.isfile(source_path):
+        raise RuntimeError(
+            f"cannot prove renderer source for {implementation}: {source_path!r}"
+        )
+    return {
+        "implementation": implementation,
+        "source_path": os.path.abspath(source_path),
+        "source_sha256": _sha256_path(source_path),
+    }
+
+
+def dispatch_render(mjw, model, data, render_context, gl_clamp_order):
+    """Call the selected renderer; the environment variable alone is not proof."""
+    key = "gl_clamp" if gl_clamp_order else "stock"
+    if gl_clamp_order:
+        import mjwarp_gl_clamp
+        result = mjwarp_gl_clamp.render(model, data, render_context)
+    else:
+        result = mjw.render(model, data, render_context)
+    _RENDER_CALLS[key] += 1
+    if _RENDER_CALLS[key] == 1:
+        print(
+            f"[verify-render] gl_clamp_order={int(gl_clamp_order)} "
+            f"implementation={'mjwarp_gl_clamp.render' if gl_clamp_order else 'mujoco_warp.render'} "
+            "runtime_call=1",
+            flush=True,
+        )
+    return result
+
+
+def simulation_verdict(row):
+    """Adjudicate the parallel simulation independently from render quality."""
+    passed = bool(row.get("finite", False))
+    measured = {
+        "finite": passed,
+        "nworld": row.get("nworld"),
+        "steps": row.get("steps"),
+        "qpos_absmax": row.get("qpos_absmax"),
+        "qvel_absmax": row.get("qvel_absmax"),
+    }
+    if passed:
+        detail = (
+            f"{measured['nworld']} worlds remained finite for "
+            f"{measured['steps']} steps"
+        )
+    else:
+        detail = (
+            "non-finite qpos/qvel after parallel simulation; a render verdict "
+            "cannot override a dynamics failure"
+        )
+    return {"passed": passed, "detail": detail, "measured": measured}
 
 
 def cpu_render(model, data, width=128, height=128, cam="probe"):
@@ -53,7 +147,7 @@ def cpu_render(model, data, width=128, height=128, cam="probe"):
 
 
 def mjwarp_step_and_render(model, data, nworld, steps, width=128, height=128,
-                           cam="probe"):
+                           cam="probe", gl_clamp_order=None):
     import mujoco
     import mujoco_warp as mjw
     import warp as wp
@@ -76,7 +170,9 @@ def mjwarp_step_and_render(model, data, nworld, steps, width=128, height=128,
                                    cam_active=active)
     rgb = wp.zeros((nworld, height, width), dtype=wp.vec3, device=d.qpos.device)
     mjw.refit_bvh(m, d, rc)
-    mjw.render(m, d, rc)
+    if gl_clamp_order is None:
+        gl_clamp_order = requested_gl_clamp_order()
+    dispatch_render(mjw, m, d, rc, bool(gl_clamp_order))
     mjw.get_rgb(rc, 0, rgb)
     img = (np.clip(rgb.numpy(), 0.0, 1.0) * 255).astype(np.uint8)
     return {"finite": finite, "nworld": nworld, "steps": steps,
@@ -84,13 +180,15 @@ def mjwarp_step_and_render(model, data, nworld, steps, width=128, height=128,
             "qvel_absmax": float(np.abs(qvel).max())}, img[0]
 
 
-def measure_one(world_xml, body, nworld, steps, out_png=None):
+def measure_one(world_xml, body, nworld, steps, out_png=None,
+                gl_clamp_order=None):
     import mujoco
     model = mujoco.MjModel.from_xml_path(world_xml)
     data = mujoco.MjData(model)
     mujoco.mj_forward(model, data)
     cpu = cpu_render(model, data)
-    sim, warp_img = mjwarp_step_and_render(model, data, nworld, steps)
+    sim, warp_img = mjwarp_step_and_render(
+        model, data, nworld, steps, gl_clamp_order=gl_clamp_order)
 
     # step the CPU copy the same number of steps so the two images are of the
     # SAME state -- 渲染差 in CONTEXT.md is defined on the same state, and
@@ -99,7 +197,8 @@ def measure_one(world_xml, body, nworld, steps, out_png=None):
     for _ in range(steps):
         mujoco.mj_step(model, data)
     cpu_after = cpu_render(model, data)
-    _, warp_after = mjwarp_step_and_render(model, data, nworld, 0)
+    _, warp_after = mjwarp_step_and_render(
+        model, data, nworld, 0, gl_clamp_order=gl_clamp_order)
 
     a = cpu_after.astype(np.float64)
     b = warp_after.astype(np.float64)
@@ -128,6 +227,16 @@ def measure_one(world_xml, body, nworld, steps, out_png=None):
     mae_obj = float(per_px[~is_bg].mean()) if (~is_bg).any() else float("nan")
     mae_bg = float(per_px[is_bg].mean()) if is_bg.any() else float("nan")
     obj_frac = float((~is_bg).mean())
+    visual_geom_ids = np.flatnonzero(np.asarray(model.geom_group) == 1)
+    visual_mat_ids = np.asarray(model.geom_matid)[visual_geom_ids]
+    has_texture = any(
+        mat_id >= 0 and np.any(np.asarray(model.mat_texid)[mat_id] >= 0)
+        for mat_id in visual_mat_ids)
+    mesh_type = int(mujoco.mjtGeom.mjGEOM_MESH)
+    mesh_ids = [int(model.geom_dataid[gid]) for gid in visual_geom_ids
+                if int(model.geom_type[gid]) == mesh_type]
+    has_uv = bool(mesh_ids) and all(int(model.mesh_texcoordnum[mid]) > 0
+                                    for mid in mesh_ids)
     if out_png:
         try:
             from PIL import Image
@@ -135,6 +244,7 @@ def measure_one(world_xml, body, nworld, steps, out_png=None):
         except Exception:
             pass
     return {"body": body, "world": world_xml, **sim,
+            "has_texture": bool(has_texture), "has_uv": bool(has_uv),
             "cpu_std": float(cpu_after.std()), "mjwarp_std": float(warp_after.std()),
             "mae_identity": mae_id, "mae_vflip": mae_vflip,
             "mae_object": mae_obj, "mae_background": mae_bg,
@@ -145,7 +255,7 @@ def measure_one(world_xml, body, nworld, steps, out_png=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--worlds", nargs="+", required=True,
+    ap.add_argument("--worlds", nargs="*", default=[],
                     help="probe world XMLs for the ingested assets")
     ap.add_argument("--baseline", nargs="+", default=[],
                     help="probe world XMLs for LIBERO baseline assets (the floor)")
@@ -153,7 +263,21 @@ def main():
     ap.add_argument("--steps", type=int, default=200)
     ap.add_argument("--out", required=True)
     ap.add_argument("--png-dir", default="")
+    ap.add_argument("--gate-baseline", action="store_true",
+                    help="also adjudicate each baseline row against this run's floor")
     a = ap.parse_args()
+    if not a.worlds and not a.baseline:
+        ap.error("provide --worlds and/or --baseline")
+
+    gl_clamp_order = requested_gl_clamp_order()
+    _RENDER_CALLS.update(stock=0, gl_clamp=0)
+    renderer_provenance = prepare_renderer(gl_clamp_order)
+    print(
+        f"[verify-render] requested gl_clamp_order={int(gl_clamp_order)} "
+        f"implementation={renderer_provenance['implementation']} "
+        f"source_sha256={renderer_provenance['source_sha256']}",
+        flush=True,
+    )
 
     def body_of(p):
         return os.path.basename(p).replace("_world.xml", "")
@@ -166,7 +290,9 @@ def main():
                        if a.png_dir else None)
                 if png:
                     os.makedirs(a.png_dir, exist_ok=True)
-                r = measure_one(w, body_of(w), a.nworld, a.steps, png)
+                r = measure_one(
+                    w, body_of(w), a.nworld, a.steps, png,
+                    gl_clamp_order=gl_clamp_order)
                 r["role"] = label
                 sink.append(r)
                 print(f"  [{label}] {r['body']:<28} finite={r['finite']} "
@@ -182,11 +308,33 @@ def main():
     # the floor is the worst BASELINE asset on the same criterion, in this rig,
     # in this run -- see the docstring and the background note above
     floor = max((r["mae_object"] for r in base), default=None)
+    import mujoco
+    import mujoco_warp as mjw
+    import warp as wp
     import asset_gates as AG
+    expected_key = "gl_clamp" if gl_clamp_order else "stock"
+    unexpected_key = "stock" if gl_clamp_order else "gl_clamp"
+    if _RENDER_CALLS[expected_key] < 1 or _RENDER_CALLS[unexpected_key] != 0:
+        errors.append((
+            "<renderer-dispatch>",
+            "selected renderer did not exclusively execute: "
+            f"expected={expected_key}, calls={dict(_RENDER_CALLS)}",
+        ))
+    simulation_verdicts = {}
+    for r in base + assets:
+        verdict = simulation_verdict(r)
+        simulation_verdicts[r["body"]] = verdict
+        print(
+            f"  [{'PASS' if verdict['passed'] else 'FAIL'}] simulate "
+            f"{r['body']:<26} {verdict['detail']}",
+            flush=True,
+        )
+
     verdicts = {}
-    for r in assets:
+    targets = assets + (base if a.gate_baseline else [])
+    for r in targets:
         g = AG.check_render(
-            has_texture=True, has_uv=True,
+            has_texture=r["has_texture"], has_uv=r["has_uv"],
             cpu_image_std=r["cpu_std"], mjwarp_image_std=r["mjwarp_std"],
             render_mae=r["mae_object"], baseline_mae_max=floor,
             baseline_assets=[x["body"] for x in base])
@@ -194,13 +342,30 @@ def main():
                                "measured": g.measured}
         print(f"  [{'PASS' if g.passed else 'FAIL'}] render {r['body']:<28} {g.detail}",
               flush=True)
+    suite = AG.gate_suite_manifest()
     json.dump({"baseline": base, "assets": assets, "baseline_mae_max": floor,
+               "simulation_gate": simulation_verdicts,
                "render_gate": verdicts, "errors": errors,
-               "nworld": a.nworld, "steps": a.steps},
+               "gate_baseline": a.gate_baseline,
+               "gate_suite": {"version": suite["version"],
+                              "semantic_sha256": suite["actual_semantic_sha256"]},
+               "rig": {"nworld": a.nworld, "steps": a.steps,
+                       "mujoco_version": mujoco.__version__,
+                       "mujoco_warp_version": getattr(mjw, "__version__", "unknown"),
+                       "warp_version": getattr(wp, "__version__", "unknown"),
+                       "mjwarp_gl_clamp_order": int(gl_clamp_order),
+                       "renderer": renderer_provenance,
+                       "renderer_runtime_calls": dict(_RENDER_CALLS)}},
               open(a.out, "w"), indent=2)
     print(f"\nbaseline floor (max over {len(base)} LIBERO assets): {floor}")
     print(f"wrote {a.out}")
+    failed = [name for name, verdict in verdicts.items() if not verdict["passed"]]
+    failed_simulation = [
+        name for name, verdict in simulation_verdicts.items()
+        if not verdict["passed"]
+    ]
+    return 1 if errors or failed or failed_simulation else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
