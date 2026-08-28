@@ -1,5 +1,11 @@
 # ConvexWarp-MJ
 
+> 📚 **Documentation lives on the `docs` branch**, not here. Start at
+> `git show docs:docs/README.md` — it indexes every methodology/finding doc and
+> opens with a table of conclusions already known to be superseded. Every
+> `docs:...` reference below is a literal `git show` argument.
+
+
 **Evidence-first infrastructure for training vision-language-action policies in
 MuJoCo-Warp while preserving MuJoCo/LIBERO task semantics.**
 
@@ -77,8 +83,8 @@ evaluation path.
 The machine-readable [OVERLAY](pipeline/catalogs/overlay_sources.json) and
 [DATA](pipeline/catalogs/data_sources.json) catalogs track perturbations,
 datasets, and lineage. They are deliberately excluded from physical-asset and
-runtime support counts. See the [benchmark and asset survey](docs/13-benchmark与资产采集调研.md)
-and [capacity plan](docs/16-资产全集下载与容量规划.md) for provenance, licensing,
+runtime support counts. See the benchmark and asset survey (`docs:docs/13-benchmark与资产采集调研.md`)
+and capacity plan (`docs:docs/16-资产全集下载与容量规划.md`) for provenance, licensing,
 download, and storage constraints.
 
 ## Architecture
@@ -114,11 +120,11 @@ Recorded reference results—not marketing targets:
 
 | Measurement | Result | Evidence |
 |---|---:|---|
-| Closed-loop throughput | 983 control world-steps/s at 384 worlds | [Coexistence report](docs/04-mjwarp共存管线-方法与结论.md) |
-| CPU/MJWarp 100-step parity | max qpos `1.00e-05`; max qvel `8.41e-05` | [Coexistence report](docs/04-mjwarp共存管线-方法与结论.md) |
-| TurboVLA reference evaluation | 94.75% across four LIBERO suites | [Reproduction gate](docs/08-turbovla-复现门禁.md) |
-| GPU predicate coverage | 40/40 tasks; zero disagreement in the recorded parity set | [Online-RL route](docs/11-路线转向-在线RL与mjlab.md) |
-| Domain post-training example | MJWarp 50.5% → 94.0% on `libero_spatial` t0 | [TurboVLA post-training](docs/12-域内后训练-TurboVLA.md) |
+| Closed-loop throughput | 983 control world-steps/s at 384 worlds | Coexistence report (`docs:docs/04-mjwarp共存管线-方法与结论.md`) |
+| CPU/MJWarp 100-step parity | max qpos `1.00e-05`; max qvel `8.41e-05` | Coexistence report (`docs:docs/04-mjwarp共存管线-方法与结论.md`) |
+| TurboVLA reference evaluation | 94.75% across four LIBERO suites | Reproduction gate (`docs:docs/08-turbovla-复现门禁.md`) |
+| GPU predicate coverage | 40/40 tasks; zero disagreement in the recorded parity set | Online-RL route (`docs:docs/11-路线转向-在线RL与mjlab.md`) |
+| Domain post-training example | MJWarp 50.5% → 94.0% on `libero_spatial` t0 | TurboVLA post-training (`docs:docs/12-域内后训练-TurboVLA.md`) |
 | Asset identity audit | 106 LIBERO MJCF inputs; 81 measured; 72 collision families; 25 explicit failures | [Collision audit](pipeline/catalogs/libero_collision_identity_audit.json) |
 
 These measurements come from different experiments and must not be combined into
@@ -236,9 +242,9 @@ all derived artifacts retain `derived_from`.
 See:
 
 - [`pipeline/catalogs/README.md`](pipeline/catalogs/README.md) — catalogs and identity audit
-- [`docs/13-benchmark与资产采集调研.md`](docs/13-benchmark与资产采集调研.md) — source research
-- [`docs/14-横向覆盖与几何血缘.md`](docs/14-横向覆盖与几何血缘.md) — lineage policy
-- [`docs/16-资产全集下载与容量规划.md`](docs/16-资产全集下载与容量规划.md) — storage/download plan
+- `docs/13-benchmark与资产采集调研.md` (`docs:docs/13-benchmark与资产采集调研.md`) — source research
+- `docs/14-横向覆盖与几何血缘.md` (`docs:docs/14-横向覆盖与几何血缘.md`) — lineage policy
+- `docs/16-资产全集下载与容量规划.md` (`docs:docs/16-资产全集下载与容量规划.md`) — storage/download plan
 
 ## Repository layout
 
@@ -267,12 +273,12 @@ repository's index regression test.
 
 | Start here | Purpose |
 |---|---|
-| [Online-RL route](docs/11-路线转向-在线RL与mjlab.md) | Current architecture and why training must stay in the MJWarp domain |
-| [TurboVLA post-training](docs/12-域内后训练-TurboVLA.md) | Policy path, paired evaluation, and remaining regressions |
-| [Platform tools](docs/15-平台底座工具.md) | Contracts, adapters, gates, and operational tooling |
-| [Coexistence method](docs/04-mjwarp共存管线-方法与结论.md) | Physics/render/control architecture and measured parity |
-| [Acceptance criteria](docs/10-验收门槛的定义.md) | Why each threshold exists and what it can prove |
-| [Dataset storage plan](docs/16-资产全集下载与容量规划.md) | Sparse download, dedup-first ingest, and capacity estimates |
+| Online-RL route (`docs:docs/11-路线转向-在线RL与mjlab.md`) | Current architecture and why training must stay in the MJWarp domain |
+| TurboVLA post-training (`docs:docs/12-域内后训练-TurboVLA.md`) | Policy path, paired evaluation, and remaining regressions |
+| Platform tools (`docs:docs/15-平台底座工具.md`) | Contracts, adapters, gates, and operational tooling |
+| Coexistence method (`docs:docs/04-mjwarp共存管线-方法与结论.md`) | Physics/render/control architecture and measured parity |
+| Acceptance criteria (`docs:docs/10-验收门槛的定义.md`) | Why each threshold exists and what it can prove |
+| Dataset storage plan (`docs:docs/16-资产全集下载与容量规划.md`) | Sparse download, dedup-first ingest, and capacity estimates |
 
 The repository keeps negative results and superseded experiments. They document
 which attractive shortcuts were tested and rejected; they are not recommended
