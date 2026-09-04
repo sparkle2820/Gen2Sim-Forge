@@ -15,7 +15,7 @@ git clone https://github.com/moojink/openvla-oft.git && cd openvla-oft
 git checkout e4287e9
 for p in <this-repo>/pipeline/upstream_patches/*.patch; do git apply "$p"; done
 cp <this-repo>/pipeline/prismatic_patches/torch_libero.py prismatic/vla/datasets/
-cp <this-repo>/pipeline/scripts/* scripts/
+cp <this-repo>/pipeline/env/* <this-repo>/pipeline/eval/* scripts/
 ```
 
 ## 各 patch 作用
@@ -74,7 +74,7 @@ PR 合并后本目录这份即可删除。
 
 ### 不打补丁也能用
 
-`pipeline/scripts/rlinf_metric_fix.py` 在运行时做同样的修正，**不碰 RLinf 的
+`pipeline/legacy/rlinf/rlinf_metric_fix.py` 在运行时做同样的修正，**不碰 RLinf 的
 checkout**，从 `sitecustomize` 加载（Ray worker 是独立进程，driver 里装没用）。
 它**保留**上游原值、另发 `_norm` 版本，因为覆盖原值会让我们的日志与上游、
 与自己的历史都不可比。**判据一律卡 `actor/approx_kl_norm`。**

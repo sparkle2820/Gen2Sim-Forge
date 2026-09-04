@@ -4,7 +4,7 @@
 Why this file exists
 --------------------
 `coacd_autofit` shipped without tests, and the upstream test it leans on
-(`pipeline/scripts/test_coacd_surface_metrics.py`) originally asserted only that
+(`pipeline/assets/test_coacd_surface_metrics.py`) originally asserted only that
 distances come out *zero*: the candidate there exactly tiles the source. A
 uniform scale error, a metre/millimetre mixup, or a function that always returns
 0 all pass a zero-check.
@@ -23,7 +23,7 @@ Geometry (all analytic):
 Run:
     python3 COACD_Automatical-form-main/tests/test_fit_known_answer.py
 (must run inside the embodied-sim-pipeline checkout -- fit.py imports the
-validated geometry helpers from ../pipeline/scripts at runtime)
+validated geometry helpers from ../pipeline/assets at runtime, located via ../pipeline/_modpath.py)
 """
 
 from __future__ import annotations

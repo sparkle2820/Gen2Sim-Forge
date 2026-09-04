@@ -21,16 +21,16 @@
 > 和视觉网格"最坏情况下差多远"。缝隙 = 碰撞体没盖到的地方；鼓出 = 碰撞体跑到视觉
 > 网格外面的地方。只测单方向会漏掉鼓出，所以两个方向都算。
 
-## 跟 `pipeline/scripts` 的关系
+## 跟 `pipeline/assets` 的关系
 
 这是**快速单物体探索工具**：给任意一个 mesh，几分钟内摸出 threshold↔精度曲线。
-跟本仓库 `pipeline/scripts/coacd_*.py` 那条产出了 41 资产正式结果的生产管线不是
+跟本仓库 `pipeline/assets/coacd_*.py` 那条产出了 41 资产正式结果的生产管线不是
 同一个东西——那条管线额外做了 manifest/sha256 溯源、参数范围 fail-closed 校验、
 MJWarp 门禁和 LIBERO 场景注入，这里没有，也不打算做。两者的定位差异：这里用来
-"探索这个物体大概能做到多好"，正式候选仍然经 `pipeline/scripts/coacd_asset_pipeline.py`
+"探索这个物体大概能做到多好"，正式候选仍然经 `pipeline/assets/coacd_asset_pipeline.py`
 产出、`mjcf_coacd_candidate.py` 注入、并跑满 `docs/04` 定义的门禁。
 
-精度度量本身**复用**了 `pipeline/scripts/coacd_surface_metrics.py` 里已验证、带
+精度度量本身**复用**了 `pipeline/assets/coacd_surface_metrics.py` 里已验证、带
 回归测试的确定性算法（见 `coacd_autofit/fit.py`），所以：
 
 - ❌ **「同 seed 重跑数值不变」这条经实测不成立（2026-08-06）。**
@@ -53,7 +53,7 @@ MJWarp 门禁和 LIBERO 场景注入，这里没有，也不打算做。两者�
   （有回归测试 `tests/test_fit_known_answer.py::test_determinism`）。
 - `table`/`generate` **必须在本仓库(embodied-sim-pipeline)内运行**，即
   `COACD_Automatical-form-main/` 和 `pipeline/` 需要保持同级——`fit.py` 会在运行
-  时把 `../pipeline/scripts` 加进 `sys.path`。脱离本仓库单独分发这个包目前会在
+  时经 `../pipeline/_modpath.py` 把模块目录加进 `sys.path`。脱离本仓库单独分发这个包目前会在
   第一次算精度时报错，报错信息会指出原因。
 - MCTS 默认预算(`mcts_nodes=40, mcts_iterations=250, mcts_max_depth=5`)取自
   `docs/02-coacd-参数与验证.md` 唯一有 LIBERO 官方裁决数据支撑的配置，不是"给个

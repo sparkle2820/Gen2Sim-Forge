@@ -154,11 +154,11 @@ and CPU MuJoCo audits. It is **not** the full TurboVLA/RLinf GPU environment.
 ### 3. Run the no-download catalog checks
 
 ```bash
-python pipeline/scripts/source_catalog.py \
+python pipeline/assets/source_catalog.py \
   pipeline/catalogs/overlay_sources.json \
   pipeline/catalogs/data_sources.json
 
-python pipeline/scripts/asset_registry.py \
+python pipeline/assets/asset_registry.py \
   --identity-claims pipeline/catalogs/asset_identity_fixtures.json \
   --source-catalog pipeline/catalogs/overlay_sources.json \
   --source-catalog pipeline/catalogs/data_sources.json \
@@ -176,12 +176,12 @@ have passed the physical asset gates.
 python -m pip install pytest
 
 pytest -q \
-  pipeline/scripts/test_asset_identity.py \
-  pipeline/scripts/test_ingest_identity_bridge.py \
-  pipeline/scripts/test_mjcf_collision_identity.py \
-  pipeline/scripts/test_source_catalog.py
+  pipeline/assets/test_asset_identity.py \
+  pipeline/assets/test_ingest_identity_bridge.py \
+  pipeline/assets/test_mjcf_collision_identity.py \
+  pipeline/assets/test_source_catalog.py
 
-pytest -q pipeline/rlinf_run/test_*.py
+pytest -q pipeline/experiments/test_*.py pipeline/legacy/rlinf/test_*.py
 ```
 
 GPU tests and full policy checks require the external runtime described below.
@@ -197,24 +197,24 @@ not vendored here:
 - TurboVLA checkpoints, DINOv3, and BERT weights
 - [RLinf](https://github.com/RLinf/RLinf)
 
-Read [`pipeline/rlinf_run/README.md`](pipeline/rlinf_run/README.md) before launching.
+Read [`pipeline/legacy/README.md`](pipeline/legacy/README.md) first — the RLinf line is retired.
 The checked-in launcher is fail-closed: it rejects CPU fallback, missing
 MuJoCo-Warp evidence, missing optimizer roles, missing taskwise GAE, early stop,
 and runtime errors as distinct verdicts.
 
 ```bash
 # Run this first on the configured GPU host.
-python pipeline/scripts/check_pipeline_health.py --physics-only
+python pipeline/probes/check_pipeline_health.py --physics-only
 
 # Full behaviour check additionally needs the model assets.
-python pipeline/scripts/check_pipeline_health.py \
+python pipeline/probes/check_pipeline_health.py \
   --ckpt /path/to/turbovla.pth \
   --dinov3 /path/to/dinov3 \
   --bert /path/to/bert
 
 # Registry-wide online RL. The script currently contains host-specific defaults;
 # configure RLINF_RUN_DIR, EMBODIED_PATH, PYTHONPATH, and weight paths first.
-bash pipeline/rlinf_run/run_global.sh
+bash pipeline/legacy/rlinf/run_global.sh
 ```
 
 > [!WARNING]
@@ -264,7 +264,7 @@ ConvexWarp-MJ/
 └── NOTICE.md             Upstream licenses and redistribution boundaries
 ```
 
-[`pipeline/scripts/INDEX.md`](pipeline/scripts/INDEX.md) is generated from code
+[`pipeline/meta/INDEX.md`](pipeline/meta/INDEX.md) is generated from code
 evidence and classifies every script as a library, supported tool, one-off
 measurement, or dead code. Adding a script without updating that index fails the
 repository's index regression test.
@@ -316,11 +316,11 @@ Changes should include:
 - a reproducible command and pinned runtime identity;
 - a RED proof or mutation/negative control showing the gate can reject;
 - explicit accounting for crashes, missing records, and incomplete work;
-- updated documentation and `pipeline/scripts/INDEX.md` when interfaces change;
+- updated documentation and `pipeline/meta/INDEX.md` when interfaces change;
 - no upstream assets, credentials, checkpoints, or machine-specific logs.
 
 Before submitting a change, run the smallest relevant test suite plus
-`pipeline/scripts/test_scripts_index.py`. GPU claims require an actual GPU run;
+`pipeline/meta/test_scripts_index.py`. GPU claims require an actual GPU run;
 unit tests alone must be labelled as contract verification.
 
 ## License and acknowledgements

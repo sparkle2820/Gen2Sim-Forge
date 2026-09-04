@@ -25,7 +25,7 @@ simulation-asset root; DexYCB references the existing YCB lineage.
 Validate adjudication completeness:
 
 ```bash
-python3 pipeline/scripts/source_catalog.py \
+python3 pipeline/assets/source_catalog.py \
   pipeline/catalogs/overlay_sources.json \
   pipeline/catalogs/data_sources.json
 ```
@@ -35,7 +35,7 @@ Open X-Embodiment until concrete subsets and their individual licences are
 pinned):
 
 ```bash
-python3 pipeline/scripts/source_catalog.py --require-pass \
+python3 pipeline/assets/source_catalog.py --require-pass \
   pipeline/catalogs/data_sources.json
 ```
 
@@ -59,7 +59,7 @@ file is a complete collision family.
 Regenerate without downloading upstream data:
 
 ```bash
-python3 pipeline/scripts/asset_registry.py \
+python3 pipeline/assets/asset_registry.py \
   --mesh-audit '/path/to/LIBERO/libero/libero/assets/**/*.obj' \
   --identity-claims pipeline/catalogs/asset_identity_fixtures.json \
   --source-catalog pipeline/catalogs/overlay_sources.json \
@@ -74,7 +74,7 @@ the same records is intentionally idempotent and returns their original verdicts
 Regenerate the collision audit against an installed LIBERO tree:
 
 ```bash
-python3 pipeline/scripts/asset_registry.py \
+python3 pipeline/assets/asset_registry.py \
   --mjcf-collision-audit '/path/to/LIBERO/libero/assets/**/*.xml' \
   --loose-collision-parts '/path/to/LIBERO/libero/assets/**/*_col.obj' \
   --audit-output pipeline/catalogs/libero_collision_identity_audit.json

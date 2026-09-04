@@ -38,11 +38,11 @@ CPU 判定会卡住 384 路 GPU rollout，MJWarp 的吞吐优势正好被吃掉�
 ## 复跑
 
 ```bash
-python pipeline/scripts/measure_gpu_reward_coverage.py
-python pipeline/scripts/check_reward_agreement.py --demos 3 --stride 5 -v
-python pipeline/scripts/check_reward_agreement.py --mode backend \
+python pipeline/probes/measure_gpu_reward_coverage.py
+python pipeline/probes/check_reward_agreement.py --demos 3 --stride 5 -v
+python pipeline/probes/check_reward_agreement.py --mode backend \
        --suites libero_goal --task_id 6           # 需要 GPU
-pytest pipeline/scripts/test_warp_region_predicates.py
+pytest pipeline/env/test_warp_region_predicates.py
 ```
 
 ## 三种状态分布
