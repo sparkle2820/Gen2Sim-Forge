@@ -1,0 +1,51 @@
+# appearance/ — Gen2Sim2Real 外观线路
+
+**这是一条独立于 LIBERO/MJWarp 主线的在研线路，状态不同、门禁不同，不要跟
+`assets/` 混着读。**
+
+上一层：[`../meta/INDEX.md`](../meta/INDEX.md) ·
+决策：`docs/adr/0003-gen2sim2real-external-gsplat-backend.md`（docs 分支） ·
+证据：`docs/research/GEN2SIM2REAL_P0_TDD_EVIDENCE.md`、
+`docs/research/GEN2SIM2REAL_P1_GSPLAT_SPIKE.md`
+
+## 跟 `assets/` 的分工
+
+| | 管什么 | 归谁 |
+|---|---|---|
+| `assets/` | **碰撞几何与物理身份** —— 网格、CoACD 凸分解、目录、注册表准入 | 主线，已产出 41 资产正式结果 |
+| `appearance/` | **像素** —— 依附在已注册物理资产上的外观产物，及其渲染契约 | Gen2Sim2Real，在研 |
+
+边界在 `appearance_manifest.py`：`assets/asset_registry.py` 和
+`assets/source_catalog.py` 只依赖它（`APPEARANCE_KINDS` /
+`AppearanceAssetManifest`），即只依赖**身份与来源记录**，不依赖任何渲染实现。
+反过来 `appearance/` 不 import `assets/` 的任何东西。这条单向依赖是故意的——
+外观后端换成 gsplat 也好、换成别的也好，都不该动到物理资产的准入路径。
+
+⚠️ `assets/test_appearance_registry.py` 和 `assets/test_overlay_appearance.py`
+测的是 `asset_registry` 的外观准入，所以留在 `assets/`，没有跟着搬过来。
+
+## 状态
+
+| 阶段 | 状态 |
+|---|---|
+| P0：严格清单、SE(3) 变换 oracle、类型化注册表准入/回读、后端中立渲染器、CPU-only 假渲染器、原子配对录制器 | **完成**，180 个 CPU 测试通过 |
+| P1：真实资产 CUDA gsplat spike | **INCOMPLETE —— 产物/QA 门仍关闭**，尚未开跑 |
+
+Survey S0 的位姿/真实光栅化校准由 `s0_gsplat_alignment.py` 负责。它使用项目
+自写的解析式非对称校准靶，不声称产生了 S3 资产；只有真实 CUDA gsplat 输出、
+MuJoCo 同视角逐像素/关键点门和镜像、翻转、1 px 位移负控全部留下不可覆盖证据，
+才能把 Survey S0 标为通过。
+
+⚠️ P1 没有跑过。不要把 P0 的「测试通过」读成「外观管线可用」——P0 验的是契约
+和录制的原子性，用的是 CPU 假渲染器，**没有任何真实 gsplat 结果**。
+
+## 设计约束
+
+- 渲染器只收 detached 的值，**不收模拟器或环境对象**（`appearance_renderer.py`）。
+  这样外观后端不可能反过来改物理状态，也就不可能出现「看起来是渲染问题、实际
+  改了 qpos」这类需要重跑全部成绩才能排除的耦合。
+- `appearance_gsplat_adapter.py` 是纯 NumPy 的相机边界：MuJoCo/OpenGL 的
+  camera-to-world 是 +X 右、+Y 上、视线沿 −Z，跟 gsplat 的约定不同，转换在这里
+  一次性做掉并有 oracle 测试钉住。朝向靠穷举验证确定，不靠记忆假定——这条管线
+  已经因为「让朝向取默认值」吃过 0/20 和 0/16 两次。
+- 生产 MJWarp 保持不变（ADR 0003）：gsplat 走独立 backend，不进主线渲染路径。

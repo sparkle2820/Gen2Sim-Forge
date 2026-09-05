@@ -1,0 +1,527 @@
+{
+  "frame_count": 7,
+  "marker_count": 3,
+  "maximum_camera_roundtrip_inf": 4.440892098500626e-16,
+  "negative_controls": {
+    "horizontal_mirror": {
+      "metrics": {
+        "centroid_error_max_px": 78.70858135600784,
+        "centroid_error_p50_px": 49.54965675057208,
+        "centroid_error_p95_px": 76.91295303743327,
+        "marker_mask_iou_min": 0.0,
+        "silhouette_iou_min": 0.0044753853804077575
+      },
+      "would_pass_positive_gate": false
+    },
+    "shift_right_1px": {
+      "metrics": {
+        "centroid_error_max_px": 3.3962511147876144,
+        "centroid_error_p50_px": 0.983959166144838,
+        "centroid_error_p95_px": 3.3634594879719155,
+        "marker_mask_iou_min": 0.17532467532467533,
+        "silhouette_iou_min": 0.8397085610200364
+      },
+      "would_pass_positive_gate": false
+    },
+    "vertical_flip": {
+      "metrics": {
+        "centroid_error_max_px": 65.58308406845839,
+        "centroid_error_p50_px": 28.14456416304761,
+        "centroid_error_p95_px": 55.30332981128022,
+        "marker_mask_iou_min": 0.0,
+        "silhouette_iou_min": 0.0
+      },
+      "would_pass_positive_gate": false
+    }
+  },
+  "negative_controls_pass": true,
+  "positive_gate_pass": false,
+  "positive_metrics": {
+    "centroid_error_max_px": 3.1125568278810802,
+    "centroid_error_p50_px": 0.09972529925753441,
+    "centroid_error_p95_px": 3.021928026150935,
+    "marker_mask_iou_min": 0.1830065359477124,
+    "silhouette_iou_min": 0.8878504672897196
+  },
+  "raw_frames": [
+    {
+      "markers": [
+        {
+          "analytic_projection_px": [
+            152.75467202567827,
+            136.997866127412
+          ],
+          "gsplat_centroid_px": [
+            152.2391304347826,
+            136.5
+          ],
+          "gsplat_pixel_count": 368,
+          "gsplat_projection_error_px": 0.716696457900749,
+          "marker": "marker_red",
+          "mask_iou": 0.968421052631579,
+          "native_centroid_px": [
+            152.31052631578947,
+            136.5
+          ],
+          "native_pixel_count": 380,
+          "native_projection_error_px": 0.6671852010025842,
+          "paired_centroid_error_px": 0.07139588100687888
+        },
+        {
+          "analytic_projection_px": [
+            108.72965162192632,
+            122.04513524986628
+          ],
+          "gsplat_centroid_px": [
+            107.1374269005848,
+            122.16959064327486
+          ],
+          "gsplat_pixel_count": 342,
+          "gsplat_projection_error_px": 1.597081309201124,
+          "marker": "marker_green",
+          "mask_iou": 0.8728813559322034,
+          "native_centroid_px": [
+            106.42990654205607,
+            122.56697819314641
+          ],
+          "native_pixel_count": 321,
+          "native_projection_error_px": 2.3582085340017516,
+          "paired_centroid_error_px": 0.8114813137254192
+        },
+        {
+          "analytic_projection_px": [
+            124.12588127289753,
+            112.72112655570659
+          ],
+          "gsplat_centroid_px": [
+            124.57225433526011,
+            111.5606936416185
+          ],
+          "gsplat_pixel_count": 519,
+          "gsplat_projection_error_px": 1.2433235535860838,
+          "marker": "marker_blue",
+          "mask_iou": 0.8826530612244898,
+          "native_centroid_px": [
+            123.62585034013605,
+            112.12414965986395
+          ],
+          "native_pixel_count": 588,
+          "native_projection_error_px": 0.7787248216720916,
+          "paired_centroid_error_px": 1.1014368826600054
+        }
+      ],
+      "silhouette_iou": 0.9534522885958107
+    },
+    {
+      "markers": [
+        {
+          "analytic_projection_px": [
+            159.40704145597516,
+            138.43024990147669
+          ],
+          "gsplat_centroid_px": [
+            158.86005089058523,
+            137.89821882951654
+          ],
+          "gsplat_pixel_count": 393,
+          "gsplat_projection_error_px": 0.7630568394010128,
+          "marker": "marker_red",
+          "mask_iou": 0.9679802955665024,
+          "native_centroid_px": [
+            158.89408866995075,
+            137.95320197044336
+          ],
+          "native_pixel_count": 406,
+          "native_projection_error_px": 0.7004964590869713,
+          "paired_centroid_error_px": 0.06466619062782782
+        },
+        {
+          "analytic_projection_px": [
+            114.33686120516164,
+            119.51913305305389
+          ],
+          "gsplat_centroid_px": [
+            113.2755905511811,
+            124.4251968503937
+          ],
+          "gsplat_pixel_count": 127,
+          "gsplat_projection_error_px": 5.019537566805195,
+          "marker": "marker_green",
+          "mask_iou": 0.1830065359477124,
+          "native_centroid_px": [
+            112.68518518518519,
+            127.38888888888889
+          ],
+          "native_pixel_count": 54,
+          "native_projection_error_px": 8.041212010053222,
+          "paired_centroid_error_px": 3.021928026150935
+        },
+        {
+          "analytic_projection_px": [
+            115.0587372764673,
+            113.94555790218354
+          ],
+          "gsplat_centroid_px": [
+            114.92325581395349,
+            110.37209302325581
+          ],
+          "gsplat_pixel_count": 430,
+          "gsplat_projection_error_px": 3.5760322240738835,
+          "marker": "marker_blue",
+          "mask_iou": 0.7049180327868853,
+          "native_centroid_px": [
+            114.5,
+            113.45573770491804
+          ],
+          "native_pixel_count": 610,
+          "native_projection_error_px": 0.7430418358096054,
+          "paired_centroid_error_px": 3.1125568278810802
+        }
+      ],
+      "silhouette_iou": 0.8878504672897196
+    },
+    {
+      "markers": [
+        {
+          "analytic_projection_px": [
+            164.44647484535125,
+            141.26291525901348
+          ],
+          "gsplat_centroid_px": [
+            163.97417840375587,
+            140.81220657276995
+          ],
+          "gsplat_pixel_count": 426,
+          "gsplat_projection_error_px": 0.6528416719228505,
+          "marker": "marker_red",
+          "mask_iou": 0.9838337182448037,
+          "native_centroid_px": [
+            164.0230946882217,
+            140.86143187066975
+          ],
+          "native_pixel_count": 433,
+          "native_projection_error_px": 0.5834720803663211,
+          "paired_centroid_error_px": 0.06939692240485765
+        },
+        {
+          "analytic_projection_px": [
+            120.86894908380852,
+            117.17533736735815
+          ],
+          "gsplat_centroid_px": [
+            122.66666666666667,
+            117.01320132013201
+          ],
+          "gsplat_pixel_count": 303,
+          "gsplat_projection_error_px": 1.8050142951033614,
+          "marker": "marker_green",
+          "mask_iou": 0.7555555555555555,
+          "native_centroid_px": [
+            123.92,
+            117.524
+          ],
+          "native_pixel_count": 250,
+          "native_projection_error_px": 3.0709082247103456,
+          "paired_centroid_error_px": 1.3534251866281037
+        },
+        {
+          "analytic_projection_px": [
+            106.7794681951154,
+            114.18689823821293
+          ],
+          "gsplat_centroid_px": [
+            104.43650793650794,
+            113.2579365079365
+          ],
+          "gsplat_pixel_count": 504,
+          "gsplat_projection_error_px": 2.5204032752184955,
+          "marker": "marker_blue",
+          "mask_iou": 0.8221859706362153,
+          "native_centroid_px": [
+            106.2969004893964,
+            113.65905383360521
+          ],
+          "native_pixel_count": 613,
+          "native_projection_error_px": 0.7151862037809245,
+          "paired_centroid_error_px": 1.9031435993625114
+        }
+      ],
+      "silhouette_iou": 0.9513888888888888
+    },
+    {
+      "markers": [
+        {
+          "analytic_projection_px": [
+            167.35551655889768,
+            145.53301140028387
+          ],
+          "gsplat_centroid_px": [
+            166.77896995708156,
+            145.07296137339057
+          ],
+          "gsplat_pixel_count": 466,
+          "gsplat_projection_error_px": 0.7375988146073987,
+          "marker": "marker_red",
+          "mask_iou": 0.9648033126293996,
+          "native_centroid_px": [
+            166.9296066252588,
+            145.0455486542443
+          ],
+          "native_pixel_count": 483,
+          "native_projection_error_px": 0.6473169241945631,
+          "paired_centroid_error_px": 0.1531106233105096
+        },
+        {
+          "analytic_projection_px": [
+            128.0,
+            115.31271640251656
+          ],
+          "gsplat_centroid_px": [
+            127.55147058823529,
+            114.8970588235294
+          ],
+          "gsplat_pixel_count": 408,
+          "gsplat_projection_error_px": 0.6115143957319865,
+          "marker": "marker_green",
+          "mask_iou": 0.966824644549763,
+          "native_centroid_px": [
+            127.5,
+            114.8388625592417
+          ],
+          "native_pixel_count": 422,
+          "native_projection_error_px": 0.6888667975641942,
+          "paired_centroid_error_px": 0.07769186978269209
+        },
+        {
+          "analytic_projection_px": [
+            99.991877138863,
+            113.21691536401777
+          ],
+          "gsplat_centroid_px": [
+            99.36363636363636,
+            112.74242424242425
+          ],
+          "gsplat_pixel_count": 594,
+          "gsplat_projection_error_px": 0.7872917477837851,
+          "marker": "marker_blue",
+          "mask_iou": 0.9627228525121556,
+          "native_centroid_px": [
+            99.44084278768233,
+            112.61588330632091
+          ],
+          "native_pixel_count": 617,
+          "native_projection_error_px": 0.8154007545743526,
+          "paired_centroid_error_px": 0.1482344103906892
+        }
+      ],
+      "silhouette_iou": 0.9645203679369251
+    },
+    {
+      "markers": [
+        {
+          "analytic_projection_px": [
+            166.38673780994512,
+            150.35115187122696
+          ],
+          "gsplat_centroid_px": [
+            165.94769874476987,
+            149.86192468619248
+          ],
+          "gsplat_pixel_count": 478,
+          "gsplat_projection_error_px": 0.6573420261376262,
+          "marker": "marker_red",
+          "mask_iou": 0.9775051124744376,
+          "native_centroid_px": [
+            165.96523517382414,
+            149.91615541922292
+          ],
+          "native_pixel_count": 489,
+          "native_projection_error_px": 0.6057114705146651,
+          "paired_centroid_error_px": 0.05699560289175046
+        },
+        {
+          "analytic_projection_px": [
+            135.16035491515717,
+            114.63859618522103
+          ],
+          "gsplat_centroid_px": [
+            134.59158415841586,
+            114.10396039603961
+          ],
+          "gsplat_pixel_count": 404,
+          "gsplat_projection_error_px": 0.7805995137057996,
+          "marker": "marker_green",
+          "mask_iou": 0.9734939759036144,
+          "native_centroid_px": [
+            134.66746987951808,
+            114.11807228915663
+          ],
+          "native_pixel_count": 415,
+          "native_projection_error_px": 0.7168547863626317,
+          "paired_centroid_error_px": 0.07718670996065814
+        },
+        {
+          "analytic_projection_px": [
+            96.35652365590533,
+            111.5692801170784
+          ],
+          "gsplat_centroid_px": [
+            95.90501792114695,
+            111.02329749103943
+          ],
+          "gsplat_pixel_count": 558,
+          "gsplat_projection_error_px": 0.7084874426947361,
+          "marker": "marker_blue",
+          "mask_iou": 0.9721254355400697,
+          "native_centroid_px": [
+            95.76132404181185,
+            111.04529616724739
+          ],
+          "native_pixel_count": 574,
+          "native_projection_error_px": 0.7929828247178841,
+          "paired_centroid_error_px": 0.14536805946724937
+        }
+      ],
+      "silhouette_iou": 0.9742895805142084
+    },
+    {
+      "markers": [
+        {
+          "analytic_projection_px": [
+            162.6298052414374,
+            155.65723879401108
+          ],
+          "gsplat_centroid_px": [
+            162.09876543209876,
+            155.10493827160494
+          ],
+          "gsplat_pixel_count": 486,
+          "gsplat_projection_error_px": 0.7661847989568269,
+          "marker": "marker_red",
+          "mask_iou": 0.9838056680161943,
+          "native_centroid_px": [
+            162.13360323886639,
+            155.19838056680163
+          ],
+          "native_pixel_count": 494,
+          "native_projection_error_px": 0.6758456184908485,
+          "paired_centroid_error_px": 0.09972529925753441
+        },
+        {
+          "analytic_projection_px": [
+            141.76317457941929,
+            115.0166130976428
+          ],
+          "gsplat_centroid_px": [
+            141.286783042394,
+            114.51620947630923
+          ],
+          "gsplat_pixel_count": 401,
+          "gsplat_projection_error_px": 0.6909071433941495,
+          "marker": "marker_green",
+          "mask_iou": 0.9828431372549019,
+          "native_centroid_px": [
+            141.15686274509804,
+            114.5
+          ],
+          "native_pixel_count": 408,
+          "native_projection_error_px": 0.796557049491176,
+          "paired_centroid_error_px": 0.13092757834655025
+        },
+        {
+          "analytic_projection_px": [
+            95.10628028050132,
+            108.93831177629325
+          ],
+          "gsplat_centroid_px": [
+            94.63653846153846,
+            108.40384615384616
+          ],
+          "gsplat_pixel_count": 520,
+          "gsplat_projection_error_px": 0.7115552529918443,
+          "marker": "marker_blue",
+          "mask_iou": 0.9737827715355806,
+          "native_centroid_px": [
+            94.58052434456928,
+            108.41947565543072
+          ],
+          "native_pixel_count": 534,
+          "native_projection_error_px": 0.7386543335549137,
+          "paired_centroid_error_px": 0.058153784224404946
+        }
+      ],
+      "silhouette_iou": 0.9798050139275766
+    },
+    {
+      "markers": [
+        {
+          "analytic_projection_px": [
+            156.29764811303227,
+            160.8209328732146
+          ],
+          "gsplat_centroid_px": [
+            155.78705636743214,
+            160.31732776617955
+          ],
+          "gsplat_pixel_count": 479,
+          "gsplat_projection_error_px": 0.7171624882178083,
+          "marker": "marker_red",
+          "mask_iou": 0.9716024340770791,
+          "native_centroid_px": [
+            155.85598377281949,
+            160.2657200811359
+          ],
+          "native_pixel_count": 493,
+          "native_projection_error_px": 0.7094565764748454,
+          "paired_centroid_error_px": 0.08610656402966878
+        },
+        {
+          "analytic_projection_px": [
+            147.44256163465877,
+            116.57194933583175
+          ],
+          "gsplat_centroid_px": [
+            146.98009950248758,
+            116.01990049751244
+          ],
+          "gsplat_pixel_count": 402,
+          "gsplat_projection_error_px": 0.7201591099069896,
+          "marker": "marker_green",
+          "mask_iou": 0.9663461538461539,
+          "native_centroid_px": [
+            146.96394230769232,
+            116.07451923076923
+          ],
+          "native_pixel_count": 416,
+          "native_projection_error_px": 0.6902993333100716,
+          "paired_centroid_error_px": 0.056958414358442316
+        },
+        {
+          "analytic_projection_px": [
+            96.09204970871818,
+            105.63465476422083
+          ],
+          "gsplat_centroid_px": [
+            95.58490566037736,
+            105.18867924528301
+          ],
+          "gsplat_pixel_count": 477,
+          "gsplat_projection_error_px": 0.6753438007854727,
+          "marker": "marker_blue",
+          "mask_iou": 0.9616935483870968,
+          "native_centroid_px": [
+            95.55443548387096,
+            105.09475806451613
+          ],
+          "native_pixel_count": 496,
+          "native_projection_error_px": 0.7619169909577421,
+          "paired_centroid_error_px": 0.09874016332261544
+        }
+      ],
+      "silhouette_iou": 0.9665480427046264
+    }
+  ],
+  "s0_status": "ERROR",
+  "schema_version": 1,
+  "scope": "Survey S0 camera/raster alignment only; not S3 asset quality"
+}

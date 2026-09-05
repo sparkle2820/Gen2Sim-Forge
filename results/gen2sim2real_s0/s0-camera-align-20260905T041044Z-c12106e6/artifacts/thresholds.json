@@ -1,0 +1,21 @@
+{
+  "frozen_before_final_raster": true,
+  "negative_controls": [
+    "horizontal_mirror",
+    "vertical_flip",
+    "shift_right_1px"
+  ],
+  "schema_version": 1,
+  "selection": "subpixel positive gate; every named image mutation must fail",
+  "thresholds": {
+    "camera_command_observed_inf_max": 1e-12,
+    "camera_level_reference_z_error_m_max": 1e-12,
+    "camera_rotation_span_degrees_min": 45.0,
+    "camera_roundtrip_inf_max": 1e-12,
+    "camera_translation_span_m_min": 0.5,
+    "centroid_error_max_px_max": 0.75,
+    "centroid_error_p95_px_max": 0.5,
+    "marker_mask_iou_min": 0.9,
+    "silhouette_iou_min": 0.92
+  }
+}

@@ -1,0 +1,58 @@
+# The one environment. Training and evaluation both run here.
+#
+# Consolidated 2026-09-04 from three: this file (then
+# `requirements-pure-torch.txt`), a TurboVLA training env, and an RLinf
+# training env. Both of those are retired -- TurboVLA and the RLinf online-RL
+# integration moved to `pipeline/legacy/` -- and this one was measured running
+# the whole current workload in a single process:
+#
+#   * MJWarp physics + rendering rollouts (`pipeline/env`)
+#   * the warp-side evaluator (`pipeline/experiments/eval_warp_warp_cpu.py`)
+#   * OpenVLA-OFT inference (`pipeline/policies/openvla_oft_policy.py`)
+#   * the vendored openvla-oft official CPU harness (`run_libero_eval.py`)
+#
+# Versions below the MJWarp block are the ones actually installed on the box
+# where those ran, not a guess.
+#
+# The opt-in HF parquet pipeline is prismatic/vla/datasets/torch_libero.py.
+# It is NOT sample-equivalent to openvla/modified_libero_rlds; report results
+# as a separate data variant. Use finetune.py --use_torch_dataset True.
+#
+# The only other environment is `requirements-assets.txt` -- deliberately
+# separate because mesh/CoACD auditing needs no GPU and no torch, and forcing
+# this stack on it would make a CPU-only audit box impossible.
+torch==2.2.0
+torchvision==0.17.0
+torchaudio==2.2.0
+transformers @ git+https://github.com/moojink/transformers-openvla-oft.git
+tokenizers==0.19.1
+accelerate>=0.25.0
+peft==0.11.1                # repo pin
+timm==0.9.10                # prismatic vision backbones pin
+draccus==0.8.0
+diffusers==0.30.3           # repo pin (diffusion action head variant)
+einops
+datasets==2.18.0            # pyarrow-backed parquet loading, no tf
+pyarrow==15.0.2
+huggingface_hub==0.36.2     # <1.0 required by the pinned OpenVLA transformers fork
+pillow
+numpy==1.26.4               # known-good with robosuite 1.4.1 and mujoco 3.9
+robosuite==1.4.1
+mujoco==3.9.0
+opencv-python==4.10.0.84
+bddl
+easydict
+imageio[ffmpeg]
+wandb
+tqdm
+jsonlines
+rich
+
+# --- MJWarp simulation ---
+warp-lang==1.14.0
+mujoco-warp==3.10.0.2
+
+# --- config / IO used by the env and evaluators ---
+omegaconf==2.3.1
+h5py==3.16.0
+json-numpy==2.1.1           # imported by openvla-oft's experiments.robot.openvla_utils

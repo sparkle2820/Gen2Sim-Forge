@@ -1,0 +1,203 @@
+{
+  "alignment_report_sha256": "d71292fff549aaa0568e5f340fb2cc45a3372b172485e20d2d7b9060a6114166",
+  "argv": [
+    "/root/mujoco_warp_artifacts/gen2sim2real/s0/sources/s0-camera-align-20260905T041534Z-a3ba5a27/pipeline/appearance/s0_gsplat_alignment.py",
+    "--output",
+    "/root/mujoco_warp_artifacts/gen2sim2real/s0/runs/s0-camera-align-20260905T041534Z-a3ba5a27",
+    "--source-root",
+    "/root/mujoco_warp_artifacts/gen2sim2real/s0/sources/s0-camera-align-20260905T041534Z-a3ba5a27",
+    "--physical-gpu-uuid",
+    "GPU-e55d2963-c508-8446-fac1-9f288d8384e5",
+    "--git-head",
+    "caca39425b42681def6289d5f1464177cbd9a204",
+    "--git-status",
+    " M pipeline/appearance/README.md | M pipeline/meta/INDEX.md | ?? pipeline/appearance/appearance_gsplat_artifact.py | ?? pipeline/appearance/s0_gsplat_alignment.py | ?? pipeline/appearance/test_appearance_gsplat_artifact.py | ?? pipeline/appearance/test_s0_gsplat_alignment.py | ?? results/gen2sim2real_s0/"
+  ],
+  "artifact_sha256": "dc435e4d51c818cc12127afc34db083364ab754f7231e276f789b22c3dd72ace",
+  "environment": {
+    "cuda_home": "/root/mujoco_warp_artifacts/gen2sim2real/s0/toolchains/gsplat-1.5.3_torch-2.5.1_cu121_sm86_o0/cuda_home",
+    "cuda_visible_devices": "0",
+    "gpu_compute_capability": [
+      8,
+      6
+    ],
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gsplat": "1.5.3",
+    "gsplat_cuda_extension": "/root/mujoco_warp_artifacts/gen2sim2real/s0/toolchains/gsplat-1.5.3_torch-2.5.1_cu121_sm86_o0/gsplat_cuda/gsplat_cuda.so",
+    "gsplat_cuda_extension_sha256": "485ca0377ed41e86304d12eca42b2c3ef5701ef769166ab3e0d3ae68a1fdd864",
+    "gsplat_import_path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/__init__.py",
+    "gsplat_runtime_files": {
+      "distribution_record": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat-1.5.3.dist-info/RECORD",
+        "sha256": "9cf11744a01ff117d35ff645484836f1e694ef9b8c365c6e6931acd12860bab6"
+      },
+      "package_python/__init__.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/__init__.py",
+        "sha256": "29de62a4e2de6223f65743ad8f53cdcf75069f523de868c555978ad521193192"
+      },
+      "package_python/_helper.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/_helper.py",
+        "sha256": "0ad5bc3a0fec2ab3f98fcfe3e9a6e46c181f8c55d4541e9402c40bff62c8ac34"
+      },
+      "package_python/compression/__init__.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/compression/__init__.py",
+        "sha256": "40aee8cdcdb12afda2860a412c939ae558ea4b0b22a4f790bd82cd2a53ccb5e2"
+      },
+      "package_python/compression/png_compression.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/compression/png_compression.py",
+        "sha256": "cdc1552349f147fcd905ab73f270363bfc2c423c054a89a2f2ff41651760d92c"
+      },
+      "package_python/compression/sort.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/compression/sort.py",
+        "sha256": "44347e61ad1f2e4c480f4c272145dfb21d330bf346a4cba6d357fe3989269bf2"
+      },
+      "package_python/cuda/__init__.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/cuda/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "package_python/cuda/_backend.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/cuda/_backend.py",
+        "sha256": "03a6e16e27d956a64065f647b5ab755492a056e04d4062f65eecaca65ec98864"
+      },
+      "package_python/cuda/_torch_impl.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/cuda/_torch_impl.py",
+        "sha256": "bb0a7d1a9bbabb9d6e610883cc1af63065898924df1d64d6cf72fcabd2f1cd19"
+      },
+      "package_python/cuda/_torch_impl_2dgs.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/cuda/_torch_impl_2dgs.py",
+        "sha256": "55e95b455541b3dfe76b9da56c96373ec69503671578ac657086a1e66d11a5cc"
+      },
+      "package_python/cuda/_wrapper.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/cuda/_wrapper.py",
+        "sha256": "b710953ca19e47ac93583e67cb44ea4bb92b97d06ba67ae5d950a71c878dc4e4"
+      },
+      "package_python/distributed.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/distributed.py",
+        "sha256": "fe3cfd7698da9e13de56a8d7dd1e38a3b8b20ca37ce044a349bdcec08a4f87a2"
+      },
+      "package_python/exporter.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/exporter.py",
+        "sha256": "f0154e4f2e0276921cfdd1c028c9e5557a2afbfe511a6f5d3f280f275948f5e1"
+      },
+      "package_python/optimizers/__init__.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/optimizers/__init__.py",
+        "sha256": "26432001b4b047d2aff720bbaec4607e81bbfd3ba09db357f5abdac5a40ae5b1"
+      },
+      "package_python/optimizers/selective_adam.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/optimizers/selective_adam.py",
+        "sha256": "ff2f8c05ba2b008c116d3df4f94f634e07f66e52e43741baac9ec15bd77316bf"
+      },
+      "package_python/profile.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/profile.py",
+        "sha256": "587f3be9b09eb2f58887e19f50906a18991a8e6f67e75440bcfb200a90ed027f"
+      },
+      "package_python/relocation.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/relocation.py",
+        "sha256": "6843cb21b97844df891edfcba833d7fe97beccd88f365e3a68786d71f54c82ea"
+      },
+      "package_python/rendering.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/rendering.py",
+        "sha256": "6b5e4101035031afbb26bed7e496382c7502f9d8bc7cc9a432f290674a4d9133"
+      },
+      "package_python/strategy/__init__.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/strategy/__init__.py",
+        "sha256": "9c95da567cb34601963ce1230b7f60104924935068fb30641c417f7152fbeeb7"
+      },
+      "package_python/strategy/base.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/strategy/base.py",
+        "sha256": "f0e92bab7d567c671992b795337bbab36d4aabf32d618bd71fc9e1c63647c3c0"
+      },
+      "package_python/strategy/default.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/strategy/default.py",
+        "sha256": "8f9cf7d5cb02999cdb3abfb85d796e6989d5249c25ed7b08ee58538a4288a622"
+      },
+      "package_python/strategy/mcmc.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/strategy/mcmc.py",
+        "sha256": "0c2fc042833f39fae0b785de07d0472fe0d1f22437108b0d04a45c0e4fe67c16"
+      },
+      "package_python/strategy/ops.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/strategy/ops.py",
+        "sha256": "b30fa9e4d60a97ec619eb54d43d158d3e9dc8102c3d971acbb46da8385b53074"
+      },
+      "package_python/utils.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/utils.py",
+        "sha256": "3b0bc186304a97c2f6daaadf82a43812b02a2a6b2d687dd742fbc5df4d05263f"
+      },
+      "package_python/version.py": {
+        "path": "/root/miniconda3/envs/rlinf-train/lib/python3.10/site-packages/gsplat/version.py",
+        "sha256": "669ecc44e76cbe92d0e66ac66fc4b0d5e2265ac2ff80ee40f405f6fe2f56a391"
+      }
+    },
+    "mujoco": "3.9.0",
+    "mujoco_gl": "osmesa",
+    "peak_cuda_memory_bytes": 23068672,
+    "physical_gpu_uuid": "GPU-e55d2963-c508-8446-fac1-9f288d8384e5",
+    "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]",
+    "torch": "2.5.1+cu121",
+    "torch_cuda": "12.1",
+    "torch_cuda_arch_list": "8.6",
+    "torch_extensions_dir": "/root/mujoco_warp_artifacts/gen2sim2real/s0/toolchains/gsplat-1.5.3_torch-2.5.1_cu121_sm86_o0"
+  },
+  "files_sha256": {
+    "artifacts/alignment_report.json": "d71292fff549aaa0568e5f340fb2cc45a3372b172485e20d2d7b9060a6114166",
+    "artifacts/analytic_calibration_gsplat_npz_v1.npz": "dc435e4d51c818cc12127afc34db083364ab754f7231e276f789b22c3dd72ace",
+    "artifacts/camera_frames.json": "e268319f3dacd6e412209845083d995223bbd909973f68770276c87708b43736",
+    "artifacts/contact_sheet_native_gsplat_overlay.png": "0893ec20b9f9b6cb23ba1ce7428ef3cf9a1eac20dbe4ce28dfea0b6d06f89b87",
+    "artifacts/fixture.json": "74cef2ecc03d6a2f63af80847dd27f2a571882486788e6acabff7af24350c874",
+    "artifacts/thresholds.json": "a69e271549a4dad311e89399d98d256c712d75f83e4de50601ae2e6ae376ca41",
+    "frames/frame_000_gsplat.png": "742168f038b61190c4c19f8a0dff553ed1e2f510ff76344e318b985f3800084d",
+    "frames/frame_000_native.png": "d8744b602cd35ef3e064dc6969ba8f9de432beb2d6afec76556d9e1e64c61935",
+    "frames/frame_000_overlay.png": "b33b245d3fe6da71d727d2e622c8492a9728292cff26b36bbe723eac6260ad61",
+    "frames/frame_000_pixel_data.npz": "58085e67a95bbfa8420948dd3a414d52d8741e994e2423ef80b86abd872be9dd",
+    "frames/frame_001_gsplat.png": "e285d1ce34a7695ac35884f017dc11d939c7ac11529dd186fa19b1bf340c5b92",
+    "frames/frame_001_native.png": "80833bf92deb5fa19db8dccec6fc766890196b5efe1fc90ad6827792bb80e057",
+    "frames/frame_001_overlay.png": "0012a6529644261d4442fe516f0f8776bdc8b15f4fc04a8ecbde8fd355492911",
+    "frames/frame_001_pixel_data.npz": "557c397ed1589773150ece0bed31bb45fbd4f11910879b0ee50e56f1814ca153",
+    "frames/frame_002_gsplat.png": "77d335968d1f111e798b7c86a40dea17c710a4411a04407745c162442520c8ac",
+    "frames/frame_002_native.png": "ac3b1118ef0841a92788fd054614df457b866ff69d97771aeb3ce4a79f2c5572",
+    "frames/frame_002_overlay.png": "3f3ff44ac540574e72fbd5860a50a292f71a8cfb9399ad21b273f893bb04b09c",
+    "frames/frame_002_pixel_data.npz": "a0c0b8d8e5ee893adedfc5c8d31bfe9bda30effe2f4d745865e5fe7b740b6893",
+    "frames/frame_003_gsplat.png": "dc139b6c47a1528cefa5ec93cb383acd4484d17e247321c4cbf9d7941ec34433",
+    "frames/frame_003_native.png": "c28e5ef8af238f2c425fea9a48656ff4d07c9b914c31ae0703b234642ef2625d",
+    "frames/frame_003_overlay.png": "093127d01fd0aeb11417931ab35c670f35ec9c22d55fe9559617a57009f5181c",
+    "frames/frame_003_pixel_data.npz": "cf8b7c36f007c8498f4aff30707f229a81010c38257ea76efb31b8bcf0320931",
+    "frames/frame_004_gsplat.png": "5420b36d2139a9c8886e1dfea98b7011a0e1a456f39e79927dccf0fa1d63e729",
+    "frames/frame_004_native.png": "7bbec036ae189dae1cfa7addb18ba7a6711c0f37647f9955579be3f945a7899c",
+    "frames/frame_004_overlay.png": "8fffb83380f361be3b343de5bacab53092ddb26fe4f47434eef6ed25fa3d1b67",
+    "frames/frame_004_pixel_data.npz": "857bd794d3560e4a1cc438c188cae7fe285cdf8f53177e38e1f66c708f879205",
+    "frames/frame_005_gsplat.png": "2dae1ba214d7b141f6b69f6df2e6c0de1e83cae50eb7c2d0b92d161e8e8a7f8d",
+    "frames/frame_005_native.png": "c4707301f25679464a789e2c7a283285905949baf849572dda81607ede3a7ba0",
+    "frames/frame_005_overlay.png": "6ed4545ac3896229cc0908170be39afbbf81a1bace0084a29cdc063fdceb348f",
+    "frames/frame_005_pixel_data.npz": "d0cc53f913d9806f1bdbbc1d0c31d7ef32dbeb8f9d4720319d0ade741770f36c",
+    "frames/frame_006_gsplat.png": "6a904238435fcb8acce9cb1aea31bde3152e65607e37f467bbee18ce0afb2f56",
+    "frames/frame_006_native.png": "355ca9e510e8d850f0b9be715fc99d67e97f1f0736f982ec0972119d62d765a6",
+    "frames/frame_006_overlay.png": "d714b53fd5d330312064d6d36df6b25fb7df949d74ef8143fb3e8e76d17fce5d",
+    "frames/frame_006_pixel_data.npz": "f601105c6e3043d6fd09dc4c73df92e58cdb2f1843b880963c18cd99814eda31",
+    "source/AGENTS.md": "7a693464a51cdc951ad9aa439bc4c259559a236dfce9188f369390bf27f0f0f4",
+    "source/CONTEXT.md": "cb7537ca13596205bd02ec8ab9793dd02346ff322c9a43a0f06562a3c2963707",
+    "source/pipeline/_modpath.py": "c03225c45d1836473c2da83faa0ae57b6d57134db6a629c5bb92e5b93a1bd353",
+    "source/pipeline/appearance/README.md": "0490185ed4dae92cd300337f4e5802f5358210ae0417a29cd55e6b6d5da0dba1",
+    "source/pipeline/appearance/appearance_gsplat_adapter.py": "bd79320d47c25d81c7ebb971495180f1857a12590d94b281ff2079cb9418d505",
+    "source/pipeline/appearance/appearance_gsplat_artifact.py": "844aa75eee3837e8a5801d8a1cb28c48d2f3275e4365eb5be7cd24b895d1a26e",
+    "source/pipeline/appearance/appearance_manifest.py": "c665f9329b2b74f82f4d50a0fbeae716fc9939ec0d24d075d3081392cf4a0587",
+    "source/pipeline/appearance/appearance_recorder.py": "c1056a9a75c81cf8f3d323ac7cf0f71fc43712eb369ba5a1981a9a5039473b1f",
+    "source/pipeline/appearance/appearance_renderer.py": "b70467972dddcd759b3ffc1d2c67526b1644a6e4945e69b3a2100e632222ad42",
+    "source/pipeline/appearance/appearance_transforms.py": "f62a8a3bb15a13a2628abc5a1b5c0e7ec1f8eef18dd4594ccf3c213b21cc2bc9",
+    "source/pipeline/appearance/s0_gsplat_alignment.py": "a3ba5a278e50e10621820c92ac53258d4e32af37bb41eb451ef1fbfe699d286f",
+    "source/pipeline/appearance/test_appearance_gsplat_adapter.py": "00108db20954c68abec73f01de608b516c8a199e8fecd2a5f314aeb969853836",
+    "source/pipeline/appearance/test_appearance_gsplat_artifact.py": "59fa0b1ae2ed213b4b2a5838e8aeb3e0e53c86143b2d18d55ab4d1872cb6c362",
+    "source/pipeline/appearance/test_appearance_manifest.py": "912a568882f2374cfa3ecbd8a39a7a5d921122b5de7999450c6cb73492816e64",
+    "source/pipeline/appearance/test_appearance_recorder.py": "634d1afa16c6557ae9f0fd37b6d2a03e88db9bf5683d02f8a2a78d3c1678087b",
+    "source/pipeline/appearance/test_appearance_renderer_contract.py": "05ea21e56f07eb62d0fa0c69badd6f95668f8e4e458a7c34d243e987aad8e58e",
+    "source/pipeline/appearance/test_appearance_transforms.py": "2dc509630fe0180690d5d8b4920a3d7cc94b2371d7581e11858f1c8169df6701",
+    "source/pipeline/appearance/test_s0_gsplat_alignment.py": "92cb27d43d3bc5b0871d43cda57dbbe80a8c368f678d364c782e71ea8e574d97",
+    "source/pipeline/requirements-main.txt": "ffd890fb5c07949bf99e384c129feb09faa91ed230f5604260f5974b6a74396e"
+  },
+  "fixture_sha256": "81d9555ee881846384b802b3f4242a0add0fdf28405bfadc18dcc134c246cc13",
+  "git_head": "caca39425b42681def6289d5f1464177cbd9a204",
+  "git_status_at_snapshot": " M pipeline/appearance/README.md | M pipeline/meta/INDEX.md | ?? pipeline/appearance/appearance_gsplat_artifact.py | ?? pipeline/appearance/s0_gsplat_alignment.py | ?? pipeline/appearance/test_appearance_gsplat_artifact.py | ?? pipeline/appearance/test_s0_gsplat_alignment.py | ?? results/gen2sim2real_s0/",
+  "s0_status": "PASS",
+  "schema_version": 1,
+  "scope": "Survey S0 camera/raster alignment only; not S3 asset quality",
+  "thresholds_sha256": "5e5767f258f65e7aaa035fbeff0826e78552a0584bd372c9ba530d4f464daf6e"
+}

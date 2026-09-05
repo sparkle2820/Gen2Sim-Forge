@@ -25,11 +25,13 @@ their role reads as — see `legacy/README.md`.
 
 | module | role | evidence |
 |---|---|---|
-| `appearance_gsplat_adapter.py` | library | imported by 1 |
-| `appearance_manifest.py` | library | imported by 8 |
+| `appearance_gsplat_adapter.py` | library | imported by 2 |
+| `appearance_gsplat_artifact.py` | library | imported by 2 |
+| `appearance_manifest.py` | library | imported by 9 |
 | `appearance_recorder.py` | library | imported by 1 |
-| `appearance_renderer.py` | library | imported by 5 |
-| `appearance_transforms.py` | library | imported by 4 |
+| `appearance_renderer.py` | library | imported by 6 |
+| `appearance_transforms.py` | library | imported by 5 |
+| `s0_gsplat_alignment.py` | library | imported by 1 |
 
 ## `assets/`
 
@@ -230,13 +232,13 @@ their role reads as — see `legacy/README.md`.
 
 | role | count |
 |---|---:|
-| library | 77 |
+| library | 79 |
 | tool | 24 |
 | one-off | 34 |
 
 | directory | modules |
 |---|---:|
-| `appearance/` | 5 |
+| `appearance/` | 7 |
 | `assets/` | 21 |
 | `corpus/` | 8 |
 | `env/` | 25 |
