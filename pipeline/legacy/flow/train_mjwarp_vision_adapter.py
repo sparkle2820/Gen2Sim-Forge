@@ -22,7 +22,13 @@ import torch
 import torch.nn.functional as F
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(HERE))
+# 走到名为 `pipeline` 的那一层再插入，不数 dirname 层数——这些文件在 2026-09-04
+# 的拆分里从 pipeline/ 下一层挪到了两层，写死的两层 dirname 就落在了
+# pipeline/legacy/ 上，_modpath 从此找不到。
+_p = os.path.abspath(__file__)
+while os.path.basename(_p) != "pipeline" and _p != "/":
+    _p = os.path.dirname(_p)
+sys.path.insert(0, _p)
 from _modpath import setup as _modpath_setup; _modpath_setup()
 from flow_mjwarp_frozen_eval import atomic_json_dump, sha256_file
 

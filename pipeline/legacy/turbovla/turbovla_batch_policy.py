@@ -42,17 +42,11 @@ import numpy as np
 
 __all__ = ["TurboVLABatchPolicy", "IMAGE_TRANSFORMS"]
 
-# MJWarp's renderer and LIBERO's differ in orientation, and the correct
-# composition depends on where the frames came from. Named here so a caller
-# states the convention instead of inheriting whatever happened to work once.
-IMAGE_TRANSFORMS: dict[str, Callable[[np.ndarray], np.ndarray]] = {
-    # LIBERO OffScreenRenderEnv frames, matching TurboVLA's own evaluator.
-    "libero_rot180": lambda a: a[:, ::-1, ::-1],
-    # MJWarp frames already in policy convention (see collect_mjwarp_vision_pairs:
-    # `mjwarp_policy_transform = hflip`).
-    "mjwarp_hflip": lambda a: a[:, :, ::-1],
-    "none": lambda a: a,
-}
+# Moved to `env/image_orientation.py` on 2026-09-04 and re-exported here so this
+# retired module keeps working. It never belonged to TurboVLA -- it is numpy
+# slicing about camera conventions -- and mainline `openvla_oft_policy` was
+# importing it out of `legacy/turbovla/`.
+from image_orientation import IMAGE_TRANSFORMS  # noqa: E402,F401
 
 
 class TurboVLABatchPolicy:

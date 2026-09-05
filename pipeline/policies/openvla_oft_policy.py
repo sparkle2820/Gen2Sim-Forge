@@ -118,9 +118,10 @@ class OpenVLAOFTPolicy:
         self.processor = get_processor(cfg) if cfg.model_family == "openvla" else None
         self.resize_size = get_image_resize_size(cfg)
 
-        # Reuse the SAME transform table the TurboVLA path uses, so the two
-        # policies cannot drift on what "mjwarp_hflip" means.
-        from turbovla_batch_policy import IMAGE_TRANSFORMS
+        # `env/image_orientation.py` is the one table every policy bridge
+        # resolves against, so two bridges cannot drift on what
+        # "mjwarp_hflip" means.
+        from image_orientation import IMAGE_TRANSFORMS
         if cfg.image_transform not in IMAGE_TRANSFORMS:
             raise ValueError(
                 f"image_transform must be stated explicitly, one of "

@@ -33,7 +33,10 @@ import pytest
 # its subject sat in one flat directory until the 2026-09-04 split, and a
 # hardcoded `parent / "..."` silently became a FileNotFoundError the moment
 # they landed in different module directories.
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+_p = os.path.abspath(__file__)
+while os.path.basename(_p) != "pipeline" and _p != "/":
+    _p = os.path.dirname(_p)
+sys.path.insert(0, _p)
 from _modpath import module_dirs  # noqa: E402
 
 SRC = next(

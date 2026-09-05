@@ -78,6 +78,7 @@ their role reads as — see `legacy/README.md`.
 | `cpu_oracle.py` | library | imported by 6 |
 | `domain_randomization.py` | library | imported by 2 |
 | `golden_fixtures.py` | library | imported by 2 |
+| `image_orientation.py` | library | imported by 2 |
 | `mjwarp_gl_clamp.py` | library | imported by 3 |
 | `mjwarp_libero_env.py` | library | imported by 17 |
 | `mjwarp_newton_pivot_floor.py` | library | imported by 2 |
@@ -171,7 +172,7 @@ their role reads as — see `legacy/README.md`.
 |---|---|---|
 | `mjwarp_turbovla_policy.py` | library | imported by 2 |
 | `rlinf_turbovla_policy.py` | library | imported by 14 |
-| `turbovla_batch_policy.py` | library | imported by 5 |
+| `turbovla_batch_policy.py` | library | imported by 4 |
 | `turbovla_residual_actor.py` | library | imported by 2 |
 | `turbovla_stochastic_head.py` | library | imported by 5 |
 | `turbovla_task_oversample.py` | library | imported by 2 |
@@ -229,7 +230,7 @@ their role reads as — see `legacy/README.md`.
 
 | role | count |
 |---|---:|
-| library | 76 |
+| library | 77 |
 | tool | 24 |
 | one-off | 34 |
 
@@ -238,7 +239,7 @@ their role reads as — see `legacy/README.md`.
 | `appearance/` | 5 |
 | `assets/` | 21 |
 | `corpus/` | 8 |
-| `env/` | 24 |
+| `env/` | 25 |
 | `eval/` | 13 |
 | `experiments/` | 2 |
 | `experiments/preflight/` | 4 |

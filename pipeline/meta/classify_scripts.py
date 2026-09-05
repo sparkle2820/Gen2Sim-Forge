@@ -52,8 +52,11 @@ from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
-PIPELINE = os.path.abspath(os.path.join(HERE, ".."))
-sys.path.insert(0, PIPELINE) if PIPELINE not in sys.path else None
+_p = os.path.abspath(__file__)
+while os.path.basename(_p) != "pipeline" and _p != "/":
+    _p = os.path.dirname(_p)
+sys.path.insert(0, _p)
+PIPELINE = _p
 import _modpath  # noqa: E402
 
 # Modules the evidence classifies wrongly, and why. Each entry is a claim that
