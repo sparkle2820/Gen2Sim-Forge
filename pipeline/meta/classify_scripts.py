@@ -51,7 +51,31 @@ import sys
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+
+
+def _repo_root() -> str:
+    """The checkout, or `pipeline/` itself when this is a deployed copy.
+
+    ⚠ This used to be `HERE/../..` unconditionally, which is the checkout root
+    on a laptop and **the entire home directory** on the GPU box, where
+    `pipeline/` is rsynced to `/root/pipeline`. The evidence scan then read every
+    `.md` and `.sh` under `/root` -- run logs, TurboVLA's checkout, years of
+    scratch scripts -- so the same code classified the same modules differently
+    depending on where it ran, and `test_index_matches_the_directory` failed on
+    the remote with an index that was correct. Classification must not depend on
+    what happens to sit next to the deployment.
+    """
+    try:
+        out = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=HERE,
+                             capture_output=True, text=True, timeout=10)
+        if out.returncode == 0 and out.stdout.strip():
+            return out.stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return os.path.dirname(HERE)  # deployed copy: `pipeline/` is all there is
+
+
+REPO = _repo_root()
 _p = os.path.abspath(__file__)
 while os.path.basename(_p) != "pipeline" and _p != "/":
     _p = os.path.dirname(_p)
