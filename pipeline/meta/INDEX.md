@@ -21,7 +21,7 @@ to re-run its measurement.
 ⚠️ `legacy/*` rows are retired lines kept for the evidence chain, whatever
 their role reads as — see `legacy/README.md`.
 
-## `assets/`
+## `appearance/`
 
 | module | role | evidence |
 |---|---|---|
@@ -30,6 +30,11 @@ their role reads as — see `legacy/README.md`.
 | `appearance_recorder.py` | library | imported by 1 |
 | `appearance_renderer.py` | library | imported by 5 |
 | `appearance_transforms.py` | library | imported by 4 |
+
+## `assets/`
+
+| module | role | evidence |
+|---|---|---|
 | `asset_gates.py` | library | imported by 7 |
 | `asset_registry.py` | library | imported by 11 |
 | `coacd_all_assets_curve.py` | library | imported by 2 |
@@ -230,7 +235,8 @@ their role reads as — see `legacy/README.md`.
 
 | directory | modules |
 |---|---:|
-| `assets/` | 26 |
+| `appearance/` | 5 |
+| `assets/` | 21 |
 | `corpus/` | 8 |
 | `env/` | 24 |
 | `eval/` | 13 |

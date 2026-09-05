@@ -27,7 +27,7 @@ import sys
 
 #: Directories holding importable modules, relative to this file.
 MODULE_DIRS = (
-    "env", "policies", "assets", "corpus", "eval", "probes", "meta",
+    "env", "policies", "assets", "appearance", "corpus", "eval", "probes", "meta",
     os.path.join("legacy", "turbovla"),
     os.path.join("legacy", "rlinf"),
     os.path.join("legacy", "flow"),
