@@ -27,11 +27,24 @@ from classify_scripts import OVERRIDES, classify, render_index  # noqa: E402
 
 INDEX = os.path.join(HERE, "INDEX.md")
 
+#: True when this is a deployed copy of `pipeline/` rather than the checkout.
+#: The GPU box gets `pipeline/` rsynced to `$PIPELINE_ROOT` without the repo
+#: around it, so repo-level prose (`README.md`, `results/*/README.md`) is not
+#: there -- and three modules that the checkout can see named in a doc look
+#: `one-off` from inside the deployment. The index is a property of the
+#: checkout; regenerating it on the GPU box would be regenerating it from less
+#: evidence.
+IS_DEPLOYED_COPY = not os.path.isdir(os.path.join(os.path.dirname(HERE), "..", ".git"))
+
 
 def test_index_exists():
     assert os.path.isfile(INDEX), "run: python classify_scripts.py --write"
 
 
+@pytest.mark.skipif(IS_DEPLOYED_COPY,
+                    reason="deployed copy of pipeline/: repo-level prose is not "
+                           "here, so the evidence scan sees strictly less than "
+                           "the checkout the index was generated from")
 def test_index_matches_the_directory():
     want = render_index(classify())
     got = open(INDEX).read()
