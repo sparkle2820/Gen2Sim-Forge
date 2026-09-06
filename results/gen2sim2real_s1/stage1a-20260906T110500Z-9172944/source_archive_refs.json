@@ -1,0 +1,167 @@
+{
+  "schema": "stage1a_source_archive_refs_v1",
+  "statement": "all source files referenced read-only in place; never rewritten",
+  "refs": [
+    {
+      "asset_id": "A01",
+      "role": "mesh_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.obj",
+      "sha256": "79ca603fd960a95643cf7532b702343c1b389af5cd86b84dfeb931a2cc23a4b3",
+      "touched": false
+    },
+    {
+      "asset_id": "A01",
+      "role": "mjcf_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.xml",
+      "sha256": "a1bbeb0321d9d20d723aca62baa54f6012bf74c0af5d4f767a58ca0cdde50d95",
+      "touched": false
+    },
+    {
+      "asset_id": "A01",
+      "role": "texture_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/texture_map.png",
+      "sha256": "6ef390c92c83f6f27da79df09130e48bda6785f98181942d2ec2548ab2afa814",
+      "touched": false
+    },
+    {
+      "asset_id": "A02",
+      "role": "mesh_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/ketchup/textured.obj",
+      "sha256": "dd07788b2fc0ece118cd97d544cea0fa6e87f56440f69d9bc13b876143490414",
+      "touched": false
+    },
+    {
+      "asset_id": "A02",
+      "role": "mjcf_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/ketchup/ketchup.xml",
+      "sha256": "9007c9658863067a55dcea588d2000c9779e9edb1ba9d816312a840cb190064b",
+      "touched": false
+    },
+    {
+      "asset_id": "A02",
+      "role": "texture_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/ketchup/texture_map.png",
+      "sha256": "01edda2f924589b0a23aac084c1270a4a39afde79131a1bec73f7a23ad592bfe",
+      "touched": false
+    },
+    {
+      "asset_id": "A03",
+      "role": "mesh_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/akita_black_bowl.obj",
+      "sha256": "026d7a302a831a595cf011580ff8fbe6f4c0234c478af96d6f42344822bc18a5",
+      "touched": false
+    },
+    {
+      "asset_id": "A03",
+      "role": "mjcf_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/akita_black_bowl.xml",
+      "sha256": "18c1074cfa09baea739bb75928f9bd2bd80e22ac18655f6a27f005dbf77ccfda",
+      "touched": false
+    },
+    {
+      "asset_id": "A03",
+      "role": "texture_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/texture.png",
+      "sha256": "8a646d98b084b7400dd91beed9c83e10b4a4dca572896b3974356b7937a4bd85",
+      "touched": false
+    },
+    {
+      "asset_id": "A04",
+      "role": "mesh_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug.obj",
+      "sha256": "d89266fb988c320dce57a411a4ba68682e9d86a6785fa0cc1c5b2b4461167cf5",
+      "touched": false
+    },
+    {
+      "asset_id": "A04",
+      "role": "mjcf_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug.xml",
+      "sha256": "cd72828fc40d20ccd8d3fb08ae37fbc87cb9957309eb4e3d04244554491f753e",
+      "touched": false
+    },
+    {
+      "asset_id": "A04",
+      "role": "texture_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug_texture.png",
+      "sha256": "bab4363b4e86e3352718ef1c3849a632fa06f83528bb408f4b533ceb01b3bc25",
+      "touched": false
+    },
+    {
+      "asset_id": "A05",
+      "role": "mesh_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/chefmate_8_frypan/chefmate_8_frypan.obj",
+      "sha256": "a6eb0516cdba45471ee325ccc88d92685063431941ff386f124a195d8369726e",
+      "touched": false
+    },
+    {
+      "asset_id": "A05",
+      "role": "mjcf_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/chefmate_8_frypan/chefmate_8_frypan.xml",
+      "sha256": "8ba227a630dfb2f25f4b4285659460f5eddb59d8b7c90013a0c5ea0812da2376",
+      "touched": false
+    },
+    {
+      "asset_id": "A05",
+      "role": "texture_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/chefmate_8_frypan/texture.png",
+      "sha256": "7b6adc65fc2f18030a1aa0c3dde2c1719e7b74431e0e5279bea9b6416af7deb6",
+      "touched": false
+    },
+    {
+      "asset_id": "A06",
+      "role": "mesh_path",
+      "path": "/home/sparkle1128/sim/mujoco_warp/benchmarks/kitchen/assets/toasters/toaster_model_0.obj",
+      "sha256": "e84319defc5ebf96c5d24f6b1f4f2117e9b1a09976d79b91f0d75b49fb2703d9",
+      "touched": false
+    },
+    {
+      "asset_id": "A06",
+      "role": "mjcf_path",
+      "path": "/home/sparkle1128/sim/mujoco_warp/benchmarks/kitchen/kitchen.xml",
+      "sha256": "4430d5cbea1bb08ef4037095dfed45068be1bc2721c16b6f0838ea7eaa31df43",
+      "touched": false
+    },
+    {
+      "asset_id": "A06",
+      "role": "license_path",
+      "path": "/home/sparkle1128/sim/mujoco_warp/benchmarks/kitchen/assets/toasters/LICENSE.md",
+      "sha256": "fec45dfe14395a2c03be5f89de2b1cc48f361d6911433541250fdd488522fa51",
+      "touched": false
+    },
+    {
+      "asset_id": "H01",
+      "role": "mesh_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle_red_main.obj",
+      "sha256": "2bf2c1ff42873ccf923c8eeacff782839ca2383d4b866f486f51ee28d4a6fdc6",
+      "touched": false
+    },
+    {
+      "asset_id": "H01",
+      "role": "mjcf_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle.xml",
+      "sha256": "9bdae6cb59f9260544cb802d4babe32c23b9dd66e0a5fb2bdb4662b468ce1a17",
+      "touched": false
+    },
+    {
+      "asset_id": "H01",
+      "role": "texture_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/label_wine.png",
+      "sha256": "a8caed4b3414dcf4b72558e339ce1cad1b90b4f159d0d293f06ed04a1f473241",
+      "touched": false
+    },
+    {
+      "asset_id": "H02",
+      "role": "mesh_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_base/wooden_cabinet_base.obj",
+      "sha256": "078566aa8c6f2d35e07298396076b4b77bd9426919503eb84eb71ddb1d608549",
+      "touched": false
+    },
+    {
+      "asset_id": "H02",
+      "role": "mjcf_path",
+      "path": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet.xml",
+      "sha256": "eca251258c7ff6a05fa181a316c767508801812f4ea870921f3ce28fd82ea7af",
+      "touched": false
+    }
+  ]
+}

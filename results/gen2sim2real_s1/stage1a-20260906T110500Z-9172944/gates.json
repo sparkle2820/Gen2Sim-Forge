@@ -1,0 +1,152 @@
+{
+  "schema": "stage1a_gates_v1",
+  "frozen_at": "BEFORE_ANY_GENERATION_OUTPUT",
+  "generator_status": "NOT_RUN",
+  "note": "thresholds frozen on R0 calibration; generation runs only after this file exists",
+  "thresholds": {
+    "silhouette_iou_min": 0.95,
+    "edge_p95_px_max_at_512": 2.0,
+    "masked_rgb_mae_max_0_255_per_asset": {
+      "A06": 2.0,
+      "A04": 13.553,
+      "A01": 3.058
+    },
+    "depth_p95_m_max_per_asset": {
+      "A06": 0.002,
+      "A04": 0.001989,
+      "A01": 0.000952
+    },
+    "hist_intersection_min": 0.9,
+    "hole_views_min_mug": 30
+  },
+  "calibration": {
+    "positive_rebake": {
+      "A01": {
+        "silhouette_iou_mean": 1.0,
+        "silhouette_iou_min": 1.0,
+        "edge_p95_px_p95": 0.0,
+        "masked_rgb_mae_mean": 0.10973293746311534,
+        "masked_rgb_mae_max": 0.35548233571297827,
+        "depth_p95_m_max": 1.4901161193847656e-08,
+        "hist_intersection_min": 0.9873729266987694
+      },
+      "A04": {
+        "silhouette_iou_mean": 1.0,
+        "silhouette_iou_min": 1.0,
+        "edge_p95_px_p95": 0.0,
+        "masked_rgb_mae_mean": 2.59889979398391,
+        "masked_rgb_mae_max": 4.184212570895812,
+        "depth_p95_m_max": 5.960464477539063e-08,
+        "hist_intersection_min": 0.9130603682697536
+      },
+      "A06": {
+        "silhouette_iou_mean": 1.0,
+        "silhouette_iou_min": 1.0,
+        "edge_p95_px_p95": 0.0,
+        "masked_rgb_mae_mean": 9.27068463956134e-05,
+        "masked_rgb_mae_max": 0.0014860681114551083,
+        "depth_p95_m_max": 5.364418029785156e-07,
+        "hist_intersection_min": 0.9998333263885995
+      }
+    },
+    "positive_gref_rebake": {
+      "A01": {
+        "silhouette_iou_mean": 1.0,
+        "silhouette_iou_min": 1.0,
+        "edge_p95_px_p95": 0.0,
+        "masked_rgb_mae_mean": 0.16989497409620108,
+        "masked_rgb_mae_max": 0.6861111111111111,
+        "depth_p95_m_max": 1.4901161193847656e-08,
+        "hist_intersection_min": 0.9883289703315881
+      },
+      "A04": {
+        "silhouette_iou_mean": 1.0,
+        "silhouette_iou_min": 1.0,
+        "edge_p95_px_p95": 0.0,
+        "masked_rgb_mae_mean": 1.8968753099524553,
+        "masked_rgb_mae_max": 3.750679822857587,
+        "depth_p95_m_max": 5.960464477539063e-08,
+        "hist_intersection_min": 0.9436075704905369
+      },
+      "A06": {
+        "silhouette_iou_mean": 1.0,
+        "silhouette_iou_min": 1.0,
+        "edge_p95_px_p95": 0.0,
+        "masked_rgb_mae_mean": 1.6498758899018582e-05,
+        "masked_rgb_mae_max": 0.0002410994133247609,
+        "depth_p95_m_max": 5.364418029785156e-07,
+        "hist_intersection_min": 0.9999590700720367
+      }
+    },
+    "floor_note": "per-asset floor = worst deterministic re-render MAE (float32 + recomputed normals); threshold = max(2.0, 3*floor+1). Mug grey rebake floor is dominated by MuJoCo-recomputed vertex normals.",
+    "hole_calibration_mug": {
+      "views_with_through_hole_true": 57,
+      "views_with_through_hole_capped": 2,
+      "gate_set_to": 30
+    },
+    "hist_floor_note": "0.90 set from the A04 positive floor 0.9131 (uniform white porcelain texture + MuJoCo-recomputed vertex normals shift histogram mass); identity-breaking negatives measured far below (checker swap ~0.2)"
+  },
+  "negative_controls_expected": {
+    "neg_axis_flip": {
+      "asset_id": "A06",
+      "metrics": {
+        "silhouette_iou_mean": 0.7603635714385171,
+        "masked_rgb_mae_mean": 39.646733603790985,
+        "hist_intersection_min": 0.990030807573817
+      }
+    },
+    "neg_pixel_shift_4px": {
+      "asset_id": "A06",
+      "metrics": {
+        "masked_rgb_mae_mean": 4.494935802850877,
+        "edge_p95_px_p95": 4.0
+      }
+    },
+    "neg_scale_plus3": {
+      "asset_id": "A06",
+      "metrics": {
+        "silhouette_iou_mean": 0.9405959636285327,
+        "silhouette_iou_min": 0.9331166395799475,
+        "edge_p95_px_p95": 6.751973342624457,
+        "masked_rgb_mae_mean": 2.8837831279577415,
+        "masked_rgb_mae_max": 8.932812582466882,
+        "depth_p95_m_max": 0.059742587804794314,
+        "hist_intersection_min": 0.9246336357292395
+      }
+    },
+    "neg_camera_jitter3deg": {
+      "asset_id": "A06",
+      "metrics": {
+        "silhouette_iou_mean": 0.9659926218925453,
+        "silhouette_iou_min": 0.9245962812841794,
+        "edge_p95_px_p95": 5.0,
+        "masked_rgb_mae_mean": 4.214516816078958,
+        "masked_rgb_mae_max": 13.073775216138328,
+        "depth_p95_m_max": 0.09539054334163655,
+        "hist_intersection_min": 0.5618548187298703
+      }
+    },
+    "neg_identity_swap": {
+      "asset_id": "A04",
+      "metrics": {
+        "silhouette_iou_mean": 1.0,
+        "silhouette_iou_min": 1.0,
+        "edge_p95_px_p95": 0.0,
+        "masked_rgb_mae_mean": 40.494018729971664,
+        "masked_rgb_mae_max": 52.67804205446398,
+        "depth_p95_m_max": 5.960464477539063e-08,
+        "hist_intersection_min": 0.327574669992092
+      }
+    },
+    "neg_hole_filled": {
+      "asset_id": "A04",
+      "metrics": {
+        "views_with_through_hole_true": 57,
+        "views_with_through_hole_filled": 2,
+        "through_hole_px_total_true": 68872,
+        "through_hole_px_total_filled": 2330
+      }
+    }
+  },
+  "content_sha256": "22264402dc13580e940235d93e10cd2674fe479426d92c19f52eddabcf1f04a6"
+}

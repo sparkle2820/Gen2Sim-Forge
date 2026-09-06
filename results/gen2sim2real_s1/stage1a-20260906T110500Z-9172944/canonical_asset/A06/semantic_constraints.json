@@ -1,0 +1,25 @@
+{
+  "identity": "basic pop-up toaster (RoboCasa-derived, UV-free)",
+  "task_relevance": "slot openings are contact-relevant; no source texture exists",
+  "must_preserve": [
+    "slot openings",
+    "procedural truth clearly marked synthetic"
+  ],
+  "source": "plan execution-plan.md sections 3 and 5 / L06, L08",
+  "asset_id": "A06",
+  "license": "CC-BY-4.0_PER_LOCAL_LICENSE_FILE",
+  "license_path": "/home/sparkle1128/sim/mujoco_warp/benchmarks/kitchen/assets/toasters/LICENSE.md",
+  "kitchen_world_placement": {
+    "pos": [
+      6.04472,
+      -1.93433,
+      1.01787
+    ],
+    "quat": [
+      0.707106,
+      0.0,
+      0.0,
+      -0.707108
+    ]
+  }
+}

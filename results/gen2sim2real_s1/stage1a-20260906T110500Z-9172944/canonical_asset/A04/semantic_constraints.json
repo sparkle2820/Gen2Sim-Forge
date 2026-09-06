@@ -1,0 +1,12 @@
+{
+  "identity": "white porcelain mug",
+  "task_relevance": "'white mug' is a distinct BDDL goal object from 'yellow and white mug' in LIVING_ROOM_SCENE5",
+  "must_preserve": [
+    "white body colour identity",
+    "open handle hole",
+    "open cavity"
+  ],
+  "source": "plan execution-plan.md section 2 / L05",
+  "asset_id": "A04",
+  "license": "UNDECLARED_IN_LIBERO_PACKAGE"
+}

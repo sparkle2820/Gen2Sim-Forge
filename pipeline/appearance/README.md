@@ -30,7 +30,12 @@
 |---|---|
 | P0：严格清单、SE(3) 变换 oracle、类型化注册表准入/回读、后端中立渲染器、CPU-only 假渲染器、原子配对录制器 | **完成**，180 个 CPU 测试通过 |
 | Survey S0：MuJoCo mocap 相机 → c2w/K → 真实 gsplat CUDA → 原生像素配对 | **PASS，已退出 S0、进入 S1**；证据见 [`results/gen2sim2real_s0`](../../results/gen2sim2real_s0/README.md) |
-| P1：真实资产 CUDA gsplat spike | **INCOMPLETE —— 产物/QA 门仍关闭**，尚未开跑 |
+| P1：真实资产 CUDA gsplat spike | **完成（并入 Stage1 A）** —— 见下 |
+| Stage1 A：三样本资产导入 + 非生成正控 + gates 冻结 + 固定相机 GS 冒烟 | **PASS（2026-09-06）**；证据见
+  [`results/gen2sim2real_s1/stage1a-20260906T110500Z-9172944`](../../results/gen2sim2real_s1/stage1a-20260906T110500Z-9172944/decision.md)。
+  `stage1a_*.py` 六模块；回烘焙正控全过、15 个负控全被抓住、gates 在任何生成输出前冻结
+  （sha256 `22264402…`）；A_GS 三样本 test PSNR 34.4–35.0 dB（3090，≤2.3GB，
+  扩展来自缓存重构建、≠ S0 记录，数字按冒烟级对待）。生成路线 B/C 仍未运行。 |
 
 Survey S0 的位姿/真实光栅化校准由 `s0_gsplat_alignment.py` 负责。最终 7 帧运行的
 关键点误差 p50/p95/max 为 `0.088929/0.137395/0.164365 px`，三种负控均未通过

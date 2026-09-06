@@ -1,0 +1,188 @@
+{
+  "reconstruction_formula": "v_body_local = R(geom_quat) @ mesh_vert[compiled] + geom_pos; base body at qpos0 with body_quat/body_pos removed by the same frames (body frame equals world for these wrappers)",
+  "mesh_name": "cream_cheese_vis",
+  "mesh_id": 0,
+  "compiled_mesh_pos": [
+    0.0001443024905406983,
+    0.0001347033078134354,
+    -0.00010955976453618731
+  ],
+  "compiled_mesh_quat": [
+    -0.00827131480789306,
+    0.7077976124525635,
+    -0.005096040627828202,
+    0.7063484660758619
+  ],
+  "compiled_mesh_scale": [
+    0.008,
+    0.008,
+    0.008
+  ],
+  "geom_id": 0,
+  "geom_name": null,
+  "compiled_geom_pos": [
+    0.0001443024905406983,
+    0.0001347033078134354,
+    -0.00010955976453618731
+  ],
+  "compiled_geom_quat": [
+    -0.00827131480789306,
+    0.7077976124525635,
+    -0.005096040627828202,
+    0.7063484660758619
+  ],
+  "geom_frame_equals_mesh_frame": true,
+  "base_body_id": 2,
+  "base_body_name": "object",
+  "base_body_pos": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "base_body_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "vertex_count": 48711,
+  "face_count": 16237,
+  "has_texcoords": true,
+  "bbox_min_m": [
+    -0.04125159109616054,
+    -0.021353767156750206,
+    -0.009711576498627951
+  ],
+  "bbox_max_m": [
+    0.04162065582368703,
+    0.021210863667634465,
+    0.009673343280093501
+  ],
+  "bbox_diag_m": 0.09515950935974718,
+  "asset_id": "A01",
+  "candidate_id": "cream_cheese",
+  "source_family": "LIBERO",
+  "mjcf_used": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.xml",
+  "mjcf_is_wrapper": false,
+  "source_mjcf": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.xml",
+  "source_obj": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.obj",
+  "xml_mesh_scale": [
+    0.008,
+    0.008,
+    0.008
+  ],
+  "xml_view": {
+    "model_name": "cream_cheese",
+    "compiler_meshdir": null,
+    "compiler_angle": "degree",
+    "meshes": [
+      {
+        "name": "cream_cheese_vis",
+        "file": "visual/cream_cheese_vis.msh",
+        "scale": "0.008 0.008 0.008"
+      }
+    ],
+    "textures": [
+      {
+        "name": "tex-cream_cheese",
+        "file": "texture_map.png",
+        "type": "2d"
+      }
+    ],
+    "materials": [
+      {
+        "name": "cream_cheese",
+        "texture": "tex-cream_cheese",
+        "reflectance": "0.5",
+        "texrepeat": "1 1",
+        "texuniform": "false"
+      }
+    ],
+    "bodies": [
+      {
+        "name": "(anonymous)",
+        "pos": "0 0 0",
+        "quat": "1 0 0 0",
+        "geoms": [],
+        "sites": [
+          {
+            "name": "bottom_site",
+            "pos": "0 0 -0.025",
+            "size": "0.005",
+            "rgba": "0 0 0 0"
+          },
+          {
+            "name": "top_site",
+            "pos": "0 0 0.025",
+            "size": "0.005",
+            "rgba": "0 0 0 0"
+          },
+          {
+            "name": "horizontal_radius_site",
+            "pos": "0.03 0.03 0",
+            "size": "0.005",
+            "rgba": "0 0 0 0"
+          }
+        ],
+        "joints": []
+      },
+      {
+        "name": "object",
+        "pos": "0 0 0",
+        "quat": "1 0 0 0",
+        "geoms": [
+          {
+            "name": null,
+            "type": "mesh",
+            "mesh": "cream_cheese_vis",
+            "material": "cream_cheese",
+            "pos": "0 0 0",
+            "quat": "1 0 0 0",
+            "size": null,
+            "group": "1",
+            "contype": "0",
+            "conaffinity": "0",
+            "rgba": null,
+            "density": "100",
+            "mass": null
+          },
+          {
+            "name": null,
+            "type": "box",
+            "mesh": null,
+            "material": null,
+            "pos": "0.00000 0.00000 -0.00000",
+            "quat": "0.00707 0.00000 0.00707 0.00000",
+            "size": "0.008936 0.021336 0.040608",
+            "group": "0",
+            "contype": "1",
+            "conaffinity": "1",
+            "rgba": "0.8 0.8 0.8 0.0",
+            "density": "100",
+            "mass": null
+          }
+        ],
+        "sites": [],
+        "joints": []
+      }
+    ]
+  },
+  "canonical_obj": "/home/sparkle1128/embodied-sim-pipeline/results/gen2sim2real_s1/stage1a-20260906T110500Z-9172944/canonical_asset/A01/canonical.obj",
+  "canonical_geometry_hash": "e9a09cdfee8db8ef",
+  "source_obj_geometry_hash": "610d457ec558669d",
+  "inventory_candidate_geometry_hash": "610d457ec558669d",
+  "identity_bridge": "CHECK_MISMATCH_BELOW",
+  "canonical_matches_candidate_hash": false,
+  "canonical_matches_source_obj_hash": false,
+  "source_files_sha256": {
+    "mjcf_used": "a1bbeb0321d9d20d723aca62baa54f6012bf74c0af5d4f767a58ca0cdde50d95",
+    "source_obj": "79ca603fd960a95643cf7532b702343c1b389af5cd86b84dfeb931a2cc23a4b3"
+  },
+  "identity_bridge_diagnosis": {
+    "verdict": "SAME_EXTENTS_LOCAL_SURFACE_DEVIATION",
+    "extents_max_relative_diff": 1.4185874981584103e-08,
+    "sampled_p2p_p95_normalized": 0.01725686302198919,
+    "sampled_p2p_mean_normalized": 0.008068699087278055,
+    "note": "OBJ vertices scaled by the XML mesh scale before comparison; distances normalized by each cloud's own bbox diagonal"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "reconstruction_formula": "v_body_local = R(geom_quat) @ mesh_vert[compiled] + geom_pos; base body at qpos0 with body_quat/body_pos removed by the same frames (body frame equals world for these wrappers)",
+  "mesh_name": "toaster_right_group_model_0_vis",
+  "mesh_id": 0,
+  "compiled_mesh_pos": [
+    -1.0283169845732432e-05,
+    0.004170293381961278,
+    -0.0045392939397865375
+  ],
+  "compiled_mesh_quat": [
+    0.7141036684547458,
+    0.7000398903908046,
+    0.00010683804985120606,
+    -0.0003019051793196948
+  ],
+  "compiled_mesh_scale": [
+    0.3,
+    0.3,
+    0.3
+  ],
+  "geom_id": 0,
+  "geom_name": "toaster_right_group_g0",
+  "compiled_geom_pos": [
+    -1.0283169845732432e-05,
+    0.004170293381961278,
+    -0.0045392939397865375
+  ],
+  "compiled_geom_quat": [
+    0.7141036684547458,
+    0.7000398903908046,
+    0.00010683804985120606,
+    -0.0003019051793196948
+  ],
+  "geom_frame_equals_mesh_frame": true,
+  "base_body_id": 1,
+  "base_body_name": "object",
+  "base_body_pos": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "base_body_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "vertex_count": 5970,
+  "face_count": 4331,
+  "has_texcoords": false,
+  "bbox_min_m": [
+    -0.07801980191055442,
+    -0.1500000011259061,
+    -0.097872299442308
+  ],
+  "bbox_max_m": [
+    0.07801980334830043,
+    0.15000000274101746,
+    0.09787229875128897
+  ],
+  "bbox_diag_m": 0.39072280257423697,
+  "asset_id": "A06",
+  "candidate_id": "basic_popup_toaster",
+  "source_family": "RoboCasa_derived_MJWarp_kitchen_modified_asset",
+  "mjcf_used": "/home/sparkle1128/embodied-sim-pipeline/results/gen2sim2real_s1/stage1a-20260906T110500Z-9172944/canonical_asset/A06/wrapper/basic_popup_toaster_wrapper.xml",
+  "mjcf_is_wrapper": true,
+  "source_mjcf": "/home/sparkle1128/sim/mujoco_warp/benchmarks/kitchen/kitchen.xml",
+  "source_obj": "/home/sparkle1128/sim/mujoco_warp/benchmarks/kitchen/assets/toasters/toaster_model_0.obj",
+  "xml_mesh_scale": [
+    0.3,
+    0.3,
+    0.3
+  ],
+  "xml_view": {
+    "model_name": "basic_popup_toaster_stage1a_wrapper",
+    "compiler_meshdir": "/home/sparkle1128/sim/mujoco_warp/benchmarks/kitchen/assets",
+    "compiler_angle": "degree",
+    "meshes": [
+      {
+        "name": "toaster_right_group_model_0_vis",
+        "file": "toasters/toaster_model_0.obj",
+        "scale": "0.3 0.3 0.3"
+      }
+    ],
+    "textures": [],
+    "materials": [
+      {
+        "name": "toaster_right_group_main",
+        "rgba": "0.68 0.68 0.68 1.0",
+        "shininess": "0.25"
+      }
+    ],
+    "bodies": [
+      {
+        "name": "object",
+        "pos": "0 0 0",
+        "quat": "1 0 0 0",
+        "geoms": [
+          {
+            "name": "toaster_right_group_g0",
+            "type": "mesh",
+            "mesh": "toaster_right_group_model_0_vis",
+            "material": "toaster_right_group_main",
+            "pos": "0 0 0",
+            "quat": "1 0 0 0",
+            "size": null,
+            "group": "1",
+            "contype": "0",
+            "conaffinity": "0",
+            "rgba": null,
+            "density": "100",
+            "mass": null
+          },
+          {
+            "name": "toaster_right_group_g1",
+            "type": "box",
+            "mesh": null,
+            "material": null,
+            "pos": "0 0 0",
+            "quat": "1 0 0 0",
+            "size": "0.0780197 0.15 0.0978722",
+            "group": "0",
+            "contype": "1",
+            "conaffinity": "1",
+            "rgba": "0.5 0 0 0.5",
+            "density": null,
+            "mass": null
+          }
+        ],
+        "sites": [
+          {
+            "name": "toaster_right_group_default_site",
+            "pos": "0 0 0",
+            "size": "0.0006",
+            "rgba": "1 0 0 0"
+          }
+        ],
+        "joints": []
+      }
+    ]
+  },
+  "canonical_obj": "/home/sparkle1128/embodied-sim-pipeline/results/gen2sim2real_s1/stage1a-20260906T110500Z-9172944/canonical_asset/A06/canonical.obj",
+  "canonical_geometry_hash": "cde0f3f042491ea4",
+  "source_obj_geometry_hash": "cde0f3f042491ea4",
+  "inventory_candidate_geometry_hash": "cde0f3f042491ea4",
+  "identity_bridge": "MATCH_SOURCE_OBJ",
+  "canonical_matches_candidate_hash": true,
+  "canonical_matches_source_obj_hash": true,
+  "source_files_sha256": {
+    "mjcf_used": "0c80d2bbec765d17828092dd0aff39f03f4e94a82a922071cf84a19691aea298",
+    "source_obj": "e84319defc5ebf96c5d24f6b1f4f2117e9b1a09976d79b91f0d75b49fb2703d9"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "stage1a_asset_import_v1",
+  "inventory": "/home/sparkle1128/Desktop/notes/GEN2SIM2REAL_STAGE1_PLAN_2026-09-05/asset-inventory.json",
+  "code_baseline": "9172944a0b0595ea873ebd2e5566a8f28dfc7618",
+  "assets": [
+    {
+      "asset_id": "A01",
+      "candidate_id": "cream_cheese",
+      "mjcf_used": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.xml",
+      "canonical_obj": "/home/sparkle1128/embodied-sim-pipeline/results/gen2sim2real_s1/stage1a-20260906T110500Z-9172944/canonical_asset/A01/canonical.obj",
+      "vertex_count": 48711,
+      "face_count": 16237,
+      "has_texcoords": true,
+      "bbox_diag_m": 0.09515950935974718,
+      "canonical_geometry_hash": "e9a09cdfee8db8ef",
+      "source_obj_geometry_hash": "610d457ec558669d",
+      "canonical_matches_candidate_hash": false,
+      "physics_snapshot_sha256": "ead0d28588f083ed5b096549c04f2cc95c7b46d39bd93a4b74f6bba7a8e62bd4",
+      "joint_count": 0,
+      "site_count": 3,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 1
+      },
+      "total_mass_kg": 0.012395263265
+    },
+    {
+      "asset_id": "A04",
+      "candidate_id": "porcelain_mug",
+      "mjcf_used": "/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug.xml",
+      "canonical_obj": "/home/sparkle1128/embodied-sim-pipeline/results/gen2sim2real_s1/stage1a-20260906T110500Z-9172944/canonical_asset/A04/canonical.obj",
+      "vertex_count": 49932,
+      "face_count": 16644,
+      "has_texcoords": true,
+      "bbox_diag_m": 0.1988670599430426,
+      "canonical_geometry_hash": "c757343c4a8c08cf",
+      "source_obj_geometry_hash": "25802bc4a9f60c97",
+      "canonical_matches_candidate_hash": false,
+      "physics_snapshot_sha256": "9135ff3d0793d97f481c2b88e4a06568d2b897e28c117e5b38a6f1c3e8ff1b86",
+      "joint_count": 0,
+      "site_count": 3,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 22
+      },
+      "total_mass_kg": 0.120605078417
+    },
+    {
+      "asset_id": "A06",
+      "candidate_id": "basic_popup_toaster",
+      "mjcf_used": "/home/sparkle1128/embodied-sim-pipeline/results/gen2sim2real_s1/stage1a-20260906T110500Z-9172944/canonical_asset/A06/wrapper/basic_popup_toaster_wrapper.xml",
+      "canonical_obj": "/home/sparkle1128/embodied-sim-pipeline/results/gen2sim2real_s1/stage1a-20260906T110500Z-9172944/canonical_asset/A06/canonical.obj",
+      "vertex_count": 5970,
+      "face_count": 4331,
+      "has_texcoords": false,
+      "bbox_diag_m": 0.39072280257423697,
+      "canonical_geometry_hash": "cde0f3f042491ea4",
+      "source_obj_geometry_hash": "cde0f3f042491ea4",
+      "canonical_matches_candidate_hash": true,
+      "physics_snapshot_sha256": "f4a4097663a0b024e0ddef55b45e5173f3927f57cf3e4fba3b1ce0b6b8300b8e",
+      "joint_count": 0,
+      "site_count": 1,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 1
+      },
+      "total_mass_kg": 10.414789522675
+    }
+  ]
+}

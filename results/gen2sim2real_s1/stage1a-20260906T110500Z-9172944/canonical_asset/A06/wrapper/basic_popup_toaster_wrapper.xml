@@ -1,0 +1,20 @@
+<mujoco model="basic_popup_toaster_stage1a_wrapper">
+  <!-- Extracted from /home/sparkle1128/sim/mujoco_warp/benchmarks/kitchen/kitchen.xml for Stage1 A06; body 'toaster_right_group_main' was at
+       pos="6.04472 -1.93433 1.01787" quat="0.707106 0 0 -0.707108" in kitchen world.
+       Placed at origin here; the original placement lives in provenance.json.
+       Single-object wrapper, NOT the RoboCasa kitchen benchmark. -->
+  <compiler meshdir="/home/sparkle1128/sim/mujoco_warp/benchmarks/kitchen/assets"/>
+  <asset>
+    <mesh name="toaster_right_group_model_0_vis" file="toasters/toaster_model_0.obj" scale="0.3 0.3 0.3"/>
+    <material name="toaster_right_group_main" rgba="0.68 0.68 0.68 1.0" shininess="0.25"/>
+  </asset>
+  <worldbody>
+    <body name="object" pos="0 0 0" quat="1 0 0 0">
+      <geom name="toaster_right_group_g0" type="mesh" contype="0" conaffinity="0" group="1"
+            friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="100"
+            material="toaster_right_group_main" mesh="toaster_right_group_model_0_vis"/>
+      <geom name="toaster_right_group_g1" size="0.0780197 0.15 0.0978722" type="box" rgba="0.5 0 0 0.5"/>
+      <site name="toaster_right_group_default_site" pos="0 0 0" size="0.0006" rgba="1 0 0 0"/>
+    </body>
+  </worldbody>
+</mujoco>

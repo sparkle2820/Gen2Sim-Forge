@@ -1,0 +1,35 @@
+{
+  "schema": "stage1a_gs_r0_v1",
+  "asset_id": "A06",
+  "condition": "orig",
+  "iters": 2000,
+  "gsplat_cuda_load": {
+    "mode": "preloaded_cached_extension",
+    "sha256": "b3636c6f3ca141b8e3e7871845560042f9ff2e320e656eef077b0ac21bf71d4a",
+    "matches_s0_recorded_build": false,
+    "note": "extension differs from the S0 PASS record; treat A_GS numbers as smoke-level until the appearance env rebuilds gsplat from source"
+  },
+  "init_points": 149976,
+  "train_time_s": 10.4,
+  "peak_vram_mib": 1722.8,
+  "torch": "2.5.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "artifact_npz": "/root/stage1a_run/compile_outputs/A06/gs_r0.npz",
+  "artifact_sha256": "60b44c96308c4bc8982a4a1c3fb0c454b5bf324f41e15a8acb375304b17ea1eb",
+  "metrics_train": {
+    "psnr_db_mean": 37.386,
+    "psnr_db_min": 27.872,
+    "masked_rgb_mae_mean": 0.826
+  },
+  "metrics_dev": {
+    "psnr_db_mean": 33.729,
+    "psnr_db_min": 23.715,
+    "masked_rgb_mae_mean": 1.65
+  },
+  "metrics_test": {
+    "psnr_db_mean": 35.043,
+    "psnr_db_min": 27.387,
+    "masked_rgb_mae_mean": 1.534
+  },
+  "role": "R0_TOOLCHAIN_SMOKE_NOT_A_GENERATOR_CLAIM"
+}
