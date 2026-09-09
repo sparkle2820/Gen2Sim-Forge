@@ -35,7 +35,14 @@
   [`results/gen2sim2real_s1/stage1a-20260906T110500Z-9172944`](../../results/gen2sim2real_s1/stage1a-20260906T110500Z-9172944/decision.md)。
   `stage1a_*.py` 六模块；回烘焙正控全过、15 个负控全被抓住、gates 在任何生成输出前冻结
   （sha256 `22264402…`）；A_GS 三样本 test PSNR 34.4–35.0 dB（3090，≤2.3GB，
-  扩展来自缓存重构建、≠ S0 记录，数字按冒烟级对待）。生成路线 B/C 仍未运行。 |
+  扩展来自缓存重构建、≠ S0 记录，数字按冒烟级对待）。 |
+| Stage1 B：R1 受约束重纹理 pilot（TRELLIS.2） | **几何 PASS / 外观 FAIL（2026-09-09）**；证据见
+  [`results/gen2sim2real_s1/stage1b-20260909T122521Z-ef89037`](../../results/gen2sim2real_s1/stage1b-20260909T122521Z-ef89037/decision.md)。
+  首批通过的生成样本（A01/A04，seed 17）。几何门全过（IoU 1.0、edge 0.0px、bbox 误差 ~1e-9 m）；
+  外观门全不过，但**两者原因不同**：A04 身份实质已恢复、疑似 sRGB/线性 gamma 错配【未核实】，
+  A01 是真实生成失败（logo 文字不可读）。崩溃根因已定位：canonical.obj 未焊接（V=3F）
+  → 流形边 0 → CuMesh 零尺寸 grid → CUDA err 9，**与 attention backend 无关**（已复测证伪）。
+  C（视频）路线仍未运行。 |
 
 Survey S0 的位姿/真实光栅化校准由 `s0_gsplat_alignment.py` 负责。最终 7 帧运行的
 关键点误差 p50/p95/max 为 `0.088929/0.137395/0.164365 px`，三种负控均未通过

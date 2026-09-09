@@ -1,0 +1,138 @@
+{
+  "depth_stored_as": "camera_z_m",
+  "mujoco_depth_convention": "camera_z_m_along_view_axis",
+  "frames": [
+    {
+      "camera_index": 72,
+      "camera_name": "cam072",
+      "c2w_check_max_abs_err": 5.860312235483889e-13,
+      "lookat_reprojection_err_px": 1.4210854715202004e-13,
+      "rgb": "rgb/cam072.png",
+      "depth_camera_z": "depth/cam072.npy",
+      "depth_raw": "depth/cam072_raw.npy",
+      "mask": "mask/cam072.png",
+      "mask_pixels": 15373
+    },
+    {
+      "camera_index": 73,
+      "camera_name": "cam073",
+      "c2w_check_max_abs_err": 6.00908212078366e-13,
+      "lookat_reprojection_err_px": 0.0,
+      "rgb": "rgb/cam073.png",
+      "depth_camera_z": "depth/cam073.npy",
+      "depth_raw": "depth/cam073_raw.npy",
+      "mask": "mask/cam073.png",
+      "mask_pixels": 15339
+    },
+    {
+      "camera_index": 74,
+      "camera_name": "cam074",
+      "c2w_check_max_abs_err": 6.387113060668526e-13,
+      "lookat_reprojection_err_px": 2.842170943040401e-14,
+      "rgb": "rgb/cam074.png",
+      "depth_camera_z": "depth/cam074.npy",
+      "depth_raw": "depth/cam074_raw.npy",
+      "mask": "mask/cam074.png",
+      "mask_pixels": 15307
+    },
+    {
+      "camera_index": 75,
+      "camera_name": "cam075",
+      "c2w_check_max_abs_err": 4.811706588725428e-13,
+      "lookat_reprojection_err_px": 5.684341886080802e-14,
+      "rgb": "rgb/cam075.png",
+      "depth_camera_z": "depth/cam075.npy",
+      "depth_raw": "depth/cam075_raw.npy",
+      "mask": "mask/cam075.png",
+      "mask_pixels": 15879
+    },
+    {
+      "camera_index": 76,
+      "camera_name": "cam076",
+      "c2w_check_max_abs_err": 9.317546734166626e-13,
+      "lookat_reprojection_err_px": 0.0,
+      "rgb": "rgb/cam076.png",
+      "depth_camera_z": "depth/cam076.npy",
+      "depth_raw": "depth/cam076_raw.npy",
+      "mask": "mask/cam076.png",
+      "mask_pixels": 16071
+    },
+    {
+      "camera_index": 77,
+      "camera_name": "cam077",
+      "c2w_check_max_abs_err": 4.892197758010752e-13,
+      "lookat_reprojection_err_px": 0.0,
+      "rgb": "rgb/cam077.png",
+      "depth_camera_z": "depth/cam077.npy",
+      "depth_raw": "depth/cam077_raw.npy",
+      "mask": "mask/cam077.png",
+      "mask_pixels": 24432
+    },
+    {
+      "camera_index": 78,
+      "camera_name": "cam078",
+      "c2w_check_max_abs_err": 8.770206783026424e-13,
+      "lookat_reprojection_err_px": 0.0,
+      "rgb": "rgb/cam078.png",
+      "depth_camera_z": "depth/cam078.npy",
+      "depth_raw": "depth/cam078_raw.npy",
+      "mask": "mask/cam078.png",
+      "mask_pixels": 24326
+    },
+    {
+      "camera_index": 79,
+      "camera_name": "cam079",
+      "c2w_check_max_abs_err": 3.6404212977458883e-13,
+      "lookat_reprojection_err_px": 5.684341886080802e-14,
+      "rgb": "rgb/cam079.png",
+      "depth_camera_z": "depth/cam079.npy",
+      "depth_raw": "depth/cam079_raw.npy",
+      "mask": "mask/cam079.png",
+      "mask_pixels": 24131
+    },
+    {
+      "camera_index": 80,
+      "camera_name": "cam080",
+      "c2w_check_max_abs_err": 5.165312622068541e-13,
+      "lookat_reprojection_err_px": 0.0,
+      "rgb": "rgb/cam080.png",
+      "depth_camera_z": "depth/cam080.npy",
+      "depth_raw": "depth/cam080_raw.npy",
+      "mask": "mask/cam080.png",
+      "mask_pixels": 16133
+    },
+    {
+      "camera_index": 81,
+      "camera_name": "cam081",
+      "c2w_check_max_abs_err": 5.165312622068541e-13,
+      "lookat_reprojection_err_px": 0.0,
+      "rgb": "rgb/cam081.png",
+      "depth_camera_z": "depth/cam081.npy",
+      "depth_raw": "depth/cam081_raw.npy",
+      "mask": "mask/cam081.png",
+      "mask_pixels": 12871
+    },
+    {
+      "camera_index": 82,
+      "camera_name": "cam082",
+      "c2w_check_max_abs_err": 1.6220358389773537e-13,
+      "lookat_reprojection_err_px": 0.0,
+      "rgb": "rgb/cam082.png",
+      "depth_camera_z": "depth/cam082.npy",
+      "depth_raw": "depth/cam082_raw.npy",
+      "mask": "mask/cam082.png",
+      "mask_pixels": 16290
+    },
+    {
+      "camera_index": 83,
+      "camera_name": "cam083",
+      "c2w_check_max_abs_err": 3.9956926656259384e-13,
+      "lookat_reprojection_err_px": 0.0,
+      "rgb": "rgb/cam083.png",
+      "depth_camera_z": "depth/cam083.npy",
+      "depth_raw": "depth/cam083_raw.npy",
+      "mask": "mask/cam083.png",
+      "mask_pixels": 12945
+    }
+  ]
+}

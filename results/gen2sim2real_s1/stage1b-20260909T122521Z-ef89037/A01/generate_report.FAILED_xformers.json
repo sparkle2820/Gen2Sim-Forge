@@ -1,0 +1,40 @@
+{
+  "schema": "stage1b_r1_texturing_v1",
+  "candidate_id": "A01_R1_identity_recovery_seed17",
+  "route": "R1_constrained_texturing",
+  "asset_id": "A01",
+  "provider": "local",
+  "model": "microsoft/TRELLIS.2-4B",
+  "model_repo_commit_read": "75fbf0183001ed9876c8dbb35de6b68552ee08bd",
+  "seed": 17,
+  "requested_config": {
+    "resolution": 1024,
+    "texture_size": 2048,
+    "camera_index_reference_image": 0
+  },
+  "input_canonical_obj": "/root/stage1a_run/canonical_asset/A01/canonical.obj",
+  "input_canonical_obj_sha256": "43248c4c335c6697b8e5f8c278241b4567bc928a4b407b0298894c7aed8dae74",
+  "reference_image_condition_dir": "/root/stage1a_run/conditioning/A01/orig",
+  "trellis_center": [
+    0.00018453250000000088,
+    -7.145149999999989e-05,
+    -1.9116500000000182e-05
+  ],
+  "trellis_scale": 12.066645182192298,
+  "canonical_bbox_min_m": [
+    -0.041251591,
+    -0.021353767,
+    -0.009711576
+  ],
+  "canonical_bbox_max_m": [
+    0.041620656,
+    0.021210864,
+    0.009673343
+  ],
+  "pipeline_load_s": 35.41,
+  "generation_s": 22.25,
+  "peak_vram_mib": 3405.2,
+  "torch": "2.6.0+cu124",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "error": "RuntimeError: [CuMesh] CUDA error:\n    File:       /tmp/extensions/CuMesh/src/connectivity.cu\n    Line:       721\n    Error code: 9\n    Error text: invalid configuration argument\n"
+}

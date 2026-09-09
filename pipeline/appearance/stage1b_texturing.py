@@ -94,6 +94,75 @@ def restore_original_frame(out_mesh, center: np.ndarray, scale: float):
     return trimesh.Trimesh(vertices=v, faces=out_mesh.faces, process=False, visual=out_mesh.visual)
 
 
+def manifold_edge_count(mesh) -> int:
+    """Edges adjacent to exactly two faces -- CuMesh's ``is_manifold_edge``.
+
+    Mirrors the predicate CuMesh filters on (``edge2face_cnt == 2``) so the
+    launch-geometry precondition below can be asserted on our side.
+    """
+    from collections import Counter
+
+    counts = Counter(map(tuple, np.sort(mesh.edges_sorted, axis=1)))
+    return sum(1 for c in counts.values() if c == 2)
+
+
+def weld_for_cumesh(mesh):
+    """Merge coincident vertices so the mesh has a non-empty manifold-edge set.
+
+    Why this is not optional (measured 2026-09-09, A01/A04):
+    stage1a exports ``canonical.obj`` from the compiled MJCF's MSH with
+    per-face texture coords, which writes **one vertex triple per face**
+    (``V == 3F``: A01 48711/16237, A04 49932/16644).  With no shared vertices
+    no edge is shared either -- edge->face histogram is ``{1: V}`` and the
+    manifold-edge count is exactly **0**.
+
+    TRELLIS.2's ``preprocess_mesh`` rebuilds with ``process=False`` (verified,
+    trellis2_texturing.py:120), so that topology reaches CuMesh unchanged, and
+    ``CuMesh::get_manifold_face_adjacency`` launches
+    ``set_manifold_face_adj_kernel<<<(manifold_edge_count+255)/256, 256>>>``
+    (connectivity.cu:714, BLOCK_SIZE=256 in cumesh.h:10).  At count 0 the grid
+    dimension is 0, which is exactly ``cudaErrorInvalidConfiguration`` (9) --
+    the crash reported at connectivity.cu:721 for A01 and A04 under *both*
+    xformers and flash-attn (so it was never the attention backend).
+
+    Welding restores it: A01 -> 23661, A04 -> 24730 manifold edges.
+
+    Geometry is preserved: only coincident duplicates are merged, so the vertex
+    bounding box -- and therefore ``trellis_center_scale`` and the canonical
+    bbox check -- is invariant.  That invariance is asserted, not assumed.
+    """
+    before = {
+        "vertices": int(len(mesh.vertices)),
+        "faces": int(len(mesh.faces)),
+        "manifold_edges": manifold_edge_count(mesh),
+    }
+    bounds_before = np.asarray(mesh.bounds, dtype=np.float64).copy()
+
+    welded = mesh.copy()
+    welded.merge_vertices()
+
+    after = {
+        "vertices": int(len(welded.vertices)),
+        "faces": int(len(welded.faces)),
+        "manifold_edges": manifold_edge_count(welded),
+    }
+    bounds_after = np.asarray(welded.bounds, dtype=np.float64)
+    if not np.array_equal(bounds_before, bounds_after):
+        raise RuntimeError(
+            f"welding moved the bounding box: {bounds_before.tolist()} -> "
+            f"{bounds_after.tolist()}; center/scale and the canonical bbox "
+            "check would no longer be comparable to the frozen Stage1 A values"
+        )
+    if after["manifold_edges"] == 0:
+        raise RuntimeError(
+            "mesh still has zero manifold edges after welding; CuMesh would "
+            "launch a zero-sized grid at connectivity.cu:714 -- refusing to "
+            "hand it to TRELLIS.2 (fail closed rather than crash in CUDA)"
+        )
+
+    return welded, {"before": before, "after": after, "faces_unchanged": before["faces"] == after["faces"]}
+
+
 def load_reference_image(cond_dir: Path, camera_index: int):
     """Composite the frozen orig-condition RGB with its exact instance mask
     into an RGBA image with a transparent background (source-ledger E01/E02:
@@ -122,6 +191,10 @@ def cmd_generate(args: argparse.Namespace) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     input_mesh = trimesh.load(canonical_obj, process=False, force="mesh")
+    # Weld before anything else touches the mesh: the as-exported OBJ is
+    # unwelded (V == 3F) and would make CuMesh launch a zero-sized grid.
+    # See weld_for_cumesh's docstring for the measured chain.
+    input_mesh, weld_stats = weld_for_cumesh(input_mesh)
     center, scale = trellis_center_scale(np.asarray(input_mesh.vertices))
     canonical_bbox = np.asarray(input_mesh.bounds)  # (2,3) min/max, body-local metres
 
@@ -166,6 +239,7 @@ def cmd_generate(args: argparse.Namespace) -> int:
         },
         "input_canonical_obj": str(canonical_obj),
         "input_canonical_obj_sha256": sha256_file(canonical_obj),
+        "input_mesh_weld": weld_stats,
         "reference_image_condition_dir": str(cond_dir),
         "trellis_center": center.tolist(),
         "trellis_scale": scale,
