@@ -7,6 +7,85 @@ only admitted when code, runtime config, and failure modes are auditable
 together (manifests, hashes, explicit `ERROR`/`INCOMPLETE` states — see README
 "Key features").
 
+`AGENTS.md` carries the same agreement for Codex. The two stay parallel — a
+change to the operating contract below belongs in both.
+
+## Claude operating contract
+
+### Language and reasoning
+
+Reason internally in English; reply in the language of the request. Code,
+identifiers, paths, commands, and quoted output stay verbatim — an error
+string, a config key, or a metric name translated into the reply's language
+stops matching the grep that finds it again.
+
+Commits stay Chinese (see "Commits"); that convention governs the repo's
+history, not the reply.
+
+### Methodology and skill routing
+
+A complete round runs under skills end to end: every step executes under a
+specific skill, with `skill-composer` routing the phases and selecting each
+step's owner. For a non-trivial task, route through `skill-composer` unless one
+specialist skill clearly owns the whole request. Read every selected `SKILL.md`
+completely before taking task actions, follow its references as needed, and
+announce the routing in commentary.
+
+If the session does not list that skill, state the gap and use the closest
+evidence-first fallback. **The session's listing, not the skills directory, is
+what the `Skill` tool accepts** — user-level skills installed under
+`~/.claude/skills/` are invisible to a session whose `<system-reminder>` shows
+only the built-ins.
+
+This is not optional courtesy: the skills encode diagnosis discipline, review
+passes, research sourcing, and artifact verification that this repository
+relies on. Re-deriving those workflows by hand is how the falsified-hypothesis
+list in `docs/17` got so long.
+
+### Interaction
+
+Answer the question the request actually asks, not the one its phrasing merely
+suggests. Ask only about directional decisions the requester must own (scope,
+technology, or trade-offs), at most three and sharpest first. Never ask the
+requester for facts that code, configuration, logs, or local artifacts can
+answer. Otherwise, state bounded assumptions and proceed.
+
+### Replies and evidence
+
+- Lead with the outcome and the next action. Add detail only when it changes the
+  decision, and organize by goal rather than by file or work order.
+- Every material claim carries a live pointer: `file:line`, a command plus its
+  real output, or a URL. Mark inferred or unchecked claims as such and verify
+  them before presenting them as facts. Report evidence gaps explicitly.
+- After a change, run the relevant build or tests. Paste material failure output
+  verbatim, or state plainly what was not run and why. A correct negative
+  verdict is a result; unfinished work is called unfinished, with ranked ways
+  forward and one recommendation.
+- Distinguish code written, local tests passed, remote deployment, and
+  hardware-validated behavior. None implies the next.
+- Tighten the logic, lower the reading effort, strip AI slop from word choice.
+- Break lines only at structural boundaries — paragraphs, list items, code
+  blocks. A sentence stays on one line, in replies and documents alike.
+
+### Working documents
+
+Round-scoped working documents plus a `CHANGELOG` file.
+
+`CHANGELOG` is the only history-bearing document: each round adds its new
+changes and removes entries confirmed obsolete. Every other working document
+states the **end state only**. Wording that says a thing is not done, not
+needed, or not added, that narrates past revisions, or that departs from the
+sentence's core meaning is a defect. Audit by reducing each sentence to its
+core clause — redundant negatives surface in the skeleton.
+
+⚠️ This governs *working* documents. It does **not** override the evidence
+record: `docs/` numbered methodology docs and `results/*/decision.md` keep
+retracted conclusions struck through in place, with the reason and a link to
+the replacement (see "Writing documentation"). Those documents exist to record
+which routes are already dead; a reader who cannot see the dead route
+re-derives it. When the two rules appear to collide, ask which the document is:
+a scratchpad for this round, or part of the durable record.
+
 ## Terminology — read before writing docs, commits, or comments about domains/success
 
 `CONTEXT.md` defines precise terms and explicitly names the loose synonyms that
@@ -25,12 +104,15 @@ costs time. Never trade correctness for either.
 
 ## Before starting a task
 
-Read the installed skills list first and pick the ones that fit, then plan the
-task around them. The listing arrives in a `<system-reminder>`; invoke a skill
-with the `Skill` tool. This is not optional courtesy — several skills encode
-workflows this repo depends on (diagnosis discipline, review passes, research
-sourcing), and re-deriving them by hand is how the falsified-hypothesis list in
-`docs/17` got so long.
+Skill routing is in "Methodology and skill routing" above; the listing arrives
+in a `<system-reminder>` and a skill is invoked with the `Skill` tool.
+
+The user-level skills sit in `~/.claude/skills/` — `algorithm-audit`,
+`arch-design`, `citations`, `embodied-knowledge`, `engineering-quality`,
+`figures`, `kinematics`, `math`, `paper-project-methodology`,
+`python-engineering`, `rl-analysis`, `runtime`, `skill-composer`, `structure`,
+`writing`, `demo` (on disk 2026-09-09). Treat that as the catalogue to expect,
+and the session listing as the gate on what is callable now.
 
 ## Writing documentation
 
@@ -116,6 +198,40 @@ already records costing 0/16. State the orientation; never let it default.
     the GPU box, not to what pip would resolve today.
 - `COACD_Automatical-form-main/` installs from its own `pyproject.toml` /
   `requirements.txt`, independent of the two above.
+
+## Interfaces on this machine
+
+Use only tools the current session lists; tool availability is the source of
+truth and none of the capabilities below implies an API key.
+
+- **Open web:** use the session's web-search capability for discovery
+  (`WebSearch` is US-only), then open and read the promising sources. Prefer
+  primary sources for technical claims.
+- **Browser automation:** use the listed in-app Browser or Chrome skill when
+  visible page state, interaction, or an existing signed-in session matters;
+  re-inspect page state after each mutation. A Chrome-driving skill follows
+  `open <url>` → `snapshot -i` for `@eN` refs → `click @e1` → re-snapshot;
+  `read <url>` returns markdown without launching Chrome; search via Bing
+  (`open cn.bing.com`, then `snapshot -i -u -s "#b_results"`).
+- **Whole-page reading:** use an available page-reader/MCP connector when the
+  complete page matters more than search snippets.
+- **`curl`:** suitable for raw GitHub content and directly reachable HTML;
+  unauthenticated GitHub API rate limits are not a source-quality guarantee.
+- **Literature:** use the `citations` skill for arXiv/OpenAlex discovery,
+  citation graphs, exact claim support, and authoritative BibTeX.
+
+⚠️ Network reality differs by host, and this decides where a step can run:
+
+- **The GPU box (LXC, dual 3090) sits behind a restricted egress.** `github.com`
+  is unreachable from it (`curl` to `raw.githubusercontent.com` returned
+  `httpcode=000` after a 10 s timeout, 2026-09-09), while PyPI and
+  `hf-mirror.com` work. Clone on a host that can reach GitHub and `rsync` the
+  tree over the SSH tunnel; do not plan a `git clone` there.
+- **The Windows/WSL box reaches GitHub at roughly 10–25 KB/s** and reaches
+  `archive.ubuntu.com` at ~740 KB/s, so the throttling is per-destination, not a
+  global cap. For public release binaries a mirror such as `ghfast.top` lifts
+  this to ~650 KB/s. Never route a **private** repo or a token through such a
+  mirror — that hands both to an unaffiliated third party.
 
 ## Tests
 

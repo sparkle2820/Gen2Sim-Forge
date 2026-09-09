@@ -39,10 +39,17 @@
 | Stage1 B：R1 受约束重纹理 pilot（TRELLIS.2） | **几何 PASS / 外观 FAIL（2026-09-09）**；证据见
   [`results/gen2sim2real_s1/stage1b-20260909T122521Z-ef89037`](../../results/gen2sim2real_s1/stage1b-20260909T122521Z-ef89037/decision.md)。
   首批通过的生成样本（A01/A04，seed 17）。几何门全过（IoU 1.0、edge 0.0px、bbox 误差 ~1e-9 m）；
-  外观门全不过，但**两者原因不同**：A04 身份实质已恢复、疑似 sRGB/线性 gamma 错配【未核实】，
-  A01 是真实生成失败（logo 文字不可读）。崩溃根因已定位：canonical.obj 未焊接（V=3F）
+  外观门全不过，但**两者原因不同**。崩溃根因已定位：canonical.obj 未焊接（V=3F）
   → 流形边 0 → CuMesh 零尺寸 grid → CUDA err 9，**与 attention backend 无关**（已复测证伪）。
   C（视频）路线仍未运行。 |
+| Stage1 B / R1：无光照条件图（干预实验） | **A04 MAE 门 PASS（2026-09-09）**；证据见
+  [`results/gen2sim2real_s1/stage1b-20260909T133603Z-ae4329c-unlit`](../../results/gen2sim2real_s1/stage1b-20260909T133603Z-ae4329c-unlit/decision.md)。
+  只改条件图光照：A04 生成 baseColor 116.1→252.3、渲染 40.1→86.7（目标 78.1），
+  MAE max 44.04→**12.57**（门 ≤13.553）、直方图 0.107→0.689（门 0.90 仍未过）。
+  **烘焙光照的归因由此从推断变为结论**。平光配方
+  `<headlight ambient="1 1 1" diffuse="0 0 0" specular="0 0 0"/>` 还原反照率至 1–2%。
+  A01 直方图翻倍但 logo 仍不可读，**其失败是结构性的**。残留问题：两资产 baseColor
+  均过冲反照率约 1.1×，成因未定位。 |
 
 Survey S0 的位姿/真实光栅化校准由 `s0_gsplat_alignment.py` 负责。最终 7 帧运行的
 关键点误差 p50/p95/max 为 `0.088929/0.137395/0.164365 px`，三种负控均未通过

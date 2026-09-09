@@ -186,7 +186,19 @@ def cmd_generate(args: argparse.Namespace) -> int:
     run_dir = Path(args.run_dir)
     asset = args.asset
     canonical_obj = run_dir / "canonical_asset" / asset / "canonical.obj"
-    cond_dir = run_dir / "conditioning" / asset / ("proctruth" if asset == "A06" else "orig")
+    # `--reference-dir` selects the lighting condition of the prompt image.
+    # The frozen `orig` renders carry MuJoCo's default headlight, and the model
+    # de-lights them only partway, so its baseColor keeps part of that shading
+    # and the render applies lighting a second time (measured on A04: albedo
+    # 225.3 -> conditioning 71.8 -> generated baseColor 116.1 -> render 40.1,
+    # against the 78.1 the gate compares to; 116.1 x the measured 0.347
+    # lighting factor predicts 40.3).  An unlit conditioning set reproduces the
+    # albedo to within 2% (flat headlight, ambient 1 / diffuse 0 / specular 0)
+    # and removes the double-lighting.  Gates, cameras and the comparison target
+    # are unaffected: the variant is still rendered under default lighting and
+    # still compared against the frozen `orig`.
+    cond_dir = (Path(args.reference_dir) if args.reference_dir
+                else run_dir / "conditioning" / asset / ("proctruth" if asset == "A06" else "orig"))
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -241,6 +253,7 @@ def cmd_generate(args: argparse.Namespace) -> int:
         "input_canonical_obj_sha256": sha256_file(canonical_obj),
         "input_mesh_weld": weld_stats,
         "reference_image_condition_dir": str(cond_dir),
+        "reference_image_lighting": args.reference_lighting,
         "trellis_center": center.tolist(),
         "trellis_scale": scale,
         "canonical_bbox_min_m": canonical_bbox[0].tolist(),
@@ -367,6 +380,12 @@ def main() -> int:
     g.add_argument("--out-dir", required=True)
     g.add_argument("--seed", type=int, default=17)
     g.add_argument("--camera-index", type=int, default=0)
+    g.add_argument("--reference-dir", default=None,
+                   help="conditioning dir holding the prompt image (rgb/ + mask/); "
+                        "defaults to the run's frozen orig/proctruth set")
+    g.add_argument("--reference-lighting", default="default_headlight",
+                   help="records which lighting the prompt image carries; "
+                        "'flat_headlight' for an unlit conditioning set")
     g.add_argument("--resolution", type=int, default=1024)
     g.add_argument("--texture-size", type=int, default=2048)
     g.set_defaults(func=cmd_generate)

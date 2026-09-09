@@ -1,0 +1,72 @@
+{
+  "schema": "stage1b_r1_texturing_v1",
+  "candidate_id": "A04_R1_identity_recovery_seed17",
+  "route": "R1_constrained_texturing",
+  "asset_id": "A04",
+  "provider": "local",
+  "model": "microsoft/TRELLIS.2-4B",
+  "model_repo_commit_read": "75fbf0183001ed9876c8dbb35de6b68552ee08bd",
+  "seed": 17,
+  "requested_config": {
+    "resolution": 1024,
+    "texture_size": 2048,
+    "camera_index_reference_image": 0
+  },
+  "input_canonical_obj": "/root/stage1a_run/canonical_asset/A04/canonical.obj",
+  "input_canonical_obj_sha256": "40bf35bd2ba9c410c7c3cdcf539357440a12233dea05b4239102dc2e27b74dca",
+  "input_mesh_weld": {
+    "before": {
+      "vertices": 49932,
+      "faces": 16644,
+      "manifold_edges": 0
+    },
+    "after": {
+      "vertices": 8559,
+      "faces": 16644,
+      "manifold_edges": 24730
+    },
+    "faces_unchanged": true
+  },
+  "reference_image_condition_dir": "/root/stage1b_cond_unlit/A04",
+  "reference_image_lighting": "flat_headlight",
+  "trellis_center": [
+    -0.00025700199999999923,
+    -0.0017289974999999992,
+    0.057307001499999996
+  ],
+  "trellis_scale": 7.64869170955981,
+  "canonical_bbox_min_m": [
+    -0.065627005,
+    -0.049989997,
+    -5e-06
+  ],
+  "canonical_bbox_max_m": [
+    0.065113001,
+    0.046532002,
+    0.114619003
+  ],
+  "pipeline_load_s": 38.07,
+  "generation_s": 47.44,
+  "peak_vram_mib": 7805.6,
+  "torch": "2.6.0+cu124",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "error": null,
+  "restored_bbox_min_m": [
+    -0.06562700411224542,
+    -0.04998999640829478,
+    -4.9990622550538655e-06
+  ],
+  "restored_bbox_max_m": [
+    0.06511300011224541,
+    0.046532001408294776,
+    0.11461900206225505
+  ],
+  "bbox_max_abs_err_m": 9.377449511349667e-10,
+  "out_mesh_vertex_count": 9836,
+  "out_mesh_face_count": 16644,
+  "canonical_face_count": 16644,
+  "variant_obj": "/root/stage1b_run/A04_R1_seed17_unlit/variant.obj",
+  "variant_obj_sha256": "19014874011d3d39f19ff71f33cc30977843759758917060d1a1355959595f12",
+  "variant_texture": "/root/stage1b_run/A04_R1_seed17_unlit/variant_texture.png",
+  "variant_texture_sha256": "b890492183b3a6f12386956e768207f046185647ee078817b976162f053b40ce"
+}
