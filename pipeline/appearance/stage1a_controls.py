@@ -30,15 +30,20 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import numpy as np
 
-import os as _os
-import sys as _sys
-_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+# Walk up to `pipeline/` by name, not by a fixed dirname() count: the
+# 2026-09-04 split moved modules a level deeper and broke every hardcoded-depth
+# bootstrap silently.  Pinned by `meta/test_modpath_bootstrap.py`.
+_p = os.path.abspath(__file__)
+while os.path.basename(_p) != "pipeline" and _p != "/":
+    _p = os.path.dirname(_p)
+sys.path.insert(0, _p)
 from _modpath import setup as _modpath_setup  # noqa: E402
 _modpath_setup()
 
