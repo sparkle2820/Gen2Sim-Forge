@@ -7,6 +7,37 @@ branch; this file records what moved.
 
 ## 2026-09-10
 
+### S4 / 4b — two of ADR 0003's four unknowns established
+
+- **Held-out view quality**, test split (32 frozen, never-trained views), PSNR
+  and SSIM: A04 34.41 dB / 0.9654, A01 34.96 dB / 0.9530, **A06 24.93 dB /
+  0.8722** — A06's synthetic high-frequency checker is beyond a 150k-point,
+  degree-0-SH GS with no adaptive density control.
+- **Latency / VRAM** (A04, 149,976 gaussians; main+wrist = 2 poses per world,
+  one batched rasterisation of 2N cameras): at 256², N=32 → 19.75 ms/call,
+  1397 MiB peak, 3240 cameras/s. At 10 Hz control that is ~20% of a step.
+- **Counter-intuitive and reproducible: 256² is slower than 512² at N=1**
+  (3.67 vs 1.80 ms), crossing over near N=8 and only winning at N=32. Two
+  independent runs agree; a 30-iteration global warm-up did not change it. Tile
+  binning is the suspected mechanism, **unverified**.
+- ⚠️ Single-object numbers are a floor, not a scene estimate — a LIBERO scene
+  carries far more gaussians.
+- ⚠️ `ensure_gsplat_cuda` reports `matches_s0_recorded_build: false`, so these
+  are smoke-level until the appearance env rebuilds gsplat from source.
+- **Blocked: renderer ON/OFF physics isolation.** `mujoco_warp` is installed in
+  none of the four conda envs, though ADR 0003's own 2026-08-30 probe recorded
+  3.10.0.2 in `rlinf-train`. Reinstalling is constrained by CLAUDE.md — MuJoCo
+  version is part of the evaluation identity.
+- Still to design: the silhouette / depth-edge / occlusion gate.
+- Evidence: `results/gen2sim2real_s1/s4b-20260910T085000Z-9c86acf-adr-facts/`.
+
+### Stage1 orbit video
+
+- `stage1_orbit.mp4`: 240-frame 360° orbit with the polar angle easing across
+  the frozen rings' 35–85° band, 2×2 panels (A04/A01 × original/variant), built
+  from the same `look_at_c2w` the frozen camera manifests use. A04's two panels
+  are near-indistinguishable; A01's scrambled logo is obvious in motion.
+
 ### Framing correction — MAE and histogram were never Stage1 B gates
 
 - `stage1b_texturing.py` gates only `silhouette_iou_min` and
