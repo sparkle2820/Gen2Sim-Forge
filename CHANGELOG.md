@@ -66,10 +66,26 @@ branch; this file records what moved.
   machine".
 - This file.
 
+### INDEX.md regenerated (`6b3dc35`)
+
+- `classify_scripts.py --write` added the seven `stage1a_*` / `stage1b` modules
+  and corrected the import counts they drive (`appearance/` 7 → 14). Verified on
+  the local checkout: `render_index(classify())` is byte-identical to the
+  committed file, so `test_index_matches_the_directory` is green.
+
 ### Open
 
-- `pipeline/meta/test_scripts_index.py::test_index_matches_the_directory` is red
-  at `ae4329c` and was already red at `ef89037` (index lists 7 files under
-  `appearance/`, the scan finds 14). Fix with
-  `python classify_scripts.py --write` in its own commit.
-- `ae4329c` is local; the GitHub remote has not received it.
+- `pipeline/meta/test_modpath_bootstrap.py` has 5 failures:
+  `appearance/stage1a_asset_import.py`, `stage1a_conditioning.py`,
+  `stage1a_controls.py`, `stage1b_texturing.py`,
+  `test_stage1a_asset_import.py` use `_modpath` with a bootstrap the static
+  parser cannot resolve. Reproduced at `ef89037` in a worktree — pre-existing,
+  not introduced by this round. Fix: the depth-independent form
+  (`while os.path.basename(_p) != "pipeline"`).
+- Both Stage1 B baseColors overshoot the albedo ~1.1× (A04 252.3 near the 8-bit
+  ceiling); cause unlocated, and it is why the histogram gate still fails.
+- `ae4329c`, `1f50249`, `6b3dc35` are local; the GitHub remote has not received
+  them.
+- The remote checkout at `/root/ConvexWarp-MJ` sits at `ef89037` with individual
+  files rsync'd on top, so test runs there scan an inconsistent tree. Sync the
+  whole repo before trusting a remote test result.
