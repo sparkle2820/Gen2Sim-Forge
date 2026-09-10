@@ -1,0 +1,72 @@
+{
+  "schema": "stage1b_r1_texturing_v1",
+  "candidate_id": "A06_R1_identity_recovery_seed17",
+  "route": "R1_constrained_texturing",
+  "asset_id": "A06",
+  "provider": "local",
+  "model": "microsoft/TRELLIS.2-4B",
+  "model_repo_commit_read": "75fbf0183001ed9876c8dbb35de6b68552ee08bd",
+  "seed": 17,
+  "requested_config": {
+    "resolution": 1024,
+    "texture_size": 2048,
+    "camera_index_reference_image": 0
+  },
+  "input_canonical_obj": "/root/stage1a_run/canonical_asset/A06/canonical.obj",
+  "input_canonical_obj_sha256": "cc4519c8172fe9f1b6c5c873230b1cedaa226c5668a0febbb2bac55f81a440da",
+  "input_mesh_weld": {
+    "before": {
+      "vertices": 5970,
+      "faces": 4331,
+      "manifold_edges": 3634
+    },
+    "after": {
+      "vertices": 2391,
+      "faces": 4331,
+      "manifold_edges": 6276
+    },
+    "faces_unchanged": true
+  },
+  "reference_image_condition_dir": "/root/stage1b_cond_unlit/A06",
+  "reference_image_lighting": "flat_headlight",
+  "trellis_center": [
+    4.999999997368221e-10,
+    9.999999994736442e-10,
+    0.0
+  ],
+  "trellis_scale": 3.333299955556001,
+  "canonical_bbox_min_m": [
+    -0.078019802,
+    -0.150000001,
+    -0.097872299
+  ],
+  "canonical_bbox_max_m": [
+    0.078019803,
+    0.150000003,
+    0.097872299
+  ],
+  "pipeline_load_s": 36.85,
+  "generation_s": 49.07,
+  "peak_vram_mib": 8626.9,
+  "torch": "2.6.0+cu124",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "error": null,
+  "restored_bbox_min_m": [
+    -0.07801980367988479,
+    -0.14999999896293126,
+    -0.09787230146770867
+  ],
+  "restored_bbox_max_m": [
+    0.07801980467988479,
+    0.15000000096293126,
+    0.09787230146770867
+  ],
+  "bbox_max_abs_err_m": 2.4677086762903144e-09,
+  "out_mesh_vertex_count": 4460,
+  "out_mesh_face_count": 4331,
+  "canonical_face_count": 4331,
+  "variant_obj": "/root/stage1b_run/A06_R1_seed17_unlit/variant.obj",
+  "variant_obj_sha256": "05112352a2f3781275402b8fd4b50a4045eb4441898235a18bdeefa203fa13c1",
+  "variant_texture": "/root/stage1b_run/A06_R1_seed17_unlit/variant_texture.png",
+  "variant_texture_sha256": "d7937406a73e3935d56d65fd29663a36989c4e492d3fc3dcd0b71e13be4d93e4"
+}
