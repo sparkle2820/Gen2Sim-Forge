@@ -334,7 +334,19 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
 
     variant_obj = Path(gen_report["variant_obj"])
     texture_path = Path(gen_report["variant_texture"]) if gen_report.get("variant_texture") else None
-    material_attrs = {"texrepeat": "1 1", "texuniform": "true"}
+    # Mirror the material the R0 positive control rebaked with, so the variant
+    # and its reference differ only in the texture.  A06's control takes the
+    # toaster branch (stage1a_controls.py:308); the others copy the source
+    # MJCF's material, which for A01/A04 is
+    # reflectance="0.5" texrepeat="1 1" texuniform="false".
+    # Measured 2026-09-10: texuniform and reflectance are no-ops on this path --
+    # MuJoCo honours texuniform only for type="cube" textures and reflectance
+    # only for planes/boxes, and swapping them left MAE and histogram identical
+    # to four decimals.  shininess is not a no-op, which is why A06 needs it.
+    if asset == "A06":
+        material_attrs = {"texrepeat": "1 1", "texuniform": "false", "shininess": "0.1"}
+    else:
+        material_attrs = {"texrepeat": "1 1", "texuniform": "false", "reflectance": "0.5"}
 
     xml_path = variant_dir / "variant_render.xml"
     controls.build_rebake_xml(variant_obj, cameras, xml_path, texture_path, material_attrs)

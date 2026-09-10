@@ -5,6 +5,57 @@ documents"). Each round adds its new changes and removes entries confirmed
 obsolete. Durable evidence lives in `results/*/decision.md` and the `docs`
 branch; this file records what moved.
 
+## 2026-09-10
+
+### Framing correction — MAE and histogram were never Stage1 B gates
+
+- `stage1b_texturing.py` gates only `silhouette_iou_min` and
+  `edge_p95_px_max_at_512`; the comment above that block states MAE and
+  histogram intersection are "calibrated for EXACT round-trip recovery (R0),
+  not generative identity-recovery -- report, don't gate". Earlier entries that
+  read A04 as passing an MAE gate and failing a histogram gate described a gate
+  set that does not exist. **All four evaluated R1 runs pass the actual gates**
+  (IoU 1.0000, edge p95 0.00).
+
+### A06 R1 repaired and evaluable
+
+- **Depth restored.** `manifests.sha256` records 116 `A06/proctruth/depth/`
+  entries; the files were missing from the working run dir while rgb/mask and
+  the condition's `model.xml` survived. Re-rendering that XML (mesh sha256
+  matched against `provenance.source_files_sha256.source_obj`, paths remapped
+  `/home/sparkle1128/` → `/root/`) reproduces the surviving RGB at MAE
+  0.27–0.36 / 255 with mask IoU 1.0000 — 6× under the asset's own 2.0 gate.
+- **Conditioning corrected.** The previous unlit set was rendered with
+  `texture_path=None`, i.e. flat material grey; A06's albedo is the procedural
+  two-colour checker. Re-rendered from the checker, the unlit conditioning
+  reproduces the albedo at 0.977–0.988.
+- **Material aligned with the R0 control** for all three assets.
+  Measured: `texuniform` and `reflectance` are no-ops here — MuJoCo honours
+  `texuniform` only for `type="cube"` textures and `reflectance` only for
+  planes/boxes, and swapping them left MAE 8.95 / hist 0.7929 / gain 1.1015
+  identical to four decimals. `shininess` is not a no-op, which A06 needs.
+  This also falsified the competing hypothesis that A01's scrambled logo came
+  from `texuniform` bypassing the mesh UVs (variant.obj carries 9454 vt).
+- **Finding: A06 is not a valid identity-recovery subject.** Gates pass, but
+  MAE 63.71 / hist 0.0813, and the model ignores the checker and paints a plain
+  grey toaster. Its "identity" is synthetic tool truth, not a real appearance,
+  and its 2.0 MAE threshold was calibrated from a 9.27e-05 round-trip.
+
+### A04 overshoot characterised — upstream, reproducible, not ours
+
+- Seed-stable: render gain 1.1015 (seed 17) vs 1.1050 (seed 42), 0.3% apart.
+  **After gain-matching the reconstruction is near-perfect**: MAE 3.06 / 3.03,
+  std 28.72 / 28.62 against orig 28.32.
+- Texture percentiles show the mechanism: original p50 227, generated p50 254,
+  p95 255 — the model paints the near-white mug pure white (0.996 vs the true
+  0.884; ratio 1.127 ≈ the measured render gain).
+- Clipping happens inside TRELLIS.2, `trellis2_texturing.py:336`
+  (`np.clip(attrs * 255, 0, 255).astype(np.uint8)` in `postprocess_mesh`), so
+  the float values are gone before our extraction sees them. The earlier
+  "clipping ruled out" note applied to the render (0.000% saturated), not the
+  texture; corrected.
+- Evidence: `results/gen2sim2real_s1/stage1b-20260910T074649Z-3209484-a06fix/`.
+
 ## 2026-09-09
 
 ### Stage1 B / R1 — unlit conditioning; A04 clears the MAE gate
