@@ -25,20 +25,27 @@ their role reads as — see `legacy/README.md`.
 
 | module | role | evidence |
 |---|---|---|
-| `appearance_gsplat_adapter.py` | library | imported by 2 |
-| `appearance_gsplat_artifact.py` | library | imported by 2 |
+| `appearance_gsplat_adapter.py` | library | imported by 3 |
+| `appearance_gsplat_artifact.py` | library | imported by 3 |
 | `appearance_manifest.py` | library | imported by 9 |
 | `appearance_recorder.py` | library | imported by 1 |
-| `appearance_renderer.py` | library | imported by 6 |
+| `appearance_renderer.py` | library | imported by 7 |
 | `appearance_transforms.py` | library | imported by 5 |
 | `s0_gsplat_alignment.py` | library | imported by 1 |
+| `stage1a_asset_import.py` | library | imported by 1 |
+| `stage1a_camera_plan.py` | library | imported by 1 |
+| `stage1a_conditioning.py` | library | imported by 3 |
+| `stage1a_controls.py` | library | imported by 1 |
+| `stage1a_gs_r0.py` | tool | named in a doc or runner |
+| `stage1a_package.py` | tool | named in a doc or runner |
+| `stage1b_texturing.py` | tool | named in a doc or runner |
 
 ## `assets/`
 
 | module | role | evidence |
 |---|---|---|
 | `asset_gates.py` | library | imported by 7 |
-| `asset_registry.py` | library | imported by 11 |
+| `asset_registry.py` | library | imported by 13 |
 | `coacd_all_assets_curve.py` | library | imported by 2 |
 | `coacd_asset_pipeline.py` | library | imported by 2 |
 | `coacd_hull_cap_autopilot.py` | library | imported by 1 |
@@ -232,13 +239,13 @@ their role reads as — see `legacy/README.md`.
 
 | role | count |
 |---|---:|
-| library | 79 |
-| tool | 24 |
+| library | 83 |
+| tool | 27 |
 | one-off | 34 |
 
 | directory | modules |
 |---|---:|
-| `appearance/` | 7 |
+| `appearance/` | 14 |
 | `assets/` | 21 |
 | `corpus/` | 8 |
 | `env/` | 25 |
