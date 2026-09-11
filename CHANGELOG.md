@@ -7,6 +7,48 @@ branch; this file records what moved.
 
 ## 2026-09-11
 
+### S2 exits — the collision smoke test, and CoACD's hulls finally do something
+
+- **S2's exit condition (`流程手册` §8: 冒烟测试全过, 无报错/穿模) is met.** All
+  three assets dropped onto a floor with their CoACD hulls as collision
+  geometry: settled penetration **0.11–0.22 mm** against a 1 mm tolerance, no
+  errors, no NaN, all settled.
+- **Why it had been open**: CoACD ran back on 2026-09-11 (A01 1 part, A04 3,
+  A07 4), but no MJCF anywhere referenced a part and the appearance provenance
+  mentions `coacd`/`collision` **zero** times. The decomposition had never been
+  assembled into a simulable model, so it had never been shown to *do*
+  anything.
+- **The discriminating control**: MuJoCo silently treats a single `type="mesh"`
+  collision geom as its **convex hull**, filling a mug or bowl solid — exactly
+  what CoACD exists to prevent and exactly what "did it run" cannot see. A probe
+  is placed at a void point (inside the convex hull, outside the mesh, maximum
+  clearance), which needs no drop and no guess about opening orientation.
+  **A07: 0.000 penetration with the decomposition, -10.8 mm with one hull.
+  A04: 12.6× apart.** First evidence that the CoACD outputs change simulation
+  behaviour.
+- ⚠️ **Two judgement fixes, both mine, both of which produced confident wrong
+  verdicts first.** (1) Taking the minimum penetration over a whole drop reads
+  the *impact transient*, where a soft-contact solver is supposed to
+  interpenetrate; that scored 10–19 mm and failed all three. 穿模 is
+  *persistent* interpenetration, so the gated value is the settled tail — same
+  data, 0.11–0.22 mm. (2) A01 was failed by a void-volume threshold I invented;
+  the real reason it cannot be judged is that **CoACD returned 1 part**, so the
+  decomposition and the single-hull negative are the same model and no control
+  can discriminate. Now VACUOUS by part count, which is a fact rather than a
+  threshold.
+- ⚠️ **CoACD outputs are still not wired into the appearance provenance** (still
+  0 references). The S2→S3 interface contract (MJCF + visual high-poly +
+  collision convex decomposition) is half done.
+- ⚠️ The smoke-test MJCFs are generated inline by the script, not reusable asset
+  MJCFs in the repo. Single-object drops and a void probe only — no
+  object-to-object contact, no grasp, no `solref`/`solimp` sensitivity check.
+- `pipeline/appearance/README.md`'s status table had stopped at 2026-09-10 and
+  was missing five rounds; it now carries A07, S2, S3 and the three S4/4b
+  entries, and its `P1/S3 INCOMPLETE` warning is corrected to say what actually
+  moved (real-object GS and quality QA exist; **the training loop still does
+  not**, and the shipped rendering faces fail the geometry gate).
+- Evidence: `results/gen2sim2real_s1/s2-20260911T190000Z-057aced-collision-smoke/`.
+
 ### ADR 0003's last open item — the geometry gate, designed and frozen
 
 - **`appearance_geometry_gate`** — new. Every threshold in `gates.json` compares

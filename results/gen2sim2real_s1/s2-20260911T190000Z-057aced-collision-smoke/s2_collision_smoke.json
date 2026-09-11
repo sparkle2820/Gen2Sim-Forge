@@ -1,0 +1,73 @@
+{
+  "A01": {
+    "hull_parts": 1,
+    "drop": {
+      "settled_penetration_m": -0.00019757259940208355,
+      "impact_transient_penetration_m": -0.019178948586301876,
+      "finite": true,
+      "settled_z_m": 0.009869218251591243,
+      "end_speed_mps": 0.00029982523875335507,
+      "verdict": "PASS"
+    },
+    "concavity": {
+      "verdict": "VACUOUS",
+      "reason": "CoACD returned 1 part; decomposition and single-hull negative are the same model, so the control has no discriminating power",
+      "void_volume_m3": 1.6913897435800687e-06,
+      "void_fraction": 0.027299752983208376,
+      "clearance_m": 0.0035770417087203107
+    }
+  },
+  "A04": {
+    "hull_parts": 3,
+    "drop": {
+      "settled_penetration_m": -0.00022320829012502374,
+      "impact_transient_penetration_m": -0.010319341574029313,
+      "finite": true,
+      "settled_z_m": 9.764074332282643e-05,
+      "end_speed_mps": 6.012296967791491e-18,
+      "verdict": "PASS"
+    },
+    "concavity": {
+      "void_volume_m3": 0.0006395525956755404,
+      "void_fraction": 3.5565727529002547,
+      "clearance_m": 0.04152745123006201,
+      "probe_radius_m": 0.01,
+      "coacd_penetration_m": -0.004421260514092411,
+      "single_hull_penetration_m": -0.05591364670684927,
+      "verdict": "PASS",
+      "note": "PASS means the single-hull negative was rejected"
+    }
+  },
+  "A07": {
+    "hull_parts": 4,
+    "drop": {
+      "settled_penetration_m": -0.00010734265979237337,
+      "impact_transient_penetration_m": -0.01035347576053542,
+      "finite": true,
+      "settled_z_m": 0.00020306100886658025,
+      "end_speed_mps": 7.584137876307126e-18,
+      "verdict": "PASS"
+    },
+    "concavity": {
+      "void_volume_m3": 0.0002640609265772697,
+      "void_fraction": 4.996401366277747,
+      "clearance_m": 0.04308799898649943,
+      "probe_radius_m": 0.01,
+      "coacd_penetration_m": 0.0,
+      "single_hull_penetration_m": -0.010839800527838384,
+      "verdict": "PASS",
+      "note": "PASS means the single-hull negative was rejected"
+    }
+  },
+  "summary": {
+    "drop_all_pass": true,
+    "concavity_pass": [
+      "A04",
+      "A07"
+    ],
+    "concavity_vacuous": [
+      "A01"
+    ],
+    "penetration_tolerance_m": 0.001
+  }
+}
