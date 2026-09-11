@@ -25,6 +25,7 @@ their role reads as — see `legacy/README.md`.
 
 | module | role | evidence |
 |---|---|---|
+| `appearance_geometry_gate.py` | library | imported by 1 |
 | `appearance_gsplat_adapter.py` | library | imported by 3 |
 | `appearance_gsplat_artifact.py` | library | imported by 3 |
 | `appearance_gsplat_ply.py` | library | imported by 2 |
@@ -240,13 +241,13 @@ their role reads as — see `legacy/README.md`.
 
 | role | count |
 |---|---:|
-| library | 84 |
+| library | 85 |
 | tool | 27 |
 | one-off | 34 |
 
 | directory | modules |
 |---|---:|
-| `appearance/` | 15 |
+| `appearance/` | 16 |
 | `assets/` | 21 |
 | `corpus/` | 8 |
 | `env/` | 25 |

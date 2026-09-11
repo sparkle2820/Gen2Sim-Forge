@@ -7,6 +7,54 @@ branch; this file records what moved.
 
 ## 2026-09-11
 
+### ADR 0003's last open item — the geometry gate, designed and frozen
+
+- **`appearance_geometry_gate`** — new. Every threshold in `gates.json` compares
+  a *mesh* render against another *mesh* render and is therefore calibrated at
+  IoU exactly 1.0 and edge chamfer exactly 0.0 px. None of them asks whether the
+  thing the policy **sees** sits where the thing the policy **touches** is. This
+  does, and needs its own thresholds: a soft volumetric representation never
+  reaches the R0 population's numbers, so reusing them would reject every 3DGS
+  ever trained.
+- **Requirement met: a 2 mm rigid offset of the rendering face is rejected on
+  all three assets**, with no positive control rejected. Detection floors —
+  translation 1 mm / 0.5 mm / 2 mm, scale 1% / 1% / 0.5% (A04 / A01 / A07).
+- **The three shipped 72-view rendering faces all FAIL the new gate.** The
+  thresholds were derived from the 2 mm requirement, and the shipped artifacts
+  miss by far more than the 2 mm negative does (A04 IoU 0.709 against a 0.9005
+  threshold, where the 2 mm negative scores 0.8928). Independent second reason —
+  after the S3 round's — to make the 300-view fit the new baseline.
+- **Only two of three sub-gates survived calibration.** G1 (outer silhouette)
+  and G3 (through-hole transparency, occlusion ordering) gate. **G2 (depth-edge)
+  is report-only**: the directed form is maximised by noise, so the *worse*
+  frozen-72 artifact beats the dense one on all three assets (A04 10.0 vs 49.4);
+  the symmetric form's cross-view mean orders them correctly (12.05 vs 16.89)
+  but moves only ~8% at 2 mm. Same disposition, and the same reasoning, as
+  `stage1b_texturing`'s "report, don't gate" on MAE and histogram intersection.
+- **Four ways the first draft measured the wrong thing, all of which produced
+  plausible numbers**, each now pinned by a test: `mask ^ erosion(mask)` counts
+  every through-hole's inner rim as "silhouette", so the mug handle drove the
+  contour metric and G1 shared a failure mode with G3; p95 of alpha over a whole
+  hole reports the blur rim, not a filled hole (A04's positive read 0.9275, and
+  0.4513 once the rim is eroded); a near-empty edge set promoted by worst-case
+  aggregation produced 414 px on one A01 view; and the directed metric that
+  fixed the third introduced the noise reward above.
+- ⚠️ **Even the positive controls sit at 11–18 px contour chamfer and IoU
+  0.87–0.95.** That is this GS recipe's fringe — 150k points, degree-0 SH, no
+  adaptive density control, and **no alpha or mask supervision at all**. The
+  frozen thresholds encode that fringe, so a recipe change requires
+  recalibration or the gate silently loosens.
+- ⚠️ **A07 rotation is undetectable at every magnitude tested**, because the
+  bowl is near-symmetric about Z — an asset property, not a gate weakness, and
+  the same conclusion the A07 round reached about its own negatives. Rotation
+  coverage rests on A01 and A04 at the suite level.
+- ⚠️ Not wired into `stage1a_gs_r0`; it is a module plus a calibration script,
+  on no pipeline path yet.
+- ⚠️ A01's `occlusion_order_agreement` is non-monotone across the sweep
+  (0.5430 at 0.5 mm, 0.5942 at 2 mm); suspected to follow from the box being
+  nearly convex with few interior depth edges, **not established**.
+- Evidence: `results/gen2sim2real_s1/s4b-20260911T180000Z-1cea301-geomgate/`.
+
 ### ADR 0003's fourth unknown established — and the answer is no
 
 - **Calling `render()` inside the step loop makes MJWarp physics
@@ -81,7 +129,6 @@ branch; this file records what moved.
 - ⚠️ **Floater rate is reported, not gated.** A01's 12.01% is fully compliant
   under the current gate set, which is itself the finding; a threshold needs a
   distribution across more than 3 assets.
-- Still to design: the silhouette / depth-edge / occlusion gate (4b carry-over).
 - ⚠️ The `.splat.ply` has never been opened in a third-party viewer — validation
   stops at "decodes by the INRIA formula and re-renders identically".
 - Evidence: `results/gen2sim2real_s1/s3-20260911T162718Z-7a461c5-dense/`.
@@ -141,7 +188,7 @@ never recorded it here.
   claim had been mangled by shell quoting; `openvla-oft` has carried
   mujoco_warp 3.10.0.2 throughout. See this file's 2026-09-11 entry for the
   finding that unblocking it produced.
-- Still to design: the silhouette / depth-edge / occlusion gate.
+- ~~Still to design: the silhouette / depth-edge / occlusion gate.~~ **Designed and frozen 2026-09-11**; see this file's entry for that date.
 - Evidence: `results/gen2sim2real_s1/s4b-20260910T085000Z-9c86acf-adr-facts/`.
 
 ### Stage1 orbit video
