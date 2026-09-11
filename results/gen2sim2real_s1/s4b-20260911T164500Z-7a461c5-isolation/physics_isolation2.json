@@ -1,0 +1,35 @@
+{
+  "steps": 1200,
+  "first_contact_step": 113,
+  "peak_ncon": 13,
+  "conditions": {
+    "A' nothing (repeat)": {
+      "first_differing_step": -1,
+      "abs_diff_at_400": 0.0,
+      "abs_diff_at_800": 0.0,
+      "abs_diff_at_1200": 0.0,
+      "bitwise_identical": true
+    },
+    "B refit+render+get_rgb": {
+      "first_differing_step": 230,
+      "abs_diff_at_400": 5.960464477539062e-07,
+      "abs_diff_at_800": 0.05219310335814953,
+      "abs_diff_at_1200": 0.011001944541931152,
+      "bitwise_identical": false
+    },
+    "D refit_bvh only": {
+      "first_differing_step": -1,
+      "abs_diff_at_400": 0.0,
+      "abs_diff_at_800": 0.0,
+      "abs_diff_at_1200": 0.0,
+      "bitwise_identical": true
+    },
+    "E context built, unused": {
+      "first_differing_step": -1,
+      "abs_diff_at_400": 0.0,
+      "abs_diff_at_800": 0.0,
+      "abs_diff_at_1200": 0.0,
+      "bitwise_identical": true
+    }
+  }
+}

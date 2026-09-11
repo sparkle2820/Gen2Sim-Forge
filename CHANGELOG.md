@@ -5,6 +5,118 @@ documents"). Each round adds its new changes and removes entries confirmed
 obsolete. Durable evidence lives in `results/*/decision.md` and the `docs`
 branch; this file records what moved.
 
+## 2026-09-11
+
+### ADR 0003's fourth unknown established — and the answer is no
+
+- **Calling `render()` inside the step loop makes MJWarp physics
+  non-reproducible.** Not a fixed offset: two rollouts that both render, from
+  the identical initial state, diverge from *each other* — first differing step
+  216, reaching **8.4e-2** by 1.6 s. Meanwhile two rollouts that never render
+  are **bitwise identical**.
+- **The culprit is `render()`, which is the opposite of the prior.** Building a
+  render context and never calling it: bitwise identical. Calling `refit_bvh`
+  every step without `render` — the call that actually *writes* BVH state —
+  **also bitwise identical**. Only adding `render` diverges.
+- Sensitivity control: a `qpos[0] += 1e-9` nudge amplifies to 9.19e-2 over the
+  same horizon, so "bitwise identical with rendering off" is a real result and
+  not an insensitive comparison.
+- Scene: floor plane plus four free bodies (A07 bowl mesh, A04 mug mesh, sphere,
+  box) dropped from 0.25–0.78 m; first contact at step 113, peak 13 contacts,
+  `max |qpos(final) - qpos(0)| = 1.83`.
+- **Consequences.** A vision policy and a state policy do not share dynamics, so
+  any A/B between them conflates "sees pixels" with "lives on a different
+  trajectory". Rendered rollouts cannot be replayed for debugging. `refit_bvh`
+  may stay in the physics loop as long as `render` does not.
+- ⚠️ **The earlier BLOCKED status was wrong.** `s4b-20260910T085000Z` recorded
+  `mujoco_warp` as absent from all four conda envs; that came from a shell
+  quoting failure. `openvla-oft` has carried 3.10.0.2 throughout — it is the env
+  the 9.15× MJWarp speed-up was measured in. No reinstall was needed and the
+  CLAUDE.md constraint on MuJoCo versions was never touched.
+- ⚠️ `render()` vs `get_rgb()` could **not** be separated: an intermediate run
+  testing `render` without `get_rgb` also diverged, but since rendered runs are
+  not reproducible against themselves, that difference sits inside the spread.
+- ⚠️ Mechanism unestablished (no source reading, no kernel profiling); `nworld=1`
+  only; one scene, one MJWarp version; CPU MuJoCo untested.
+- Evidence: `results/gen2sim2real_s1/s4b-20260911T164500Z-7a461c5-isolation/`.
+
+### S3 closed out — dense view set, SSIM, floater check, `.splat` export
+
+- **The densification result is conditional, and the condition is the point.**
+  Swapping the frozen 72-view training set for a 300-view one at **equal
+  compute** buys only +0.30 / +1.05 / +1.07 dB (A04 / A01 / A07) — and the
+  *worst* test view gets **worse** on all three (A04 30.92 → 30.00 dB). Equalise
+  visits per view instead (2000 → 8333 iters, same 27.8 visits) and it is
+  +2.73 / +3.98 / +4.04 dB with SSIM +0.019 / +0.026 / +0.036 and the worst view
+  up too. More views only pay if you pay for them.
+- **Floaters are fixed by view coverage, not by iterations.** A01's floater rate
+  — lit pixels outside the true silhouette — is **12.01%** on the frozen set,
+  **12.04%** on 300 views at equal compute, and **1.93%** once visits are
+  equalised. The defect is nearly invisible in PSNR; without a separate floater
+  metric S3's largest flaw averages away.
+- Dense sets close two specific gaps in the frozen set: polar 25.1–104.9°
+  (the frozen train split **never goes below the equator**) and radius
+  0.8–1.25× base (the frozen set is a **single shell**). `camera_index` from
+  1000 keeps them disjoint from the frozen 0–115.
+- Ground truth for the 900 dense views is **CPU**-rendered (7.7–10.0 s per
+  asset). MJWarp's measured 10.20/255 disagreement with CPU would otherwise be
+  trained into the fit and then scored against CPU-rendered test views.
+- **`appearance_gsplat_ply`** — new. `gsplat_npz_v1` stores *activated* values
+  and refuses to guess producer conventions; INRIA PLY stores *unactivated*
+  ones. This module is where that bridge is declared and pinned by tests.
+- **The colour convention is a required argument, not a default.**
+  `stage1a_gs_r0` hands `rasterization` an `[N,3]` colors tensor, which gsplat
+  treats as **literal RGB, never evaluating an SH basis**; those values then sit
+  in the npz's degree-0 SH slot because that is the only slot the format has. A
+  viewer decoding them as `f_dc` renders the object washed out. Round-trip
+  render agreement is **1e-07 / 255**; the negative control (colour convention
+  wrong) is **10.1–22.0 / 255**, eight orders of magnitude apart.
+- `test_appearance_gsplat_ply.py`, 10 tests, checks file bytes against the INRIA
+  formula rather than against our own reader — a self-consistent writer/reader
+  pair agrees with itself whatever convention it invented.
+- `stage1a_gs_r0` now writes `gs_r0.splat.ply` beside `gs_r0.npz` and reports
+  `interchange_ply`. **The npz remains the artifact of record.**
+- ⚠️ **The 300-view set is not the new baseline.** The frozen 72-view split and
+  its recorded numbers stand; this round only priced densification.
+- ⚠️ **Floater rate is reported, not gated.** A01's 12.01% is fully compliant
+  under the current gate set, which is itself the finding; a threshold needs a
+  distribution across more than 3 assets.
+- Still to design: the silhouette / depth-edge / occlusion gate (4b carry-over).
+- ⚠️ The `.splat.ply` has never been opened in a third-party viewer — validation
+  stops at "decodes by the INRIA formula and re-renders identically".
+- Evidence: `results/gen2sim2real_s1/s3-20260911T162718Z-7a461c5-dense/`.
+
+### A06 retired, A07 admitted, three assets through CoACD, MJWarp characterised
+
+Retroactive entry: commit `7a461c5` landed this work and its `decision.md` but
+never recorded it here.
+
+- **A06 retired.** Alone among the three pilots it had never been through the
+  repo's CoACD pipeline (0 files in `results/coacd_*` mention it, vs 411 for
+  A04 and 24 for A01) and has no source texture. Its code path is **kept**, so
+  frozen Stage1 A stays reproducible; retirement is expressed by
+  `ACTIVE_IDS = ("A01", "A04", "A07")`.
+- **A07 `akita_black_bowl` admitted** — real scanned texture, CoACD-proven
+  (20 hulls, Hausdorff 5.59 mm), and **concave**, an axis neither the box (A01)
+  nor the mug (A04) covers.
+- **A latent pipeline bug the new asset exposed.** Conditioning rendering
+  assumed every asset's base body sits at the world origin. A07's
+  `base_body_pos` is `[0, -0.1, 0]`; A01/A04/A06 all happen to be zero. The R0
+  positive control failed outright (IoU **0.093**, edge p95 **207 px**) *and the
+  negative controls returned nearly identical numbers* (jitter negative 0.0928
+  vs positive 0.0927) — the whole control suite had no discriminating power.
+  Fixed by `make_condition_xml(base_body_name=...)` zeroing that body's pose;
+  controls then PASS at IoU 1.0 / edge 0.0.
+- **MJWarp: 9.15× end-to-end (25.2× pure render) via camera-level batching** —
+  so "MJWarp only parallelises worlds" is falsified. **But its pixels cannot
+  replace the CPU reference**: masked MAE 10.20/255 mean, 13.45 max, which is
+  3.3× A01's entire 3.058 MAE gate and level with A04's 13.553. Usable as an
+  accelerator only where both sides are MJWarp.
+- ⚠️ `gates.json` was overwritten in the working dir during the A07 run and
+  restored from the repo archive; `--gates-out` now gives new assets their own
+  frozen file and `import_report.json` merges rather than overwrites.
+- Evidence: `results/gen2sim2real_s1/stage1a-20260911T103000Z-8cbc6af-A07/`.
+
 ## 2026-09-10
 
 ### S4 / 4b — two of ADR 0003's four unknowns established
@@ -24,10 +136,11 @@ branch; this file records what moved.
   carries far more gaussians.
 - ⚠️ `ensure_gsplat_cuda` reports `matches_s0_recorded_build: false`, so these
   are smoke-level until the appearance env rebuilds gsplat from source.
-- **Blocked: renderer ON/OFF physics isolation.** `mujoco_warp` is installed in
-  none of the four conda envs, though ADR 0003's own 2026-08-30 probe recorded
-  3.10.0.2 in `rlinf-train`. Reinstalling is constrained by CLAUDE.md — MuJoCo
-  version is part of the evaluation identity.
+- ~~Blocked: renderer ON/OFF physics isolation, `mujoco_warp` installed in none
+  of the four conda envs.~~ **Retracted 2026-09-11** — the probe behind that
+  claim had been mangled by shell quoting; `openvla-oft` has carried
+  mujoco_warp 3.10.0.2 throughout. See this file's 2026-09-11 entry for the
+  finding that unblocking it produced.
 - Still to design: the silhouette / depth-edge / occlusion gate.
 - Evidence: `results/gen2sim2real_s1/s4b-20260910T085000Z-9c86acf-adr-facts/`.
 

@@ -44,6 +44,7 @@ from appearance_gsplat_adapter import (  # noqa: E402
     camera_spec_to_gsplat,
 )
 from appearance_gsplat_artifact import load_gsplat_npz_v1, write_gsplat_npz_v1  # noqa: E402
+from appearance_gsplat_ply import COLOR_DIRECT_RGB, write_splat_ply  # noqa: E402
 from appearance_renderer import CameraSpec, FrameStamp  # noqa: E402
 
 SCHEMA = "stage1a_gs_r0_v1"
@@ -308,6 +309,19 @@ def main() -> int:
     reread = load_gsplat_npz_v1(npz_path, expected_sha256=artifact_sha, expected_point_count=n_init, expected_sh_degree=0)
     assert np.allclose(reread.means_splat_m, means, atol=0), "artifact readback mismatch"
 
+    # Interchange copy for third-party 3DGS viewers (流程手册 4.1 ".splat 导出").
+    # The npz stays the artifact of record -- it is what the renderer consumes
+    # and what the registry hashes.  COLOR_DIRECT_RGB is not a preference: the
+    # `rasterization` call above is handed a [N,3] colors tensor, which gsplat
+    # treats as literal RGB rather than an SH band, so the PLY has to re-encode
+    # those values into f_dc for a viewer to show the same colours.
+    ply_report = write_splat_ply(
+        out_dir / "gs_r0.splat.ply",
+        means_splat_m=means, quats_wxyz=quats, scales_m=scales,
+        opacities=opacities, sh_coefficients=sh,
+        color_convention=COLOR_DIRECT_RGB,
+    )
+
     # re-render from the RE-READ artifact to prove the round trip
     params_rt = [
         torch.tensor(reread.means_splat_m, device=DEVICE),
@@ -346,6 +360,7 @@ def main() -> int:
         "gpu": torch.cuda.get_device_name(0),
         "artifact_npz": str(npz_path),
         "artifact_sha256": artifact_sha,
+        "interchange_ply": ply_report,
         "metrics_train": m_train,
         "metrics_dev": m_dev,
         "metrics_test": m_test,

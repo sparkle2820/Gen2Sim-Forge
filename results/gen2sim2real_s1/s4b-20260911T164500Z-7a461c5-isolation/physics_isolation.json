@@ -1,0 +1,27 @@
+{
+  "steps": 400,
+  "render_off_vs_render_on": {
+    "identical": false,
+    "qpos_max_abs_diff": 1.0132789611816406e-06,
+    "qvel_max_abs_diff": 3.528594970703125e-05,
+    "qpos_final_max_abs_diff": 1.0132789611816406e-06,
+    "first_differing_step": 229
+  },
+  "render_off_vs_itself": {
+    "identical": true,
+    "qpos_max_abs_diff": 0.0,
+    "qvel_max_abs_diff": 0.0,
+    "qpos_final_max_abs_diff": 0.0,
+    "first_differing_step": -1
+  },
+  "render_off_vs_perturbed_1e-9": {
+    "identical": false,
+    "qpos_max_abs_diff": 0.09194312058389187,
+    "qvel_max_abs_diff": 3.713897705078125,
+    "qpos_final_max_abs_diff": 0.09194312058389187,
+    "first_differing_step": 0
+  },
+  "scene_actually_moved_max_qpos_travel": 1.8256720900535583,
+  "verdict": "NOT ISOLATED",
+  "comparison_is_sensitive": true
+}

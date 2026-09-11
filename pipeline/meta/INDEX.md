@@ -27,6 +27,7 @@ their role reads as — see `legacy/README.md`.
 |---|---|---|
 | `appearance_gsplat_adapter.py` | library | imported by 3 |
 | `appearance_gsplat_artifact.py` | library | imported by 3 |
+| `appearance_gsplat_ply.py` | library | imported by 2 |
 | `appearance_manifest.py` | library | imported by 9 |
 | `appearance_recorder.py` | library | imported by 1 |
 | `appearance_renderer.py` | library | imported by 7 |
@@ -239,13 +240,13 @@ their role reads as — see `legacy/README.md`.
 
 | role | count |
 |---|---:|
-| library | 83 |
+| library | 84 |
 | tool | 27 |
 | one-off | 34 |
 
 | directory | modules |
 |---|---:|
-| `appearance/` | 14 |
+| `appearance/` | 15 |
 | `assets/` | 21 |
 | `corpus/` | 8 |
 | `env/` | 25 |
