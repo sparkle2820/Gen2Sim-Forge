@@ -87,6 +87,7 @@ def make_condition_xml(
     cameras: list[dict],
     out_path: Path,
     extra_material: dict | None = None,
+    base_body_name: str | None = None,
 ) -> Path:
     """Write a run-local MJCF: condition materials + injected fixed cameras.
 
@@ -95,10 +96,27 @@ def make_condition_xml(
     geoms would still claim pixels in the segmentation buffer, so removed
     rather than hidden.  The physics snapshot comes from the unmodified model
     in stage1a_asset_import; these XMLs are render-only artifacts.
+
+    ``base_body_name`` pins the frame.  The canonical mesh and the camera plan
+    both live in the base body's local frame -- ``stage1a_asset_import``
+    reconstructs vertices with ``body_pos``/``body_quat`` removed -- so the
+    condition render has to place that body at the origin too.  Measured on
+    2026-09-10 with A07 akita_black_bowl, whose source MJCF puts the body at
+    ``pos="0 -0.1 0"``: leaving the pose in shifted the rendered object 0.1 m
+    off the cameras' look-at target and drove the bake-back control to
+    silhouette IoU 0.093 and depth p95 0.128 m.  A01/A04/A06 all happen to sit
+    at the origin, which is why three passing assets never exposed this.
     """
     tree = _load(mjcf)
     root = tree.getroot()
     removed = {"visual": 0, "collision": 0}
+
+    if base_body_name:
+        for body in root.iter("body"):
+            if body.get("name") == base_body_name:
+                body.set("pos", "0 0 0")
+                body.set("quat", "1 0 0 0")
+                break
 
     # the condition XML lives in the run dir, so resolve every asset path
     # against the source XML's directory and pin it absolutely
@@ -405,7 +423,8 @@ def main() -> int:
                 (asset_out / condition / "proc_truth_record.json").write_text(
                     json.dumps(tex_info, indent=2), encoding="utf-8"
                 )
-            make_condition_xml(mjcf, condition, cameras, xml_path, extra)
+            make_condition_xml(mjcf, condition, cameras, xml_path, extra,
+                               base_body_name=prov.get("base_body_name"))
 
             # resolve mask geom ids from the compiled condition model
             model = mujoco.MjModel.from_xml_path(str(xml_path))

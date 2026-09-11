@@ -324,7 +324,12 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
     if gen_report.get("error"):
         raise SystemExit(f"generate step recorded an error, refusing to evaluate: {gen_report['error']}")
 
-    gates = json.loads((run_dir / "gates.json").read_text())
+    # Assets calibrated after the original freeze carry their own gates file
+    # (see stage1a_controls --gates-out); fall back to the shared one.
+    gates_path = run_dir / ("gates_%s.json" % asset)
+    if not gates_path.exists():
+        gates_path = run_dir / "gates.json"
+    gates = json.loads(gates_path.read_text())
     cameras = json.loads((run_dir / f"camera_{args.split}_{asset}.json").read_text())["cameras"]
     # Same look-at target the frozen A_CPU conditioning used (stage1a_conditioning.main:
     # canonical provenance bbox center, NOT the origin) -- required for render_condition's

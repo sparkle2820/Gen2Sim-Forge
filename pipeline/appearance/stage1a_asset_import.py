@@ -53,8 +53,17 @@ from asset_registry import geometry_hash  # noqa: E402
 
 SCHEMA = "stage1a_asset_import_v1"
 
-# Assets this module accepts, mirroring the planning package's pilot list.
-PILOT_IDS = ("A01", "A04", "A06")
+# Every id this module knows how to import.  A06 stays here so the frozen
+# Stage1 A run remains reproducible; it is no longer in ACTIVE_IDS because it
+# ships no source texture (Stage1 A had to synthesise a checker as tool truth)
+# and is the only pilot with zero coverage in the repo's CoACD results
+# (0 files under results/coacd_* mention basic_popup_toaster, against 411 for
+# porcelain_mug and 24 for cream_cheese).  A07 akita_black_bowl replaces it:
+# real scanned texture, complete CoACD coverage (20 hulls, 5.59 mm Hausdorff),
+# and a concave shape neither the A01 box nor the A04 mug covers.
+KNOWN_IDS = ("A01", "A04", "A06", "A07")
+ACTIVE_IDS = ("A01", "A04", "A07")
+PILOT_IDS = ACTIVE_IDS  # kept as the historical name used by callers
 
 # Kitchen.xml facts for the toaster wrapper, verified against
 # /home/sparkle1128/sim/mujoco_warp/benchmarks/kitchen/kitchen.xml on 2026-09-05
@@ -96,6 +105,14 @@ SEMANTIC_CONSTRAINTS = {
         "task_relevance": "slot openings are contact-relevant; no source texture exists",
         "must_preserve": ["slot openings", "procedural truth clearly marked synthetic"],
         "source": "plan execution-plan.md sections 3 and 5 / L06, L08",
+    },
+    "A07": {
+        "identity": "black ceramic bowl (LIBERO stable_scanned_objects)",
+        "task_relevance": "'black bowl' is a BDDL goal object across several "
+        "libero_spatial and libero_object tasks; its colour is the discriminator "
+        "against the red/white bowls in the same scenes",
+        "must_preserve": ["black body colour identity", "open cavity", "rim profile"],
+        "source": "A06 replacement, 2026-09-10; see KNOWN_IDS/ACTIVE_IDS above",
     },
 }
 
@@ -660,18 +677,34 @@ def main() -> int:
     run_dir.mkdir(parents=True, exist_ok=True)
 
     ids = [a.strip() for a in args.assets.split(",") if a.strip()]
-    unknown = [a for a in ids if a not in PILOT_IDS]
+    unknown = [a for a in ids if a not in KNOWN_IDS]
     if unknown:
-        raise SystemExit(f"stage1a handles only {PILOT_IDS}, got {unknown}")
+        raise SystemExit(f"stage1a handles only {KNOWN_IDS}, got {unknown}")
 
     results = [process_asset(a, inventory, run_dir) for a in ids]
+
+    # Merge rather than replace: adding one asset to an existing run must not
+    # drop the others from import_report.json, which stage1a_conditioning and
+    # stage1a_controls read as their asset table.  On a clean run dir there is
+    # nothing to merge, so the frozen three-asset command is unchanged.
+    report_path = run_dir / "import_report.json"
+    previous = []
+    if report_path.exists():
+        try:
+            previous = json.loads(report_path.read_text(encoding="utf-8")).get("assets", [])
+        except (OSError, ValueError):
+            previous = []
+    fresh = {r["asset_id"] for r in results}
+    merged = [r for r in previous if r["asset_id"] not in fresh] + results
+    merged.sort(key=lambda r: r["asset_id"])
+
     report = {
         "schema": SCHEMA,
         "inventory": args.inventory,
         "code_baseline": inventory.get("code_baseline"),
-        "assets": results,
+        "assets": merged,
     }
-    (run_dir / "import_report.json").write_text(
+    report_path.write_text(
         json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     for r in results:

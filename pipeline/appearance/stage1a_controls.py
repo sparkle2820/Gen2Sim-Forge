@@ -482,6 +482,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", required=True)
     parser.add_argument("--assets", default="A01,A04,A06")
+    # A gates file carries one methodological promise -- frozen_at
+    # BEFORE_ANY_GENERATION_OUTPUT for the assets inside it.  Calibrating a new
+    # asset into a file whose other assets have already been generated against
+    # would falsify that promise for the file as a whole, so a new asset gets
+    # its own file instead of being merged in.
+    parser.add_argument("--gates-out", default="gates.json",
+                        help="gates filename inside the run dir")
     args = parser.parse_args()
 
     run_dir = Path(args.run_dir)
@@ -567,7 +574,7 @@ def main() -> int:
     gates["content_sha256"] = hashlib.sha256(
         json.dumps(gates, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
     ).hexdigest()
-    (run_dir / "gates.json").write_text(
+    (run_dir / args.gates_out).write_text(
         json.dumps(gates, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 

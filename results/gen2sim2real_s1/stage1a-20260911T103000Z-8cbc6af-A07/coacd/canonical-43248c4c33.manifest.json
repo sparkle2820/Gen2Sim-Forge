@@ -1,0 +1,98 @@
+{
+  "convex_repair_count": 0,
+  "elapsed_seconds": 0.13233343895990402,
+  "output_faces": 2822,
+  "output_vertices": 1413,
+  "parameters": {
+    "apx_mode": "ch",
+    "decimate": false,
+    "extrude": false,
+    "extrude_margin": 0.01,
+    "max_ch_vertex": 256,
+    "max_convex_hull": -1,
+    "mcts_iterations": 150,
+    "mcts_max_depth": 3,
+    "mcts_nodes": 20,
+    "merge": true,
+    "pca": false,
+    "preprocess_mode": "auto",
+    "preprocess_resolution": 50,
+    "real_metric": true,
+    "resolution": 2000,
+    "seed": 0,
+    "threshold": 0.05
+  },
+  "part_count": 1,
+  "parts": [
+    {
+      "bounds": [
+        [
+          -0.04170077581428575,
+          -0.021784797258534192,
+          -0.010161405180821224
+        ],
+        [
+          0.042070295254803415,
+          0.021654964362987875,
+          0.01012776104213546
+        ]
+      ],
+      "convex": true,
+      "convex_repair": null,
+      "extents": [
+        0.08377107106908917,
+        0.04343976162152206,
+        0.020289166222956685
+      ],
+      "faces": 2822,
+      "file": "part_000.obj",
+      "index": 0,
+      "raw_convex": true,
+      "raw_faces": 2822,
+      "raw_vertices": 1413,
+      "sha256": "3a2a3193abe89ba347b4e0e7e8fcfe2887f4193fdc27948670e8defa9ffa19fb",
+      "vertices": 1413,
+      "watertight": true
+    }
+  ],
+  "raw_output_faces": 2822,
+  "raw_output_vertices": 1413,
+  "scale_applied": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "source": "/root/stage1a_run/canonical_asset/A01/canonical.obj",
+  "source_mesh": {
+    "bounds": [
+      [
+        -0.041251591,
+        -0.021353767,
+        -0.009711576
+      ],
+      [
+        0.041620656,
+        0.021210864,
+        0.009673343
+      ]
+    ],
+    "extents": [
+      0.082872247,
+      0.042564631,
+      0.019384919
+    ],
+    "faces": 16237,
+    "vertices": 48711,
+    "watertight": false
+  },
+  "source_sha256": "43248c4c335c6697b8e5f8c278241b4567bc928a4b407b0298894c7aed8dae74",
+  "validation": {
+    "convex_repair_limits": {
+      "relative_area_gap": 0.0001,
+      "relative_volume_gap": 1e-06,
+      "surface_gap_over_scale": 0.005,
+      "surface_subdivisions": 8
+    },
+    "repair_numerical_convexity": false
+  }
+}

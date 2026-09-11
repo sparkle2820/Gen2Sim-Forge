@@ -1,0 +1,23 @@
+{
+  "schema": "asset_inventory_v1_addendum",
+  "code_baseline": "8cbc6af",
+  "note": "A06 basic_popup_toaster dropped: no source texture and zero coverage in results/coacd_* (0 files, against 411 for porcelain_mug and 24 for cream_cheese). A07 akita_black_bowl replaces it: real scanned texture, complete CoACD coverage in results/coacd_41assets (20 hulls, 5.59 mm), concave geometry.",
+  "assets": [
+    {
+      "id": "A07",
+      "candidate_id": "akita_black_bowl",
+      "mesh_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/akita_black_bowl.obj",
+      "mjcf_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/akita_black_bowl.xml",
+      "texture_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/texture.png",
+      "source_family": "LIBERO",
+      "mjcf_mesh_scale": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "candidate_geometry_hash": "4b5da9373c564b5e",
+      "source_asset_license": "UNDECLARED",
+      "cpu_xml_compile": "NOT_RUN"
+    }
+  ]
+}
