@@ -5,6 +5,52 @@ documents"). Each round adds its new changes and removes entries confirmed
 obsolete. Durable evidence lives in `results/*/decision.md` and the `docs`
 branch; this file records what moved.
 
+## 2026-09-12
+
+### Why rendering breaks MJWarp physics — four obvious explanations, all falsified
+
+- **The premise is established: the physics is order-dependent by construction.**
+  `mujoco_warp/_src` uses float atomics heavily — `constraint.py` **52**,
+  `smooth.py` 38, `solver.py` 19, `island.py` 17. Float atomic addition does not
+  commute, so once contacts produce constraint rows the solver's output is a
+  function of thread commit order, not of its inputs alone. Without rendering
+  the launch pattern repeats exactly, the commit order repeats, and results are
+  bitwise stable — which is why "identical with rendering off" is a result and
+  not luck.
+- **Contacts are necessary.** In a contact-free scene (zero gravity, no floor,
+  bodies drifting apart, 0 contacts in 1200 steps) rendering is **bitwise
+  harmless**: `render/render` and `off/render` are both identical. The same
+  pairs diverge in the contact-rich scene.
+- **Not generic GPU concurrency.** A comparably sized warp kernel that never
+  touches `Data`, launched every step, changes **nothing** bitwise.
+- **Not per-call Warp module creation.** `render()` does build a fresh module
+  every call (`@wp.kernel(module="unique")` inside the function body), but a
+  do-nothing kernel built the same way every step changes **nothing** bitwise.
+- **Not a change in the contact set.** `qpos` first differs at step **223**;
+  `nacon` only at step **540**. Same contacts, different arithmetic — the
+  contact set diverging is a consequence 317 steps downstream, not the cause.
+- ⚠️ **Still unestablished: what inside `render()` perturbs the order.** Since
+  concurrency and module creation both fail to reproduce it, the trigger is
+  narrower than either. Needs kernel-level profiling or reading the reduction
+  code; not done.
+- **Adopted disposition for S4.** (1) The exit condition (策略成功率对比实验)
+  must be a **statistical** comparison across seeds and episodes, not matched
+  trajectories — which serious RL comparison requires anyway; this finding makes
+  it mandatory rather than merely good practice. (2) For datasets and open-loop
+  evaluation, run physics with rendering **off** (bitwise reproducible), record
+  trajectories, and render frames afterwards from recorded states — this does
+  **not** work for closed-loop vision policies, which need images during the
+  rollout. (3) Whether mujoco_warp offers a deterministic-solver option: not
+  checked.
+- ⚠️ Consequent limit on any "rendering ON vs OFF" policy comparison: the
+  difference necessarily contains this non-reproducibility and cannot be
+  attributed wholly to "sees pixels".
+- The 2026-09-11 isolation entry's "mechanism undetermined, consistent with
+  rounding order changing with kernel scheduling" is **corrected** in place —
+  that form is now falsified.
+- Evidence: `results/gen2sim2real_s1/s4b-20260911T164500Z-7a461c5-isolation/`
+  (addendum).
+
 ## 2026-09-11
 
 ### S2 exits — the collision smoke test, and CoACD's hulls finally do something

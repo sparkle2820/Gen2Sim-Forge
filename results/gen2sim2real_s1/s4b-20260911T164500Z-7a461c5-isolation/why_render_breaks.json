@@ -1,0 +1,72 @@
+{
+  "contact": {
+    "steps_with_contacts": 1087,
+    "pairs": {
+      "off  vs off   (baseline)": {
+        "identical": true,
+        "onset": -1,
+        "final": 0.0,
+        "max": 0.0
+      },
+      "render vs render": {
+        "identical": false,
+        "onset": 223,
+        "final": 0.018750347197055817,
+        "max": 0.20065192878246307
+      },
+      "busy vs busy  (unrelated GPU work)": {
+        "identical": true,
+        "onset": -1,
+        "final": 0.0,
+        "max": 0.0
+      },
+      "off  vs render": {
+        "identical": false,
+        "onset": 223,
+        "final": 0.006398424506187439,
+        "max": 0.025224268436431885
+      },
+      "off  vs busy": {
+        "identical": true,
+        "onset": -1,
+        "final": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "contactless": {
+    "steps_with_contacts": 0,
+    "pairs": {
+      "off  vs off   (baseline)": {
+        "identical": true,
+        "onset": -1,
+        "final": 0.0,
+        "max": 0.0
+      },
+      "render vs render": {
+        "identical": true,
+        "onset": -1,
+        "final": 0.0,
+        "max": 0.0
+      },
+      "busy vs busy  (unrelated GPU work)": {
+        "identical": true,
+        "onset": -1,
+        "final": 0.0,
+        "max": 0.0
+      },
+      "off  vs render": {
+        "identical": true,
+        "onset": -1,
+        "final": 0.0,
+        "max": 0.0
+      },
+      "off  vs busy": {
+        "identical": true,
+        "onset": -1,
+        "final": 0.0,
+        "max": 0.0
+      }
+    }
+  }
+}
