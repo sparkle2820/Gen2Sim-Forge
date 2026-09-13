@@ -29,8 +29,11 @@ from physics_acceptance import (  # noqa: E402
     FAIL,
     PASS,
     ContainerSpec,
+    cavity_depth_error,
     contained_and_supported,
+    grasp_outcome,
     hull_manifest,
+    rotational_stability,
     summarise,
 )
 
@@ -158,3 +161,127 @@ def test_summarise_turns_failures_into_a_non_zero_exit_code():
     assert summarise([{"verdict": PASS}, {"verdict": FAIL}])["exit_code"] == 1
     assert summarise([{"verdict": ERROR}])["exit_code"] == 1
     assert summarise([{"verdict": PASS}, {"verdict": ERROR}])["verdict"] == ERROR
+
+
+# --- grasp / stability / cavity (W1) ---------------------------------------
+
+LIFT = 0.10
+
+
+def grasp(rise=LIFT, contacts=2, slip=0.0, penetration=0.0):
+    return grasp_outcome(rise, LIFT, contacts, slip, penetration)
+
+
+def test_a_real_grasp_passes():
+    assert grasp()["verdict"] == PASS
+
+
+def test_an_object_left_behind_is_not_a_grasp():
+    """No collision hulls: the fingers close through it and the hand leaves."""
+    r = grasp(rise=0.0, contacts=0)
+    assert r["verdict"] == FAIL
+    assert r["conditions"]["lifted"] is False
+
+
+def test_resting_on_one_finger_is_not_a_grasp():
+    """Riding up on a single finger is being carried, not being held."""
+    r = grasp(rise=LIFT, contacts=1)
+    assert r["verdict"] == FAIL
+    assert r["conditions"]["pinched"] is False
+    assert r["conditions"]["lifted"] is True, "it did rise -- only the pinch failed"
+
+
+def test_an_object_that_squirts_out_is_not_a_grasp():
+    """Frictionless contact: it rises a little, then slides free."""
+    r = grasp(rise=LIFT, contacts=2, slip=0.05)
+    assert r["verdict"] == FAIL
+    assert r["conditions"]["held"] is False
+
+
+def test_fingers_tunnelling_into_the_object_is_not_a_grasp():
+    r = grasp(rise=LIFT, contacts=2, penetration=-0.008)
+    assert r["verdict"] == FAIL
+    assert r["conditions"]["intact"] is False
+
+
+def test_each_negative_trips_a_different_condition():
+    negatives = {
+        "left behind": grasp(rise=0.0, contacts=0),
+        "one finger": grasp(rise=LIFT, contacts=1),
+        "squirted out": grasp(rise=LIFT, contacts=2, slip=0.05),
+        "tunnelled": grasp(rise=LIFT, contacts=2, penetration=-0.008),
+    }
+    first_failed = set()
+    for name, r in negatives.items():
+        assert r["verdict"] == FAIL, name
+        first_failed.add([k for k, ok in r["conditions"].items() if not ok][0])
+    assert len(first_failed) == 4, "negatives collapse onto %s" % first_failed
+
+
+def test_a_partial_lift_below_the_fraction_is_rejected():
+    assert grasp(rise=LIFT * 0.3)["verdict"] == FAIL
+    assert grasp(rise=LIFT * 0.9)["verdict"] == PASS
+
+
+def test_a_zero_lift_is_an_error_not_a_verdict():
+    """Asking "did it rise with the hand" when the hand never moved."""
+    r = grasp_outcome(0.0, 0.0, 2, 0.0, 0.0)
+    assert r["verdict"] == ERROR
+
+
+def test_non_finite_measurements_are_an_error():
+    assert grasp_outcome(float("nan"), LIFT, 2, 0.0, 0.0)["verdict"] == ERROR
+
+
+def test_rotational_stability_needs_every_orientation_to_settle():
+    n = 6
+    ok = rotational_stability([None] * n, [1e-6] * n, [-1e-5] * n, [True] * n)
+    assert ok["verdict"] == PASS
+    assert ok["orientations"] == n
+
+    moving = [1e-6] * n
+    moving[3] = 0.4
+    bad = rotational_stability([None] * n, moving, [-1e-5] * n, [True] * n)
+    assert bad["verdict"] == FAIL
+    assert "orientation 3" in bad["reason"]
+
+
+def test_rotational_stability_catches_one_bad_pose_among_many():
+    """A hull set fine on its base and degenerate on its rim shows up once."""
+    n = 12
+    pens = [-1e-5] * n
+    pens[7] = -0.02
+    r = rotational_stability([None] * n, [1e-6] * n, pens, [True] * n)
+    assert r["verdict"] == FAIL
+    assert "orientation 7" in r["reason"]
+
+
+def test_rotational_stability_reports_non_finite_states():
+    flags = [True] * 4
+    flags[2] = False
+    r = rotational_stability([None] * 4, [0.0] * 4, [0.0] * 4, flags)
+    assert r["verdict"] == FAIL
+    assert "non-finite" in r["reason"]
+
+
+def test_no_orientations_is_an_error():
+    assert rotational_stability([], [], [], [])["verdict"] == ERROR
+
+
+def test_cavity_depth_error_measures_how_far_off_the_floor_is():
+    """Binary containment cannot see a cavity whose bottom is in the wrong place."""
+    good = cavity_depth_error(probe_rest_z_m=0.014, probe_radius_m=0.012,
+                              expected_inner_floor_z_m=0.002, tolerance_m=0.003)
+    assert good["verdict"] == PASS
+    assert abs(good["error_m"]) < 1e-9
+
+    shallow = cavity_depth_error(probe_rest_z_m=0.030, probe_radius_m=0.012,
+                                 expected_inner_floor_z_m=0.002, tolerance_m=0.003)
+    assert shallow["verdict"] == FAIL
+    assert shallow["error_m"] > 0
+    assert "intrude into the cavity" in shallow["reason"]
+
+
+def test_cavity_depth_error_rejects_non_finite_input():
+    r = cavity_depth_error(float("nan"), 0.012, 0.002, 0.003)
+    assert r["verdict"] == ERROR

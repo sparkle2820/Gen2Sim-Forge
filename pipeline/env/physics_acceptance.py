@@ -160,3 +160,122 @@ def summarise(results) -> dict:
         verdict = PASS
     return {"verdict": verdict, "counts": counts,
             "exit_code": 0 if verdict == PASS else 1}
+
+
+# --- grasp and stability predicates ----------------------------------------
+#
+# Dropping an object and watching it settle says the collider is not broken.
+# It does not say the collider can be USED.  A shell whose hulls are too coarse
+# at the rim, or whose friction never made it into the MJCF, lands perfectly
+# well and cannot be picked up -- and picking things up is what these assets
+# exist for.  `流程手册` S2.7 lists grasping alongside dropping for exactly
+# that reason.
+#
+# Four conditions, each rejecting a different way a grasp can be fake:
+#
+#   lifted        the object rose with the hand rather than staying behind;
+#   pinched       it touches at least two distinct finger geoms, so it is held
+#                 rather than merely resting on one of them;
+#   held          it did not slide out of the hand while being carried;
+#   intact        no finger tunnelled into it.
+#
+# A test asserts that each negative trips its own condition, because a
+# predicate that rejects everything for one reason proves nothing.
+
+DEFAULT_SLIP_TOL_M = 0.01
+DEFAULT_LIFT_FRACTION = 0.6
+# Persistent interpenetration while carrying, in metres -- the same tolerance
+# the drop test uses.  An earlier draft defaulted this to the SPEED tolerance,
+# which happens to be the same number and means something else entirely.
+DEFAULT_PENETRATION_TOL_M = 1e-3
+
+
+def grasp_outcome(object_rise_m, hand_lift_m, distinct_finger_contacts,
+                  slip_m, penetration_m,
+                  lift_fraction: float = DEFAULT_LIFT_FRACTION,
+                  slip_tol_m: float = DEFAULT_SLIP_TOL_M,
+                  penetration_tol_m: float = DEFAULT_PENETRATION_TOL_M) -> dict:
+    """Did the hand actually pick the object up and keep it?
+
+    ``penetration_m`` is the deepest (most negative) contact distance seen while
+    carrying; it is compared against a tolerance in the same units as
+    ``contained_and_supported`` uses.
+    """
+    values = (float(object_rise_m), float(hand_lift_m), float(slip_m),
+              float(penetration_m))
+    if not all(math.isfinite(v) for v in values):
+        return {"verdict": ERROR, "reason": "non-finite grasp measurements",
+                "conditions": {}}
+    if float(hand_lift_m) <= 0.0:
+        return {"verdict": ERROR, "reason": "hand_lift_m must be positive",
+                "conditions": {}}
+    conditions = {
+        "lifted": float(object_rise_m) >= float(lift_fraction) * float(hand_lift_m),
+        "pinched": int(distinct_finger_contacts) >= 2,
+        "held": abs(float(slip_m)) <= float(slip_tol_m),
+        "intact": abs(float(penetration_m)) <= float(penetration_tol_m),
+    }
+    failed = [k for k, ok in conditions.items() if not ok]
+    return {
+        "verdict": PASS if not failed else FAIL,
+        "reason": "" if not failed else "failed: " + ", ".join(failed),
+        "conditions": conditions,
+        "measured": {"object_rise_m": float(object_rise_m),
+                     "hand_lift_m": float(hand_lift_m),
+                     "distinct_finger_contacts": int(distinct_finger_contacts),
+                     "slip_m": float(slip_m),
+                     "penetration_m": float(penetration_m)},
+    }
+
+
+def rotational_stability(initial_quats, final_speeds, penetrations,
+                         finite_flags, speed_tol_mps: float = DEFAULT_SPEED_TOL_MPS,
+                         penetration_tol_m: float = 1e-3) -> dict:
+    """Does the object come to rest from every orientation it is dropped in?
+
+    One resting pose proves the collider works for one resting pose.  A hull set
+    that is fine on its base and degenerate on its rim shows up only when the
+    object lands on the rim.
+    """
+    n = len(initial_quats)
+    if n == 0:
+        return {"verdict": ERROR, "reason": "no orientations given"}
+    bad = []
+    for i in range(n):
+        if not finite_flags[i]:
+            bad.append("orientation %d produced non-finite state" % i)
+        elif float(final_speeds[i]) > speed_tol_mps:
+            bad.append("orientation %d still moving at %.4g m/s"
+                       % (i, float(final_speeds[i])))
+        elif abs(float(penetrations[i])) > penetration_tol_m:
+            bad.append("orientation %d penetrates %.4g m"
+                       % (i, abs(float(penetrations[i]))))
+    return {"verdict": PASS if not bad else FAIL,
+            "orientations": n, "failures": bad,
+            "reason": "" if not bad else "; ".join(bad[:3])}
+
+
+def cavity_depth_error(probe_rest_z_m, probe_radius_m, expected_inner_floor_z_m,
+                       tolerance_m: float) -> dict:
+    """How far off is the cavity's effective floor from the geometry's?
+
+    The single-hull negative in the S2 smoke test showed the cavity being FILLED
+    is detectable.  This asks the quantitative version: a decomposition can keep
+    the cavity open and still put its bottom in the wrong place, which a probe
+    resting too high reveals and a binary containment check does not.
+    """
+    for name, value in (("probe_rest_z_m", probe_rest_z_m),
+                        ("expected_inner_floor_z_m", expected_inner_floor_z_m)):
+        if not math.isfinite(float(value)):
+            return {"verdict": ERROR, "reason": "%s is not finite" % name}
+    effective = float(probe_rest_z_m) - float(probe_radius_m)
+    error = effective - float(expected_inner_floor_z_m)
+    ok = abs(error) <= float(tolerance_m)
+    return {"verdict": PASS if ok else FAIL,
+            "effective_floor_z_m": effective,
+            "expected_inner_floor_z_m": float(expected_inner_floor_z_m),
+            "error_m": error, "tolerance_m": float(tolerance_m),
+            "reason": "" if ok else (
+                "cavity floor is %+.4f m from the geometry's; the hulls %s"
+                % (error, "intrude into the cavity" if error > 0
+                   else "sit below the surface"))}
