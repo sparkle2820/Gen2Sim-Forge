@@ -1,0 +1,98 @@
+
+
+
+
+
+
+acceptance3 A01: 24 views rendered in 0.8 s; nearest existing view: {'development': 2.55, 'acceptance': 2.12, 'acceptance2': 2.31, 'test': 1.94}
+acceptance3 A04: 24 views rendered in 0.9 s; nearest existing view: {'development': 2.55, 'acceptance': 2.12, 'acceptance2': 2.31, 'test': 1.94}
+acceptance3 A07: 24 views rendered in 1.0 s; nearest existing view: {'development': 2.55, 'acceptance': 2.12, 'acceptance2': 2.31, 'test': 1.94}
+scored A01/development: 12 conditions x 32 views in 30 s
+scored A01/acceptance: 12 conditions x 24 views in 23 s
+scored A01/acceptance2: 12 conditions x 24 views in 23 s
+scored A01/acceptance3: 12 conditions x 24 views in 22 s
+scored A04/development: 12 conditions x 32 views in 30 s
+scored A04/acceptance: 12 conditions x 24 views in 23 s
+scored A04/acceptance2: 12 conditions x 24 views in 23 s
+scored A04/acceptance3: 12 conditions x 24 views in 22 s
+scored A07/development: 12 conditions x 32 views in 31 s
+scored A07/acceptance: 12 conditions x 24 views in 23 s
+scored A07/acceptance2: 12 conditions x 24 views in 23 s
+scored A07/acceptance3: 12 conditions x 24 views in 24 s
+
+thresholds changed from v3:
+  A01 {'occlusion_order_agreement_min': {'v3': 0.8285, 'v4': 'inf'}}
+  A04 {'occlusion_order_agreement_min': {'v3': 0.8929, 'v4': 'inf'}}
+  A07 {'occlusion_order_agreement_min': {'v3': 0.95, 'v4': 'inf'}}
+
+correct face across the four same-envelope sets: worst view vs mean
+  A01 silhouette_iou_min               deve 0.7549  acce 0.7572  acce 0.7721  acce 0.7958  | range 0.0410
+  A01 silhouette_iou_mean              deve 0.8940  acce 0.8930  acce 0.8918  acce 0.8966  | range 0.0048
+  A01 occlusion_order_agreement_min    deve 0.9142  acce 0.8855  acce 0.8180  acce 0.9570  | range 0.1390
+  A01 occlusion_order_agreement_mean   deve 0.9837  acce 0.9778  acce 0.9667  acce 0.9887  | range 0.0220
+  A04 silhouette_iou_min               deve 0.8812  acce 0.8905  acce 0.9067  acce 0.9104  | range 0.0292
+  A04 silhouette_iou_mean              deve 0.9476  acce 0.9465  acce 0.9478  acce 0.9488  | range 0.0023
+  A04 occlusion_order_agreement_min    deve 0.9465  acce 0.9573  acce 0.9501  acce 0.9474  | range 0.0108
+  A04 occlusion_order_agreement_mean   deve 0.9933  acce 0.9947  acce 0.9931  acce 0.9918  | range 0.0030
+  A04 hole_alpha_p95_max               deve 0.4505  acce 0.5519  acce 0.4684  acce 0.4369  | range 0.1150
+  A04 hole_alpha_p95_mean              deve 0.2277  acce 0.2519  acce 0.2620  acce 0.2662  | range 0.0385
+  A07 silhouette_iou_min               deve 0.8531  acce 0.8524  acce 0.8621  acce 0.8580  | range 0.0097
+  A07 silhouette_iou_mean              deve 0.8861  acce 0.8865  acce 0.8868  acce 0.8858  | range 0.0010
+  A07 occlusion_order_agreement_min    deve 0.9955  acce 0.9914  acce 0.9985  acce 0.9985  | range 0.0071
+  A07 occlusion_order_agreement_mean   deve 0.9997  acce 0.9994  acce 0.9998  acce 0.9998  | range 0.0004
+
+=== A01 ===
+  development  positive PASS (tightest sil_iou_mean_min +0.0108) | false accepts 2mm none | frozen72 FAIL | other negatives passing ['N_rot_x_2deg']
+  acceptance   positive PASS (tightest sil_iou_mean_min +0.0098) | false accepts 2mm none | frozen72 FAIL | other negatives passing ['N_rot_x_2deg']
+  acceptance2  positive PASS (tightest sil_iou_mean_min +0.0086) | false accepts 2mm none | frozen72 FAIL | other negatives passing ['N_rot_x_2deg']
+  acceptance3  positive PASS (tightest sil_iou_mean_min +0.0134) | false accepts 2mm none | frozen72 FAIL | other negatives passing ['N_rot_x_2deg']
+      P_dense            deve PASS    accee PASS    acce2 PASS    acce3 PASS  
+      N_frozen72         deve FAIL  order_mean,sil_edge_p95_px,sil_iou,sil_iou_mean  accee FAIL  sil_edge_p95_px,sil_iou,sil_iou_mean  acce2 FAIL  order_mean,sil_edge_p95_px,sil_iou,sil_iou_mean  acce3 FAIL  order_mean,sil_edge_p95_px,sil_iou,sil_iou_mean
+      N_shift_111_2mm    deve FAIL  order_mean,sil_iou_mean  accee FAIL  order_mean,sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  order_mean,sil_iou_mean
+      N_shift_111_5mm    deve FAIL  order_mean,sil_iou_mean  accee FAIL  order_mean,sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  order_mean,sil_iou_mean
+      N_shift_+x_2mm     deve FAIL  order_mean,sil_iou_mean  accee FAIL  order_mean,sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  sil_iou_mean
+      N_shift_-x_2mm     deve FAIL  order_mean,sil_iou_mean  accee FAIL  order_mean,sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  order_mean,sil_iou_mean
+      N_shift_+y_2mm     deve FAIL  sil_iou_mean  accee FAIL  sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  sil_iou_mean
+      N_shift_-y_2mm     deve FAIL  order_mean,sil_iou_mean  accee FAIL  order_mean,sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  sil_iou_mean
+      N_shift_+z_2mm     deve FAIL  order_mean,sil_iou_mean  accee FAIL  order_mean,sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  order_mean,sil_iou_mean
+      N_shift_-z_2mm     deve FAIL  order_mean,sil_iou_mean  accee FAIL  order_mean,sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  order_mean,sil_iou_mean
+      N_rot_x_2deg       deve PASS    accee PASS    acce2 PASS    acce3 PASS  
+      N_rot_y_2deg       deve FAIL  sil_iou_mean  accee FAIL  sil_iou_mean  acce2 FAIL  sil_iou_mean  acce3 FAIL  sil_iou_mean
+
+=== A04 ===
+  development  positive PASS (tightest sil_iou_mean_min +0.0090) | false accepts 2mm none | frozen72 FAIL | other negatives passing none
+  acceptance   positive PASS (tightest sil_iou_mean_min +0.0079) | false accepts 2mm none | frozen72 FAIL | other negatives passing none
+  acceptance2  positive PASS (tightest sil_iou_mean_min +0.0092) | false accepts 2mm none | frozen72 FAIL | other negatives passing none
+  acceptance3  positive PASS (tightest hole_mean_max +0.0061) | false accepts 2mm none | frozen72 FAIL | other negatives passing none
+      P_dense            deve PASS    accee PASS    acce2 PASS    acce3 PASS  
+      N_frozen72         deve FAIL  hole_mean,sil_edge_p95_px,sil_iou,sil_iou_mean  accee FAIL  hole_mean,sil_edge_p95_px,sil_iou,sil_iou_mean  acce2 FAIL  hole_mean,sil_edge_p95_px,sil_iou,sil_iou_mean  acce3 FAIL  hole,hole_mean,sil_edge_p95_px,sil_iou,sil_iou_mean
+      N_shift_111_2mm    deve FAIL  hole_mean,order_mean,sil_iou_mean  accee FAIL  hole_mean,order_mean,sil_iou_mean  acce2 FAIL  hole_mean,order_mean,sil_iou_mean  acce3 FAIL  hole_mean,order_mean,sil_iou_mean
+      N_shift_111_5mm    deve FAIL  hole,hole_mean,order_mean,sil_iou_mean  accee FAIL  hole,hole_mean,order_mean,sil_iou_mean  acce2 FAIL  hole,hole_mean,order_mean,sil_iou_mean  acce3 FAIL  hole,hole_mean,order_mean,sil_iou_mean
+      N_shift_+x_2mm     deve FAIL  hole_mean,order_mean,sil_iou_mean  accee FAIL  hole_mean,order_mean,sil_iou_mean  acce2 FAIL  hole_mean,order_mean,sil_iou_mean  acce3 FAIL  hole_mean,order_mean,sil_iou_mean
+      N_shift_-x_2mm     deve FAIL  hole_mean,order_mean  accee FAIL  hole,hole_mean,order_mean  acce2 FAIL  hole_mean,order_mean  acce3 FAIL  hole_mean,order_mean
+      N_shift_+y_2mm     deve FAIL  hole_mean,order_mean,sil_iou_mean  accee FAIL  hole_mean,order_mean,sil_iou_mean  acce2 FAIL  hole_mean,order_mean,sil_iou_mean  acce3 FAIL  hole_mean,order_mean,sil_iou_mean
+      N_shift_-y_2mm     deve FAIL  hole_mean,order_mean,sil_iou_mean  accee FAIL  hole_mean,order_mean,sil_iou_mean  acce2 FAIL  hole_mean,order_mean,sil_iou_mean  acce3 FAIL  hole_mean,order_mean,sil_iou_mean
+      N_shift_+z_2mm     deve FAIL  hole_mean,order_mean,sil_iou_mean  accee FAIL  hole_mean,order_mean,sil_iou_mean  acce2 FAIL  hole_mean,order_mean,sil_iou_mean  acce3 FAIL  hole_mean,order_mean,sil_iou_mean
+      N_shift_-z_2mm     deve FAIL  hole_mean,sil_iou_mean  accee FAIL  hole_mean,sil_iou_mean  acce2 FAIL  hole_mean,sil_iou_mean  acce3 FAIL  hole_mean,sil_iou_mean
+      N_rot_x_2deg       deve FAIL  order_mean  accee FAIL  order_mean  acce2 FAIL  hole_mean,order_mean  acce3 FAIL  hole_mean,order_mean
+      N_rot_y_2deg       deve FAIL  order_mean  accee FAIL  hole_mean,order_mean  acce2 FAIL  hole_mean,order_mean  acce3 FAIL  hole_mean,order_mean
+
+=== A07 ===
+  development  positive PASS (tightest sil_iou_mean_min +0.0033) | false accepts 2mm none | frozen72 PASS | other negatives passing none
+  acceptance   positive PASS (tightest sil_iou_mean_min +0.0037) | false accepts 2mm none | frozen72 PASS | other negatives passing none
+  acceptance2  positive PASS (tightest sil_iou_mean_min +0.0040) | false accepts 2mm none | frozen72 PASS | other negatives passing none
+  acceptance3  positive PASS (tightest sil_iou_mean_min +0.0030) | false accepts 2mm none | frozen72 PASS | other negatives passing none
+      P_dense            deve PASS    accee PASS    acce2 PASS    acce3 PASS  
+      N_frozen72         deve PASS    accee PASS    acce2 PASS    acce3 PASS  
+      N_shift_111_2mm    deve FAIL  order_mean,sil_iou_mean  accee FAIL  order_mean,sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  order_mean,sil_iou_mean
+      N_shift_111_5mm    deve FAIL  order_mean,sil_iou_mean  accee FAIL  order_mean,sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  order_mean,sil_iou_mean
+      N_shift_+x_2mm     deve FAIL  order_mean,sil_iou_mean  accee FAIL  order_mean,sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  order_mean,sil_iou_mean
+      N_shift_-x_2mm     deve FAIL  order_mean,sil_iou_mean  accee FAIL  sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  order_mean,sil_iou_mean
+      N_shift_+y_2mm     deve FAIL  order_mean,sil_iou_mean  accee FAIL  order_mean,sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  sil_iou_mean
+      N_shift_-y_2mm     deve FAIL  sil_iou_mean  accee FAIL  order_mean,sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  order_mean,sil_iou_mean
+      N_shift_+z_2mm     deve FAIL  order_mean,sil_iou_mean  accee FAIL  order_mean,sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  order_mean,sil_iou_mean
+      N_shift_-z_2mm     deve FAIL  order_mean,sil_iou_mean  accee FAIL  order_mean,sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  order_mean,sil_iou_mean
+      N_rot_x_2deg       deve FAIL  order_mean,sil_iou_mean  accee FAIL  order_mean,sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  order_mean,sil_iou_mean
+      N_rot_y_2deg       deve FAIL  order_mean,sil_iou_mean  accee FAIL  order_mean,sil_iou_mean  acce2 FAIL  order_mean,sil_iou_mean  acce3 FAIL  order_mean,sil_iou_mean
+
+total 299 s; wrote /root/f06_v4

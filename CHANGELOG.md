@@ -7,6 +7,42 @@ branch; this file records what moved.
 
 ## 2026-09-13
 
+### W2f — F06's last edge: the occlusion-order worst-view tier is report-only, verified on a third fresh split
+
+W2e left one sharp edge (A07's order-min threshold at +0.0004) and named a
+fix — a floor on the allowed deficit. This round applied it, and a fresh
+split said the fix was aimed at the wrong thing.
+
+- **v3, the floor, failed on a new asset.** A 0.05 floor was declared before
+  any new view was rendered and a second acceptance split was planned. On it
+  **A01's correct face was rejected** by `occlusion_order_agreement_min`
+  (−0.0105): its worst-view order across three equally hard disjoint sets is
+  0.914 / 0.886 / 0.818, a spread of 0.10, while its mean moves 0.017. The
+  floor never touched A01 — twice its deficit was already 0.17. On the same
+  tier A07's frozen72 passed two sets and failed the third by 0.0016.
+- **Why:** per-view order agreement is a fraction over that view's interior
+  edge pixels, and the worst view is the one with the fewest — a few hundred,
+  just above `MIN_DEPTH_EDGE_PX` — so it is noise by construction. The gross
+  failure it targeted, a flattened interior, is already a FAIL through
+  `CANDIDATE_MISSING`. Across every negative on every split, only A01's
+  rot_x and A07's frozen72 had ever depended on that tier alone.
+- **v4: that tier is report-only (∞ in the threshold file); nothing else
+  changes, and the gate module is untouched** (md5 recorded in the freeze).
+  A third acceptance split was planned after the rule was written. On it:
+  **3/3 positives pass, 18/18 single-axis 2 mm offsets fail, 6/6 diagonal
+  2/5 mm offsets fail**, and every verdict is identical across all four
+  sets — including the two negative results: A07's frozen72 passes geometry
+  on all four (v1 rejected it by an IoU-min shown in w2d to be noise; its
+  problem was appearance, not geometry), and A01's 2° rotation about x
+  escapes on all four (rotation was never the requirement).
+- ⚠️ **Thin where it matters:** the mean tier catches the least-visible
+  single-axis 2 mm offsets by 0.002 (A01 +x) and 0.0027 (A07 +y) on the
+  clean split. 72/72 caught, but "just enough", not "with room". Below 2 mm
+  this gate does not separate.
+- `gates_geometry_v4.json` is the freeze in force (supersedes v3 → v2 → v1);
+  v3 is kept as evidence of the failed attempt. Evidence:
+  `results/gen2sim2real_s1/w2f-20260913T220000Z-00bbb24-f06-holdout/`.
+
 ### W2e — F06 closed: the geometry gate judges two tiers, worst view and cross-view mean
 
 The w2d diagnosis said the thresholds were not the problem, the aggregation
