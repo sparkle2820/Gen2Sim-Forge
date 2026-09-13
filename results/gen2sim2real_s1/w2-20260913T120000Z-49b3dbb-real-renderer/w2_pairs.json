@@ -1,0 +1,158 @@
+{
+  "A01": {
+    "per_view": {
+      "aligned": [
+        {
+          "roi_rgb_mae_255": 13.981428966159127,
+          "silhouette_iou": 0.9795036371416346
+        },
+        {
+          "roi_rgb_mae_255": 3.6244184180972243,
+          "silhouette_iou": 0.9925837320574162
+        },
+        {
+          "roi_rgb_mae_255": 22.16551868907519,
+          "silhouette_iou": 0.9804974125279987
+        },
+        {
+          "roi_rgb_mae_255": 6.918807723409991,
+          "silhouette_iou": 0.988838531696881
+        }
+      ],
+      "displaced_5mm": [
+        {
+          "roi_rgb_mae_255": 18.26991259834504,
+          "silhouette_iou": 0.8761083058327701
+        },
+        {
+          "roi_rgb_mae_255": 10.237526070912883,
+          "silhouette_iou": 0.9148192233298617
+        },
+        {
+          "roi_rgb_mae_255": 24.79799530313168,
+          "silhouette_iou": 0.8740794223826714
+        },
+        {
+          "roi_rgb_mae_255": 14.037917157300873,
+          "silhouette_iou": 0.8641294148556844
+        }
+      ]
+    },
+    "summary": {
+      "aligned": {
+        "roi_rgb_mae_255": 11.672543449185381,
+        "silhouette_iou": 0.9853558283559827
+      },
+      "displaced_5mm": {
+        "roi_rgb_mae_255": 16.83583778242262,
+        "silhouette_iou": 0.882284091600247
+      }
+    },
+    "artifact_sha256": "ba66368dda14a6dc602f0d5a5f15e78d2607dc56933706681598103f7d4309a7",
+    "negative_control_discriminating": true
+  },
+  "A04": {
+    "per_view": {
+      "aligned": [
+        {
+          "roi_rgb_mae_255": 12.255794066317627,
+          "silhouette_iou": 0.9898937548587717
+        },
+        {
+          "roi_rgb_mae_255": 3.8280110592707794,
+          "silhouette_iou": 0.9909585944724134
+        },
+        {
+          "roi_rgb_mae_255": 18.227324100147502,
+          "silhouette_iou": 0.9908319571778372
+        },
+        {
+          "roi_rgb_mae_255": 7.718034404963339,
+          "silhouette_iou": 0.995390280237232
+        }
+      ],
+      "displaced_5mm": [
+        {
+          "roi_rgb_mae_255": 17.999877835951136,
+          "silhouette_iou": 0.9223992035838726
+        },
+        {
+          "roi_rgb_mae_255": 5.393450838085363,
+          "silhouette_iou": 0.9652317880794702
+        },
+        {
+          "roi_rgb_mae_255": 25.704442273432562,
+          "silhouette_iou": 0.902228729461526
+        },
+        {
+          "roi_rgb_mae_255": 10.919261139311901,
+          "silhouette_iou": 0.9381936625382017
+        }
+      ]
+    },
+    "summary": {
+      "aligned": {
+        "roi_rgb_mae_255": 10.507290907674813,
+        "silhouette_iou": 0.9917686466865636
+      },
+      "displaced_5mm": {
+        "roi_rgb_mae_255": 15.00425802169524,
+        "silhouette_iou": 0.9320133459157676
+      }
+    },
+    "artifact_sha256": "92c2cea0587e1e715a1053bd8d9121b831df05dacde2eeb7035251ee7eafa037",
+    "negative_control_discriminating": true
+  },
+  "A07": {
+    "per_view": {
+      "aligned": [
+        {
+          "roi_rgb_mae_255": 11.083876619329189,
+          "silhouette_iou": 0.9898439063438063
+        },
+        {
+          "roi_rgb_mae_255": 4.626402275240954,
+          "silhouette_iou": 0.9835275835275835
+        },
+        {
+          "roi_rgb_mae_255": 13.073246562371928,
+          "silhouette_iou": 0.9940995490369621
+        },
+        {
+          "roi_rgb_mae_255": 13.387684227319024,
+          "silhouette_iou": 0.9928393524283935
+        }
+      ],
+      "displaced_5mm": [
+        {
+          "roi_rgb_mae_255": 25.45964522161015,
+          "silhouette_iou": 0.8934777489992937
+        },
+        {
+          "roi_rgb_mae_255": 17.100173803128456,
+          "silhouette_iou": 0.9428549973717805
+        },
+        {
+          "roi_rgb_mae_255": 27.190062322465764,
+          "silhouette_iou": 0.8890472796388691
+        },
+        {
+          "roi_rgb_mae_255": 27.177379769048585,
+          "silhouette_iou": 0.9037693331967633
+        }
+      ]
+    },
+    "summary": {
+      "aligned": {
+        "roi_rgb_mae_255": 10.542802421065275,
+        "silhouette_iou": 0.9900775978341864
+      },
+      "displaced_5mm": {
+        "roi_rgb_mae_255": 24.231815279063238,
+        "silhouette_iou": 0.9072873398016765
+      }
+    },
+    "artifact_sha256": "28d02e48ca5c1dea52faed280344abd53a13150395d3109261e012f3aac8ed6d",
+    "negative_control_discriminating": true
+  }
+}
