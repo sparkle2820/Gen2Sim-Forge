@@ -96,6 +96,7 @@ their role reads as — see `legacy/README.md`.
 | `mujoco_live.py` | library | imported by 5 |
 | `osc_mass_solve.py` | library | imported by 3 |
 | `paths.py` | library | imported by 1 |
+| `physics_acceptance.py` | library | imported by 1 |
 | `predicate_progress.py` | library | imported by 2 |
 | `setup_robosuite_macros.py` | library | imported by 1 |
 | `training_lane.py` | library | imported by 2 |
@@ -241,7 +242,7 @@ their role reads as — see `legacy/README.md`.
 
 | role | count |
 |---|---:|
-| library | 85 |
+| library | 86 |
 | tool | 27 |
 | one-off | 34 |
 
@@ -250,7 +251,7 @@ their role reads as — see `legacy/README.md`.
 | `appearance/` | 16 |
 | `assets/` | 21 |
 | `corpus/` | 8 |
-| `env/` | 25 |
+| `env/` | 26 |
 | `eval/` | 13 |
 | `experiments/` | 2 |
 | `experiments/preflight/` | 4 |

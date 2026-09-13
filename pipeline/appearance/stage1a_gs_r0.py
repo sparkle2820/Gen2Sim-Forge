@@ -223,17 +223,62 @@ def psnr(a: np.ndarray, b: np.ndarray) -> float:
     return float("inf") if mse == 0 else 10.0 * np.log10(1.0 / mse)
 
 
-def evaluate(renders, gts) -> dict:
-    psnrs, maes = [], []
-    for r, g in zip(renders, gts):
-        r = r.cpu().numpy()
+def evaluate(renders, gts, masks=None) -> dict:
+    """Per-split image metrics, with the object and the background separated.
+
+    The previous version averaged the absolute error over the WHOLE image and
+    published it as ``masked_rgb_mae_mean``.  The name said masked; the
+    computation was not.  Conditioning images are composited on black and the
+    object covers a small part of the frame, so that average is diluted by the
+    background in proportion to how small the object is: an external audit
+    showed a 2x2 object rendered completely wrong inside a 16x16 frame
+    reporting 3.984 instead of 255.
+
+    So the whole-image number keeps its real name, and the object number is
+    computed over the mask.  ``outside_silhouette_mae`` is the complement --
+    energy the render put where the object is not, which is what floaters and
+    background bleed look like.  ``mask_area_fraction`` is reported because it
+    is exactly the dilution factor between the first two.
+
+    ``masks`` may be None for callers that only have images, in which case the
+    ROI numbers are omitted rather than silently faked.
+    """
+    psnrs, full_maes = [], []
+    roi_maes, roi_psnrs, outside_maes, areas = [], [], [], []
+    for i, (r, g) in enumerate(zip(renders, gts)):
+        r = r.cpu().numpy() if hasattr(r, "cpu") else np.asarray(r)
         psnrs.append(psnr(r, g))
-        maes.append(float(np.abs(r - g).mean()) * 255.0)
-    return {
+        full_maes.append(float(np.abs(r - g).mean()) * 255.0)
+        if masks is None:
+            continue
+        m = np.asarray(masks[i], dtype=bool)
+        areas.append(float(m.mean()))
+        if m.any():
+            diff = np.abs(r - g)[m]
+            roi_maes.append(float(diff.mean()) * 255.0)
+            mse = float((diff ** 2).mean())
+            roi_psnrs.append(float("inf") if mse == 0 else 10.0 * np.log10(1.0 / mse))
+        if (~m).any():
+            outside_maes.append(float(np.abs(r - g)[~m].mean()) * 255.0)
+
+    out = {
         "psnr_db_mean": round(float(np.mean(psnrs)), 3),
         "psnr_db_min": round(float(np.min(psnrs)), 3),
-        "masked_rgb_mae_mean": round(float(np.mean(maes)), 3),
+        # renamed: this was never a masked quantity
+        "full_image_rgb_mae_mean": round(float(np.mean(full_maes)), 3),
+        "full_image_rgb_mae_max": round(float(np.max(full_maes)), 3),
     }
+    if roi_maes:
+        out.update({
+            "roi_rgb_mae_mean": round(float(np.mean(roi_maes)), 3),
+            "roi_rgb_mae_max": round(float(np.max(roi_maes)), 3),
+            "roi_psnr_db_mean": round(float(np.mean(roi_psnrs)), 3),
+            "roi_psnr_db_min": round(float(np.min(roi_psnrs)), 3),
+            "mask_area_fraction_mean": round(float(np.mean(areas)), 6),
+        })
+    if outside_maes:
+        out["outside_silhouette_mae_mean"] = round(float(np.mean(outside_maes)), 3)
+    return out
 
 
 def main() -> int:
@@ -256,9 +301,9 @@ def main() -> int:
     train_specs, train_cams = load_camera_inputs(run_dir, args.asset, "train")
     _, dev_cams = load_camera_inputs(run_dir, args.asset, "dev")
     _, test_cams = load_camera_inputs(run_dir, args.asset, "test")
-    train_imgs, _ = load_images(run_dir, args.asset, "train", args.condition)
-    dev_imgs, _ = load_images(run_dir, args.asset, "dev", args.condition)
-    test_imgs, _ = load_images(run_dir, args.asset, "test", args.condition)
+    train_imgs, train_masks = load_images(run_dir, args.asset, "train", args.condition)
+    dev_imgs, dev_masks = load_images(run_dir, args.asset, "dev", args.condition)
+    test_imgs, test_masks = load_images(run_dir, args.asset, "test", args.condition)
     gt_train = [torch.tensor(img, device=DEVICE) for img in train_imgs]
 
     pts, colors = init_points_from_depth(run_dir, args.asset, args.max_points)
@@ -331,13 +376,13 @@ def main() -> int:
         torch.tensor(reread.sh_coefficients[:, 0, :], device=DEVICE),
     ]
 
-    def eval_split(cams, gts):
+    def eval_split(cams, gts, masks):
         rends = render_gsplat(params_rt, cams)
-        return evaluate(rends, gts), [r.cpu().numpy() for r in rends]
+        return evaluate(rends, gts, masks), [r.cpu().numpy() for r in rends]
 
-    m_train, r_train = eval_split(train_cams, train_imgs)
-    m_dev, r_dev = eval_split(dev_cams, dev_imgs)
-    m_test, r_test = eval_split(test_cams, test_imgs)
+    m_train, r_train = eval_split(train_cams, train_imgs, train_masks)
+    m_dev, r_dev = eval_split(dev_cams, dev_imgs, dev_masks)
+    m_test, r_test = eval_split(test_cams, test_imgs, test_masks)
 
     # contact sheet: GT vs render on a few test views
     sheet = Image.new("RGB", (512 * 4, 512 * 2), (20, 20, 20))
