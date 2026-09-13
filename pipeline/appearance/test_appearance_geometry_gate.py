@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.join(_p, "appearance"))
 
 from appearance_geometry_gate import (  # noqa: E402
     ALPHA_TAU,
+    GATED_METRICS,
     MIN_DEPTH_EDGE_PX,
     aggregate,
     chamfer_p95_px,
@@ -278,3 +279,89 @@ def test_occlusion_agreement_needs_both_faces_valid():
     edges = interior_depth_edges(depth, mask, s)
     assert not np.isfinite(occlusion_order_agreement(
         depth, depth, mask, np.zeros_like(mask), edges))
+
+
+# --------------------------------------------------------------------------
+# Two-tier judging.  The w2d round (results/gen2sim2real_s1/w2d-*/decision.md)
+# showed that a 2 mm offset degrades almost every view a little and no view a
+# lot, and that a worst-only gate cannot see that shape.  These pin the two
+# tiers to the two failure shapes, and pin that old threshold files are
+# unaffected.
+# --------------------------------------------------------------------------
+
+def _clean_view(**over):
+    v = {"silhouette_iou": 1.0, "silhouette_edge_p95_px": 0.0,
+         "depth_edge_p95_px": 0.0, "depth_edge_p95_px_symmetric": 0.0,
+         "hole_alpha_p95": 0.0, "occlusion_order_agreement": 1.0,
+         "depth_edge_px_mesh": 400, "depth_edge_px_gs": 400, "hole_px": 50}
+    v.update(over)
+    return v
+
+
+def test_broad_slight_degradation_is_caught_by_the_mean_tier():
+    """31 views a little worse and one hard view: the worst tier, loose enough
+    to pass a correct face on its hardest view, cannot see it.  The mean can."""
+    slight = [_clean_view(silhouette_iou=0.93)] * 31 + [_clean_view(silhouette_iou=0.86)]
+    agg = aggregate(slight)
+    worst_only = dict(THRESHOLDS, silhouette_iou_min=0.85)
+    assert judge(agg, worst_only)["verdict"] == "PASS", "worst-only gate is blind here"
+    two_tier = dict(worst_only, silhouette_iou_mean_min=0.95)
+    r = judge(agg, two_tier)
+    assert r["verdict"] == "FAIL"
+    assert r["subgates"]["silhouette_iou"]["verdict"] == "PASS"
+    assert r["subgates"]["silhouette_iou_mean"]["verdict"] == "FAIL"
+    assert any(f.startswith("silhouette_iou_mean=") for f in r["failures"])
+
+
+def test_single_view_catastrophe_is_caught_by_the_worst_tier_not_the_mean():
+    """One view at IoU 0.4 among 31 perfect ones: the mean stays above any
+    sane mean threshold; the worst tier is what rejects it."""
+    agg = aggregate([_clean_view()] * 31 + [_clean_view(silhouette_iou=0.4)])
+    assert agg["silhouette_iou_mean"] > 0.95
+    r = judge(agg, dict(THRESHOLDS, silhouette_iou_mean_min=0.95))
+    assert r["verdict"] == "FAIL"
+    assert r["subgates"]["silhouette_iou"]["verdict"] == "FAIL"
+    assert r["subgates"]["silhouette_iou_mean"]["verdict"] == "PASS"
+
+
+def test_threshold_file_without_a_mean_tier_judges_exactly_as_before():
+    """v1 files carry no ``*_mean_*`` keys; they must produce the same
+    sub-gate set and verdict they always did."""
+    agg = aggregate([_clean_view(silhouette_iou=0.93)] * 32)
+    r = judge(agg, THRESHOLDS)
+    assert set(r["subgates"]) == set(GATED_METRICS)
+    assert r["verdict"] == "PASS"
+    assert not any(k.endswith("_mean") for k in r["subgates"])
+
+
+def test_mean_tier_applies_to_upper_bounded_metrics_too():
+    """hole_alpha is 'worse when above': the mean tier must compare in the
+    metric's own direction, not assume 'below is bad'."""
+    agg = aggregate([_clean_view(hole_alpha_p95=0.25)] * 32)
+    ok = judge(agg, dict(THRESHOLDS, hole_alpha_p95_mean_max=0.30))
+    assert ok["subgates"]["hole_alpha_p95_mean"]["verdict"] == "PASS"
+    bad = judge(agg, dict(THRESHOLDS, hole_alpha_p95_mean_max=0.20))
+    assert bad["subgates"]["hole_alpha_p95_mean"]["verdict"] == "FAIL"
+    assert bad["verdict"] == "FAIL"
+
+
+def test_mean_tier_never_compares_a_nan():
+    """Same F01 rule as the worst tier: a non-finite mean with views claimed
+    measurable is an ERROR, never a pass, whatever the threshold."""
+    agg = aggregate([_clean_view()] * 32)
+    agg["silhouette_iou_mean"] = float("nan")
+    r = judge(agg, dict(THRESHOLDS, silhouette_iou_mean_min=0.0))
+    assert r["verdict"] == "ERROR"
+    assert r["subgates"]["silhouette_iou_mean"]["verdict"] == "ERROR"
+
+
+def test_mean_tier_uses_only_measurable_views():
+    """Views where the metric is NOT_APPLICABLE carry NaN; the mean is over
+    the measured views, and the census still says how many those were."""
+    with_hole = [_clean_view(hole_alpha_p95=0.4)] * 8
+    no_hole = [_clean_view(hole_alpha_p95=float("nan"), hole_px=0)] * 24
+    agg = aggregate(with_hole + no_hole)
+    assert agg["hole_alpha_p95_mean"] == pytest.approx(0.4)
+    assert agg["status_counts"]["hole_alpha_p95"]["OK"] == 8
+    r = judge(agg, dict(THRESHOLDS, hole_alpha_p95_max=0.5, hole_alpha_p95_mean_max=0.3))
+    assert r["subgates"]["hole_alpha_p95_mean"]["verdict"] == "FAIL"

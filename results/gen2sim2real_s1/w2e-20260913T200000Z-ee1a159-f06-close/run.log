@@ -1,0 +1,101 @@
+gsplat: No CUDA toolkit found. gsplat will be disabled.
+scored A01/development: 12 conditions x 32 views in 30 s
+scored A01/acceptance: 12 conditions x 24 views in 23 s
+scored A04/development: 12 conditions x 32 views in 30 s
+scored A04/acceptance: 12 conditions x 24 views in 22 s
+scored A07/development: 12 conditions x 32 views in 30 s
+scored A07/acceptance: 12 conditions x 24 views in 23 s
+=== A01 ===
+  thresholds  IoU min 0.5098 | IoU mean min 0.8832 | order min 0.8285 | order mean min 0.9505 | hole max inf | hole mean max -
+  development  P IoU mean 0.8940 min 0.7549 | N111 IoU mean 0.8725 min 0.7238
+  development  positive PASS | false accepts 2mm none | other negatives passing none
+      P_dense            PASS   
+      N_frozen72         FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_edge_p95_px,silhouette_iou,silhouette_iou_mean
+      N_shift_111_2mm    FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_111_5mm    FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_+x_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_-x_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_+y_2mm     FAIL   silhouette_iou_mean
+      N_shift_-y_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_+z_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_-z_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_rot_x_2deg       FAIL   occlusion_order_agreement
+      N_rot_y_2deg       FAIL   silhouette_iou_mean
+  acceptance   P IoU mean 0.8930 min 0.7572 | N111 IoU mean 0.8706 min 0.7378
+  acceptance   positive PASS | false accepts 2mm none | other negatives passing ['N_rot_x_2deg']
+      P_dense            PASS   
+      N_frozen72         FAIL   occlusion_order_agreement,silhouette_edge_p95_px,silhouette_iou,silhouette_iou_mean
+      N_shift_111_2mm    FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_111_5mm    FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_+x_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_-x_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_+y_2mm     FAIL   silhouette_iou_mean
+      N_shift_-y_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_+z_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_-z_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_rot_x_2deg       PASS   
+      N_rot_y_2deg       FAIL   silhouette_iou_mean
+
+=== A04 ===
+  thresholds  IoU min 0.7624 | IoU mean min 0.9386 | order min 0.8929 | order mean min 0.9626 | hole max 0.9009 | hole mean max 0.2723
+  development  P IoU mean 0.9476 min 0.8812 | N111 IoU mean 0.9296 min 0.8664
+  development  positive PASS | false accepts 2mm none | other negatives passing none
+      P_dense            PASS   
+      N_frozen72         FAIL   hole_alpha_p95_mean,occlusion_order_agreement,silhouette_edge_p95_px,silhouette_iou,silhouette_iou_mean
+      N_shift_111_2mm    FAIL   hole_alpha_p95_mean,occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_111_5mm    FAIL   hole_alpha_p95,hole_alpha_p95_mean,occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_+x_2mm     FAIL   hole_alpha_p95_mean,occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_-x_2mm     FAIL   hole_alpha_p95_mean,occlusion_order_agreement_mean
+      N_shift_+y_2mm     FAIL   hole_alpha_p95_mean,occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_-y_2mm     FAIL   hole_alpha_p95_mean,occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_+z_2mm     FAIL   hole_alpha_p95_mean,occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_-z_2mm     FAIL   hole_alpha_p95_mean,occlusion_order_agreement,silhouette_iou_mean
+      N_rot_x_2deg       FAIL   occlusion_order_agreement,occlusion_order_agreement_mean
+      N_rot_y_2deg       FAIL   occlusion_order_agreement,occlusion_order_agreement_mean
+  acceptance   P IoU mean 0.9465 min 0.8905 | N111 IoU mean 0.9282 min 0.8654
+  acceptance   positive PASS | false accepts 2mm none | other negatives passing none
+      P_dense            PASS   
+      N_frozen72         FAIL   hole_alpha_p95_mean,silhouette_edge_p95_px,silhouette_iou,silhouette_iou_mean
+      N_shift_111_2mm    FAIL   hole_alpha_p95_mean,occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_111_5mm    FAIL   hole_alpha_p95,hole_alpha_p95_mean,occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_+x_2mm     FAIL   hole_alpha_p95_mean,occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_-x_2mm     FAIL   hole_alpha_p95,hole_alpha_p95_mean,occlusion_order_agreement,occlusion_order_agreement_mean
+      N_shift_+y_2mm     FAIL   hole_alpha_p95_mean,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_-y_2mm     FAIL   hole_alpha_p95_mean,occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_+z_2mm     FAIL   hole_alpha_p95_mean,occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_-z_2mm     FAIL   hole_alpha_p95_mean,occlusion_order_agreement,silhouette_iou_mean
+      N_rot_x_2deg       FAIL   occlusion_order_agreement,occlusion_order_agreement_mean
+      N_rot_y_2deg       FAIL   hole_alpha_p95_mean,occlusion_order_agreement,occlusion_order_agreement_mean
+
+=== A07 ===
+  thresholds  IoU min 0.7061 | IoU mean min 0.8828 | order min 0.9910 | order mean min 0.9789 | hole max inf | hole mean max -
+  development  P IoU mean 0.8861 min 0.8531 | N111 IoU mean 0.8795 min 0.8379
+  development  positive PASS | false accepts 2mm none | other negatives passing none
+      P_dense            PASS   
+      N_frozen72         FAIL   occlusion_order_agreement
+      N_shift_111_2mm    FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_111_5mm    FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_+x_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_-x_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_+y_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_-y_2mm     FAIL   occlusion_order_agreement,silhouette_iou_mean
+      N_shift_+z_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_-z_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_rot_x_2deg       FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_rot_y_2deg       FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+  acceptance   P IoU mean 0.8865 min 0.8524 | N111 IoU mean 0.8796 min 0.8374
+  acceptance   positive PASS | false accepts 2mm none | other negatives passing none
+      P_dense            PASS   
+      N_frozen72         FAIL   occlusion_order_agreement
+      N_shift_111_2mm    FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_111_5mm    FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_+x_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_-x_2mm     FAIL   occlusion_order_agreement,silhouette_iou_mean
+      N_shift_+y_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_-y_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_+z_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_shift_-z_2mm     FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_rot_x_2deg       FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+      N_rot_y_2deg       FAIL   occlusion_order_agreement,occlusion_order_agreement_mean,silhouette_iou_mean
+
+total 159 s; wrote /root/f06_close/f06_scores_v2.json and /root/f06_close/gates_geometry_v2.json

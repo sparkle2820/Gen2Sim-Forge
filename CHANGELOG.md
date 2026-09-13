@@ -7,6 +7,44 @@ branch; this file records what moved.
 
 ## 2026-09-13
 
+### W2e — F06 closed: the geometry gate judges two tiers, worst view and cross-view mean
+
+The w2d diagnosis said the thresholds were not the problem, the aggregation
+was: a 2 mm rigid offset degrades almost every view a little and no view a
+lot, and over a wide view distribution the worst view is decided by the
+hardest geometry, which a correct face fails about as badly as a displaced
+one. This round changes the aggregation and re-freezes.
+
+- **`judge` reads two tiers per metric** (`TIER_KEYS`): the worst view
+  (`<metric>_min`/`_max`, the old keys) for "wrong from one direction", and
+  the cross-view mean (`<metric>_mean_min`/`_mean_max`, new) for "slightly
+  wrong from every direction". Status checks come first and apply to both. A
+  threshold file without `_mean_` keys judges exactly as before — pinned.
+- **Fitted on a development split, verified once on acceptance.** The mean
+  tier takes the v1 midpoint rule between the correct face and the
+  (1,1,1)/√3 2 mm offset; the worst tier is a gross-failure check only —
+  at most twice as far from perfect as the correct face's own worst
+  development view — and is fitted to no negative. Frozen as
+  `gates_geometry_v2.json` with input sha256s, all aggregates and every
+  verdict; v1 is untouched.
+- **Result on acceptance: 0/3 false rejects, 0/18 false accepts at 2 mm**
+  (w2d: 3/3 and, after refitting, 8/18). Both tiers do work: 7 of the 18
+  offsets are caught only by the mean tier; the other 11 are caught first by
+  the worst-view tier of `occlusion_order_agreement`, which drops from ~0.99
+  to ~0.85 under 2 mm and is the most offset-sensitive metric of the three —
+  w2d had only diagnosed IoU. A04's hole false reject is gone: the hole's
+  worst tier is now a gross check and the mean tier carries the 2 mm
+  discrimination.
+- ⚠️ **Two edges recorded, not hidden.** A07's `order min` threshold, 0.9910,
+  is the "twice the deficit" rule collapsing on a near-perfect positive: the
+  acceptance margin is **+0.0004**, and frozen72 on A07 is rejected by that
+  one threshold alone (its mean IoU is *higher* than the dense fit's), so
+  "A07's frozen72 fails geometry" is not established. The fix — an absolute
+  floor on the allowed deficit — needs a fresh split and is not applied after
+  looking at acceptance. A01's 2° rotation about x escapes by +0.0031;
+  rotation was never the requirement.
+- Evidence: `results/gen2sim2real_s1/w2e-20260913T200000Z-ee1a159-f06-close/`.
+
 ### W0.2–W0.4 — the NPZ colour contract, ROI metrics, and a container predicate
 
 Three more audit findings, all of them judgements that measured the wrong thing
