@@ -1,0 +1,131 @@
+{
+  "geometry_gate": {
+    "thresholds": {
+      "silhouette_iou_min": 0.9005,
+      "silhouette_edge_p95_px_max": 37.9,
+      "occlusion_order_agreement_min": 0.8785,
+      "depth_edge_p95_px_max": Infinity,
+      "depth_edge_views_min": 8,
+      "hole_alpha_p95_max": 0.6152
+    },
+    "dense300": {
+      "verdict": "PASS",
+      "failures": [],
+      "errors": [],
+      "incomplete": [],
+      "vacuous": [],
+      "status_counts": {
+        "silhouette_iou": {
+          "OK": 32,
+          "NOT_APPLICABLE": 0,
+          "CANDIDATE_MISSING": 0,
+          "ERROR": 0
+        },
+        "silhouette_edge_p95_px": {
+          "OK": 32,
+          "NOT_APPLICABLE": 0,
+          "CANDIDATE_MISSING": 0,
+          "ERROR": 0
+        },
+        "depth_edge_p95_px": {
+          "OK": 32,
+          "NOT_APPLICABLE": 0,
+          "CANDIDATE_MISSING": 0,
+          "ERROR": 0
+        },
+        "hole_alpha_p95": {
+          "OK": 14,
+          "NOT_APPLICABLE": 18,
+          "CANDIDATE_MISSING": 0,
+          "ERROR": 0
+        },
+        "occlusion_order_agreement": {
+          "OK": 32,
+          "NOT_APPLICABLE": 0,
+          "CANDIDATE_MISSING": 0,
+          "ERROR": 0
+        }
+      },
+      "subgates": {
+        "silhouette_iou": "PASS",
+        "silhouette_edge_p95_px": "PASS",
+        "depth_edge_p95_px": "PASS",
+        "hole_alpha_p95": "PASS",
+        "occlusion_order_agreement": "PASS"
+      }
+    },
+    "frozen72_for_reference": {
+      "verdict": "FAIL",
+      "failures": [
+        "silhouette_iou_min=0.708838 < 0.9005",
+        "silhouette_edge_p95_px_max=115.327 > 37.9",
+        "hole_alpha_p95_max=0.818619 > 0.6152"
+      ],
+      "errors": [],
+      "incomplete": [],
+      "vacuous": [],
+      "status_counts": {
+        "silhouette_iou": {
+          "OK": 32,
+          "NOT_APPLICABLE": 0,
+          "CANDIDATE_MISSING": 0,
+          "ERROR": 0
+        },
+        "silhouette_edge_p95_px": {
+          "OK": 32,
+          "NOT_APPLICABLE": 0,
+          "CANDIDATE_MISSING": 0,
+          "ERROR": 0
+        },
+        "depth_edge_p95_px": {
+          "OK": 32,
+          "NOT_APPLICABLE": 0,
+          "CANDIDATE_MISSING": 0,
+          "ERROR": 0
+        },
+        "hole_alpha_p95": {
+          "OK": 14,
+          "NOT_APPLICABLE": 18,
+          "CANDIDATE_MISSING": 0,
+          "ERROR": 0
+        },
+        "occlusion_order_agreement": {
+          "OK": 32,
+          "NOT_APPLICABLE": 0,
+          "CANDIDATE_MISSING": 0,
+          "ERROR": 0
+        }
+      },
+      "subgates": {
+        "silhouette_iou": "FAIL",
+        "silhouette_edge_p95_px": "FAIL",
+        "depth_edge_p95_px": "PASS",
+        "hole_alpha_p95": "FAIL",
+        "occlusion_order_agreement": "PASS"
+      }
+    },
+    "caveat": "thresholds are still calibration-internal (audit F06); an independent acceptance view set is W2's job"
+  },
+  "mjcf": {
+    "compiles": true,
+    "body_mass_total_kg": 0.120605078417,
+    "collision_geom_count": 3,
+    "declared_mass_kg": 0.120605078417
+  },
+  "hull_overlap_measured": {
+    "verdict": "PASS",
+    "union_volume_m3": 0.0007718861283465912,
+    "multiply_counted_m3": 0.0,
+    "overlap_fraction": 0.0,
+    "samples": 60000,
+    "reason": ""
+  },
+  "mass_vs_reference_volume": {
+    "verdict": "NOT_APPLICABLE",
+    "reason": "reference mesh is not watertight, so it has no volume to compare against",
+    "inferred_kg": 0.120605078417
+  },
+  "canonical_is_watertight": false,
+  "canonical_volume_note": "trimesh volume of a non-watertight mesh is not a volume; recorded for traceability only",
+  "hull_union_volume_m3": 0.0007718861283465912
+}

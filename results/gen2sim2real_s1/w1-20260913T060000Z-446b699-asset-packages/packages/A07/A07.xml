@@ -1,0 +1,25 @@
+<mujoco model="A07_package">
+  <compiler angle="radian" meshdir=""/>
+  <asset>
+    <mesh name="A07_visual" file="/root/stage1a_run/canonical_asset/A07/canonical.obj"/>
+    <mesh name="A07_hull0" file="/root/coacd_stage1/assets/canonical-5a6ff19153/part_000.obj"/>
+    <mesh name="A07_hull1" file="/root/coacd_stage1/assets/canonical-5a6ff19153/part_001.obj"/>
+    <mesh name="A07_hull2" file="/root/coacd_stage1/assets/canonical-5a6ff19153/part_002.obj"/>
+    <mesh name="A07_hull3" file="/root/coacd_stage1/assets/canonical-5a6ff19153/part_003.obj"/>
+  </asset>
+  <worldbody>
+    <body name="A07" pos="0 0 0">
+      <freejoint name="A07_free"/>
+      <!-- mass and inertia are the benchmark's, written explicitly: the
+           canonical mesh is not watertight, so no density can be derived from
+           its volume to infer them from -->
+      <inertial pos="5.1682973389122104e-05 -0.0006873363536772648 0.02561860662541896" mass="0.045899781662" diaginertia="4.822317711930081e-05 4.85644369654189e-05 7.710713318683379e-05"/>
+      <geom name="A07_visual" type="mesh" mesh="A07_visual" group="2"
+            contype="0" conaffinity="0" density="0"/>
+      <geom name="A07_hull0" type="mesh" mesh="A07_hull0" group="3"/>
+      <geom name="A07_hull1" type="mesh" mesh="A07_hull1" group="3"/>
+      <geom name="A07_hull2" type="mesh" mesh="A07_hull2" group="3"/>
+      <geom name="A07_hull3" type="mesh" mesh="A07_hull3" group="3"/>
+    </body>
+  </worldbody>
+</mujoco>

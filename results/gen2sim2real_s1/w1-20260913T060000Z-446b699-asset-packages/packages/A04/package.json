@@ -1,0 +1,92 @@
+{
+  "appearance": {
+    "T_object_splat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "artifact": {
+      "bytes": 8400276,
+      "path": "A04_gs_dense300.npz",
+      "sha256": "92c2cea0587e1e715a1053bd8d9121b831df05dacde2eeb7035251ee7eafa037"
+    },
+    "color_encoding": "direct_linear_rgb"
+  },
+  "asset_id": "A04",
+  "physics": {
+    "canonical_mesh": {
+      "bytes": 3901448,
+      "path": "/root/stage1a_run/canonical_asset/A04/canonical.obj",
+      "sha256": "40bf35bd2ba9c410c7c3cdcf539357440a12233dea05b4239102dc2e27b74dca"
+    },
+    "collision_hulls": [
+      {
+        "bytes": 130950,
+        "path": "/root/coacd_stage1/assets/canonical-40bf35bd2b/part_000.obj",
+        "sha256": "6bd95e25dd7ac2bca90fb599b50cd652b6382bdfdb618ff23266ef8dbada481f"
+      },
+      {
+        "bytes": 87182,
+        "path": "/root/coacd_stage1/assets/canonical-40bf35bd2b/part_001.obj",
+        "sha256": "f2f406255b14e1cd07eab2e2ea85bcb244e1d1ccce565efb0024fa27e8eb53b0"
+      },
+      {
+        "bytes": 93570,
+        "path": "/root/coacd_stage1/assets/canonical-40bf35bd2b/part_002.obj",
+        "sha256": "d52e8ec584805eb74d12e6b96cbc6a7cc2c86c51da48533173f4ea532d7170a0"
+      }
+    ],
+    "hull_count": 3,
+    "mjcf": {
+      "bytes": 1308,
+      "path": "A04.xml",
+      "sha256": "26c1af8591d88d4473a95cb1378b33d7d901bc3030e9c0f603e904d3a5f0c3ce"
+    },
+    "properties": {
+      "canonical_volume_m3": 0.00017982272263487615,
+      "inertia_diag_kg_m2": [
+        0.00021980444336706475,
+        0.0002321825330660582,
+        0.0002646812012512357
+      ],
+      "inertia_source": "canonical mesh moment of inertia rescaled to the benchmark mass; NOT inferred from the hulls",
+      "mass_kg": 0.120605078417,
+      "source": "benchmark MJCF total mass, recorded by stage1a_asset_import as total_mass_kg (mjcf_used=/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug.xml)"
+    }
+  },
+  "provenance": {
+    "appearance_artifact_sha256": "92c2cea0587e1e715a1053bd8d9121b831df05dacde2eeb7035251ee7eafa037",
+    "appearance_release_reason": "300-view fit; passes the repaired geometry gate where the shipped 72-view artifact fails, but W2 independent-view acceptance has not run",
+    "appearance_release_status": "candidate",
+    "canonical_geometry_hash": "c757343c4a8c08cf",
+    "coacd_directory": "canonical-40bf35bd2b",
+    "physics_snapshot_sha256": "9135ff3d0793d97f481c2b88e4a06568d2b897e28c117e5b38a6f1c3e8ff1b86",
+    "qa_report": {
+      "bytes": 3601,
+      "path": "A04_qa.json",
+      "sha256": "8dc5362f941b2cb76cde2cb11acd9e37259fe41588aaa1d386709d51bc2d65f4"
+    }
+  },
+  "schema": "gen2sim2real_asset_package_v1"
+}

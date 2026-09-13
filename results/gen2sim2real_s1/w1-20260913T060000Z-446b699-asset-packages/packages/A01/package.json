@@ -1,0 +1,82 @@
+{
+  "appearance": {
+    "T_object_splat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "artifact": {
+      "bytes": 8400276,
+      "path": "A01_gs_dense300.npz",
+      "sha256": "ba66368dda14a6dc602f0d5a5f15e78d2607dc56933706681598103f7d4309a7"
+    },
+    "color_encoding": "direct_linear_rgb"
+  },
+  "asset_id": "A01",
+  "physics": {
+    "canonical_mesh": {
+      "bytes": 3832456,
+      "path": "/root/stage1a_run/canonical_asset/A01/canonical.obj",
+      "sha256": "43248c4c335c6697b8e5f8c278241b4567bc928a4b407b0298894c7aed8dae74"
+    },
+    "collision_hulls": [
+      {
+        "bytes": 92699,
+        "path": "/root/coacd_stage1/assets/canonical-43248c4c33/part_000.obj",
+        "sha256": "3a2a3193abe89ba347b4e0e7e8fcfe2887f4193fdc27948670e8defa9ffa19fb"
+      }
+    ],
+    "hull_count": 1,
+    "mjcf": {
+      "bytes": 982,
+      "path": "A01.xml",
+      "sha256": "6730ee2ac5c3a552106fcd637bc0eadc3a900826e3449d26504da9d57e39faae"
+    },
+    "properties": {
+      "canonical_volume_m3": 6.195622885747041e-05,
+      "inertia_diag_kg_m2": [
+        2.1011531720459154e-06,
+        7.198700801497267e-06,
+        8.608496414693907e-06
+      ],
+      "inertia_source": "canonical mesh moment of inertia rescaled to the benchmark mass; NOT inferred from the hulls",
+      "mass_kg": 0.012395263265,
+      "source": "benchmark MJCF total mass, recorded by stage1a_asset_import as total_mass_kg (mjcf_used=/home/sparkle1128/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.xml)"
+    }
+  },
+  "provenance": {
+    "appearance_artifact_sha256": "ba66368dda14a6dc602f0d5a5f15e78d2607dc56933706681598103f7d4309a7",
+    "appearance_release_reason": "300-view fit; passes the repaired geometry gate where the shipped 72-view artifact fails, but W2 independent-view acceptance has not run",
+    "appearance_release_status": "candidate",
+    "canonical_geometry_hash": "e9a09cdfee8db8ef",
+    "coacd_directory": "canonical-43248c4c33",
+    "physics_snapshot_sha256": "ead0d28588f083ed5b096549c04f2cc95c7b46d39bd93a4b74f6bba7a8e62bd4",
+    "qa_report": {
+      "bytes": 3750,
+      "path": "A01_qa.json",
+      "sha256": "fd37d9c781450459807d7d666768c25990dce1986e25474636924b7db6e152a7"
+    }
+  },
+  "schema": "gen2sim2real_asset_package_v1"
+}

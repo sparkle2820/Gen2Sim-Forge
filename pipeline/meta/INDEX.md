@@ -47,6 +47,7 @@ their role reads as — see `legacy/README.md`.
 | module | role | evidence |
 |---|---|---|
 | `asset_gates.py` | library | imported by 7 |
+| `asset_package.py` | library | imported by 1 |
 | `asset_registry.py` | library | imported by 13 |
 | `coacd_all_assets_curve.py` | library | imported by 2 |
 | `coacd_asset_pipeline.py` | library | imported by 2 |
@@ -242,14 +243,14 @@ their role reads as — see `legacy/README.md`.
 
 | role | count |
 |---|---:|
-| library | 86 |
+| library | 87 |
 | tool | 27 |
 | one-off | 34 |
 
 | directory | modules |
 |---|---:|
 | `appearance/` | 16 |
-| `assets/` | 21 |
+| `assets/` | 22 |
 | `corpus/` | 8 |
 | `env/` | 26 |
 | `eval/` | 13 |

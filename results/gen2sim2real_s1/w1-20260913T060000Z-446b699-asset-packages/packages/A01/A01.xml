@@ -1,0 +1,19 @@
+<mujoco model="A01_package">
+  <compiler angle="radian" meshdir=""/>
+  <asset>
+    <mesh name="A01_visual" file="/root/stage1a_run/canonical_asset/A01/canonical.obj"/>
+    <mesh name="A01_hull0" file="/root/coacd_stage1/assets/canonical-43248c4c33/part_000.obj"/>
+  </asset>
+  <worldbody>
+    <body name="A01" pos="0 0 0">
+      <freejoint name="A01_free"/>
+      <!-- mass and inertia are the benchmark's, written explicitly: the
+           canonical mesh is not watertight, so no density can be derived from
+           its volume to infer them from -->
+      <inertial pos="0.00017023562986908785 0.0001231023511979932 -0.00010989129750651806" mass="0.012395263265" diaginertia="2.1011531720459154e-06 7.198700801497267e-06 8.608496414693907e-06"/>
+      <geom name="A01_visual" type="mesh" mesh="A01_visual" group="2"
+            contype="0" conaffinity="0" density="0"/>
+      <geom name="A01_hull0" type="mesh" mesh="A01_hull0" group="3"/>
+    </body>
+  </worldbody>
+</mujoco>

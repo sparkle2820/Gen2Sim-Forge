@@ -1,0 +1,62 @@
+[
+  {
+    "asset": "A01",
+    "package": "/root/asset_packages/A01/package.json",
+    "hulls": 1,
+    "mass_kg": 0.012395263265,
+    "mjcf_mass_kg": 0.012395263265,
+    "collision_geoms": 1,
+    "overlap": {
+      "verdict": "PASS",
+      "union_volume_m3": 6.840553382199048e-05,
+      "multiply_counted_m3": 0.0,
+      "overlap_fraction": 0.0,
+      "samples": 60000,
+      "reason": ""
+    },
+    "watertight": false,
+    "hull_union_m3": 6.840553382199048e-05,
+    "gate": "PASS",
+    "verified": true
+  },
+  {
+    "asset": "A04",
+    "package": "/root/asset_packages/A04/package.json",
+    "hulls": 3,
+    "mass_kg": 0.120605078417,
+    "mjcf_mass_kg": 0.120605078417,
+    "collision_geoms": 3,
+    "overlap": {
+      "verdict": "PASS",
+      "union_volume_m3": 0.0007718861283465912,
+      "multiply_counted_m3": 0.0,
+      "overlap_fraction": 0.0,
+      "samples": 60000,
+      "reason": ""
+    },
+    "watertight": false,
+    "hull_union_m3": 0.0007718861283465912,
+    "gate": "PASS",
+    "verified": true
+  },
+  {
+    "asset": "A07",
+    "package": "/root/asset_packages/A07/package.json",
+    "hulls": 4,
+    "mass_kg": 0.045899781662,
+    "mjcf_mass_kg": 0.045899781662,
+    "collision_geoms": 4,
+    "overlap": {
+      "verdict": "PASS",
+      "union_volume_m3": 0.0002434375948637712,
+      "multiply_counted_m3": 0.0,
+      "overlap_fraction": 0.0,
+      "samples": 60000,
+      "reason": ""
+    },
+    "watertight": false,
+    "hull_union_m3": 0.0002434375948637712,
+    "gate": "PASS",
+    "verified": true
+  }
+]

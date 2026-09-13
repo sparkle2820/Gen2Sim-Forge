@@ -1,0 +1,97 @@
+{
+  "appearance": {
+    "T_object_splat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "artifact": {
+      "bytes": 8400276,
+      "path": "A07_gs_dense300.npz",
+      "sha256": "28d02e48ca5c1dea52faed280344abd53a13150395d3109261e012f3aac8ed6d"
+    },
+    "color_encoding": "direct_linear_rgb"
+  },
+  "asset_id": "A07",
+  "physics": {
+    "canonical_mesh": {
+      "bytes": 10068064,
+      "path": "/root/stage1a_run/canonical_asset/A07/canonical.obj",
+      "sha256": "5a6ff19153f6ac0cb09177a003edded3c857a8087e98808605c9e32355563f9a"
+    },
+    "collision_hulls": [
+      {
+        "bytes": 74827,
+        "path": "/root/coacd_stage1/assets/canonical-5a6ff19153/part_000.obj",
+        "sha256": "c5c3f8ecea603923bb65a3e4729efb4616fee795139ad71ade9fcf6bfc567e95"
+      },
+      {
+        "bytes": 78452,
+        "path": "/root/coacd_stage1/assets/canonical-5a6ff19153/part_001.obj",
+        "sha256": "475070583ef700195a3a859c2eef908b24c6754088435e5a993b810a86bf1e34"
+      },
+      {
+        "bytes": 76993,
+        "path": "/root/coacd_stage1/assets/canonical-5a6ff19153/part_002.obj",
+        "sha256": "ff08787ebce5caefa088ace95c0b21610f08e48cce3687f6d3314e0411f6919f"
+      },
+      {
+        "bytes": 79727,
+        "path": "/root/coacd_stage1/assets/canonical-5a6ff19153/part_003.obj",
+        "sha256": "faf26b4043ee162ae3e2e02b87464af27ce3f889b55fd6db453f003131e85b1a"
+      }
+    ],
+    "hull_count": 4,
+    "mjcf": {
+      "bytes": 1475,
+      "path": "A07.xml",
+      "sha256": "13a97f910ddf62566e8a2e0d4ae551e4c85967d2fa230c8b10d4086e9fd7c4c8"
+    },
+    "properties": {
+      "canonical_volume_m3": 5.285022303442199e-05,
+      "inertia_diag_kg_m2": [
+        4.822317711930081e-05,
+        4.85644369654189e-05,
+        7.710713318683379e-05
+      ],
+      "inertia_source": "canonical mesh moment of inertia rescaled to the benchmark mass; NOT inferred from the hulls",
+      "mass_kg": 0.045899781662,
+      "source": "benchmark MJCF total mass, recorded by stage1a_asset_import as total_mass_kg (mjcf_used=/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/akita_black_bowl.xml)"
+    }
+  },
+  "provenance": {
+    "appearance_artifact_sha256": "28d02e48ca5c1dea52faed280344abd53a13150395d3109261e012f3aac8ed6d",
+    "appearance_release_reason": "300-view fit; passes the repaired geometry gate where the shipped 72-view artifact fails, but W2 independent-view acceptance has not run",
+    "appearance_release_status": "candidate",
+    "canonical_geometry_hash": "2bfba156422c59c0",
+    "coacd_directory": "canonical-5a6ff19153",
+    "physics_snapshot_sha256": "dc36396d3539e491a309f4f690818a4859ec274fb256919e997aa8f8a453d8dc",
+    "qa_report": {
+      "bytes": 3636,
+      "path": "A07_qa.json",
+      "sha256": "06bcaa06eae08e723f919d89662a58443e81e259f64808df4f0006900614e247"
+    }
+  },
+  "schema": "gen2sim2real_asset_package_v1"
+}
