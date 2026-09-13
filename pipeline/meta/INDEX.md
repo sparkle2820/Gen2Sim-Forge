@@ -35,6 +35,7 @@ their role reads as — see `legacy/README.md`.
 | `appearance_transforms.py` | library | imported by 5 |
 | `gsplat_renderer.py` | library | imported by 1 |
 | `s0_gsplat_alignment.py` | library | imported by 1 |
+| `scene_composition.py` | library | imported by 1 |
 | `stage1a_asset_import.py` | library | imported by 1 |
 | `stage1a_camera_plan.py` | library | imported by 1 |
 | `stage1a_conditioning.py` | library | imported by 3 |
@@ -244,13 +245,13 @@ their role reads as — see `legacy/README.md`.
 
 | role | count |
 |---|---:|
-| library | 88 |
+| library | 89 |
 | tool | 27 |
 | one-off | 34 |
 
 | directory | modules |
 |---|---:|
-| `appearance/` | 17 |
+| `appearance/` | 18 |
 | `assets/` | 22 |
 | `corpus/` | 8 |
 | `env/` | 26 |

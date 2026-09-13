@@ -1,0 +1,47 @@
+{
+  "A01": {
+    "median_asset_depth_m": 0.2121516913175583,
+    "bar_covers_fraction_of_asset": 0.41808931599773885,
+    "occluder_in_front": {
+      "occluded_fraction": 0.41808931599773885,
+      "visible_pixels": 15441,
+      "asset_pixels": 26535
+    },
+    "occluder_behind": {
+      "occluded_fraction": 0.0,
+      "visible_pixels": 26535,
+      "asset_pixels": 26535
+    },
+    "verdict": "PASS"
+  },
+  "A04": {
+    "median_asset_depth_m": 0.4424046277999878,
+    "bar_covers_fraction_of_asset": 0.5725448063681203,
+    "occluder_in_front": {
+      "occluded_fraction": 0.5725448063681203,
+      "visible_pixels": 8753,
+      "asset_pixels": 20477
+    },
+    "occluder_behind": {
+      "occluded_fraction": 0.012159984372710847,
+      "visible_pixels": 20228,
+      "asset_pixels": 20477
+    },
+    "verdict": "PASS"
+  },
+  "A07": {
+    "median_asset_depth_m": 0.4047275185585022,
+    "bar_covers_fraction_of_asset": 0.6370067179783779,
+    "occluder_in_front": {
+      "occluded_fraction": 0.6082217377763937,
+      "visible_pixels": 8806,
+      "asset_pixels": 22477
+    },
+    "occluder_behind": {
+      "occluded_fraction": 0.0,
+      "visible_pixels": 22477,
+      "asset_pixels": 22477
+    },
+    "verdict": "PASS"
+  }
+}

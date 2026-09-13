@@ -242,13 +242,29 @@ class CameraSpec:
 
 @dataclass(frozen=True, eq=False)
 class RenderedAppearance:
-    """Identity-bearing RGB result; the owned array is read-only."""
+    """Identity-bearing RGB result; the owned arrays are read-only.
+
+    ``depth_m`` and ``alpha`` are optional because not every backend produces
+    them and a caller that does not need them should not be forced to fabricate
+    them.  Compositing DOES need them: without depth there is no way to decide
+    whether the asset is in front of the robot arm or behind it, and a composite
+    that guesses would put an object through a gripper without complaining.
+
+    Conventions, stated because both are places a silent error hides:
+      ``depth_m``  metres along the camera's view axis, with 0 meaning "no
+                   surface here" -- the same convention the conditioning
+                   renderer writes, so the two can be compared directly;
+      ``alpha``    coverage in [0, 1]; depth is only meaningful where a surface
+                   actually is, so alpha is what says where that is.
+    """
 
     frame: FrameStamp
     camera: CameraSpec
     renderer_backend: str
     manifest_sha256: str
     rgb: np.ndarray
+    depth_m: Optional[np.ndarray] = None
+    alpha: Optional[np.ndarray] = None
 
     def __post_init__(self) -> None:
         if not isinstance(self.frame, FrameStamp):
@@ -274,6 +290,25 @@ class RenderedAppearance:
         image = image.copy()
         image.setflags(write=False)
         object.__setattr__(self, "rgb", image)
+        plane = (self.camera.height, self.camera.width)
+        for name, low, high in (("depth_m", 0.0, None), ("alpha", 0.0, 1.0)):
+            value = getattr(self, name)
+            if value is None:
+                continue
+            array = np.asarray(value, dtype=np.float32)
+            if array.shape != plane:
+                raise ValueError(
+                    f"camera and {name} shape disagree: expected {plane}, "
+                    f"got {array.shape}"
+                )
+            if not np.all(np.isfinite(array)):
+                raise ValueError(f"{name} must contain only finite values")
+            if np.any(array < low) or (high is not None and np.any(array > high)):
+                bound = f"[{low}, {high}]" if high is not None else f">= {low}"
+                raise ValueError(f"{name} must lie {bound}")
+            array = array.copy()
+            array.setflags(write=False)
+            object.__setattr__(self, name, array)
 
 
 @runtime_checkable

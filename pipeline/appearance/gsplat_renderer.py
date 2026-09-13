@@ -229,11 +229,13 @@ class GsplatAppearanceRenderer:
         means, quats, scale = place_gaussians(
             artifact.means_splat_m, artifact.quats_wxyz,
             T_world_base @ T_object_splat)
-        rgb = self._rasterize(artifact, means, quats, scale, camera_spec)
+        rgb, depth, alpha = self._rasterize(artifact, means, quats, scale,
+                                            camera_spec)
         return RenderedAppearance(
             frame=physics_snapshot.frame, camera=camera_spec,
             renderer_backend=BACKEND,
-            manifest_sha256=appearance_manifest.artifact_sha256, rgb=rgb)
+            manifest_sha256=appearance_manifest.artifact_sha256, rgb=rgb,
+            depth_m=depth, alpha=alpha)
 
     def _rasterize(self, artifact, means, quats, scale, camera_spec) -> np.ndarray:
         ensure_backend()
@@ -250,13 +252,19 @@ class GsplatAppearanceRenderer:
         if sh_degree is not None:
             kwargs["sh_degree"] = int(sh_degree)
         with torch.no_grad():
-            out, _, _ = rasterization(
+            # RGB+ED also yields the expected depth, which compositing needs:
+            # without it there is no way to say whether this asset is in front
+            # of the gripper or behind it
+            out, alphas, _ = rasterization(
                 t(means), t(quats), t(artifact.scales_m * scale),
                 t(artifact.opacities), t(colors),
                 t(np.asarray(cam.viewmat_world_to_camera))[None],
                 t(np.asarray(cam.K))[None],
                 camera_spec.width, camera_spec.height,
                 near_plane=camera_spec.near_m, far_plane=camera_spec.far_m,
-                render_mode="RGB", **kwargs)
-            image = out[0].clamp(0.0, 1.0).cpu().numpy()
-        return (image * 255.0 + 0.5).astype(np.uint8)
+                render_mode="RGB+ED", **kwargs)
+            image = out[0, :, :, :3].clamp(0.0, 1.0).cpu().numpy()
+            depth = out[0, :, :, 3].clamp(min=0.0).cpu().numpy()
+            alpha = alphas[0, :, :, 0].clamp(0.0, 1.0).cpu().numpy()
+        return ((image * 255.0 + 0.5).astype(np.uint8),
+                depth.astype(np.float32), alpha.astype(np.float32))
