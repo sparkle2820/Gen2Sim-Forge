@@ -5,6 +5,53 @@ documents"). Each round adds its new changes and removes entries confirmed
 obsolete. Durable evidence lives in `results/*/decision.md` and the `docs`
 branch; this file records what moved.
 
+## 2026-09-13
+
+### W0.1 — the geometry gate now separates "not applicable" from "measurement failed"
+
+An external audit reproduced the gate returning **PASS** for a candidate whose
+interior depth had been flattened to nothing. Every claim below was
+re-established independently against this tree, not taken from the audit's own
+scripts.
+
+- **The defect.** `aggregate()` dropped non-finite values and `judge()` reported
+  whatever remained as *vacuous*, so two opposite situations shared one path to
+  PASS: the **reference** genuinely lacking a structure, and the **candidate**
+  losing a structure the reference has. Reproduced: 348 reference interior edge
+  pixels against 0 in the candidate → PASS. Worse, one such view among 31 good
+  ones was dropped from the worst-case aggregation, so the reported worst
+  `occlusion_order_agreement` was **1.0**.
+- **The fix.** Every sub-metric now carries a per-view status — `OK`,
+  `NOT_APPLICABLE` (the reference has no such structure), `CANDIDATE_MISSING`
+  (the reference has it and the candidate does not → **FAIL**), `ERROR`. The
+  overall verdict has five states; `INCOMPLETE` ("applicable but too few views
+  measurable") did not exist before. The same counterexamples now all FAIL, and
+  `vacuous` retains only the sub-gate whose reference genuinely lacks structure.
+- ⚠️ **I reintroduced the same class of bug while fixing it**: the new
+  `aggregate()` defaulted a missing status to `OK`, so an all-NaN metric reached
+  the threshold comparison and `nan > 6.0` read as a pass. Caught by an existing
+  test. Guarded twice — status is now inferred from value finiteness, and a
+  non-finite aggregate can never reach a threshold comparison.
+- 8 regression tests written from the audit's counterexamples.
+- ⚠️ One audit sub-claim did **not** reproduce: an entirely empty candidate
+  already FAILed, on `silhouette_iou`, not PASSed.
+- ⚠️ **The three assets have not been re-scored under the fixed gate.** Whether
+  any of them exhibits this degradation is open.
+
+### Two published numbers corrected in place
+
+- **F04, the flip-rate bound.** "Below 3.3%" was wrong: the 3 repeats of each
+  initial state are **not** 3 independent samples. The correct unit is the
+  initial state — 30 independent states, zero differing, one-sided exact 95%
+  bound **1 − 0.05^(1/30) = 9.50%**. A true flip rate of 8% would still show
+  0/30 differing states **8.20%** of the time, so this data cannot rule 8% out.
+  Reaching a 1% bound needs **299 independent initial states**.
+- **F09, the divergence unit.** `8.4e-2` comes from `max|qpos_a − qpos_b|`, and a
+  freejoint's `qpos` mixes xyz in metres with a dimensionless quaternion — it
+  **cannot be read as 8.4 cm**. A pure 4.81° rotation gives `max|dqpos| = 0.042`
+  with displacement exactly **0.000 m**. Struck through in both decision docs.
+- Evidence: `results/gen2sim2real_s1/w0-20260913T040000Z-7c34705-gate-status/`.
+
 ## 2026-09-12
 
 ### The nondeterminism does not flip outcomes — S4's real constraint is sample size

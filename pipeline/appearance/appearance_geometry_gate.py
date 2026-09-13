@@ -37,7 +37,7 @@ G3 occlusion    Two questions the first two cannot ask.
                     surface is in front", which is what a policy reads when it
                     decides what it can reach.
 
-Three ways an earlier draft of this module measured the wrong thing, each fixed
+Four ways an earlier draft of this module measured the wrong thing, each fixed
 here and pinned by a test, because each produced plausible-looking numbers:
 
 * ``mask ^ erosion(mask)`` includes the boundary of every through-hole, so the
@@ -47,6 +47,10 @@ here and pinned by a test, because each produced plausible-looking numbers:
 * p95 of alpha over a whole through-hole reports the blur rim where the
   object's own gaussians bleed inward, not whether the hole is filled.  The
   hole is eroded first, and holes too small to survive erosion are not judged.
+* A measurement that FAILED was stored as NaN, dropped by the aggregator and
+  reported as "not applicable" -- so a candidate whose interior depth was
+  flattened to nothing passed the gate.  Status is now explicit; see the
+  status constants below.
 * A chamfer over a view carrying a handful of edge pixels is noise, and
   worst-case aggregation promotes that noise to the reported number (one A01
   view produced 414 px).  Views below ``MIN_DEPTH_EDGE_PX`` are not scored.
@@ -177,11 +181,47 @@ def judged_hole_mask(mask: np.ndarray, erode: int = HOLE_ERODE_PX) -> np.ndarray
             keep |= inner
     return keep
 
+VACUOUS_LABEL = "VACUOUS"
+
+
+# --- per-view measurement status -------------------------------------------
+#
+# The first version of this module recorded only a number per metric and used
+# NaN for "could not measure".  `aggregate` then dropped non-finite values and
+# `judge` reported whatever remained, so two completely different situations
+# shared one path to PASS:
+#
+#   the REFERENCE genuinely has no such structure (a convex box has no
+#   through-hole) -- nothing to check, a pass is meaningless but harmless;
+#   the CANDIDATE lost structure the reference has (a GS whose interior depth
+#   is flat) -- the exact defect the gate exists to catch.
+#
+# An audit reproduced the second case passing: 348 reference edge pixels, 0 in
+# the candidate, verdict PASS.  Worse, one such view among 31 good ones was
+# dropped from the worst-case aggregation entirely, so the reported worst
+# `occlusion_order_agreement` was 1.0.  These four statuses keep the two apart.
+OK = "OK"
+NOT_APPLICABLE = "NOT_APPLICABLE"        # the reference has no such structure
+CANDIDATE_MISSING = "CANDIDATE_MISSING"  # the reference has it, the candidate does not
+ERROR = "ERROR"                          # non-finite where a number was required
+
+GATED_METRICS = ("silhouette_iou", "silhouette_edge_p95_px", "depth_edge_p95_px",
+                 "hole_alpha_p95", "occlusion_order_agreement")
+WORSE_WHEN = {"silhouette_iou": "below", "silhouette_edge_p95_px": "above",
+              "depth_edge_p95_px": "above", "hole_alpha_p95": "above",
+              "occlusion_order_agreement": "below"}
+
+
+def _finite_or(value, missing_status):
+    if value is None or not np.isfinite(value):
+        return float("nan"), missing_status
+    return float(value), OK
+
 
 def evaluate_view(gs_alpha: np.ndarray, gs_depth: np.ndarray,
                   mesh_mask: np.ndarray, mesh_depth: np.ndarray,
                   scale_m: float, alpha_tau: float = ALPHA_TAU) -> dict:
-    """All three sub-gates' metrics for one camera.
+    """All three sub-gates' metrics for one camera, each with a status.
 
     ``mesh_depth`` is metres with 0 marking background, the convention the
     conditioning renderer writes.  ``gs_depth`` is gsplat expected depth in
@@ -193,102 +233,204 @@ def evaluate_view(gs_alpha: np.ndarray, gs_depth: np.ndarray,
 
     gs_solid = ndimage.binary_fill_holes(gs_mask)
     mesh_solid = ndimage.binary_fill_holes(mesh_mask)
+    gs_contour = outer_contour(gs_mask)
+    mesh_contour = outer_contour(mesh_mask)
 
     edges_mesh = interior_depth_edges(mesh_depth, mesh_valid, scale_m)
     edges_gs = interior_depth_edges(gs_depth, gs_valid, scale_m)
-    scorable = int(edges_mesh.sum()) >= MIN_DEPTH_EDGE_PX
+    n_mesh_edges = int(edges_mesh.sum())
+    reference_has_interior = n_mesh_edges >= MIN_DEPTH_EDGE_PX
 
     holes = judged_hole_mask(mesh_mask)
-    hole_alpha_p95 = (float(np.percentile(gs_alpha[holes], 95)) if holes.any()
-                      else float("nan"))
+    out = {"depth_edge_px_mesh": n_mesh_edges,
+           "depth_edge_px_gs": int(edges_gs.sum()),
+           "hole_px": int(holes.sum()),
+           "reference_has_interior_structure": bool(reference_has_interior)}
+    status = {}
 
-    return {
-        # G1 -- outer silhouette only; hole rims are G3's
-        "silhouette_iou": silhouette_iou(gs_solid, mesh_solid),
-        "silhouette_edge_p95_px": chamfer_p95_px(outer_contour(gs_mask),
-                                                 outer_contour(mesh_mask)),
-        # G2 -- interior structure only, directed
-        "depth_edge_p95_px": (directed_p95_px(edges_mesh, edges_gs) if scorable
-                              else float("nan")),
-        "depth_edge_p95_px_symmetric": (chamfer_p95_px(edges_gs, edges_mesh)
-                                        if scorable else float("nan")),
-        "depth_edge_px_mesh": int(edges_mesh.sum()),
-        "depth_edge_px_gs": int(edges_gs.sum()),
-        # G3 -- what the first two cannot ask
-        "hole_alpha_p95": hole_alpha_p95,
-        "hole_px": int(holes.sum()),
-        "occlusion_order_agreement": (occlusion_order_agreement(
-            mesh_depth, gs_depth, mesh_valid, gs_valid, edges_mesh)
-            if scorable else float("nan")),
-    }
+    # G1 -- outer silhouette only; hole rims belong to G3
+    if not mesh_solid.any():
+        out["silhouette_iou"], status["silhouette_iou"] = float("nan"), NOT_APPLICABLE
+    elif not gs_solid.any():
+        out["silhouette_iou"], status["silhouette_iou"] = 0.0, CANDIDATE_MISSING
+    else:
+        out["silhouette_iou"], status["silhouette_iou"] = _finite_or(
+            silhouette_iou(gs_solid, mesh_solid), ERROR)
+
+    if not mesh_contour.any():
+        out["silhouette_edge_p95_px"] = float("nan")
+        status["silhouette_edge_p95_px"] = NOT_APPLICABLE
+    elif not gs_contour.any():
+        out["silhouette_edge_p95_px"] = float("nan")
+        status["silhouette_edge_p95_px"] = CANDIDATE_MISSING
+    else:
+        out["silhouette_edge_p95_px"], status["silhouette_edge_p95_px"] = _finite_or(
+            chamfer_p95_px(gs_contour, mesh_contour), ERROR)
+
+    # G2 -- interior structure only, directed
+    if not reference_has_interior:
+        out["depth_edge_p95_px"] = float("nan")
+        out["depth_edge_p95_px_symmetric"] = float("nan")
+        status["depth_edge_p95_px"] = NOT_APPLICABLE
+    elif not edges_gs.any():
+        # the reference carries interior discontinuities and the candidate has
+        # none at all -- flattened geometry, which is a failure, not an absence
+        out["depth_edge_p95_px"] = float("nan")
+        out["depth_edge_p95_px_symmetric"] = float("nan")
+        status["depth_edge_p95_px"] = CANDIDATE_MISSING
+    else:
+        out["depth_edge_p95_px"], status["depth_edge_p95_px"] = _finite_or(
+            directed_p95_px(edges_mesh, edges_gs), ERROR)
+        out["depth_edge_p95_px_symmetric"] = chamfer_p95_px(edges_gs, edges_mesh)
+
+    # G3a -- through-hole transparency
+    if not holes.any():
+        out["hole_alpha_p95"], status["hole_alpha_p95"] = float("nan"), NOT_APPLICABLE
+    else:
+        out["hole_alpha_p95"], status["hole_alpha_p95"] = _finite_or(
+            float(np.percentile(gs_alpha[holes], 95)), ERROR)
+
+    # G3b -- occlusion ordering
+    if not reference_has_interior:
+        out["occlusion_order_agreement"] = float("nan")
+        status["occlusion_order_agreement"] = NOT_APPLICABLE
+    else:
+        value = occlusion_order_agreement(mesh_depth, gs_depth, mesh_valid,
+                                          gs_valid, edges_mesh)
+        if value is None or not np.isfinite(value):
+            # nothing measurable where the reference has discontinuities: the
+            # candidate supplied no depth variation there
+            out["occlusion_order_agreement"] = float("nan")
+            status["occlusion_order_agreement"] = CANDIDATE_MISSING
+        else:
+            out["occlusion_order_agreement"] = float(value)
+            status["occlusion_order_agreement"] = OK
+
+    out["status"] = status
+    return out
 
 
 def aggregate(views: list) -> dict:
-    """Worst-case aggregation, because a gate is a promise about every view.
+    """Worst case over the views that could be measured, plus a status census.
 
-    Means are reported alongside but never gated: a rendering face that fails
-    from one direction is a rendering face that fails.
+    Views whose measurement FAILED are no longer silently dropped: they are
+    counted, and `judge` turns them into a rejection.  Means are reported
+    alongside but never gated -- a rendering face that fails from one direction
+    is a rendering face that fails.
     """
-    out = {}
-    for key, worst in (("silhouette_iou", "min"),
-                       ("silhouette_edge_p95_px", "max"),
-                       ("depth_edge_p95_px", "max"),
-                       ("depth_edge_p95_px_symmetric", "max"),
-                       ("hole_alpha_p95", "max"),
-                       ("occlusion_order_agreement", "min")):
-        vals = np.array([v[key] for v in views], dtype=np.float64)
+    out = {"views": len(views), "status_counts": {}}
+    for key in GATED_METRICS + ("depth_edge_p95_px_symmetric",):
+        worst = WORSE_WHEN.get(key, "max")
+        # Views built by hand (older callers, fixtures) carry no status.
+        # Infer it from the value: assuming OK is precisely what let a
+        # NaN reach the threshold comparison and be read as a pass.
+        statuses = [v.get("status", {}).get(
+            key, OK if np.isfinite(v.get(key, float("nan"))) else NOT_APPLICABLE)
+            for v in views]
+        counts = {s: int(sum(1 for x in statuses if x == s))
+                  for s in (OK, NOT_APPLICABLE, CANDIDATE_MISSING, ERROR)}
+        if key in GATED_METRICS:
+            out["status_counts"][key] = counts
+        vals = np.array([v[key] for v, s in zip(views, statuses) if s == OK],
+                        dtype=np.float64)
         vals = vals[np.isfinite(vals)]
+        suffix = "min" if worst == "below" else "max"
         if vals.size == 0:
-            out[key + "_" + worst] = float("nan")
+            out[key + "_" + suffix] = float("nan")
             out[key + "_mean"] = float("nan")
-            continue
-        out[key + "_" + worst] = float(vals.min() if worst == "min" else vals.max())
-        out[key + "_mean"] = float(vals.mean())
-    out["views"] = len(views)
-    out["views_scored_depth_edge"] = int(
-        sum(1 for v in views if v["depth_edge_px_mesh"] >= MIN_DEPTH_EDGE_PX))
-    out["views_with_holes"] = int(sum(1 for v in views if v["hole_px"] > 0))
+        else:
+            out[key + "_" + suffix] = float(vals.min() if worst == "below" else vals.max())
+            out[key + "_mean"] = float(vals.mean())
+    out["views_scored_depth_edge"] = out["status_counts"]["depth_edge_p95_px"][OK]
+    out["views_with_holes"] = int(sum(1 for v in views if v.get("hole_px", 0) > 0))
     return out
 
 
 def judge(agg: dict, thresholds: dict) -> dict:
-    """Apply thresholds; report every failure, not just the first.
+    """Per-sub-gate verdicts, then an overall one.
 
-    A sub-gate whose evidence is absent (no view carried a scorable interior
-    depth edge, no view had a through-hole) is reported VACUOUS rather than
-    PASS -- claiming a pass on a measurement that never happened is the failure
-    mode this project keeps finding in its own history.
+    Five outcomes, because collapsing them is how the first version let a
+    flattened candidate through:
+
+      PASS        measured, within threshold
+      FAIL        measured and out of threshold, OR the candidate lost
+                  structure the reference has
+      ERROR       a measurement produced a non-finite value
+      INCOMPLETE  applicable, but too few views could be measured
+      VACUOUS     the reference has no such structure anywhere -- nothing was
+                  checked, and the report says so rather than claiming a pass
     """
-    failures, vacuous = [], []
+    min_scored = int(thresholds.get("min_scored_views", 1))
+    per_metric_min = {"depth_edge_p95_px": int(thresholds.get("depth_edge_views_min", 1)),
+                      "occlusion_order_agreement": int(
+                          thresholds.get("depth_edge_views_min", 1))}
+    limits = {"silhouette_iou": thresholds.get("silhouette_iou_min"),
+              "silhouette_edge_p95_px": thresholds.get("silhouette_edge_p95_px_max"),
+              "depth_edge_p95_px": thresholds.get("depth_edge_p95_px_max"),
+              "hole_alpha_p95": thresholds.get("hole_alpha_p95_max"),
+              "occlusion_order_agreement": thresholds.get(
+                  "occlusion_order_agreement_min")}
 
-    def check(name, value, limit, worse):
+    subgates, failures, errors, incomplete, vacuous = {}, [], [], [], []
+    for key in GATED_METRICS:
+        counts = agg.get("status_counts", {}).get(
+            key, {OK: 0, NOT_APPLICABLE: 0, CANDIDATE_MISSING: 0, ERROR: 0})
+        suffix = "min" if WORSE_WHEN[key] == "below" else "max"
+        value = agg.get(key + "_" + suffix, float("nan"))
+        limit = limits.get(key)
+        name = "%s_%s" % (key, suffix)
+
+        if counts[ERROR]:
+            subgates[key] = {"verdict": ERROR, "reason":
+                             "%d view(s) produced a non-finite %s" % (counts[ERROR], key)}
+            errors.append(subgates[key]["reason"])
+            continue
+        if counts[CANDIDATE_MISSING]:
+            reason = ("%d view(s): the reference carries this structure and the "
+                      "candidate does not (%s)" % (counts[CANDIDATE_MISSING], key))
+            subgates[key] = {"verdict": "FAIL", "reason": reason}
+            failures.append(reason)
+            continue
+        if counts[OK] == 0:
+            subgates[key] = {"verdict": VACUOUS_LABEL, "reason":
+                             "the reference has no such structure in any view"}
+            vacuous.append("%s (reference has no such structure)" % key)
+            continue
+        required = max(min_scored, per_metric_min.get(key, 1))
+        if counts[OK] < required:
+            reason = "%s: only %d of %d views measurable, need %d" % (
+                key, counts[OK], agg.get("views", 0), required)
+            subgates[key] = {"verdict": "INCOMPLETE", "reason": reason}
+            incomplete.append(reason)
+            continue
         if not np.isfinite(value):
-            vacuous.append(name)
-            return
-        if (value < limit) if worse == "below" else (value > limit):
-            failures.append("%s=%.6g %s %.6g" % (
-                name, value, "<" if worse == "below" else ">", limit))
+            # counts said some views were measurable, yet no finite worst case
+            # survived: an inconsistent state, never a pass
+            reason = ("%s: %d view(s) reported measurable but no finite value "
+                      "survived aggregation" % (key, counts[OK]))
+            subgates[key] = {"verdict": ERROR, "reason": reason}
+            errors.append(reason)
+            continue
+        if limit is None or not np.isfinite(limit):
+            subgates[key] = {"verdict": "PASS", "value": value,
+                             "reason": "no threshold configured; reported only"}
+            continue
+        bad = (value < limit) if WORSE_WHEN[key] == "below" else (value > limit)
+        if bad:
+            reason = "%s=%.6g %s %.6g" % (
+                name, value, "<" if WORSE_WHEN[key] == "below" else ">", limit)
+            subgates[key] = {"verdict": "FAIL", "value": value, "reason": reason}
+            failures.append(reason)
+        else:
+            subgates[key] = {"verdict": "PASS", "value": value, "limit": limit}
 
-    check("silhouette_iou_min", agg["silhouette_iou_min"],
-          thresholds["silhouette_iou_min"], "below")
-    check("silhouette_edge_p95_px_max", agg["silhouette_edge_p95_px_max"],
-          thresholds["silhouette_edge_p95_px_max"], "above")
-
-    if agg["views_scored_depth_edge"] < thresholds["depth_edge_views_min"]:
-        vacuous.append("depth_edge_p95_px (%d scorable views, need %d)"
-                       % (agg["views_scored_depth_edge"],
-                          thresholds["depth_edge_views_min"]))
+    if errors:
+        verdict = ERROR
+    elif failures:
+        verdict = "FAIL"
+    elif incomplete:
+        verdict = "INCOMPLETE"
     else:
-        check("depth_edge_p95_px_max", agg["depth_edge_p95_px_max"],
-              thresholds["depth_edge_p95_px_max"], "above")
-        check("occlusion_order_agreement_min", agg["occlusion_order_agreement_min"],
-              thresholds["occlusion_order_agreement_min"], "below")
-
-    if agg["views_with_holes"] == 0:
-        vacuous.append("hole_alpha_p95 (no view has a judgeable through-hole)")
-    else:
-        check("hole_alpha_p95_max", agg["hole_alpha_p95_max"],
-              thresholds["hole_alpha_p95_max"], "above")
-
-    return {"verdict": "FAIL" if failures else "PASS",
-            "failures": failures, "vacuous": vacuous}
+        verdict = "PASS"
+    return {"verdict": verdict, "failures": failures, "errors": errors,
+            "incomplete": incomplete, "vacuous": vacuous, "subgates": subgates}
