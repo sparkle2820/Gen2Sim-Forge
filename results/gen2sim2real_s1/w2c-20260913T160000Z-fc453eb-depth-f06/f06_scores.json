@@ -1,0 +1,62 @@
+{
+  "A01": {
+    "views": 24,
+    "positive": "FAIL",
+    "positive_failures": [
+      "silhouette_iou_min=0.757218 < 0.7768"
+    ],
+    "negatives": {
+      "shift_+x_2mm": "FAIL",
+      "shift_-x_2mm": "FAIL",
+      "shift_+y_2mm": "FAIL",
+      "shift_-y_2mm": "FAIL",
+      "shift_+z_2mm": "FAIL",
+      "shift_-z_2mm": "FAIL",
+      "rot_x_2deg": "FAIL",
+      "rot_y_2deg": "FAIL"
+    },
+    "false_reject": true,
+    "false_accepts_2mm": [],
+    "rotation_negatives_passing": []
+  },
+  "A04": {
+    "views": 24,
+    "positive": "FAIL",
+    "positive_failures": [
+      "silhouette_iou_min=0.890527 < 0.9005"
+    ],
+    "negatives": {
+      "shift_+x_2mm": "FAIL",
+      "shift_-x_2mm": "FAIL",
+      "shift_+y_2mm": "FAIL",
+      "shift_-y_2mm": "FAIL",
+      "shift_+z_2mm": "FAIL",
+      "shift_-z_2mm": "FAIL",
+      "rot_x_2deg": "FAIL",
+      "rot_y_2deg": "FAIL"
+    },
+    "false_reject": true,
+    "false_accepts_2mm": [],
+    "rotation_negatives_passing": []
+  },
+  "A07": {
+    "views": 24,
+    "positive": "FAIL",
+    "positive_failures": [
+      "silhouette_iou_min=0.852412 < 0.865"
+    ],
+    "negatives": {
+      "shift_+x_2mm": "FAIL",
+      "shift_-x_2mm": "FAIL",
+      "shift_+y_2mm": "FAIL",
+      "shift_-y_2mm": "FAIL",
+      "shift_+z_2mm": "FAIL",
+      "shift_-z_2mm": "FAIL",
+      "rot_x_2deg": "FAIL",
+      "rot_y_2deg": "FAIL"
+    },
+    "false_reject": true,
+    "false_accepts_2mm": [],
+    "rotation_negatives_passing": []
+  }
+}

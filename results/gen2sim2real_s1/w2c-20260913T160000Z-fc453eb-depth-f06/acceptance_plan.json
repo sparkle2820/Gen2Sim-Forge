@@ -1,0 +1,29 @@
+{
+  "A01": {
+    "plan": "/root/stage1a_run/camera_acceptance_A01.json",
+    "dir": "/root/stage1a_run/conditioning_acceptance/A01/orig",
+    "views": 24,
+    "rgb": 24,
+    "mask": 24,
+    "depth": 48,
+    "seconds": 0.8
+  },
+  "A04": {
+    "plan": "/root/stage1a_run/camera_acceptance_A04.json",
+    "dir": "/root/stage1a_run/conditioning_acceptance/A04/orig",
+    "views": 24,
+    "rgb": 24,
+    "mask": 24,
+    "depth": 48,
+    "seconds": 0.8
+  },
+  "A07": {
+    "plan": "/root/stage1a_run/camera_acceptance_A07.json",
+    "dir": "/root/stage1a_run/conditioning_acceptance/A07/orig",
+    "views": 24,
+    "rgb": 24,
+    "mask": 24,
+    "depth": 48,
+    "seconds": 1.0
+  }
+}
