@@ -7,6 +7,60 @@ branch; this file records what moved.
 
 ## 2026-09-13
 
+### W0.2–W0.4 — the NPZ colour contract, ROI metrics, and a container predicate
+
+Three more audit findings, all of them judgements that measured the wrong thing
+rather than numbers that came out wrong.
+
+- **F02, the colour contract.** `gsplat_npz_v1` stores an array called
+  `sh_coefficients` and nothing saying what its numbers mean. `s0_gsplat_alignment`
+  fills it with real SH DC coefficients (`(colors - 0.5) / SH_C0`) and reads it
+  back through `sh_degree`; `stage1a_gs_r0` fills it with the literal linear RGB
+  it trained, because gsplat takes an `[N,3]` colors tensor as direct colour.
+  **Both files carry the same schema name**, so a shared consumer silently
+  renders one producer's asset wrong. v2 adds a required `color_encoding` field;
+  `load_gsplat_npz` is the one loader and **refuses to guess** — a v1 file needs
+  an explicit `assume_color_encoding`, and the result records whether the
+  encoding was read or assumed. `colors_for_rasterization` returns
+  `(colors, sh_degree)` so the branch happens once. Both producers now declare.
+- ⚠️ **A coincidence worth recording**: `0.5 + C0·x = x` has a fixed point at
+  **x = 0.6964**, so near 0.7 the two decodings almost agree. A draft of the
+  test picked 0.7 and measured a difference of 0.0025 — any colour-contract
+  check that samples near that brightness concludes, wrongly, that the encoding
+  does not matter. Pinned by its own test.
+- **F07, the ROI metric.** `evaluate()` averaged absolute error over the whole
+  image and published it as `masked_rgb_mae_mean`; the name said masked, the
+  computation was not. On the audit's counterexample — a 2×2 object rendered
+  entirely wrong in a 16×16 frame — the object's own error is 255 and the
+  reported figure was 3.984. Now `roi_rgb_mae_*` over the mask,
+  `full_image_rgb_mae_*` under its real name, `outside_silhouette_mae_mean` for
+  floaters and bleed, and `mask_area_fraction_mean`, which is exactly the
+  dilution factor. `load_images` already returned masks; the call sites had been
+  discarding them with `_`.
+- **F03, the container predicate.** The ball-into-bowl criterion accepted a scene
+  with **no bowl**: a ball on the bare floor sits below any rim and inside any
+  footprint. Both of the experiment's own sanity checks passed with the bowl
+  removed, because they only discriminated on horizontal radius — the negative
+  control had no discriminating power, which is the one thing a control is for.
+  New `pipeline/env/physics_acceptance.py`: geometry alone cannot answer "is it
+  in the container", contacts can. `contained_and_supported` requires *within
+  inner radius*, *top below rim*, *above the inner floor*, *touching the
+  container*, and *settled and stayed settled* — and each of the four negatives
+  the plan names trips a **different** one, which a test asserts.
+  `hull_manifest` rejects an empty or unreadable part list before anything
+  simulates; `summarise` turns failures into a non-zero exit code, which the S2
+  smoke script did not do.
+- ⚠️ **The published 0.433 success rate is inflated by an unknown amount.** The
+  bowl was present in the actual run, but the criterion could not separate
+  "landed in the bowl" from "bounced out and stopped on the floor within its
+  footprint". The flip-rate conclusion survives — both arms shared the predicate,
+  so the bias is common-mode — but **the absolute success rate is not citable**.
+- ⚠️ Not done: migrating archived v1 artifacts; the same-loader/same-renderer
+  black/white/colour GPU check the plan asks for; re-running the 30 episodes
+  under the new predicate; wiring the S2 script to `summarise`. F05, F06, F08,
+  F10 untouched, and the three assets are still not re-scored under the fixed
+  geometry gate.
+
 ### W0.1 — the geometry gate now separates "not applicable" from "measurement failed"
 
 An external audit reproduced the gate returning **PASS** for a candidate whose

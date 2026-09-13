@@ -30,8 +30,9 @@ from appearance_gsplat_adapter import PROJECTION_MUJOCO_FOVY, camera_spec_to_gsp
 from appearance_gsplat_artifact import (
     GsplatArtifact,
     file_sha256,
-    load_gsplat_npz_v1,
-    write_gsplat_npz_v1,
+    COLOR_SH_DC,
+    load_gsplat_npz,
+    write_gsplat_npz_v2,
 )
 from appearance_manifest import CAMERA_CONVENTION
 from appearance_renderer import CameraSpec, FrameStamp, RASTER_CONVENTION
@@ -538,8 +539,13 @@ def run_demo(
     write_json_new(artifacts_dir / "thresholds.json", thresholds_payload)
 
     artifact_path = artifacts_dir / "analytic_calibration_gsplat_npz_v1.npz"
-    artifact_sha256 = write_gsplat_npz_v1(artifact_path, **calibration_arrays())
-    artifact = load_gsplat_npz_v1(
+    # this producer stores real SH DC coefficients (see calibration_arrays:
+    # (colors - 0.5) / SH_C0) and reads them back through sh_degree.  v2
+    # records that, so a shared consumer cannot confuse it with the direct
+    # linear RGB that stage1a_gs_r0 writes into the same field name.
+    artifact_sha256 = write_gsplat_npz_v2(
+        artifact_path, color_encoding=COLOR_SH_DC, **calibration_arrays())
+    artifact = load_gsplat_npz(
         artifact_path,
         expected_sha256=artifact_sha256,
         expected_point_count=len(MARKERS),

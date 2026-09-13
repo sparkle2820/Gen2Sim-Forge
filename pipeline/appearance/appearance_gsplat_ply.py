@@ -38,9 +38,14 @@ import numpy as np
 # INRIA / graphdeco "gaussian-splatting" band-0 basis value, sqrt(1/(4*pi)).
 PLY_SH_C0 = 0.28209479177387814
 
-COLOR_DIRECT_RGB = "direct_linear_rgb"
-COLOR_SH_DC = "sh_dc"
-COLOR_CONVENTIONS = (COLOR_DIRECT_RGB, COLOR_SH_DC)
+# One source of truth: the NPZ format owns these names, because that is where
+# the encoding is recorded.  Defining them again here would let the PLY writer
+# and the artifact loader drift apart silently.
+from appearance_gsplat_artifact import (  # noqa: E402
+    COLOR_DIRECT_RGB,
+    COLOR_ENCODINGS as COLOR_CONVENTIONS,
+    COLOR_SH_DC,
+)
 
 OPACITY_EPS = 1e-6
 _COMMENT_PREFIX = "comment convexwarp_color_convention "

@@ -43,8 +43,12 @@ from appearance_gsplat_adapter import (  # noqa: E402
     PROJECTION_MUJOCO_FOVY,
     camera_spec_to_gsplat,
 )
-from appearance_gsplat_artifact import load_gsplat_npz_v1, write_gsplat_npz_v1  # noqa: E402
-from appearance_gsplat_ply import COLOR_DIRECT_RGB, write_splat_ply  # noqa: E402
+from appearance_gsplat_artifact import (  # noqa: E402
+    COLOR_DIRECT_RGB,
+    load_gsplat_npz,
+    write_gsplat_npz_v2,
+)
+from appearance_gsplat_ply import write_splat_ply  # noqa: E402
 from appearance_renderer import CameraSpec, FrameStamp  # noqa: E402
 
 SCHEMA = "stage1a_gs_r0_v1"
@@ -346,12 +350,19 @@ def main() -> int:
     opacities = torch.sigmoid(params[3].detach()).cpu().numpy().astype(np.float32)
     sh = params[4].detach().cpu().numpy().astype(np.float32)[:, None, :]  # degree 0
     npz_path = out_dir / "gs_r0.npz"
-    artifact_sha = write_gsplat_npz_v1(
+    # This producer stores the LITERAL linear RGB it trained: render_gsplat
+    # hands gsplat an [N,3] colors tensor, which gsplat takes as direct colour
+    # and never runs through an SH basis.  s0_gsplat_alignment fills the same
+    # field with real SH DC coefficients, so the encoding has to be recorded or
+    # a shared consumer silently renders one of them wrong.
+    artifact_sha = write_gsplat_npz_v2(
         npz_path,
+        color_encoding=COLOR_DIRECT_RGB,
         means_splat_m=means, quats_wxyz=quats, scales_m=scales,
         opacities=opacities, sh_coefficients=sh,
     )
-    reread = load_gsplat_npz_v1(npz_path, expected_sha256=artifact_sha, expected_point_count=n_init, expected_sh_degree=0)
+    reread = load_gsplat_npz(npz_path, expected_sha256=artifact_sha, expected_point_count=n_init, expected_sh_degree=0)
+    assert reread.color_encoding == COLOR_DIRECT_RGB and reread.color_encoding_declared
     assert np.allclose(reread.means_splat_m, means, atol=0), "artifact readback mismatch"
 
     # Interchange copy for third-party 3DGS viewers (流程手册 4.1 ".splat 导出").

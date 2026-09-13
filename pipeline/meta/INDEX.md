@@ -27,7 +27,7 @@ their role reads as — see `legacy/README.md`.
 |---|---|---|
 | `appearance_geometry_gate.py` | library | imported by 2 |
 | `appearance_gsplat_adapter.py` | library | imported by 3 |
-| `appearance_gsplat_artifact.py` | library | imported by 3 |
+| `appearance_gsplat_artifact.py` | library | imported by 5 |
 | `appearance_gsplat_ply.py` | library | imported by 2 |
 | `appearance_manifest.py` | library | imported by 9 |
 | `appearance_recorder.py` | library | imported by 1 |
