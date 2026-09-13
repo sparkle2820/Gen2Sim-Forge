@@ -1,0 +1,41 @@
+{
+  "A01": {
+    "min_pos": 0.7572175494430552,
+    "min_neg": 0.7539896605978872,
+    "mean_pos": 0.892993115107847,
+    "mean_neg": 0.8747002628061912,
+    "worst_view_pos": "accept_polar104.6_az359.5_r1.35",
+    "worst_view_neg": "accept_polar104.6_az359.5_r1.35",
+    "same_worst_view": true,
+    "paired_mean": -0.018292852301655862,
+    "paired_views_degraded": 22,
+    "views": 24,
+    "paired_p95_worse": 0.03378741894209405
+  },
+  "A04": {
+    "min_pos": 0.8905265199263066,
+    "min_neg": 0.8591482274565786,
+    "mean_pos": 0.9465349161569158,
+    "mean_neg": 0.9279117261687962,
+    "worst_view_pos": "accept_polar17.1_az37.0_r0.70",
+    "worst_view_neg": "accept_polar17.1_az37.0_r0.70",
+    "same_worst_view": true,
+    "paired_mean": -0.018623189988119543,
+    "paired_views_degraded": 23,
+    "views": 24,
+    "paired_p95_worse": 0.03247886509691659
+  },
+  "A07": {
+    "min_pos": 0.8524118070554355,
+    "min_neg": 0.8490475309783614,
+    "mean_pos": 0.886530122277999,
+    "mean_neg": 0.8794234306557955,
+    "worst_view_pos": "accept_polar87.9_az109.5_r1.35",
+    "worst_view_neg": "accept_polar83.8_az317.0_r0.70",
+    "same_worst_view": false,
+    "paired_mean": -0.007106691622203495,
+    "paired_views_degraded": 16,
+    "views": 24,
+    "paired_p95_worse": 0.025410960232254042
+  }
+}

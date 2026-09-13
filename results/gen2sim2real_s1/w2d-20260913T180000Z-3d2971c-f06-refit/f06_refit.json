@@ -1,0 +1,125 @@
+{
+  "method": "fitted on the development split by the same midpoint rule and the same (1,1,1)/sqrt(3) 2 mm perturbation as the original freeze; only the view distribution differs",
+  "per_asset": {
+    "A01": {
+      "development_views": 32,
+      "render_seconds": 1.0,
+      "old_thresholds": {
+        "silhouette_iou_min": 0.7768,
+        "silhouette_edge_p95_px_max": 94.1,
+        "occlusion_order_agreement_min": 0.7251,
+        "depth_edge_p95_px_max": Infinity,
+        "depth_edge_views_min": 8,
+        "hole_alpha_p95_max": Infinity
+      },
+      "new_thresholds": {
+        "silhouette_iou_min": 0.7393,
+        "silhouette_edge_p95_px_max": 80.0,
+        "occlusion_order_agreement_min": 0.7437,
+        "depth_edge_p95_px_max": null,
+        "depth_edge_views_min": 8,
+        "hole_alpha_p95_max": null
+      },
+      "acceptance_positive": "PASS",
+      "acceptance_positive_failures": [],
+      "acceptance_negatives": {
+        "shift_+x_2mm": "PASS",
+        "shift_-x_2mm": "PASS",
+        "shift_+y_2mm": "PASS",
+        "shift_-y_2mm": "PASS",
+        "shift_+z_2mm": "FAIL",
+        "shift_-z_2mm": "FAIL",
+        "rot_x_2deg": "PASS",
+        "rot_y_2deg": "PASS"
+      },
+      "false_reject": false,
+      "false_accepts_2mm": [
+        "shift_+x_2mm",
+        "shift_-x_2mm",
+        "shift_+y_2mm",
+        "shift_-y_2mm"
+      ],
+      "rotation_negatives_passing": [
+        "rot_x_2deg",
+        "rot_y_2deg"
+      ]
+    },
+    "A04": {
+      "development_views": 32,
+      "render_seconds": 1.1,
+      "old_thresholds": {
+        "silhouette_iou_min": 0.9005,
+        "silhouette_edge_p95_px_max": 37.9,
+        "occlusion_order_agreement_min": 0.8785,
+        "depth_edge_p95_px_max": Infinity,
+        "depth_edge_views_min": 8,
+        "hole_alpha_p95_max": 0.6152
+      },
+      "new_thresholds": {
+        "silhouette_iou_min": 0.8738,
+        "silhouette_edge_p95_px_max": 28.6,
+        "occlusion_order_agreement_min": 0.8804,
+        "depth_edge_p95_px_max": null,
+        "depth_edge_views_min": 8,
+        "hole_alpha_p95_max": 0.5137
+      },
+      "acceptance_positive": "FAIL",
+      "acceptance_positive_failures": [
+        "hole_alpha_p95_max=0.551916 > 0.5137"
+      ],
+      "acceptance_negatives": {
+        "shift_+x_2mm": "FAIL",
+        "shift_-x_2mm": "FAIL",
+        "shift_+y_2mm": "FAIL",
+        "shift_-y_2mm": "FAIL",
+        "shift_+z_2mm": "FAIL",
+        "shift_-z_2mm": "FAIL",
+        "rot_x_2deg": "FAIL",
+        "rot_y_2deg": "FAIL"
+      },
+      "false_reject": true,
+      "false_accepts_2mm": [],
+      "rotation_negatives_passing": []
+    },
+    "A07": {
+      "development_views": 32,
+      "render_seconds": 1.3,
+      "old_thresholds": {
+        "silhouette_iou_min": 0.865,
+        "silhouette_edge_p95_px_max": 46.9,
+        "occlusion_order_agreement_min": 0.8344,
+        "depth_edge_p95_px_max": Infinity,
+        "depth_edge_views_min": 8,
+        "hole_alpha_p95_max": Infinity
+      },
+      "new_thresholds": {
+        "silhouette_iou_min": 0.8455,
+        "silhouette_edge_p95_px_max": 34.4,
+        "occlusion_order_agreement_min": 0.8745,
+        "depth_edge_p95_px_max": null,
+        "depth_edge_views_min": 8,
+        "hole_alpha_p95_max": null
+      },
+      "acceptance_positive": "PASS",
+      "acceptance_positive_failures": [],
+      "acceptance_negatives": {
+        "shift_+x_2mm": "PASS",
+        "shift_-x_2mm": "PASS",
+        "shift_+y_2mm": "PASS",
+        "shift_-y_2mm": "PASS",
+        "shift_+z_2mm": "FAIL",
+        "shift_-z_2mm": "FAIL",
+        "rot_x_2deg": "FAIL",
+        "rot_y_2deg": "FAIL"
+      },
+      "false_reject": false,
+      "false_accepts_2mm": [
+        "shift_+x_2mm",
+        "shift_-x_2mm",
+        "shift_+y_2mm",
+        "shift_-y_2mm"
+      ],
+      "rotation_negatives_passing": []
+    }
+  }
+}
