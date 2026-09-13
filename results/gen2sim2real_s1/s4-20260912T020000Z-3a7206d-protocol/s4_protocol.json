@@ -1,0 +1,349 @@
+{
+  "task": {
+    "rim_z_m": 0.052645601,
+    "radius_m": 0.055889049499999996,
+    "ball_radius_m": 0.012,
+    "steps": 700,
+    "seeds": 30,
+    "rendered_repeats": 3,
+    "render_every_steps": 50,
+    "control_hz": 10
+  },
+  "flip_rate_within_rendered_repeats": 0.0,
+  "rate_any_rendered_differs_from_unrendered": 0.0,
+  "success_rate_off": 0.43333333333333335,
+  "success_rate_on": 0.43333333333333335,
+  "two_proportion_z": 0.0,
+  "episodes": [
+    {
+      "seed": 0,
+      "off": false,
+      "on": [
+        false,
+        false,
+        false
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 1,
+      "off": true,
+      "on": [
+        true,
+        true,
+        true
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 2,
+      "off": false,
+      "on": [
+        false,
+        false,
+        false
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 3,
+      "off": false,
+      "on": [
+        false,
+        false,
+        false
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 4,
+      "off": false,
+      "on": [
+        false,
+        false,
+        false
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 5,
+      "off": true,
+      "on": [
+        true,
+        true,
+        true
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 6,
+      "off": true,
+      "on": [
+        true,
+        true,
+        true
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 7,
+      "off": true,
+      "on": [
+        true,
+        true,
+        true
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 8,
+      "off": false,
+      "on": [
+        false,
+        false,
+        false
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 9,
+      "off": false,
+      "on": [
+        false,
+        false,
+        false
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 10,
+      "off": false,
+      "on": [
+        false,
+        false,
+        false
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 11,
+      "off": false,
+      "on": [
+        false,
+        false,
+        false
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 12,
+      "off": false,
+      "on": [
+        false,
+        false,
+        false
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 13,
+      "off": true,
+      "on": [
+        true,
+        true,
+        true
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 14,
+      "off": false,
+      "on": [
+        false,
+        false,
+        false
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 15,
+      "off": false,
+      "on": [
+        false,
+        false,
+        false
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 16,
+      "off": true,
+      "on": [
+        true,
+        true,
+        true
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 17,
+      "off": true,
+      "on": [
+        true,
+        true,
+        true
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 18,
+      "off": true,
+      "on": [
+        true,
+        true,
+        true
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 19,
+      "off": false,
+      "on": [
+        false,
+        false,
+        false
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 20,
+      "off": true,
+      "on": [
+        true,
+        true,
+        true
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 21,
+      "off": false,
+      "on": [
+        false,
+        false,
+        false
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 22,
+      "off": true,
+      "on": [
+        true,
+        true,
+        true
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 23,
+      "off": true,
+      "on": [
+        true,
+        true,
+        true
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 24,
+      "off": true,
+      "on": [
+        true,
+        true,
+        true
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 25,
+      "off": false,
+      "on": [
+        false,
+        false,
+        false
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 26,
+      "off": false,
+      "on": [
+        false,
+        false,
+        false
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 27,
+      "off": false,
+      "on": [
+        false,
+        false,
+        false
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 28,
+      "off": true,
+      "on": [
+        true,
+        true,
+        true
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    },
+    {
+      "seed": 29,
+      "off": false,
+      "on": [
+        false,
+        false,
+        false
+      ],
+      "flipped_within_on": false,
+      "on_differs_from_off": false
+    }
+  ]
+}

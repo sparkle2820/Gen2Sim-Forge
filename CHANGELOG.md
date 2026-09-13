@@ -7,6 +7,37 @@ branch; this file records what moved.
 
 ## 2026-09-12
 
+### The nondeterminism does not flip outcomes — S4's real constraint is sample size
+
+- **0 outcome flips in 30 episodes × 3 rendered repeats.** Trajectory divergence
+  is not automatically a problem: 8.4e-2 m of drift matters only if it crosses a
+  decision boundary, and nobody had checked whether it does. On a ball-into-bowl
+  task with drop points deliberately straddling the rim, no rendered repeat ever
+  disagreed with another, and none disagreed with the unrendered run.
+- **The renderer is not a confound**: success rate 0.433 with rendering off
+  (n=30) and 0.433 with it on (n=90), z = +0.00. The "render in both arms to
+  make the perturbation common-mode" mitigation is **not needed on current
+  evidence** — still free insurance, no longer a requirement.
+- ⚠️ **0/30 is not 0.** By the rule of three the 95% upper bound is 3/n: **10%**
+  per episode, **3.3%** per rendered run. The honest claim is "flip rate below
+  3.3% with 95% confidence", not "zero".
+- **Rendering runs at CONTROL frequency, not physics frequency** — 0.002 s
+  timestep and 10 Hz control is one render per 50 steps, the setting ADR 0003's
+  latency work used. Rendering every physics step is a scenario no RL loop runs
+  and is 11× slower (43.3 s vs 4.4 s per rollout); its flip rate is untested.
+- **Sample size is the real cost, and it has nothing to do with the
+  nondeterminism.** At the measured p = 0.43, detecting a difference in success
+  rate needs **94 episodes per arm for 20 pp, 389 for 10 pp, 1555 for 5 pp**.
+  That follows from the outcome being binary, not from anything MJWarp does.
+- **Revises the operational reading of the 2026-09-11 isolation round**, which
+  stands at the trajectory level: rendered rollouts still cannot be replayed
+  step by step. But "a vision policy and a state policy do not share dynamics"
+  did not show up as any difference in outcome or in success rate here.
+- ⚠️ One task, passive (no policy, no closed loop), 1.4 s episodes, 10 Hz only,
+  `nworld=1`. Whether feedback amplifies or suppresses the perturbation in a
+  controlled task is untested.
+- Evidence: `results/gen2sim2real_s1/s4-20260912T020000Z-3a7206d-protocol/`.
+
 ### Why rendering breaks MJWarp physics — four obvious explanations, all falsified
 
 - **The premise is established: the physics is order-dependent by construction.**
