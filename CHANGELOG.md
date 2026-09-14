@@ -7,6 +7,59 @@ branch; this file records what moved.
 
 ## 2026-09-14
 
+### W3 — 策略第一次在实际 gsplat 渲染上闭环，两臂初态配对核验到 bank 层
+
+此前每个外观数字都测在一张没有任何东西依赖它的静帧上，每个策略数字都测在模拟器自己的光栅器上。
+这一轮把两者接上：同一个任务、同一个 checkpoint、同一套物理、同一个判据，一个 `--images` 开关决定策略看到的奶油奶酪盒是 LIBERO 的网格还是 A01 的 3DGS 渲染面。
+
+- **开关落在观测构建器里，不在策略预处理之前。**
+  合成后的帧走与 native 臂完全相同的 `predict_action_batch` → `resize_image_for_policy` → 动作反归一化路径，因为一个对图像特判的桥可以在真桥失败时照样通过。
+  两臂都执行每次观测恰好一次 MJWarp 渲染，只有交出去的东西不同。
+- **物体从原生渲染里精确剥离。**
+  `cream_cheese_1_main` 的视觉网格是 geom 104（`group=1`、`contype/conaffinity=0/0`），碰撞盒是 geom 105（`group=0`、`1/1`）；把 104 移到 group 7 之后 native 臂启用 `[1, 7]`、gsplat 臂启用 `[1]`。
+  不剥离就是把渲染面合成到同一物体的图片上，测不出任何东西。
+  `geom_group` 是纯可视化属性，不进入物理。
+- **身份是逐帧核验的运行期性质，不是启动期声明。**
+  客户端独立从 `package.json` 算出 artifact sha256 与服务握手比对，服务在每一帧的响应里回带该摘要。
+  N=20 的 gsplat 臂 11560 次渲染、5780 次逐帧核验中，`distinct_artifact_sha256` 只有一个值 `ba66368dda14…`，`distinct_backends` 只有 `gsplat_cuda`。
+- ⚠️ **两臂的配对成立在 bank 层，不成立在 settle 层。**
+  `CLAUDE.md` 记着 grep 配置键和读回游标都会通过而运行期仍在重叠，唯一可采信的是对 reset 后的 qpos 做指纹。
+  实测：`settle()` **之前**的 bank 初态在两个进程、两张卡之间逐位相同，qvel 恒为 0；`settle()` **之后**不再相同，任意两次运行最大 0.053 L2，而不同 bank 初态之间最小间隔 0.091 L2。
+  同一张卡、同一模式的两次运行分歧最大，所以这是 `settle()` 在进程间不可复现，不是两张卡的不对称，也不是扫描错位。
+  六组两两比较的最近邻全部落在对角线上，配置解析模式与显式模式逐 episode 取到同一个初态，即声明的协议就是执行的协议。
+  可以说「两臂在同一批初态上配对」，不可以说「两臂从逐位相同的初始条件出发」。
+- **N=20 把成绩抬过了噪声底。**
+  `CLAUDE.md` 记的实测噪声底是每任务 20 局里的 3 到 7 局，上一轮每臂 5 局只能支持「通路可跑通」。
+  本轮两臂各 20 局 × 288 控制步，cpu 与 warp 判据都是 20/20，逐 episode 一致。
+  天花板既是结果也是这次测量的分辨率上限：支持「换上 3DGS 渲染面没有可测的退化」（Wilson 下界约 0.83），不支持任何更细的比较。
+  样本量解决了，区分度没有——`libero_10/t1` 对这个 checkpoint 太容易，要有区分度得换更难的任务或更紧的步数预算。
+  配对性由 `check_pairing.py` 直接读产物复核：20 个 episode 的最近邻全部落在对角线上，对角线最大 0.05264、非对角最小 0.07040。
+  ⚠️ 该裕度随 N 变窄（N=5 时 1.7 倍，N=20 时 1.34 倍），因为 bank 状态越取越密而 settle 扰动不随 N 缩小；要在更大的 N 上保住这条，得让两臂共用一份 settle 之后的 qpos。
+- **归因地板先于归因。**
+  同一臂、同一 seed、同一 reset 跑两次，MJWarp 渲染器的输出不逐位相同：agentview 有 195 px 差超过 8/255、均值差 0.063，腕相机 493 px、均值 0.193。
+  两臂的实际差异是 958 px / 0.602 与 1895 px / 1.897，高出该地板 4.9 与 3.8 倍（像素数）、9.5 与 9.8 倍（均值），且与物体轮廓像素数之比为 1.53。
+- **相机位姿必须用 CPU 双精度重算。**
+  MJWarp 的 `d.cam_xmat` 是 float32，腕相机正交残差 2.4e-7，超过 `as_rigid_transform` 的 1e-7 容差。
+  闭环改为对 MJWarp 的 qpos 跑 `mj_kinematics` + `mj_camlight`；残差随控制步增长到旋转 6.9e-5、位置 1.95e-4 m，逐帧记在运行 JSON 的 `warp_vs_cpu_pose_residual`。
+- **深度语义是测出来的。**
+  MJWarp 的深度缓冲是 camera-z 而非射线距离，`buffer = (z − znear) / depth_scale`，在 1.0 处饱和；`znear = 0.001`，闭环取 `DEPTH_SCALE = 4.0`。
+- **成本 +13%。**
+  N=5、288 控制步、1445 帧观测下 gsplat 臂比 native 臂多 37.7 s；2890 次 gsplat 渲染合计 48.1 s、线上往返 49.5 s，传输开销约 1.4 s。
+- ⚠️ **原生基线的通道串是 `warp/warp/cpu`。**
+  闭环两臂记的是 `warp/native/cpu` 与 `warp/gsplat/cpu`，三者是三个脚本写的三个串，不要互相代入。
+  三个数都不是 CPU-strict 成功率。
+- 证据：`results/gen2sim2real_s1/w3-20260914T140000Z-e267c9f-closed-loop/`。
+
+### 合同与文档
+
+- **Commits 一节改为记录本仓库的实际约定。**
+  提交由仓库所有者单独署名，不加 `Co-Authored-By`，作者字段不出现 agent。
+  此前写的是「遵循 harness 的正常 co-author 约定」，与实际执行相反。
+  `CLAUDE.md` 与 `AGENTS.md` 同步。
+- **三份 decision.md 按 `CLAUDE.md` 的换行规则重排。**
+  `w2e`、`w2f`、`w2g` 原本按宽度硬折行，句子被切断；现在只在结构边界换行，一个句子占一行。
+  重排由带不变量检查的脚本完成：去掉全部空白后输入与输出逐字符相同，且没有跨行的 `**` 或反引号。
+
 ### W2g — the appearance face finally runs in the scene a policy would be handed
 
 Every appearance number so far came from one asset, alone, on black, one camera

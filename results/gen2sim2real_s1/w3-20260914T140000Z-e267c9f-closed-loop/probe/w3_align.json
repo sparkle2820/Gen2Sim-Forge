@@ -1,0 +1,45 @@
+{
+ "asset": "A01",
+ "artifact_sha256": "ba66368dda14a6dc602f0d5a5f15e78d2607dc56933706681598103f7d4309a7",
+ "point_count": 149976,
+ "cameras": {
+  "agentview": {
+   "gs_pixels": 804,
+   "native_pixels": 627,
+   "intersection": 627,
+   "union": 804,
+   "iou": 0.7798507462686567,
+   "gs_centroid_px": [
+    47.6455223880597,
+    202.6492537313433
+   ],
+   "native_centroid_px": [
+    47.312599681020735,
+    202.25996810207337
+   ],
+   "centroid_gap_px": 0.5122312271018163,
+   "median_depth_gap_m": -0.0032542943954467773,
+   "gs_median_depth_m": 0.6888487339019775,
+   "native_median_depth_m": 0.6897706985473633
+  },
+  "robot0_eye_in_hand": {
+   "gs_pixels": 1474,
+   "native_pixels": 1235,
+   "intersection": 1235,
+   "union": 1474,
+   "iou": 0.8378561736770692,
+   "gs_centroid_px": [
+    214.58683853459974,
+    58.11601085481683
+   ],
+   "native_centroid_px": [
+    215.35708502024292,
+    57.68582995951417
+   ],
+   "centroid_gap_px": 0.882233104870289,
+   "median_depth_gap_m": -0.0008254349231719971,
+   "gs_median_depth_m": 0.30699050426483154,
+   "native_median_depth_m": 0.307346373796463
+  }
+ }
+}

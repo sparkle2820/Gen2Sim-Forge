@@ -1,0 +1,28 @@
+{
+ "main": {
+  "changed_px": 958,
+  "changed_fraction": 0.014617919921875,
+  "bbox_xyxy": [
+   32,
+   124,
+   85,
+   219
+  ],
+  "object_silhouette_px_from_probe": 627,
+  "ratio_to_object_silhouette": 1.5279106858054226,
+  "max_abs_diff": 123
+ },
+ "wrist": {
+  "changed_px": 1895,
+  "changed_fraction": 0.0289154052734375,
+  "bbox_xyxy": [
+   65,
+   33,
+   239,
+   192
+  ],
+  "object_silhouette_px_from_probe": 1235,
+  "ratio_to_object_silhouette": 1.534412955465587,
+  "max_abs_diff": 159
+ }
+}

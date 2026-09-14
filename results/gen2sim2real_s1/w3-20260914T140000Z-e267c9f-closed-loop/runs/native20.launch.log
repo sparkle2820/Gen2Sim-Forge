@@ -1,0 +1,50 @@
+If needed, manually set the correct constants in `prismatic/vla/constants.py`!
+Instantiating pretrained VLA policy...
+Created backup of original config at: /root/turbovla_assets/weights/openvla-7b-oft-finetuned-libero-10/config.json.back.20260914_130922
+Updated config.json at: /root/turbovla_assets/weights/openvla-7b-oft-finetuned-libero-10/config.json
+Changes made:
+  - Set AutoConfig to "configuration_prismatic.OpenVLAConfig"
+  - Set AutoModelForVision2Seq to "modeling_prismatic.OpenVLAForActionPrediction"
+WARNING: `modeling_prismatic.py` is not found anywhere in the current directory.
+WARNING: `configuration_prismatic.py` is not found anywhere in the current directory.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  3.58it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  3.84it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  3.94it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  4.03it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  3.95it/s]
+[robosuite WARNING] No private macro file found! (macros.py:53)
+Loaded model: <class 'transformers_modules.openvla-7b-oft-finetuned-libero-10.modeling_prismatic.OpenVLAForActionPrediction'>
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+09/14 [13:09:26] WARNING  | >> No private macro file found!         macros.py:53
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /root/miniconda3/envs/openvla-oft/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[mjwarp-env] physics_solver=NEWTON source=override original=NEWTON newton_pivot_floor=ACTIVE task=libero_10:1
+[warp-flow-observation] gl_clamp_order=1 source=environment
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[w3] target cream_cheese_1_main (body 22), visual geoms [104]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[w3] task: put both the cream cheese box and the butter in the basket
+[w3] native/libero_10 t1 ep0 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep1 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep2 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep3 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep4 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep5 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep6 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep7 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep8 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep9 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep10 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep11 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep12 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep13 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep14 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep15 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep16 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep17 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep18 cpu=True warp=True steps=288
+[w3] native/libero_10 t1 ep19 cpu=True warp=True steps=288
+[w3] wrote /root/w3_run/native20.json
+[w3] timing {"wall": 1147.8, "policy": 140.4, "sim_chunk_step": 914.9, "mjwarp_render": 448.41, "gs_service": 0.0, "composite": 0.0, "observation_frames": 5780}
+[mjwarp-env] NONFINITE-SUMMARY (close) mode=handling hits=0 distinct_worlds=0 [] control_steps=5760 world_control_steps=5760 hits_per_1k_world_steps=0.0000 ONSETS=0 onsets_per_1k_world_steps=0.0000 obs_only_blind_spot=0  osc_substep_aborts=0 osc_quarantined_worlds=0  <-- compare ONSETS across arms, not hits

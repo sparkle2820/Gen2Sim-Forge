@@ -262,10 +262,12 @@ truth and none of the capabilities below implies an API key.
 - Chinese, terse, `类别：简短描述` (e.g. `训练：加入全局 RLinf 合同、运行器与稳定性修复`,
   `资产：闭合身份去重、碰撞审计与全集容量规划`) — match the existing `git log`
   style, not a conventional-commits template.
-- This is a private repo (see `NOTICE.md`) with no CLA/fork workflow, so the
-  "don't add an AI co-author" restriction from upstream projects like
-  mujoco_warp does not apply here — follow the harness's normal co-author
-  convention instead.
+- Commits are authored by the repo owner alone: no `Co-Authored-By` trailer, and
+  no agent identity in the author field. This house rule overrides the harness's
+  default co-author convention. It is a preference rather than an upstream
+  requirement — this is a private repo (see `NOTICE.md`) with no CLA/fork
+  workflow, so mujoco_warp's "don't add an AI co-author" restriction is out of
+  scope here either way.
 
 ## Code style
 
@@ -410,6 +412,22 @@ made it into `docs/`.
   `temperature_eval` and never reads `do_sample`, so runs sampled while
   recording `"do_sample": false`. **Assert that the effective value equals the
   requested one**; see `pipeline/legacy/rlinf/test_eval_protocol_integrity.py`.
+- **The ordered sweep is exact; `settle()` is not.** Fingerprinting the qpos
+  after each reset separates two layers that otherwise read as one. The bank
+  state `reset` writes is byte-identical across processes and across GPUs
+  (measured: five episodes, two cards, same sha256, qvel exactly zero). The qpos
+  **after** `settle()` is not — two runs of the same arm on the same card differ
+  by up to 0.053 L2, more than two different cards do. So two arms of an A/B may
+  be said to sweep the same bank entries, and may **not** be said to start from
+  identical conditions; a 0.03 rad coordinate difference is plenty for 288 steps
+  of contact-rich manipulation to amplify. Episode identity is established by
+  nearest neighbour, and that margin narrows as N grows (1.7x at N=5, 1.34x at
+  N=20) because bank states crowd together while the settle perturbation does
+  not shrink — past some N the assignment stops being unique. Pinning a larger N
+  means both arms loading one shared post-settle qpos instead of each settling.
+  Measured by `w3_probe_reset.py`, re-checked against the run artifacts by
+  `check_pairing.py`; see
+  `results/gen2sim2real_s1/w3-20260914T140000Z-e267c9f-closed-loop/decision.md` §3.
 - Physics NaNs in residual-PPO training have traced to MJWarp physics
   divergence (`qpos`/`qvel` non-finite), not the bootstrap-value row an
   earlier framing assumed — see `~/Desktop/notes/HANDOFF_rlinf_nan_2026-08-18.md`

@@ -1,0 +1,51 @@
+service ready: {"protocol": "w3_gs_service_v1", "socket": "/tmp/w3_gs_gsplat20.sock", "asset": "A01", "artifact_sha256": "ba66368dda14a6dc602f0d5a5f15e78d2607dc56933706681598103f7d4309a7", "point_count": 149976, "backend": "gsplat_cuda"}
+Created backup of original config at: /root/turbovla_assets/weights/openvla-7b-oft-finetuned-libero-10/config.json.back.20260914_130923
+Updated config.json at: /root/turbovla_assets/weights/openvla-7b-oft-finetuned-libero-10/config.json
+Changes made:
+  - Set AutoConfig to "configuration_prismatic.OpenVLAConfig"
+  - Set AutoModelForVision2Seq to "modeling_prismatic.OpenVLAForActionPrediction"
+WARNING: `modeling_prismatic.py` is not found anywhere in the current directory.
+WARNING: `configuration_prismatic.py` is not found anywhere in the current directory.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  2.46it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  2.73it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  2.70it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.93it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.82it/s]
+[robosuite WARNING] No private macro file found! (macros.py:53)
+Loaded model: <class 'transformers_modules.openvla-7b-oft-finetuned-libero-10.modeling_prismatic.OpenVLAForActionPrediction'>
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+09/14 [13:09:29] WARNING  | >> No private macro file found!         macros.py:53
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /root/miniconda3/envs/openvla-oft/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[mjwarp-env] physics_solver=NEWTON source=override original=NEWTON newton_pivot_floor=ACTIVE task=libero_10:1
+[warp-flow-observation] gl_clamp_order=1 source=environment
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[w3] target cream_cheese_1_main (body 22), visual geoms [104]
+[w3] service: asset=A01 sha=ba66368dda14 points=149976 backend=gsplat_cuda
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[w3] task: put both the cream cheese box and the butter in the basket
+[w3] gsplat/libero_10 t1 ep0 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep1 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep2 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep3 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep4 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep5 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep6 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep7 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep8 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep9 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep10 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep11 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep12 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep13 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep14 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep15 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep16 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep17 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep18 cpu=True warp=True steps=288
+[w3] gsplat/libero_10 t1 ep19 cpu=True warp=True steps=288
+[w3] wrote /root/w3_run/gsplat20.json
+[w3] timing {"wall": 1292.0, "policy": 130.5, "sim_chunk_step": 1070.9, "mjwarp_render": 356.2, "gs_service": 200.24, "composite": 38.16, "observation_frames": 5780}
+[w3] gs {"renders": 11560, "render_ms_total": 193536.3, "wire_ms_total": 198953.6, "identity_checks": 5780, "warp_vs_cpu_pose_residual": [{"control_step": 0, "max_abs_rotation_diff": 1.1858024795419198e-07, "max_abs_position_diff_m": 8.961883146696437e-08}, {"control_step": 1, "max_abs_rotation_diff": 6.576182025946897e-05, "max_abs_position_diff_m": 8.575785040897468e-05}, {"control_step": 2, "max_abs_rotation_diff": 4.9359181556851706e-05, "max_abs_position_diff_m": 0.00010351418293212677}, {"control_step": 3, "max_abs_rotation_diff": 3.784491858560557e-05, "max_abs_position_diff_m": 0.00011387487091871554}, {"control_step": 4, "max_abs_rotation_diff": 3.81365537433509e-05, "max_abs_position_diff_m": 0.00012618028205914344}, {"control_step": 5, "max_abs_rotation_diff": 4.7090287206896786e-05, "max_abs_position_diff_m": 0.0001455286934397143}, {"control_step": 6, "max_abs_rotation_diff": 5.544001231483353e-05, "max_abs_position_diff_m": 0.00016808167370703508}, {"control_step": 7, "max_abs_rotation_diff": 6.659136216813355e-05, "max_abs_position_diff_m": 0.00019328707269046508}], "distinct_artifact_sha256": ["ba66368dda14a6dc602f0d5a5f15e78d2607dc56933706681598103f7d4309a7"], "distinct_backends": ["gsplat_cuda"]}
+[mjwarp-env] NONFINITE-SUMMARY (close) mode=handling hits=0 distinct_worlds=0 [] control_steps=5760 world_control_steps=5760 hits_per_1k_world_steps=0.0000 ONSETS=0 onsets_per_1k_world_steps=0.0000 obs_only_blind_spot=0  osc_substep_aborts=0 osc_quarantined_worlds=0  <-- compare ONSETS across arms, not hits

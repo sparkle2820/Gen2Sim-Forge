@@ -1,0 +1,21 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /root/miniconda3/envs/openvla-oft/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[mjwarp-env] physics_solver=NEWTON source=override original=NEWTON newton_pivot_floor=ACTIVE task=libero_10:1
+[warp-flow-observation] gl_clamp_order=1 source=environment
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[reset] ep=0 qpos_sha=d3009ac10d8e |qvel|=3.429e+00
+[reset] ep=1 qpos_sha=282717ba600a |qvel|=4.500e+00
+[reset] ep=2 qpos_sha=72b3e4fbe261 |qvel|=3.477e+00
+[reset] ep=3 qpos_sha=05ba7174d8cc |qvel|=5.305e+00
+[reset] ep=4 qpos_sha=85f5fe525dc3 |qvel|=3.440e+00
+[w3] mode=explicit distinct=5/5 effective_equals_requested=True cursor=5 -> /root/w3_reset/procA_gpu0.json
+[mjwarp-env] NONFINITE-SUMMARY (close) mode=handling hits=0 distinct_worlds=0 [] control_steps=0 world_control_steps=0 hits_per_1k_world_steps=nan ONSETS=0 onsets_per_1k_world_steps=nan obs_only_blind_spot=0  osc_substep_aborts=0 osc_quarantined_worlds=0  <-- compare ONSETS across arms, not hits
+A_RC=0

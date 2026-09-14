@@ -1,0 +1,53 @@
+{
+ "policy": "openvla_oft",
+ "checkpoint": "/root/turbovla_assets/weights/openvla-7b-oft-finetuned-libero-10",
+ "config": "warp/warp/cpu",
+ "solver": "newton",
+ "gl_clamp_order": "1",
+ "episodes_per_task": 5,
+ "steps": 528,
+ "tasks": [
+  {
+   "suite": "libero_10",
+   "task_id": 1,
+   "language": "put both the cream cheese box and the butter in the basket",
+   "episodes": 5,
+   "cpu_judge_successes": 5,
+   "warp_judge_successes": 5,
+   "cpu_judge_rate": 1.0,
+   "warp_judge_rate": 1.0,
+   "rows": [
+    {
+     "episode": 0,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 528
+    },
+    {
+     "episode": 1,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 528
+    },
+    {
+     "episode": 2,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 528
+    },
+    {
+     "episode": 3,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 528
+    },
+    {
+     "episode": 4,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 528
+    }
+   ]
+  }
+ ]
+}
