@@ -1,0 +1,37 @@
+main camera at [ 1.14 -0.78  0.88]
+A07 (grasp target) at [ 0.575 -0.265]; A04 (occlusion subject) at [0.6  0.03]
+
+
+
+
+
+
+ctrlrange of finger actuators: [(0.0, 0.04), (-0.04, 0.0)]
+footprint radii: A07 0.056 m, A04 0.065 m -> clearance 0.156 m
+push [ 0.575 -0.265] -> [ 0.678 -0.087] (0.206 m), gripper [ 0.533 -0.339  0.426] -> [ 0.648 -0.139  0.426]
+  IK approach        target [ 0.575 -0.265  0.609] -> [ 0.573 -0.264  0.61 ]  err 0.0019 m
+  IK descend         target [ 0.575 -0.265  0.429] -> [ 0.574 -0.265  0.43 ]  err 0.0015 m
+  IK close           target [ 0.575 -0.265  0.429] -> [ 0.574 -0.265  0.43 ]  err 0.0015 m
+  IK lift            target [ 0.575 -0.265  0.569] -> [ 0.576 -0.265  0.568]  err 0.0016 m
+  IK release         target [ 0.575 -0.265  0.569] -> [ 0.576 -0.265  0.568]  err 0.0016 m
+  IK retract         target [ 0.575 -0.265  0.649] -> [ 0.576 -0.265  0.648]  err 0.0016 m
+  IK to_push_start   target [ 0.533 -0.339  0.566] -> [ 0.532 -0.338  0.567]  err 0.0012 m
+  IK push_descend    target [ 0.533 -0.339  0.426] -> [ 0.532 -0.338  0.427]  err 0.0011 m
+  IK push            target [ 0.648 -0.139  0.426] -> [ 0.646 -0.139  0.427]  err 0.0019 m
+  IK push_retract    target [ 0.648 -0.139  0.586] -> [ 0.649 -0.139  0.585]  err 0.0017 m
+  IK sweep_to_mug    target [ 0.723 -0.154  0.561] -> [ 0.722 -0.154  0.562]  err 0.0012 m
+  IK sweep_to_bowl   target [ 0.73  -0.406  0.568] -> [ 0.728 -0.405  0.568]  err 0.0015 m
+  IK home            target [ 0.575 -0.265  0.649] -> [ 0.576 -0.266  0.649]  err 0.0014 m
+recorder bundle published at /root/w2_episode/bundle/manifest.json
+wrote w2_scene_main.mp4 (322 frames, 2.9 MB)
+wrote w2_scene_wrist.mp4 (322 frames, 4.3 MB)
+wrote w2_scene_panel.mp4 (322 frames, 7.3 MB)
+rendering face vs physics pose, displacement gap in px:
+  main  A07 travels  150.2 px | gap median  3.09 max 11.55
+  main  A04 travels    2.9 px | gap median  0.00 max  0.83
+object motion: {"A07": {"rise_m": 0.0119, "xy_displacement_m": 0.2195}, "A04": {"rise_m": 0.0006, "xy_displacement_m": 0.0046}}
+bundle: status=COMPLETE captures=322 frames=322 backend=gsplat_cuda; re-read 322 frames
+
+max robot occlusion at step 276: {"A07": {"asset_pixels": 3853, "visible_pixels": 3754, "hidden_by_scene_px": 99, "hidden_by_other_asset_px": 0, "occluded_fraction": 0.025694264209706722, "report_verdict": "OK", "alpha_centroid_px": [342.16065403581626, 269.0358162470802], "projected_body_px": [341.63513063521617, 291.952485543904]}, "A04": {"asset_pixels": 5663, "visible_pixels": 2354, "hidden_by_scene_px": 2303, "hidden_by_other_asset_px": 1006, "occluded_fraction": 0.584319265407028, "report_verdict": "OK", "alpha_centroid_px": [357.70086526576017, 221.92336217552534], "projected_body_px": [349.4330679588827, 260.10450972480567]}}
+max two-object occlusion at step 226: {"A07": {"asset_pixels": 3867, "visible_pixels": 3817, "hidden_by_scene_px": 50, "hidden_by_other_asset_px": 0, "occluded_fraction": 0.012929919834497027, "report_verdict": "OK", "alpha_centroid_px": [342.31212826480476, 268.87251099043186], "projected_body_px": [341.71064451086363, 291.79341418552195]}, "A04": {"asset_pixels": 5661, "visible_pixels": 3475, "hidden_by_scene_px": 1078, "hidden_by_other_asset_px": 1108, "occluded_fraction": 0.38615085673909205, "report_verdict": "OK", "alpha_centroid_px": [357.6901607489843, 221.9383501148207], "projected_body_px": [349.4012416812744, 260.16467332579253]}}
+total 187 s

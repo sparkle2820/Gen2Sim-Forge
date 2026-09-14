@@ -5,6 +5,48 @@ documents"). Each round adds its new changes and removes entries confirmed
 obsolete. Durable evidence lives in `results/*/decision.md` and the `docs`
 branch; this file records what moved.
 
+## 2026-09-14
+
+### W2g — the appearance face finally runs in the scene a policy would be handed
+
+Every appearance number so far came from one asset, alone, on black, one camera
+at a time. This runs a Panda, a table and two dual-face assets, with a fixed
+main camera and the wrist camera, and composites the 3DGS faces into the scene
+by depth for 322 paired frames.
+
+- **The scene is the vendor's, not a sketch.** robosuite's own Panda MJCF and
+  `panda_gripper.xml` are attached with `MjSpec`, and the wrist camera is
+  robosuite's calibrated `eye_in_hand`. Both asset packages contribute their
+  CoACD physics face and their dense-300 3DGS rendering face.
+- ⚠️ **robosuite's fragments declare no `<compiler>`, so MuJoCo reads their
+  joint ranges as degrees.** They are radians. Every Panda joint limit shrinks
+  by 57.3x, joint 1 becomes ±0.0506 rad, and the arm cannot move — which an IK
+  solver reports as "unconverged", not as "broken". Fixed by compiling a copy
+  that declares `angle="radian"`, with an assertion on joint 1's range.
+- **Three things a single-asset render cannot ask, all answered.** With the
+  object's own visual mesh switched off in the native pass (otherwise the 3DGS
+  is composited over a picture of itself): the robot hides up to 2303 px
+  (40.7%) of the mug; the bowl, pushed into place by real contact, hides up to
+  1108 px (19.6%) of it; and the rendering face tracks the physics pose to a
+  median 3.09 px while the object travels 150 px. The two occluders are
+  attributed separately because they are separate code paths — a depth buffer
+  and a second gaussian field — and one combined fraction would let either
+  break silently.
+- **The push is the point.** The grasp was attempted and failed, as W1c's
+  10-of-18 predicts; the push does not depend on holding, so contact moves the
+  bowl 0.2195 m and the rendering face has to follow. Getting it right took
+  three physical corrections, each recorded: pushing at half height toppled the
+  mug, a guessed 0.11 m clearance turned the push into a collision, and an
+  open-loop push on a 0.02-friction slab coasts ~0.07 m past its target.
+- **The recorder ran on the real backend** — 322 captures, `gsplat_cuda`,
+  `COMPLETE`, all 322 re-read and verified. ⚠️ It also showed its limit: the P0
+  schema carries **one** appearance layer and one manifest digest per camera,
+  so a two-asset scene does not fit. This round records the grasp target's
+  layer, not the composite; making the composite wear a single asset's digest
+  would make that field a lie. Multi-layer records are an open schema change.
+- Evidence: `results/gen2sim2real_s1/w2g-20260914T020000Z-ba35294-real-scene/`.
+  Videos are in the review folder, not the repo.
+
 ## 2026-09-13
 
 ### W2f — F06's last edge: the occlusion-order worst-view tier is report-only, verified on a third fresh split
