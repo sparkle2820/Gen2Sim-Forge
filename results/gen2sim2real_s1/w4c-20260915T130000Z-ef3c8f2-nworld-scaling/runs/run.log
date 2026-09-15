@@ -1,0 +1,41 @@
+service ready
+
+=== N=4  free=23046 MiB of 24576 ===
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[mjwarp-env] physics_solver=NEWTON source=override original=NEWTON newton_pivot_floor=ACTIVE task=libero_10:7
+[warp-flow-observation] gl_clamp_order=1 source=environment
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[mjwarp-env] NONFINITE-SUMMARY (close) mode=handling hits=0 distinct_worlds=0 [] control_steps=96 world_control_steps=384 hits_per_1k_world_steps=0.0000 ONSETS=0 onsets_per_1k_world_steps=0.0000 obs_only_blind_spot=0  osc_substep_aborts=0 osc_quarantined_worlds=0  <-- compare ONSETS across arms, not hits
+[scale] N=  4 peak=3226 MiB (+1696 over baseline)  {'1_step': 603.464, '2_state': 0.136, '3_transform': 0.183, '4_raster': 5.135, '5_readback': 1.618, '6_gs_roundtrip': 154.059, '7_composite': 16.54}
+
+=== N=8  free=22970 MiB of 24576 ===
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[mjwarp-env] physics_solver=NEWTON source=override original=NEWTON newton_pivot_floor=ACTIVE task=libero_10:7
+[warp-flow-observation] gl_clamp_order=1 source=environment
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[mjwarp-env] NONFINITE-SUMMARY (close) mode=handling hits=0 distinct_worlds=0 [] control_steps=96 world_control_steps=768 hits_per_1k_world_steps=0.0000 ONSETS=0 onsets_per_1k_world_steps=0.0000 obs_only_blind_spot=0  osc_substep_aborts=0 osc_quarantined_worlds=0  <-- compare ONSETS across arms, not hits
+[scale] N=  8 peak=3372 MiB (+1766 over baseline)  {'1_step': 691.39, '2_state': 0.138, '3_transform': 0.316, '4_raster': 8.649, '5_readback': 2.811, '6_gs_roundtrip': 297.156, '7_composite': 33.394}
+
+=== N=16  free=22824 MiB of 24576 ===
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[mjwarp-env] physics_solver=NEWTON source=override original=NEWTON newton_pivot_floor=ACTIVE task=libero_10:7
+[warp-flow-observation] gl_clamp_order=1 source=environment
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[mjwarp-env] NONFINITE-SUMMARY (close) mode=handling hits=0 distinct_worlds=0 [] control_steps=96 world_control_steps=1536 hits_per_1k_world_steps=0.0000 ONSETS=0 onsets_per_1k_world_steps=0.0000 obs_only_blind_spot=0  osc_substep_aborts=0 osc_quarantined_worlds=0  <-- compare ONSETS across arms, not hits
+[scale] N= 16 peak=3634 MiB (+1882 over baseline)  {'1_step': 809.905, '2_state': 0.138, '3_transform': 0.536, '4_raster': 15.778, '5_readback': 9.815, '6_gs_roundtrip': 601.393, '7_composite': 64.737}
+
+=== N=32  free=22562 MiB of 24576 ===
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[mjwarp-env] physics_solver=NEWTON source=override original=NEWTON newton_pivot_floor=ACTIVE task=libero_10:7
+[warp-flow-observation] gl_clamp_order=1 source=environment
+linesearch iterations limit reached - please increase ls_iterations beyond 50
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[mjwarp-env] NONFINITE-SUMMARY (close) mode=handling hits=0 distinct_worlds=0 [] control_steps=96 world_control_steps=3072 hits_per_1k_world_steps=0.0000 ONSETS=0 onsets_per_1k_world_steps=0.0000 obs_only_blind_spot=0  osc_substep_aborts=0 osc_quarantined_worlds=0  <-- compare ONSETS across arms, not hits
+[scale] N= 32 peak=4312 MiB (+2298 over baseline)  {'1_step': 983.449, '2_state': 0.136, '3_transform': 0.945, '4_raster': 30.611, '5_readback': 18.28, '6_gs_roundtrip': 1216.429, '7_composite': 112.922}
+
+wrote /root/scale/scale_n.json

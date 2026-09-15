@@ -1,0 +1,32 @@
+  N  peak MiB   Δpeak |       step  gs_roundt  composite     raster   readback  transform      state     total
+  1      3086    3080 |      501.2       34.9        4.1        2.0        0.6        0.1        0.1     543.0
+  2      3150    1684 |      539.1       72.5        8.2        2.6        1.0        0.1        0.1     623.6
+  4      3226    1696 |      603.5      154.1       16.5        5.1        1.6        0.2        0.1     781.1
+  8      3372    1766 |      691.4      297.2       33.4        8.6        2.8        0.3        0.1    1033.9
+ 16      3634    1882 |      809.9      601.4       64.7       15.8        9.8        0.5        0.1    1502.3
+ 32      4312    2298 |      983.4     1216.4      112.9       30.6       18.3        0.9        0.1    2362.8
+
+--- scaling from N=1, per stage (time(N) / time(1)) ---
+  N       step  gs_roundt  composite     raster   readback  transform      state
+  1       1.00       1.00       1.00       1.00       1.00       1.00       1.00
+  2       1.08       2.08       1.97       1.35       1.65       1.34       1.02
+  4       1.20       4.41       3.99       2.62       2.78       2.01       1.02
+  8       1.38       8.51       8.06       4.41       4.84       3.47       1.04
+ 16       1.62      17.23      15.62       8.05      16.89       5.89       1.04
+ 32       1.96      34.85      27.24      15.61      31.46      10.38       1.02
+
+--- per-world cost, ms per control chunk per world ---
+N=  1  step/world=  501.17  gs/world=   34.90  composite/world=   4.14  raster/world=  1.96
+N=  2  step/world=  269.55  gs/world=   36.26  composite/world=   4.09  raster/world=  1.32
+N=  4  step/world=  150.87  gs/world=   38.51  composite/world=   4.13  raster/world=  1.28
+N=  8  step/world=   86.42  gs/world=   37.14  composite/world=   4.17  raster/world=  1.08
+N= 16  step/world=   50.62  gs/world=   37.59  composite/world=   4.05  raster/world=  0.99
+N= 32  step/world=   30.73  gs/world=   38.01  composite/world=   3.53  raster/world=  0.96
+
+--- where the wall is ---
+N=  1  dominant=1_step             501.2 ms = 92.3% of 543 ms
+N=  2  dominant=1_step             539.1 ms = 86.4% of 624 ms
+N=  4  dominant=1_step             603.5 ms = 77.3% of 781 ms
+N=  8  dominant=1_step             691.4 ms = 66.9% of 1034 ms
+N= 16  dominant=1_step             809.9 ms = 53.9% of 1502 ms
+N= 32  dominant=6_gs_roundtrip    1216.4 ms = 51.5% of 2363 ms

@@ -1,0 +1,154 @@
+{
+ "rows": [
+  {
+   "N": 1,
+   "steps": 10,
+   "res": 256,
+   "task_id": 7,
+   "vram_mib": {
+    "baseline": 6,
+    "after_model_build": 401,
+    "after_reset": 1847,
+    "after_render_ctx": 2721,
+    "peak": 3086,
+    "delta_peak_over_baseline": 3080
+   },
+   "ms_per_control_chunk": {
+    "1_step": 501.173,
+    "2_state": 0.133,
+    "3_transform": 0.091,
+    "4_raster": 1.961,
+    "5_readback": 0.581,
+    "6_gs_roundtrip": 34.902,
+    "7_composite": 4.145
+   },
+   "gs_service_render_ms_total": 661.2,
+   "gs_renders": 24
+  },
+  {
+   "N": 2,
+   "steps": 10,
+   "res": 256,
+   "task_id": 7,
+   "vram_mib": {
+    "baseline": 1466,
+    "after_model_build": 1466,
+    "after_reset": 2320,
+    "after_render_ctx": 3130,
+    "peak": 3150,
+    "delta_peak_over_baseline": 1684
+   },
+   "ms_per_control_chunk": {
+    "1_step": 539.096,
+    "2_state": 0.135,
+    "3_transform": 0.122,
+    "4_raster": 2.644,
+    "5_readback": 0.956,
+    "6_gs_roundtrip": 72.512,
+    "7_composite": 8.184
+   },
+   "gs_service_render_ms_total": 846.4,
+   "gs_renders": 48
+  },
+  {
+   "N": 4,
+   "steps": 10,
+   "res": 256,
+   "task_id": 7,
+   "vram_mib": {
+    "baseline": 1530,
+    "after_model_build": 1530,
+    "after_reset": 2394,
+    "after_render_ctx": 3204,
+    "peak": 3226,
+    "delta_peak_over_baseline": 1696
+   },
+   "ms_per_control_chunk": {
+    "1_step": 603.464,
+    "2_state": 0.136,
+    "3_transform": 0.183,
+    "4_raster": 5.135,
+    "5_readback": 1.618,
+    "6_gs_roundtrip": 154.059,
+    "7_composite": 16.54
+   },
+   "gs_service_render_ms_total": 1798.4,
+   "gs_renders": 96
+  },
+  {
+   "N": 8,
+   "steps": 10,
+   "res": 256,
+   "task_id": 7,
+   "vram_mib": {
+    "baseline": 1606,
+    "after_model_build": 1606,
+    "after_reset": 2470,
+    "after_render_ctx": 3312,
+    "peak": 3372,
+    "delta_peak_over_baseline": 1766
+   },
+   "ms_per_control_chunk": {
+    "1_step": 691.39,
+    "2_state": 0.138,
+    "3_transform": 0.316,
+    "4_raster": 8.649,
+    "5_readback": 2.811,
+    "6_gs_roundtrip": 297.156,
+    "7_composite": 33.394
+   },
+   "gs_service_render_ms_total": 3464.1,
+   "gs_renders": 192
+  },
+  {
+   "N": 16,
+   "steps": 10,
+   "res": 256,
+   "task_id": 7,
+   "vram_mib": {
+    "baseline": 1752,
+    "after_model_build": 1752,
+    "after_reset": 2680,
+    "after_render_ctx": 3490,
+    "peak": 3634,
+    "delta_peak_over_baseline": 1882
+   },
+   "ms_per_control_chunk": {
+    "1_step": 809.905,
+    "2_state": 0.138,
+    "3_transform": 0.536,
+    "4_raster": 15.778,
+    "5_readback": 9.815,
+    "6_gs_roundtrip": 601.393,
+    "7_composite": 64.737
+   },
+   "gs_service_render_ms_total": 7012.9,
+   "gs_renders": 384
+  },
+  {
+   "N": 32,
+   "steps": 10,
+   "res": 256,
+   "task_id": 7,
+   "vram_mib": {
+    "baseline": 2014,
+    "after_model_build": 2014,
+    "after_reset": 3134,
+    "after_render_ctx": 3976,
+    "peak": 4312,
+    "delta_peak_over_baseline": 2298
+   },
+   "ms_per_control_chunk": {
+    "1_step": 983.449,
+    "2_state": 0.136,
+    "3_transform": 0.945,
+    "4_raster": 30.611,
+    "5_readback": 18.28,
+    "6_gs_roundtrip": 1216.429,
+    "7_composite": 112.922
+   },
+   "gs_service_render_ms_total": 14207.9,
+   "gs_renders": 768
+  }
+ ]
+}
