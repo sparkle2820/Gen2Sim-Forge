@@ -1,0 +1,30 @@
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_ingest_summary.py::test_a_global_summary_line_is_not_attributed_to_the_last_asset
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_ingest_summary.py::test_a_global_summary_line_is_not_attributed_to_the_last_asset returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_ingest_summary.py::test_a_real_per_asset_skip_is_still_detected
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_ingest_summary.py::test_a_real_per_asset_skip_is_still_detected returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_ingest_summary.py::test_error_is_attributed_to_the_right_asset
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_ingest_summary.py::test_error_is_attributed_to_the_right_asset returned <class 'dict'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/meta/test_scripts_index.py::test_index_matches_the_directory
+pipeline/meta/test_scripts_index.py::test_no_dead_modules
+pipeline/meta/test_scripts_index.py::test_every_override_is_still_needed
+pipeline/meta/test_modpath_bootstrap.py::test_bootstrap_reaches_modpath[env/test_mjwarp_libero_env.py]
+  <unknown>:1135: SyntaxWarning: invalid escape sequence '\.'
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+328 passed, 38 warnings in 4.53s

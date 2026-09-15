@@ -7,6 +7,13 @@ branch; this file records what moved.
 
 ## 2026-09-15
 
+### H0x — horizontal line foundation fixes: gate-suite refreeze, `_modpath` bootstrap, INDEX
+
+- **The gate-suite freeze never held.** `GATE_SUITE_SEMANTIC_SHA256` was written as `6a41800f…` in `b1a490d`, but that commit, `af8d6b5` and `ef3c8f2` all compute `969d14a3…`; the gate AST has not changed since `b1a490d`, so there is no semantic drift to chase. Refrozen as v2 with the computed hash. `test_asset_gates.py` collects again, and DuoBench's two `object:compile` ERRORs — the same import-time assert — are gone.
+- **README step 3 runs on a fresh clone.** `source_catalog.py` and `asset_registry.py` imported `appearance_manifest` without the `_modpath` bootstrap after the 09-04 split. A subprocess test with an empty `PYTHONPATH` pins it (red before, green after).
+- `INDEX.md` regenerated: `3843502` added `mjwarp_ccd_kernel_cache_guard.py` without it.
+- Evidence: `results/horizontal/h0x-20260915T143109Z-ef3c8f2-foundation-fixes/`.
+
 ### W4b — 渲染耦合核验（计划 §5 第 4 步），并测出 3.13 的一处回归
 
 - ⚠️ **在 3.13 上，只要创建过渲染上下文，物理就不再逐位可复现，而且是整个进程。**

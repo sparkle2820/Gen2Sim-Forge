@@ -59,7 +59,7 @@ Command searched:
 
 ```bash
 grep -rIl --include='*.json' -E '6a41800f1d4c6c37|_gate_suite_semantic_sha256' \
-  /root/cwmj-horizontal /root/ConvexWarp-MJ /root/embodied-data /root/assets_upstream
+  <lxc>/cwmj-horizontal <lxc>/ConvexWarp-MJ <lxc>/embodied-data <lxc>/assets_upstream
 ```
 
 Result: no matching files. No persisted v1 verdict needs migration.

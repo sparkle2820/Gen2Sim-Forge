@@ -1,0 +1,8 @@
+........................................................................ [ 60%]
+................................................                         [100%]
+=============================== warnings summary ===============================
+pipeline/meta/test_modpath_bootstrap.py::test_bootstrap_reaches_modpath[env/test_mjwarp_libero_env.py]
+  <unknown>:1135: SyntaxWarning: invalid escape sequence '\.'
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+120 passed, 1 warning in 0.32s

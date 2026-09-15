@@ -1,0 +1,148 @@
+.........................                                                [100%]
+=============================== warnings summary ===============================
+pipeline/assets/test_asset_dedup.py::test_scale_rotation_texture_all_collapse_to_one_key
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_scale_rotation_texture_all_collapse_to_one_key returned <class 'dict'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_a_genuinely_different_shape_does_not_collapse
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_a_genuinely_different_shape_does_not_collapse returned <class 'dict'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_variant_attributes_are_no_longer_silently_discarded
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_variant_attributes_are_no_longer_silently_discarded returned <class 'dict'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_variant_of_an_unknown_shape_is_refused
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_variant_of_an_unknown_shape_is_refused returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_variant_with_an_unknown_attribute_is_refused
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_variant_with_an_unknown_attribute_is_refused returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_variant_key_is_stable_and_discriminating
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_variant_key_is_stable_and_discriminating returned <class 'dict'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_overlays_do_not_mint_new_scenes
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_overlays_do_not_mint_new_scenes returned <class 'dict'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_overlay_with_an_unknown_attribute_is_refused
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_overlay_with_an_unknown_attribute_is_refused returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_scene_key_is_invariant_to_input_ORDER
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_scene_key_is_invariant_to_input_ORDER returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_scene_key_IS_sensitive_to_the_pairing
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_scene_key_IS_sensitive_to_the_pairing returned <class 'dict'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_scene_key_refuses_a_mismatched_pairing
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_scene_key_refuses_a_mismatched_pairing returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_every_variant_attr_can_trigger_a_variant
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_every_variant_attr_can_trigger_a_variant returned <class 'list'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_a_second_source_for_one_geometry_is_kept
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_a_second_source_for_one_geometry_is_kept returned <class 'list'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_a_repeated_identical_source_does_not_duplicate_the_alias
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_a_repeated_identical_source_does_not_duplicate_the_alias returned <class 'int'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_second_source_keeps_its_own_licence
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_second_source_keeps_its_own_licence returned <class 'dict'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_overlays_survive_a_disk_round_trip
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_overlays_survive_a_disk_round_trip returned <class 'dict'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_unknown_reserved_key_is_refused_on_load
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_unknown_reserved_key_is_refused_on_load returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_a_repackager_recorded_as_its_own_root_is_refused
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_a_repackager_recorded_as_its_own_root_is_refused returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_the_same_repackager_is_accepted_with_a_real_root_first
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_the_same_repackager_is_accepted_with_a_real_root_first returned <class 'list'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_every_repackager_in_the_table_is_actually_refused
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_every_repackager_in_the_table_is_actually_refused returned <class 'list'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_derived_chain_walks_to_the_root
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_derived_chain_walks_to_the_root returned <class 'list'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_a_broken_lineage_pointer_is_refused
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_a_broken_lineage_pointer_is_refused returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_a_lineage_cycle_is_refused_not_hung
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_a_lineage_cycle_is_refused_not_hung returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_asset_dedup.py::test_accept_if_new_reports_which_happened
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_asset_dedup.py::test_accept_if_new_reports_which_happened returned <class 'dict'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+25 passed, 24 warnings in 0.35s

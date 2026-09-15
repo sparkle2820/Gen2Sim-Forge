@@ -1,0 +1,20 @@
+            [sys.executable, *argv],
+            cwd=REPO,
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<lxc>/cwmj-horizontal/pipeline/assets/asset_registry.py", line 98, in <module>
+E             from appearance_manifest import APPEARANCE_KINDS, AppearanceAssetManifest
+E         ModuleNotFoundError: No module named 'appearance_manifest'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['<lxc>/venvs/cwmj-assets/bin/python', 'pipeline/assets/asset_registry.py', '--help'], returncod...fest import APPEARANCE_KINDS, AppearanceAssetManifest\nModuleNotFoundError: No module named \'appearance_manifest\'\n').returncode
+
+pipeline/assets/test_asset_cli_bootstrap.py:56: AssertionError
+=========================== short test summary info ============================
+FAILED pipeline/assets/test_asset_cli_bootstrap.py::test_readme_step_3_cli_bootstrap_is_self_contained[source_catalog]
+FAILED pipeline/assets/test_asset_cli_bootstrap.py::test_readme_step_3_cli_bootstrap_is_self_contained[asset_registry_help]
+2 failed in 0.13s

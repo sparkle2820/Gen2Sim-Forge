@@ -1,0 +1,9 @@
+......                                                                   [100%]
+=============================== warnings summary ===============================
+pipeline/meta/test_scripts_index.py::test_index_matches_the_directory
+pipeline/meta/test_scripts_index.py::test_no_dead_modules
+pipeline/meta/test_scripts_index.py::test_every_override_is_still_needed
+  <unknown>:1135: SyntaxWarning: invalid escape sequence '\.'
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 3 warnings in 2.40s

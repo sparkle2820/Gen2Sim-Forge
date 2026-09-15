@@ -1,0 +1,64 @@
+..........                                                               [100%]
+=============================== warnings summary ===============================
+pipeline/assets/test_ingest_summary.py::test_a_crashed_asset_is_not_a_pass
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_ingest_summary.py::test_a_crashed_asset_is_not_a_pass returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_ingest_summary.py::test_an_unfinished_asset_is_not_a_pass
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_ingest_summary.py::test_an_unfinished_asset_is_not_a_pass returned <class 'list'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_ingest_summary.py::test_a_real_pass_is_still_a_pass
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_ingest_summary.py::test_a_real_pass_is_still_a_pass returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_ingest_summary.py::test_a_real_failure_is_a_fail
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_ingest_summary.py::test_a_real_failure_is_a_fail returned <class 'list'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_ingest_summary.py::test_a_skipped_duplicate_is_neither_pass_nor_fail
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_ingest_summary.py::test_a_skipped_duplicate_is_neither_pass_nor_fail returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_ingest_summary.py::test_the_exact_shape_that_produced_the_wrong_number
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_ingest_summary.py::test_the_exact_shape_that_produced_the_wrong_number returned <class 'dict'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_ingest_summary.py::test_incomplete_and_error_are_not_folded_into_fail
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_ingest_summary.py::test_incomplete_and_error_are_not_folded_into_fail returned <class 'dict'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_ingest_summary.py::test_a_global_summary_line_is_not_attributed_to_the_last_asset
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_ingest_summary.py::test_a_global_summary_line_is_not_attributed_to_the_last_asset returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_ingest_summary.py::test_a_real_per_asset_skip_is_still_detected
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_ingest_summary.py::test_a_real_per_asset_skip_is_still_detected returned <class 'str'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+pipeline/assets/test_ingest_summary.py::test_error_is_attributed_to_the_right_asset
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_ingest_summary.py::test_error_is_attributed_to_the_right_asset returned <class 'dict'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 10 warnings in 0.01s
