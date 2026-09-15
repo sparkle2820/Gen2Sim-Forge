@@ -62,7 +62,7 @@ their role reads as — see `legacy/README.md`.
 | `ingest_contracts.py` | library | imported by 6 |
 | `ingest_duobench.py` | library | imported by 1 |
 | `ingest_summary.py` | library | imported by 1 |
-| `ingest_ycb.py` | library | imported by 1 |
+| `ingest_ycb.py` | library | imported by 2 |
 | `mjcf_coacd_candidate.py` | library | imported by 6 |
 | `mjcf_collision_audit.py` | library | imported by 1 |
 | `shape_stage2.py` | library | imported by 1 |

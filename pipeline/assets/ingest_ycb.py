@@ -108,6 +108,33 @@ COACD_ARGS = ["--threshold", "0.05", "--max-convex-hull", "42",
               "--mcts-iterations", "250", "--pca", "--seed", "0",
               "--repair-numerical-convexity"]
 
+COACD_THRESHOLD_LADDER = (0.05, 0.03, 0.02)
+
+
+def coacd_args_for(threshold: float) -> list[str]:
+    """COACD_ARGS with only the `--threshold` value replaced."""
+    out = list(COACD_ARGS)
+    for i in range(len(out) - 1):
+        if out[i] == "--threshold":
+            out[i + 1] = f"{threshold:g}"
+            return out
+    raise ValueError("COACD_ARGS missing --threshold")
+
+
+def run_coacd_ladder(thresholds, attempt_fn):
+    """Try declared producer thresholds until PASS or NOT_ADJUDICABLE."""
+    attempts = []
+    chosen = None
+    for threshold in thresholds:
+        attempt = attempt_fn(threshold)
+        attempts.append(attempt)
+        if attempt["status"] in ("PASS", "NOT_ADJUDICABLE"):
+            chosen = attempt
+            break
+    if chosen is None:
+        chosen = attempts[-1]
+    return chosen, attempts
+
 
 MJCF_TEMPLATE = """<mujoco model="{name}">
   <compiler angle="radian" meshdir="{meshdir}" texturedir="{meshdir}"/>
@@ -274,6 +301,58 @@ def compiled_mesh_extents(model, mesh_name: str) -> np.ndarray:
     return v.max(axis=0) - v.min(axis=0)
 
 
+
+
+def _run_one_coacd(threshold: float, obj: Path, work: Path, ycb_id: str) -> dict:
+    import coacd_solid_metrics as CSM
+    from coacd_surface_metrics import measure_surface_hausdorff
+
+    root = work / "coacd" / ycb_id / f"t{threshold:g}"
+    if not root.exists():
+        _run([sys.executable, os.path.join(HERE, "coacd_asset_pipeline.py"),
+              "--input", str(obj), "--output-root", str(root)] + coacd_args_for(threshold))
+    index = json.loads((root / "index.json").read_text())
+    rec = index["assets"][0]
+    parts = sorted((root / "assets" / rec["asset"]).glob("part_*.obj"))
+    params_sha = hashlib.sha256(
+        json.dumps(rec["parameters"], sort_keys=True).encode()).hexdigest()
+    haus = measure_surface_hausdorff(obj, root, scale=(1.0, 1.0, 1.0))
+    nh_old = float(haus["sampled_symmetric_hausdorff_normalized"])
+    solid, solid_err = None, None
+    try:
+        solid = CSM.measure_solid_coverage(obj, parts, surface_samples=8000,
+                                           vertex_samples=4000, seed=0)
+        nh = float(solid["symmetric_normalized"])
+        gate = AG.check_coacd(
+            nh, len(parts), all(p["convex"] for p in rec["parts"]),
+            under_coverage=solid["under_coverage_normalized"],
+            over_coverage=solid["over_coverage_normalized"],
+            measurement="solid_over_under_coverage_v1")
+        status = "PASS" if gate.passed else "FAIL"
+        detail = gate.detail
+        under = float(solid["under_coverage_normalized"])
+        over = float(solid["over_coverage_normalized"])
+    except ValueError as exc:
+        solid_err = str(exc)
+        nh = float("nan")
+        gate = GateResult(gate="coacd", passed=False,
+                          measured={"measurement": "REFUSED", "part_count": len(parts),
+                                    "old_surface_hausdorff": nh_old},
+                          threshold=frozen_gate_threshold(
+                              {"containment_floor": CSM.MIN_CONTAINMENT_AGREEMENT}),
+                          detail=("fidelity could not be measured: " + solid_err +
+                                  " -- this is 'not adjudicable', NOT 'the asset is bad'"))
+        status = "NOT_ADJUDICABLE"
+        detail = gate.detail
+        under = over = None
+    return {
+        "threshold": threshold, "status": status, "gate": gate,
+        "coacd_root": root, "part_count": len(parts), "params_sha": params_sha,
+        "normalized_hausdorff": nh_old, "under": under, "over": over,
+        "detail": detail, "parts": parts, "rec": rec, "solid": solid,
+        "nh": nh, "haus": haus,
+    }
+
 def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
                identity_ledger: AR.IdentityLedger,
                archive_sha: str) -> IngestedAsset:
@@ -298,32 +377,38 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
     gh = AR.geometry_hash(str(obj))
     vis_sha = sha256_file(str(obj))
 
-    # ---- CoACD, through the existing pipeline so the artifact layout and the
-    # recorded parameters are the ones the Hausdorff tool already understands
-    coacd_root = work / "coacd" / ycb_id
-    if not coacd_root.exists():
-        _run([sys.executable, os.path.join(HERE, "coacd_asset_pipeline.py"),
-              "--input", str(obj), "--output-root", str(coacd_root)] + COACD_ARGS)
-    index = json.loads((coacd_root / "index.json").read_text())
-    rec = index["assets"][0]
-    parts = sorted((coacd_root / "assets" / rec["asset"]).glob("part_*.obj"))
-    params_sha = hashlib.sha256(
-        json.dumps(rec["parameters"], sort_keys=True).encode()).hexdigest()
-    haus = measure_surface_hausdorff(obj, coacd_root, scale=(1.0, 1.0, 1.0))
-    nh_old = float(haus["sampled_symmetric_hausdorff_normalized"])
-    # The authoritative number is the SOLID measure. `measure_surface_hausdorff`
-    # keeps the walls where two parts meet and calls them the object's surface
-    # (see coacd_solid_metrics's docstring); its number is still recorded so the
-    # two are comparable, but it does not decide anything.
-    import coacd_solid_metrics as CSM
-    solid, solid_err = None, None
-    try:
-        solid = CSM.measure_solid_coverage(obj, parts, surface_samples=8000,
-                                           vertex_samples=4000, seed=0)
-        nh = float(solid["symmetric_normalized"])
-    except ValueError as exc:
-        solid_err = str(exc)
-        nh = float("nan")
+    # ---- CoACD ladder: retry with a smaller producer threshold on a
+    # measurable FAIL, and stop immediately on NOT_ADJUDICABLE.
+    chosen, ladder_attempts = run_coacd_ladder(COACD_THRESHOLD_LADDER,
+                                               lambda t: _run_one_coacd(t, obj, work, ycb_id))
+    for attempt in ladder_attempts:
+        sym = (f"{attempt['nh']:.5f}" if attempt['solid'] is not None else "REFUSED")
+        print(f"  ladder t={attempt['threshold']:g} status={attempt['status']} "
+              f"parts={attempt['part_count']} sym={sym}", flush=True)
+    coacd_root = chosen["coacd_root"]
+    parts = chosen["parts"]
+    rec = chosen["rec"]
+    params_sha = chosen["params_sha"]
+    nh_old = chosen["normalized_hausdorff"]
+    nh = chosen["nh"]
+    solid = chosen["solid"]
+    solid_err = None if solid is not None else chosen["detail"]
+    haus = chosen["haus"]
+    ladder_path = work / "coacd" / ycb_id / "ladder.json"
+    ladder_path.parent.mkdir(parents=True, exist_ok=True)
+    ladder_path.write_text(json.dumps([
+        {
+            "threshold": a["threshold"],
+            "status": a["status"],
+            "part_count": a["part_count"],
+            "params_sha": a["params_sha"],
+            "normalized_hausdorff": a["normalized_hausdorff"],
+            "under": a["under"],
+            "over": a["over"],
+            "detail": a["detail"][:300],
+        }
+        for a in ladder_attempts
+    ], ensure_ascii=False))
     print(f"  coacd: {len(parts)} parts, OLD surface-Hausdorff {nh_old:.5f}; "
           f"SOLID " + (f"under {solid['under_coverage_normalized']:.5f} over "
                        f"{solid['over_coverage_normalized']:.5f} sym {nh:.5f}"
@@ -492,7 +577,14 @@ def main():
             failures.append((t.name, f"{type(exc).__name__}: {exc}"))
     reg.save()
     print(f"identity ledger: {identity_path}")
-    man.notes = json.dumps({"failures": failures}, ensure_ascii=False)
+    ladder_notes = {}
+    for t in tgzs:
+        ycb_id = t.name.replace("_google_16k.tgz", "")
+        ladder_file = work / "coacd" / ycb_id / "ladder.json"
+        if ladder_file.exists():
+            ladder_notes[f"ycb_{ycb_id}"] = json.loads(ladder_file.read_text())
+    man.notes = json.dumps({"failures": failures, "coacd_ladder": ladder_notes},
+                           ensure_ascii=False)
     man.to_json(a.out)
     print(f"\ningested {len(man.assets)} / {len(tgzs)};  failures: {len(failures)}")
     for n, a2 in man.assets.items():
