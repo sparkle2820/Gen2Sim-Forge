@@ -1,0 +1,17 @@
+=== proxy env ===
+=== listening ports ===
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*          
+LISTEN 0      64         127.0.0.1:5345       0.0.0.0:*          
+LISTEN 0      5          127.0.0.1:29754      0.0.0.0:*          
+LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:631        0.0.0.0:*          
+LISTEN 0      4096           [::1]:631           [::]:*          
+=== git/curl config ===
+=== github alternative endpoints ===
+https://api.github.com
+200 0.417803s
+https://codeload.github.com/sparkle2820/ConvexWarp-MJ/tar.gz/refs/heads/main
+404 0.667974s
+https://raw.githubusercontent.com/sparkle2820/ConvexWarp-MJ/main/README.md
+404 0.907566s

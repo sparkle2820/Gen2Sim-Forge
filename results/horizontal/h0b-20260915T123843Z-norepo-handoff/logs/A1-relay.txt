@@ -1,0 +1,64 @@
+=== A1 relay identity ===
+hostname=<relay-host>
+whoami=<relay-user>
+cwd=<relay>
+uname=Linux <relay-host> 7.0.0-28-generic #28~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Jul  1 15:50:57 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.4 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+--- df -hT ---
+Filesystem     Type      Size  Used Avail Use% Mounted on
+tmpfs          tmpfs     1.6G  3.1M  1.6G   1% /run
+/dev/sda2      ext4      468G  415G   30G  94% /
+tmpfs          tmpfs     7.8G  176K  7.8G   1% /dev/shm
+tmpfs          tmpfs     5.0M   12K  5.0M   1% /run/lock
+efivarfs       efivarfs  256K  133K  119K  53% /sys/firmware/efi/efivars
+tmpfs          tmpfs     7.8G     0  7.8G   0% /run/qemu
+/dev/sda1      vfat      1.1G  6.2M  1.1G   1% /boot/efi
+tmpfs          tmpfs     1.6G  128K  1.6G   1% /run/user/1000
+--- df -i data candidates ---
+Filesystem       Inodes  IUsed    IFree IUse% Mounted on
+/dev/sda2      31195136 983763 30211373    4% /
+--- ssh config alias (sanitized) ---
+Host zjui-lab
+    HostName <lxc-ip>
+    User <lxc-user>
+    Port 7722
+    IdentityFile ~/.ssh/<lxc-user>
+    IdentitiesOnly yes
+    StrictHostKeyChecking accept-new
+--- repo copies ---
+<relay>/CodexMonitor
+<relay>/openvla-oft
+<relay>/robotics_ws/coacd_autofit
+=== repo <relay>/CodexMonitor ===
+dd61b9abd37de5ded86e82b9fe8a83fd49d46fa5
+0
+origin	https://github.com/Dimillian/CodexMonitor.git (fetch)
+origin	https://github.com/Dimillian/CodexMonitor.git (push)
+=== repo <relay>/openvla-oft ===
+e4287e94541f459edc4feabc4e181f537cd569a8
+6
+origin	https://github.com/moojink/openvla-oft.git (fetch)
+origin	https://github.com/moojink/openvla-oft.git (push)
+upstream	https://github.com/openvla/openvla.git (fetch)
+upstream	https://github.com/openvla/openvla.git (push)
+=== repo <relay>/robotics_ws/coacd_autofit ===
+f475a5a771a5387cf3c00a8c2f3a75452172dede
+0
+origin	https://github.com/Chenxibenxi/COACD_Automatical-form.git (fetch)
+origin	https://github.com/Chenxibenxi/COACD_Automatical-form.git (push)
+--- tools ---
+rsync=rsync  version 3.2.7  protocol version 31
+hf=无
+huggingface-cli=无
+python3=Python 3.13.13
+gh=无
+sha256sum=sha256sum (GNU coreutils) 9.4
+pv=无
+git=git version 2.43.0
+--- huggingface_hub ---
+--- git config (URLs sanitized) ---

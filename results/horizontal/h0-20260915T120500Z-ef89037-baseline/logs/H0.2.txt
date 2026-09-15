@@ -1,0 +1,71 @@
+=== nvidia-smi ===
+Tue Sep 15 12:05:11 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.43.02              KMD Version: 610.43.02     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3090        Off |   00000000:0A:00.0 Off |                  N/A |
+|  0%   23C    P8             29W /  370W |     724MiB /  24576MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA GeForce RTX 3090        Off |   00000000:0B:00.0 Off |                  N/A |
+|  0%   40C    P8             21W /  370W |    1796MiB /  24576MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A          413325      C   python                                  352MiB |
+|    0   N/A  N/A          414337      C   python                                  352MiB |
+|    1   N/A  N/A          384724      C   python                                  352MiB |
+|    1   N/A  N/A          386029      C   python                                  352MiB |
+|    1   N/A  N/A          389830      C   python                                  352MiB |
+|    1   N/A  N/A          412889      C   python                                  352MiB |
+|    1   N/A  N/A          429638      C   python                                  352MiB |
++-----------------------------------------------------------------------------------------+
+=== nproc/free ===
+16
+               total        used        free      shared  buff/cache   available
+Mem:             125           4          94           0          26         121
+Swap:              7           0           7
+=== df -hT ===
+Filesystem                        Type      Size  Used Avail Use% Mounted on
+incus_pool/containers/zjui        zfs       1.0T  847G  178G  83% /
+none                              tmpfs     492K  4.0K  488K   1% /dev
+efivarfs                          efivarfs  128K   56K   68K  45% /sys/firmware/efi/efivars
+tmpfs                             tmpfs     100K     0  100K   0% /dev/incus
+tmpfs                             tmpfs     250M   12K  250M   1% /dev/nvidia0
+tmpfs                             tmpfs     100K     0  100K   0% /dev/.incus-mounts
+tmpfs                             tmpfs      63G   12K   63G   1% /proc/driver/nvidia
+/dev/mapper/ubuntu--vg-ubuntu--lv ext4      295G   27G  253G  10% /usr/bin/nvidia-smi
+tmpfs                             tmpfs      63G     0   63G   0% /dev/shm
+tmpfs                             tmpfs      26G  380K   26G   1% /run
+tmpfs                             tmpfs     5.0M     0  5.0M   0% /run/lock
+tmpfs                             tmpfs      13G  104K   13G   1% /run/user/0
+=== df -i ===
+Filesystem                           Inodes  IUsed     IFree IUse% Mounted on
+incus_pool/containers/zjui        372448971 833424 371615547    1% /
+none                               16476631     37  16476594    1% /dev
+efivarfs                                  0      0         0     - /sys/firmware/efi/efivars
+tmpfs                              16476631      2  16476629    1% /dev/incus
+tmpfs                              16476631     29  16476602    1% /dev/nvidia0
+tmpfs                              16476631      3  16476628    1% /dev/.incus-mounts
+tmpfs                              16476631      4  16476627    1% /proc/driver/nvidia
+/dev/mapper/ubuntu--vg-ubuntu--lv  19660800 174009  19486791    1% /usr/bin/nvidia-smi
+tmpfs                              16476631      1  16476630    1% /dev/shm
+tmpfs                                819200    290    818910    1% /run
+tmpfs                              16476631      4  16476627    1% /run/lock
+tmpfs                               3295326     93   3295233    1% /run/user/0
+=== /mnt ===
+total 2
+drwxr-xr-x  2 root root  2 Jun 15 13:43 .
+drwxr-xr-x 21 root root 27 Jul 26 15:21 ..
+=== /mnt/embodied-data ===
+=== findmnt root ===
+incus_pool/containers/zjui[/rootfs] zfs    rw,relatime,idmapped,xattr,posixacl,casesensitive

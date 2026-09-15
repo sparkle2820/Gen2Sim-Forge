@@ -1,0 +1,6 @@
+=== source_catalog direct ===
+Traceback (most recent call last):
+  File "<lxc>/ConvexWarp-MJ/pipeline/assets/source_catalog.py", line 18, in <module>
+    from appearance_manifest import APPEARANCE_KINDS
+ModuleNotFoundError: No module named 'appearance_manifest'
+rc=1

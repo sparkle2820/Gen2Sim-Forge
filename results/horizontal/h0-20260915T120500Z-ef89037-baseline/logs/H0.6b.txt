@@ -1,0 +1,42 @@
+=== mesh audit ===
+      }
+    ]
+  },
+  "local_mesh_library": {
+    "collision_coverage": "COUNT_ONLY: collision parts were not grouped by MJCF, so no collision_hash or collision-family count is claimed.",
+    "collision_part_files": 56,
+    "input_mesh_files": 141,
+    "visual_geometry_measurement": {
+      "distinct_hashes": 72,
+      "failures": [],
+      "merged_correctly": 5,
+      "meshes": 85,
+      "needs_inspection": 4,
+      "suspect_groups": {
+        "01a2766ed5baeef9": [
+          "wooden_cabinet_bottom_handle.obj",
+          "wooden_cabinet_middle_handle.obj",
+          "wooden_cabinet_top_handle.obj"
+        ],
+        "628b1b9e4f51896b": [
+          "wooden_cabinet_base.obj",
+          "wooden_cabinet_base.obj",
+          "wooden_shelf.obj"
+        ],
+        "9e220683b42f31c8": [
+          "wooden_cabinet_bottom.obj",
+          "wooden_cabinet_middle.obj",
+          "wooden_cabinet_top.obj"
+        ],
+        "cacbd0877c359209": [
+          "drawer_high.obj",
+          "drawer_low.obj",
+          "drawer_middle.obj"
+        ]
+      },
+      "unreadable": 0
+    },
+    "visual_mesh_files": 85
+  }
+}
+rc=0

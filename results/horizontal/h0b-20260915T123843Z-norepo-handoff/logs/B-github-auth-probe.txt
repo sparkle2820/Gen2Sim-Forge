@@ -1,0 +1,26 @@
+=== github api repo ===
+404
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest/repos/repos#get-a-repository",
+  "status": "404"
+}
+
+=== github api branches ===
+404
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest/branches/branches#list-branches",
+  "status": "404"
+}
+
+=== ssh/credentials presence ===
+total <sanitized>
+drwx------  2 <relay-user> <relay-user> 4096 Sep 14 17:07 <sanitized>
+drwxr-x--- 51 <relay-user> <relay-user> 4096 Sep 14 18:32 <sanitized>
+-rw-------  1 <relay-user> <relay-user>    0 Jun 12 18:12 <sanitized>
+-rw-------  1 <relay-user> <relay-user>  166 Sep 14 17:07 <sanitized>
+-rw-r--r--  1 <relay-user> <relay-user>  142 Jul 23 19:51 <sanitized>
+-rw-------  1 <relay-user> <relay-user>  411 Sep 14 17:06 <sanitized>
+<relay>/.git-credentials absent
+<relay>/.config/gh/hosts.yml absent

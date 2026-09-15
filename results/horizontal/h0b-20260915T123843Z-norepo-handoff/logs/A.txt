@@ -1,0 +1,69 @@
+=== A2 LXC history ===
+git clone https://github.com/moojink/openvla-oft.git
+=== A2 LXC find ===
+<lxc>/lingbot-va/script/run_launch_va_server_sync.sh
+=== A2 merge history selected repo ===
+=== A3 GPU compute apps ===
+pid, used_gpu_memory [MiB]
+413325, 352 MiB
+414337, 352 MiB
+384724, 352 MiB
+386029, 352 MiB
+389830, 352 MiB
+412889, 352 MiB
+429638, 352 MiB
+=== A3 processes ===
+ 381318 root     441077232-08:58:08 /usr/bin/python3 /usr/share/system-config-printer/applet.py
+ 384130 root     441077232-08:12:48 python <lxc>/w3_gs_service.py --socket /tmp/w3_gs_smoke.sock --asset A01 --ready-file <lxc>/w3_run/ready_smoke
+ 384724 root     441077232-08:09:36 python <lxc>/w3_gs_service.py --socket /tmp/w3_gs_smoke.sock --asset A01 --ready-file <lxc>/w3_run/ready_smoke
+ 386029 root     441077232-08:02:08 python <lxc>/w3_gs_service.py --socket /tmp/w3_gs_gsplat5.sock --asset A01 --ready-file <lxc>/w3_run/ready_gsplat5
+ 389830 root     441077232-06:10:08 python <lxc>/w3_gs_service.py --socket /tmp/w3_gs_gsplat20.sock --asset A01 --ready-file <lxc>/w3_run/ready_gsplat20
+ 410186 root     441077231-15:09:20 python <lxc>/w3_gs_service.py --socket /tmp/w3_gs_gsplat20_mj313.sock --asset A01 --ready-file <lxc>/w3_run/ready_gsplat20_mj313
+ 412129 root     441077231-15:00:16 python <lxc>/w3_gs_service.py --socket /tmp/w3_gs_gsplat20_mj313.sock --asset A01 --ready-file <lxc>/w3_run/ready_gsplat20_mj313
+ 412889 root     441077231-14:53:20 python <lxc>/w3_gs_service.py --socket /tmp/w3_gs_gsplat1_mj313_gpu1.sock --asset A01 --ready-file <lxc>/w3_run/ready_gsplat1_mj313_gpu1
+ 413325 root     441077231-14:52:16 python <lxc>/w3_gs_service.py --socket /tmp/w3_gs_gsplat1_mj313_gpu0.sock --asset A01 --ready-file <lxc>/w3_run/ready_gsplat1_mj313_gpu0
+ 413870 root     441077231-14:49:36 python <lxc>/w3_gs_service.py --socket /tmp/w3_gs_gsplat20_mj313.sock --asset A01 --ready-file <lxc>/w3_run/ready_gsplat20_mj313
+ 414337 root     441077231-14:46:56 python <lxc>/w3_gs_service.py --socket /tmp/w3_gs_gsplat20_mj313.sock --asset A01 --ready-file <lxc>/w3_run/ready_gsplat20_mj313
+ 429638 root     441077231-13:05:04 python <lxc>/w3_gs_service.py --socket /tmp/w4_gs_w4_gsplat_t7.sock --asset A01 --ready-file <lxc>/w4_run/ready_w4_gsplat_t7
+    498 root     10-08:56:38 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+=== A3 recent dirs ===
+/root
+<lxc>/.config
+<lxc>/.config/Mousepad
+<lxc>/.config/dconf
+<lxc>/geom_gate
+<lxc>/w3_reset
+<lxc>/mj313
+<lxc>/w4_screen
+<lxc>/w3_probe
+<lxc>/stage1a_run
+<lxc>/stage1a_run/conditioning_acceptance2
+<lxc>/stage1a_run/conditioning_acceptance3
+<lxc>/TurboVLA/.git
+<lxc>/.cache
+<lxc>/.cache/warp_w4_w4_gsplat_t7
+<lxc>/.cache/warp_ccd_twice
+<lxc>/.cache/warp_rc_openvla-oft-mj313
+<lxc>/.cache/warp_screen_B
+<lxc>/.cache/gstreamer-1.0
+<lxc>/.cache/warp_mj313_gsplat
+<lxc>/.cache/warp_ncon_remark
+<lxc>/.cache/warp_rc_openvla-oft
+<lxc>/.cache/warp
+<lxc>/.cache/warp_screen_A
+<lxc>/.cache/warp_ccd_probe
+<lxc>/.cache/warp_ccd_control
+<lxc>/.cache/warp_ccd_remark
+<lxc>/.cache/warp_phys_remark
+<lxc>/.cache/warp_ncon_nacon
+<lxc>/.cache/warp_phys_warm
+<lxc>/.cache/warp_mj313_fresh_probe
+<lxc>/.cache/warp_rc310
+<lxc>/.cache/warp_ncon_warm
+<lxc>/.cache/warp_guarded
+<lxc>/.cache/warp_phys_nacon
+<lxc>/.cache/mesa_shader_cache
+<lxc>/.cache/warp_rc313
+<lxc>/.cache/warp_ccd_strip
+<lxc>/.cache/warp_w4_w4_native_t7
+<lxc>/venvs

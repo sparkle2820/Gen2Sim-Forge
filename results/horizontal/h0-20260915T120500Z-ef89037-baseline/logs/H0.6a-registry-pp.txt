@@ -1,0 +1,42 @@
+=== asset_registry PYTHONPATH workaround ===
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:umi-dexumi:dexumi-interface",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "roboturk",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:roboturk:real-robot-demonstrations",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "YCB>DexYCB",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:dexycb:hand-object-capture-and-grasp-annotations",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "upstream ShapeNet/other object source>DexGraspNet",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:dexgraspnet:dexterous-grasp-poses",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "graspnet-1billion",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:graspnet-1billion:rgbd-grasp-annotations-and-evaluation",
+        "status": "OVERLAY"
+      }
+    ]
+  }
+}
+rc=0

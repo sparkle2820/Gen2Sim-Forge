@@ -1,0 +1,16 @@
+https://github.com | direct: curl: (28) Operation timed out after 15001 milliseconds with 0 bytes received
+000 15.001637s | proxy: N/A
+https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/README.md | direct: 200 0.955338s | proxy: N/A
+https://codeload.github.com | direct: 301 0.505700s | proxy: N/A
+https://pypi.org/simple/coacd/ | direct: 200 0.825614s | proxy: N/A
+https://huggingface.co/api/models/gpt2 | direct: curl: (28) Connection timed out after 15002 milliseconds
+000 15.002571s | proxy: N/A
+https://hf-mirror.com/api/models/gpt2 | direct: 307 0.306107s | proxy: N/A
+https://ycb-benchmarks.s3.amazonaws.com/data/google/003_cracker_box_google_16k.tgz | direct: 200 5.242095s | proxy: N/A
+https://fuel.gazebosim.org/1.0/GoogleResearch/models | direct: 200 1.342825s | proxy: N/A
+https://sapien.ucsd.edu | direct: curl: (28) Connection timed out after 15002 milliseconds
+000 15.002547s | proxy: N/A
+https://hf-mirror.com/api/datasets/sapien-sim/PartNetMobility | direct: 200 1.017034s | proxy: N/A
+https://drive.google.com | direct: curl: (28) Connection timed out after 15002 milliseconds
+000 15.002158s | proxy: N/A
+https://utexas.box.com | direct: 302 0.436458s | proxy: N/A

@@ -1,0 +1,13 @@
+
+==================================== ERRORS ====================================
+_____________ ERROR collecting pipeline/assets/test_asset_gates.py _____________
+pipeline/assets/test_asset_gates.py:41: in <module>
+    import asset_gates as AG
+pipeline/assets/asset_gates.py:970: in <module>
+    assert_gate_suite_frozen()
+pipeline/assets/asset_gates.py:316: in assert_gate_suite_frozen
+    raise RuntimeError(
+E   RuntimeError: asset gate semantics changed without a suite-version freeze update: expected 6a41800f1d4c6c379ee5ebcbc576622f9c89d216b665a483d982199c7a2e1f46, actual 969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79. Audit the change, bump GATE_SUITE_VERSION, and record the new hash.
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.65s
+rc=2

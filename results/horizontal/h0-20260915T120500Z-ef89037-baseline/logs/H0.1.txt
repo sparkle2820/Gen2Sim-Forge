@@ -1,0 +1,65 @@
+=== git rev-parse --is-inside-work-tree ===
+true
+=== HEAD ===
+ef89037bf93e41519549e3e0e76a986e1449dde4
+=== git log -5 ===
+ef89037 2026-09-08 外观：Stage1 B TRELLIS.2 重纹理 pilot 脚本 —— generate/evaluate 分环境
+8481079 2026-09-06 外观：Stage1 A 三样本导入与非生成正控 —— canonical/相机冻结/gates 冻结/GS 冒烟
+9172944 2026-09-05 外观：S0 相机对齐通过并固化证据
+caca394 2026-09-04 测试：部署副本上显式跳过索引比对，理由写清
+35c4d80 2026-09-04 修复：索引的证据扫描范围不再取决于仓库放在哪
+=== git status head50 ===
+ M CLAUDE.md
+ M pipeline/appearance/README.md
+ M pipeline/appearance/appearance_gsplat_artifact.py
+ M pipeline/appearance/appearance_renderer.py
+ M pipeline/appearance/s0_gsplat_alignment.py
+ M pipeline/appearance/stage1a_asset_import.py
+ M pipeline/appearance/stage1a_conditioning.py
+ M pipeline/appearance/stage1a_controls.py
+ M pipeline/appearance/stage1a_gs_r0.py
+ M pipeline/appearance/stage1b_texturing.py
+ M pipeline/appearance/test_stage1a_asset_import.py
+ M pipeline/env/mjwarp_libero_env.py
+ M pipeline/env/mjwarp_newton_pivot_floor.py
+ M pipeline/env/test_mjwarp_newton_pivot_floor.py
+ M pipeline/env/test_warp_torque_osc.py
+ M pipeline/env/warp_libero_reward.py
+ M pipeline/env/warp_vec_env.py
+ M pipeline/meta/INDEX.md
+?? CHANGELOG.md
+?? pipeline/appearance/appearance_geometry_gate.py
+?? pipeline/appearance/appearance_gsplat_ply.py
+?? pipeline/appearance/gsplat_renderer.py
+?? pipeline/appearance/scene_composition.py
+?? pipeline/appearance/test_appearance_geometry_gate.py
+?? pipeline/appearance/test_appearance_geometry_gate_status.py
+?? pipeline/appearance/test_appearance_gsplat_artifact_color.py
+?? pipeline/appearance/test_appearance_gsplat_ply.py
+?? pipeline/appearance/test_gsplat_renderer.py
+?? pipeline/appearance/test_scene_composition.py
+?? pipeline/appearance/test_stage1a_gs_r0_metrics.py
+?? pipeline/assets/asset_package.py
+?? pipeline/assets/test_asset_package.py
+?? pipeline/env/mjwarp_ccd_kernel_cache_guard.py
+?? pipeline/env/physics_acceptance.py
+?? pipeline/env/test_physics_acceptance.py
+?? results/gen2sim2real_s1/s4b-20260910T085000Z-9c86acf-adr-facts/
+?? results/gen2sim2real_s1/stage1a-20260911T103000Z-8cbc6af-A07/
+?? results/gen2sim2real_s1/stage1b-20260909T122521Z-ef89037/
+?? results/gen2sim2real_s1/stage1b-20260909T133603Z-ae4329c-unlit/
+?? results/gen2sim2real_s1/stage1b-20260910T074649Z-3209484-a06fix/
+=== git status count ===
+40
+=== git branch -a ===
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/docs
+  remotes/origin/main
+=== git remote -v ===
+origin	https://github.com/sparkle2820/ConvexWarp-MJ.git (fetch)
+origin	https://github.com/sparkle2820/ConvexWarp-MJ.git (push)
+=== git stash ===
+=== ancestor check ===
+fatal: Not a valid object name e267c9f
+ancestor_rc=128

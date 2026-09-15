@@ -1,0 +1,4 @@
+=== source_catalog PYTHONPATH workaround ===
+{"catalog": "OVERLAY", "errors": [], "path": "pipeline/catalogs/overlay_sources.json", "status": "PASS", "status_counts": {"BLOCKED": 0, "ERROR": 0, "INCOMPLETE": 0, "PASS": 11, "REFUSED": 0}, "structurally_valid": true}
+{"catalog": "DATA", "errors": [], "path": "pipeline/catalogs/data_sources.json", "status": "BLOCKED", "status_counts": {"BLOCKED": 1, "ERROR": 0, "INCOMPLETE": 0, "PASS": 10, "REFUSED": 0}, "structurally_valid": true}
+rc=0

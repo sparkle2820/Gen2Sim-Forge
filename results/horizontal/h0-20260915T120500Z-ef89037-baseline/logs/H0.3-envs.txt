@@ -1,0 +1,49 @@
+=== conda env list ===
+
+# conda environments:
+#
+# * -> active
+# + -> frozen
+                         <lxc>/cudatk
+base                 *   <lxc>/miniconda3
+appearance               <lxc>/miniconda3/envs/appearance
+openvla-oft              <lxc>/miniconda3/envs/openvla-oft
+openvla-oft-mj313        <lxc>/miniconda3/envs/openvla-oft-mj313
+rlinf-train              <lxc>/miniconda3/envs/rlinf-train
+trellis2                 <lxc>/miniconda3/envs/trellis2
+tvla-train               <lxc>/miniconda3/envs/tvla-train
+
+=== pyvenv.cfg ===
+=== env openvla-oft ===
+python 3.10.20
+mujoco_warp True
+libero True
+mujoco 3.9.0
+=== env rlinf-train ===
+python 3.10.20
+mujoco_warp True
+libero True
+mujoco 3.9.0
+=== env appearance ===
+python 3.10.20
+mujoco_warp False
+libero False
+mujoco 3.9.0
+=== env tvla-train ===
+python 3.10.20
+mujoco_warp True
+libero False
+mujoco 3.9.0
+=== env trellis2 ===
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'mujoco'
+ERROR conda.cli.main_run:execute(148): `conda run python -c import sys, importlib.util; print("python", sys.version.split()[0]); print("mujoco_warp", bool(importlib.util.find_spec("mujoco_warp"))); print("libero", bool(importlib.util.find_spec("libero"))); import mujoco; print("mujoco", mujoco.__version__)` failed. (See above for error)
+python 3.10.21
+mujoco_warp False
+libero False
+=== env base ===
+python 3.13.13
+mujoco_warp False
+libero False
+mujoco 3.9.0

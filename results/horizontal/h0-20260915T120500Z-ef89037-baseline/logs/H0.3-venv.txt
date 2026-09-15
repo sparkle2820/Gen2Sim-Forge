@@ -1,0 +1,42 @@
+=== create venv ===
+=== pip install ===
+  Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting pygments>=2.7.2 (from pytest)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting fsspec (from etils[epath]->mujoco==3.9.0->-r <lxc>/ConvexWarp-MJ/pipeline/requirements-assets.txt (line 6))
+  Using cached fsspec-2026.7.0-py3-none-any.whl.metadata (10 kB)
+Collecting typing_extensions (from etils[epath]->mujoco==3.9.0->-r <lxc>/ConvexWarp-MJ/pipeline/requirements-assets.txt (line 6))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting zipp (from etils[epath]->mujoco==3.9.0->-r <lxc>/ConvexWarp-MJ/pipeline/requirements-assets.txt (line 6))
+  Downloading zipp-4.1.0-py3-none-any.whl.metadata (3.6 kB)
+Using cached coacd-1.0.11-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.6 MB)
+Downloading trimesh-4.12.2-py3-none-any.whl (741 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 741.0/741.0 kB 3.9 MB/s  0:00:00
+Downloading rtree-1.4.1-py3-none-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (507 kB)
+Downloading manifold3d-3.4.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 9.4 MB/s  0:00:00
+Downloading mujoco-3.9.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 10.4 MB/s  0:00:00
+Downloading pytest-9.1.1-py3-none-any.whl (386 kB)
+Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 10.1 MB/s  0:00:03
+Downloading numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.7/16.7 MB 10.1 MB/s  0:00:01
+Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Using cached packaging-26.3-py3-none-any.whl (129 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Using cached absl_py-2.5.0-py3-none-any.whl (137 kB)
+Downloading etils-1.14.0-py3-none-any.whl (172 kB)
+Using cached fsspec-2026.7.0-py3-none-any.whl (206 kB)
+Downloading glfw-2.10.2-py2.py3-none-manylinux_2_28_x86_64.whl (248 kB)
+Downloading pyopengl-3.1.10-py3-none-any.whl (3.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 10.3 MB/s  0:00:00
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading zipp-4.1.0-py3-none-any.whl (10 kB)
+Installing collected packages: pyopengl, glfw, zipp, typing_extensions, rtree, pygments, pluggy, packaging, numpy, iniconfig, fsspec, etils, absl-py, trimesh, scipy, pytest, manifold3d, coacd, mujoco
+
+Successfully installed absl-py-2.5.0 coacd-1.0.11 etils-1.14.0 fsspec-2026.7.0 glfw-2.10.2 iniconfig-2.3.0 manifold3d-3.4.1 mujoco-3.9.0 numpy-2.5.3 packaging-26.3 pluggy-1.6.0 pygments-2.21.0 pyopengl-3.1.10 pytest-9.1.1 rtree-1.4.1 scipy-1.18.1 trimesh-4.12.2 typing_extensions-4.16.0 zipp-4.1.0
+
+[notice] A new release of pip is available: 26.0.1 -> 26.2.1
+[notice] To update, run: <lxc>/venvs/cwmj-assets/bin/python3 -m pip install --upgrade pip
