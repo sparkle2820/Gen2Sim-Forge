@@ -1,0 +1,18 @@
+
+=== ycb_024_bowl ===
+<relay>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 8485 verts / 16384 faces  watertight=False  uv=True  extents=[0.1615, 0.1612, 0.055]
+  ladder t=0.05 status=NOT_ADJUDICABLE parts=42 sym=REFUSED
+  coacd: 42 parts, OLD surface-Hausdorff 0.02745; SOLID REFUSED (fidelity could not be measured: containment test agrees with)
+  (old tool detail) normalized Hausdorff 0.02745 (6.44 mm)  [src->cand max 3.02 mm p95 2.08 | cand->src max 6.44 mm p95 3.65]
+  compiled: mass 0.0156574 kg  inertia [5.829e-05, 3.445e-05, 3.384e-05]
+  settle: 4447 contacts, resting pen 0.0002 mm, impact 0.267 mm, col/vis offset 0.0316
+  incline: 0.0037 mm below / 15505.4 mm above atan(0.95)
+  [PASS] watertight  42 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.1615 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 3.34e-08
+  !! 024_bowl_google_16k.tgz: NameError: name 'CSM' is not defined
+identity ledger: <relay>/embodied-data/registry-h1b1-20260915T165031Z/identity_ledger.json
+
+ingested 0 / 1;  failures: 1

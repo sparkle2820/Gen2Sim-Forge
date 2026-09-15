@@ -1,0 +1,9 @@
+{
+  "assets": {},
+  "code_commit": "",
+  "code_dirty": true,
+  "code_module_sha256": "",
+  "notes": "{\"failures\": [[\"024_bowl_google_16k.tgz\", \"NameError: name 'CSM' is not defined\"]], \"coacd_ladder\": {\"ycb_024_bowl\": [{\"threshold\": 0.05, \"status\": \"NOT_ADJUDICABLE\", \"part_count\": 42, \"params_sha\": \"19a39953cd3b9b2d5816cada044b226913952d92f29b20746191d3d1ef838671\", \"normalized_hausdorff\": 0.027449704461661433, \"under\": null, \"over\": null, \"detail\": \"fidelity could not be measured: containment test agrees with known answers only 0.532 of the time (floor 0.9); outward 1.000 inward 0.064. The source is too open for a winding-number inside-test, so over-coverage cannot be separated from under-coverage on it. -- this is 'not adjudicable', NOT 'the a\"}]}}",
+  "schema_version": 1,
+  "source": "ycb"
+}

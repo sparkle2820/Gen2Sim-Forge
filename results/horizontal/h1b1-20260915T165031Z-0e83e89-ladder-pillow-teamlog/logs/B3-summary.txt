@@ -1,0 +1,29 @@
+037_scissors rc=0
+  ladder t=0.05 status=FAIL parts=11 sym=0.02674
+  ladder t=0.03 status=PASS parts=19 sym=0.01527
+  [PASS] watertight  19 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.2015 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 4.69e-08
+  [PASS] coacd       Hausdorff 0.01527 of bbox diagonal, 19 parts
+  [PASS] collision   20 collidable / 1 visual geoms, margin 0, 4436 contacts while settling
+  [PASS] mass        0.00708486 kg, density 55.1 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15648.4 mm above atan(mu)
+  ycb_037_scissors           gates 1-7: ALL PASS
+[{"threshold": 0.05, "status": "FAIL", "part_count": 11, "params_sha": "19a39953cd3b9b2d5816cada044b226913952d92f29b20746191d3d1ef838671", "normalized_hausdorff": 0.031641966770091665, "under": 0.0013300365668792505, "over": 0.026736244055440735, "detail": "normalized symmetric Hausdorff 0.02674 > 0.0265 (the worst LIBERO candidate we accepted)"}, {"threshold": 0.03, "status": "PASS", "part_count": 19, "params_sha": "f4b14f2fd3fcc3806d4ffcb91bdece059e8cc0c9a0a6646e88d03bf199cdb9c3", "normalized_hausdorff": 0.0323095646108649, "under": 0.0013300365668792505, "over": 0.015271549706807662, "detail": "Hausdorff 0.01527 of bbox diagonal, 19 parts"}]
+003_cracker_box rc=0
+  ladder t=0.05 status=PASS parts=3 sym=0.01962
+  [PASS] watertight  3 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.2134 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 4.40e-09
+  [PASS] coacd       Hausdorff 0.01962 of bbox diagonal, 3 parts
+  [PASS] collision   4 collidable / 1 visual geoms, margin 0, 2884 contacts while settling
+  [PASS] mass        0.233871 kg, density 101.3 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15595.2 mm above atan(mu)
+  ycb_003_cracker_box        gates 1-7: ALL PASS
+[{"threshold": 0.05, "status": "PASS", "part_count": 3, "params_sha": "19a39953cd3b9b2d5816cada044b226913952d92f29b20746191d3d1ef838671", "normalized_hausdorff": 0.11311042170990741, "under": 0.0007884659981043253, "over": 0.01962142310644374, "detail": "Hausdorff 0.01962 of bbox diagonal, 3 parts"}]
+024_bowl rc=0
+  ladder t=0.05 status=NOT_ADJUDICABLE parts=42 sym=REFUSED
+  [PASS] watertight  42 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.1615 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 3.34e-08
+[{"threshold": 0.05, "status": "NOT_ADJUDICABLE", "part_count": 42, "params_sha": "19a39953cd3b9b2d5816cada044b226913952d92f29b20746191d3d1ef838671", "normalized_hausdorff": 0.027449704461661433, "under": null, "over": null, "detail": "fidelity could not be measured: containment test agrees with known answers only 0.532 of the time (floor 0.9); outward 1.000 inward 0.064. The source is too open for a winding-number inside-test, so over-coverage cannot be separated from under-coverage on it. -- this is 'not adjudicable', NOT 'the a"}]

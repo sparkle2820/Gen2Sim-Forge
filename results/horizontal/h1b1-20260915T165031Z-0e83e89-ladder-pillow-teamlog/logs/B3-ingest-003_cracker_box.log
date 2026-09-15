@@ -1,0 +1,22 @@
+
+=== ycb_003_cracker_box ===
+<relay>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 8427 verts / 16384 faces  watertight=False  uv=True  extents=[0.0718, 0.164, 0.2134]
+  ladder t=0.05 status=PASS parts=3 sym=0.01962
+  coacd: 3 parts, OLD surface-Hausdorff 0.11311; SOLID under 0.00079 over 0.01962 sym 0.01962
+  (old tool detail) normalized Hausdorff 0.11311 (31.51 mm)  [src->cand max 5.55 mm p95 2.26 | cand->src max 31.51 mm p95 19.26]
+  compiled: mass 0.233871 kg  inertia [0.00140151, 0.00098322, 0.00059429]
+  settle: 2884 contacts, resting pen 0.0013 mm, impact 0.574 mm, col/vis offset 0.0225
+  incline: 0.0037 mm below / 15595.2 mm above atan(0.95)
+  [PASS] watertight  3 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.2134 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 4.40e-09
+  [PASS] coacd       Hausdorff 0.01962 of bbox diagonal, 3 parts
+  [PASS] collision   4 collidable / 1 visual geoms, margin 0, 2884 contacts while settling
+  [PASS] mass        0.233871 kg, density 101.3 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15595.2 mm above atan(mu)
+identity ledger: <relay>/embodied-data/registry-h1b1-20260915T165031Z/identity_ledger.json
+
+ingested 1 / 1;  failures: 0
+  ycb_003_cracker_box        gates 1-7: ALL PASS

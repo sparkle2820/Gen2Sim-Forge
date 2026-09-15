@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-09-16
+
+### H1b-1 — team log, Pillow pin, and a declared CoACD threshold ladder
+
+- Created `/root/team_log/` on LXC and copied the two planning-provided team-log files verbatim.
+- Fixed Pillow as `Pillow==12.3.0` in `pipeline/requirements-assets.txt`; the fresh-environment red test was `test_ingest_duobench.py` with 2 failed, and the green run was 16 passed.
+- Added a producer-side CoACD threshold ladder `0.05 -> 0.03 -> 0.02`, with a pure `run_coacd_ladder` and seven unit tests; gate logic and thresholds are unchanged.
+- Real ladder run: `037_scissors` 0.05 FAIL -> 0.03 PASS; `003_cracker_box` 0.05 PASS; `024_bowl` 0.05 NOT_ADJUDICABLE and stops.
+- Evidence: `results/horizontal/h1b1-20260915T165031Z-0e83e89-ladder-pillow-teamlog/`.
+
 The only history-bearing working document (see `CLAUDE.md`, "Working
 documents"). Each round adds its new changes and removes entries confirmed
 obsolete. Durable evidence lives in `results/*/decision.md` and the `docs`

@@ -1,0 +1,15 @@
+        with pytest.raises(RuntimeError, match="boom"):
+>           IY.run_coacd_ladder(IY.COACD_THRESHOLD_LADDER, attempt)
+            ^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'ingest_ycb' has no attribute 'run_coacd_ladder'
+
+pipeline/assets/test_ingest_ycb_ladder.py:100: AttributeError
+=========================== short test summary info ============================
+FAILED pipeline/assets/test_ingest_ycb_ladder.py::test_ladder_is_declared_decreasing_and_starts_at_calibrated_threshold
+FAILED pipeline/assets/test_ingest_ycb_ladder.py::test_coacd_args_for_only_changes_threshold
+FAILED pipeline/assets/test_ingest_ycb_ladder.py::test_first_pass_stops_the_ladder
+FAILED pipeline/assets/test_ingest_ycb_ladder.py::test_fail_then_pass_records_both_attempts
+FAILED pipeline/assets/test_ingest_ycb_ladder.py::test_all_fail_returns_last_attempt_and_all_records
+FAILED pipeline/assets/test_ingest_ycb_ladder.py::test_not_adjudicable_stops_immediately
+FAILED pipeline/assets/test_ingest_ycb_ladder.py::test_attempt_exception_propagates
+7 failed in 0.09s
