@@ -46,6 +46,9 @@ DEFAULT_DWELL_SAMPLES = 50
 PASS = "PASS"
 FAIL = "FAIL"
 ERROR = "ERROR"
+#: the check does not apply to this object -- distinct from passing it.  A
+#: cavity check run on a solid box scores a recess the object does not have.
+NOT_APPLICABLE = "NOT_APPLICABLE"
 
 
 class ContainerSpec:
@@ -322,7 +325,15 @@ def cavity_floor_z(vertices, faces, *, axis_xy=None) -> dict:
 
     lo, hi = v.min(axis=0), v.max(axis=0)
     if axis_xy is None:
-        axis_xy = ((lo[0] + hi[0]) / 2.0, (lo[1] + hi[1]) / 2.0)
+        # NOT the bounding-box centre: an appendage drags it off the cavity.
+        # A04 is a mug whose handle stretches x to 130.7 mm while the cup is
+        # about 96 mm across, so the box centre sits ~17 mm off the cup's axis
+        # and the ray goes down the WALL.  The rim does not move: take the xy
+        # centroid of the vertices in the top 5% of the height instead.
+        rim = v[v[:, 2] >= hi[2] - 0.05 * (hi[2] - lo[2])]
+        if len(rim) == 0:
+            rim = v
+        axis_xy = (float(rim[:, 0].mean()), float(rim[:, 1].mean()))
     px, py = float(axis_xy[0]), float(axis_xy[1])
 
     a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]

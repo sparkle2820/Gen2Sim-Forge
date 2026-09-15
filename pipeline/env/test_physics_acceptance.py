@@ -393,3 +393,45 @@ def test_cavity_floor_z_rejects_malformed_geometry():
     bad = [list(v) for v in verts]
     bad[0][2] = float("nan")
     assert cavity_floor_z(bad, faces)["verdict"] == ERROR
+
+
+def _bowl_with_handle(**kw):
+    """A bowl plus a slab off to one side, the way a mug carries its handle.
+
+    The appendage does not touch the cavity but it moves the bounding box, and
+    with it any axis taken as the box's centre.
+    """
+    import numpy as np
+
+    verts, faces = _bowl_mesh(**kw)
+    n = len(verts)
+    # long enough that the bounding box's centre leaves the bowl entirely,
+    # which is the condition under which the old default stopped working
+    x0, x1 = 0.12, 0.16
+    handle = np.array([[x, y, z] for x in (x0, x1) for y in (-0.005, 0.005)
+                       for z in (0.02, 0.04)], dtype=float)
+    hf = np.array([[0, 1, 2], [1, 3, 2], [4, 6, 5], [5, 6, 7],
+                   [0, 4, 1], [1, 4, 5], [2, 3, 6], [3, 7, 6],
+                   [0, 2, 4], [2, 6, 4], [1, 5, 3], [3, 5, 7]]) + n
+    return np.vstack([verts, handle]), np.vstack([faces, hf])
+
+
+def test_cavity_floor_z_ignores_an_off_centre_handle():
+    """The bounding-box centre is not the cavity's axis once a handle exists."""
+    import numpy as np
+
+    verts, faces = _bowl_with_handle(floor_z=0.008, rim_z=0.05)
+    v = np.asarray(verts)
+    lo, hi = v.min(axis=0), v.max(axis=0)
+    box_centre_x = float((lo[0] + hi[0]) / 2.0)
+    assert box_centre_x > 0.05           # dragged clean out of the bowl
+
+    got = cavity_floor_z(verts, faces)
+    assert got["verdict"] == PASS
+    assert got["axis_xy"][0] == pytest.approx(0.0, abs=2e-3)
+    assert got["inner_floor_z"] == pytest.approx(0.008, abs=1e-9)
+
+    # and the old default finds a different surface entirely
+    off = cavity_floor_z(verts, faces, axis_xy=(box_centre_x, 0.0))
+    assert off["verdict"] != PASS or off["inner_floor_z"] != pytest.approx(
+        0.008, abs=1e-9)
