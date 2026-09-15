@@ -1,0 +1,65 @@
+[
+ {
+  "asset": "A01",
+  "hulls": 1,
+  "extents_mm": [
+   82.872247,
+   42.564631,
+   19.384919
+  ],
+  "watertight": false,
+  "under": {
+   "frac_outside": 0.0,
+   "worst_mm": -0.1346794944513674
+  },
+  "over": {
+   "mean_mm": 0.5836299918361445,
+   "p99_mm": 1.1060985830102217,
+   "max_mm": 1.2383804661156188
+  },
+  "hull_volume_cm3": 68.46134532783839,
+  "mesh_convex_hull_volume_cm3": 63.64761860105048
+ },
+ {
+  "asset": "A04",
+  "hulls": 3,
+  "extents_mm": [
+   130.74000600000002,
+   96.521999,
+   114.624003
+  ],
+  "watertight": false,
+  "under": {
+   "frac_outside": 0.0,
+   "worst_mm": 0.0022675870684318693
+  },
+  "over": {
+   "mean_mm": 7.0073091204493885,
+   "p99_mm": 34.454340157926396,
+   "max_mm": 38.30092005941166
+  },
+  "hull_volume_cm3": 769.4654364008807,
+  "mesh_convex_hull_volume_cm3": 819.3753183104166
+ },
+ {
+  "asset": "A07",
+  "hulls": 4,
+  "extents_mm": [
+   111.778099,
+   111.2601,
+   52.649801000000004
+  ],
+  "watertight": false,
+  "under": {
+   "frac_outside": 0.0,
+   "worst_mm": -0.00020426847283311692
+  },
+  "over": {
+   "mean_mm": 4.7878950871963335,
+   "p99_mm": 19.92084280871518,
+   "max_mm": 22.231911585081612
+  },
+  "hull_volume_cm3": 243.34328089870283,
+  "mesh_convex_hull_volume_cm3": 316.9111496116917
+ }
+]

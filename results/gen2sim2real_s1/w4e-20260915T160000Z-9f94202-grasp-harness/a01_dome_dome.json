@@ -1,0 +1,104 @@
+{
+ "raw_convex_hull": {
+  "facets": 99,
+  "patch_mm": 44.59755843950492,
+  "dome_mm": 0.8262793344603668,
+  "rms_mm": 0.15342802914732037
+ },
+ "raw_convex_hull_volume_cm3": 63.64761860105048,
+ "rows": [
+  {
+   "tag": "shipped_pr50",
+   "params": {
+    "threshold": 0.05,
+    "max_convex_hull": -1,
+    "preprocess_mode": "auto",
+    "preprocess_resolution": 50,
+    "resolution": 2000,
+    "mcts_nodes": 20,
+    "mcts_iterations": 150,
+    "mcts_max_depth": 3,
+    "seed": 0,
+    "real_metric": true,
+    "merge": true,
+    "max_ch_vertex": 256,
+    "apx_mode": "ch",
+    "decimate": false,
+    "extrude": false,
+    "extrude_margin": 0.01,
+    "pca": false
+   },
+   "hulls": 1,
+   "seconds": 0.11536916112527251,
+   "face": {
+    "facets": 223,
+    "patch_mm": 44.63863114538326,
+    "dome_mm": 0.8584624810269306,
+    "rms_mm": 0.18403678973242293
+   },
+   "volume_cm3": 68.4613398337251
+  },
+  {
+   "tag": "pr75",
+   "params": {
+    "threshold": 0.05,
+    "max_convex_hull": -1,
+    "preprocess_mode": "auto",
+    "preprocess_resolution": 75,
+    "resolution": 2000,
+    "mcts_nodes": 20,
+    "mcts_iterations": 150,
+    "mcts_max_depth": 3,
+    "seed": 0,
+    "real_metric": true,
+    "merge": true,
+    "max_ch_vertex": 256,
+    "apx_mode": "ch",
+    "decimate": false,
+    "extrude": false,
+    "extrude_margin": 0.01,
+    "pca": false
+   },
+   "hulls": 1,
+   "seconds": 0.16029175114817917,
+   "face": {
+    "facets": 270,
+    "patch_mm": 43.95868875219246,
+    "dome_mm": 0.8814646392631377,
+    "rms_mm": 0.13569362415350067
+   },
+   "volume_cm3": 66.86408962515918
+  },
+  {
+   "tag": "pr100",
+   "params": {
+    "threshold": 0.05,
+    "max_convex_hull": -1,
+    "preprocess_mode": "auto",
+    "preprocess_resolution": 100,
+    "resolution": 2000,
+    "mcts_nodes": 20,
+    "mcts_iterations": 150,
+    "mcts_max_depth": 3,
+    "seed": 0,
+    "real_metric": true,
+    "merge": true,
+    "max_ch_vertex": 256,
+    "apx_mode": "ch",
+    "decimate": false,
+    "extrude": false,
+    "extrude_margin": 0.01,
+    "pca": false
+   },
+   "hulls": 1,
+   "seconds": 0.19082196592353284,
+   "face": {
+    "facets": 366,
+    "patch_mm": 44.35968023800178,
+    "dome_mm": 0.8827936825892453,
+    "rms_mm": 0.122561402319112
+   },
+   "volume_cm3": 66.0564742385429
+  }
+ ]
+}

@@ -1,0 +1,1080 @@
+{
+  "A01": {
+    "poses": [
+      {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, held, intact",
+        "conditions": {
+          "lifted": false,
+          "pinched": true,
+          "held": false,
+          "intact": false
+        },
+        "measured": {
+          "object_rise_m": 0.023662944204490798,
+          "hand_lift_m": 0.09670210623042369,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.11719623512499892,
+          "penetration_m": -0.005994313293603636
+        },
+        "azimuth_deg": 0.0,
+        "height_fraction": 0.3,
+        "variant": "coacd",
+        "width_m": 0.082872247,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, held, intact",
+        "conditions": {
+          "lifted": false,
+          "pinched": true,
+          "held": false,
+          "intact": false
+        },
+        "measured": {
+          "object_rise_m": 0.007896413642744352,
+          "hand_lift_m": 0.09669040483972914,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.135512430799397,
+          "penetration_m": -0.005990402610232461
+        },
+        "azimuth_deg": 0.0,
+        "height_fraction": 0.5,
+        "variant": "coacd",
+        "width_m": 0.082872247,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, held",
+        "conditions": {
+          "lifted": false,
+          "pinched": true,
+          "held": false,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": -0.0003036020033029274,
+          "hand_lift_m": 0.09732410581541509,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.13119054136281727,
+          "penetration_m": 0.0
+        },
+        "azimuth_deg": 0.0,
+        "height_fraction": 0.7,
+        "variant": "coacd",
+        "width_m": 0.082872247,
+        "contacts_at_close": 2,
+        "contacts_at_end": 0,
+        "dropped_after_grip": true
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: held, intact",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": false,
+          "intact": false
+        },
+        "measured": {
+          "object_rise_m": 0.07036074034149595,
+          "hand_lift_m": 0.09685132081663649,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.03206140558250136,
+          "penetration_m": -0.0033446675237139684
+        },
+        "azimuth_deg": 30.0,
+        "height_fraction": 0.3,
+        "variant": "coacd",
+        "width_m": 0.09157849704154633,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: held, intact",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": false,
+          "intact": false
+        },
+        "measured": {
+          "object_rise_m": 0.07049819264356105,
+          "hand_lift_m": 0.09689158241377978,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.03196874649804578,
+          "penetration_m": -0.0033444033015854473
+        },
+        "azimuth_deg": 30.0,
+        "height_fraction": 0.5,
+        "variant": "coacd",
+        "width_m": 0.09157849704154633,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, held, intact",
+        "conditions": {
+          "lifted": false,
+          "pinched": true,
+          "held": false,
+          "intact": false
+        },
+        "measured": {
+          "object_rise_m": 0.01490402163733302,
+          "hand_lift_m": 0.09724963742468216,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.09333451414151886,
+          "penetration_m": -0.003544623393840983
+        },
+        "azimuth_deg": 30.0,
+        "height_fraction": 0.7,
+        "variant": "coacd",
+        "width_m": 0.09157849704154633,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, held, intact",
+        "conditions": {
+          "lifted": false,
+          "pinched": true,
+          "held": false,
+          "intact": false
+        },
+        "measured": {
+          "object_rise_m": 0.01114540639574934,
+          "hand_lift_m": 0.09654689209753813,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.12539286304388186,
+          "penetration_m": -0.007436648548967487
+        },
+        "azimuth_deg": 60.0,
+        "height_fraction": 0.3,
+        "variant": "coacd",
+        "width_m": 0.07646467004573877,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, held, intact",
+        "conditions": {
+          "lifted": false,
+          "pinched": true,
+          "held": false,
+          "intact": false
+        },
+        "measured": {
+          "object_rise_m": 0.011327822739978677,
+          "hand_lift_m": 0.09659882329975222,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.12883601456424054,
+          "penetration_m": -0.007405276872148522
+        },
+        "azimuth_deg": 60.0,
+        "height_fraction": 0.5,
+        "variant": "coacd",
+        "width_m": 0.07646467004573877,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, held",
+        "conditions": {
+          "lifted": false,
+          "pinched": true,
+          "held": false,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.011483723480400592,
+          "hand_lift_m": 0.09748775801127081,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.08794978016786921,
+          "penetration_m": 0.0
+        },
+        "azimuth_deg": 60.0,
+        "height_fraction": 0.7,
+        "variant": "coacd",
+        "width_m": 0.07646467004573877,
+        "contacts_at_close": 2,
+        "contacts_at_end": 0,
+        "dropped_after_grip": true
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, held",
+        "conditions": {
+          "lifted": false,
+          "pinched": true,
+          "held": false,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": -0.00012601327942721868,
+          "hand_lift_m": 0.10061124138764979,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.1052141287166794,
+          "penetration_m": 0.0
+        },
+        "azimuth_deg": 90.0,
+        "height_fraction": 0.3,
+        "variant": "coacd",
+        "width_m": 0.042564631,
+        "contacts_at_close": 2,
+        "contacts_at_end": 0,
+        "dropped_after_grip": true
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, held",
+        "conditions": {
+          "lifted": false,
+          "pinched": true,
+          "held": false,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": -0.00012000914103591463,
+          "hand_lift_m": 0.1006505901807435,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.10683308585696026,
+          "penetration_m": 0.0
+        },
+        "azimuth_deg": 90.0,
+        "height_fraction": 0.5,
+        "variant": "coacd",
+        "width_m": 0.042564631,
+        "contacts_at_close": 2,
+        "contacts_at_end": 0,
+        "dropped_after_grip": true
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, held",
+        "conditions": {
+          "lifted": false,
+          "pinched": true,
+          "held": false,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": -0.00017954928655114673,
+          "hand_lift_m": 0.09550887478621148,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.09684545810147842,
+          "penetration_m": 0.0
+        },
+        "azimuth_deg": 90.0,
+        "height_fraction": 0.7,
+        "variant": "coacd",
+        "width_m": 0.042564631,
+        "contacts_at_close": 2,
+        "contacts_at_end": 0,
+        "dropped_after_grip": true
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, held, intact",
+        "conditions": {
+          "lifted": false,
+          "pinched": true,
+          "held": false,
+          "intact": false
+        },
+        "measured": {
+          "object_rise_m": -5.959613930980358e-05,
+          "hand_lift_m": 0.09665174271694454,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.13601353615126163,
+          "penetration_m": -0.007323479951886314
+        },
+        "azimuth_deg": 120.0,
+        "height_fraction": 0.3,
+        "variant": "coacd",
+        "width_m": 0.0767536189108925,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, held, intact",
+        "conditions": {
+          "lifted": false,
+          "pinched": true,
+          "held": false,
+          "intact": false
+        },
+        "measured": {
+          "object_rise_m": -6.842227639660553e-07,
+          "hand_lift_m": 0.09660823548883098,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.13236804777351163,
+          "penetration_m": -0.007247978373438426
+        },
+        "azimuth_deg": 120.0,
+        "height_fraction": 0.5,
+        "variant": "coacd",
+        "width_m": 0.0767536189108925,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, held",
+        "conditions": {
+          "lifted": false,
+          "pinched": true,
+          "held": false,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.011496631783631885,
+          "hand_lift_m": 0.09709286387427599,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.08765735065522329,
+          "penetration_m": 0.0
+        },
+        "azimuth_deg": 120.0,
+        "height_fraction": 0.7,
+        "variant": "coacd",
+        "width_m": 0.0767536189108925,
+        "contacts_at_close": 2,
+        "contacts_at_end": 0,
+        "dropped_after_grip": true
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: held, intact",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": false,
+          "intact": false
+        },
+        "measured": {
+          "object_rise_m": 0.07018729785253248,
+          "hand_lift_m": 0.09683422922432275,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.03219119536138843,
+          "penetration_m": -0.00355872914605405
+        },
+        "azimuth_deg": 150.0,
+        "height_fraction": 0.3,
+        "variant": "coacd",
+        "width_m": 0.09140279989428718,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: held, intact",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": false,
+          "intact": false
+        },
+        "measured": {
+          "object_rise_m": 0.07021502384706159,
+          "hand_lift_m": 0.0969261745803581,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.032217300855343654,
+          "penetration_m": -0.00355651130355921
+        },
+        "azimuth_deg": 150.0,
+        "height_fraction": 0.5,
+        "variant": "coacd",
+        "width_m": 0.09140279989428718,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, held, intact",
+        "conditions": {
+          "lifted": false,
+          "pinched": true,
+          "held": false,
+          "intact": false
+        },
+        "measured": {
+          "object_rise_m": 0.02371132770982378,
+          "hand_lift_m": 0.09748304212454116,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.08512817441082238,
+          "penetration_m": -0.0035908105377996766
+        },
+        "azimuth_deg": 150.0,
+        "height_fraction": 0.7,
+        "variant": "coacd",
+        "width_m": 0.09140279989428718,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      }
+    ],
+    "poses_passed": 0,
+    "poses_total": 18,
+    "best": null,
+    "negatives": {
+      "no_hulls": {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, pinched, held",
+        "conditions": {
+          "lifted": false,
+          "pinched": false,
+          "held": false,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": -63.73949399999964,
+          "hand_lift_m": 0.09654906584639648,
+          "distinct_finger_contacts": 0,
+          "slip_m": 51.28709106584614,
+          "penetration_m": 0.0
+        },
+        "azimuth_deg": 0.0,
+        "height_fraction": 0.3,
+        "variant": "no_hulls",
+        "width_m": 0.082872247,
+        "contacts_at_close": 0,
+        "contacts_at_end": 0,
+        "dropped_after_grip": false
+      },
+      "frictionless": {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, held, intact",
+        "conditions": {
+          "lifted": false,
+          "pinched": true,
+          "held": false,
+          "intact": false
+        },
+        "measured": {
+          "object_rise_m": 0.03345915367307667,
+          "hand_lift_m": 0.0970222988522758,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.09755029911367419,
+          "penetration_m": -0.006002699655766226
+        },
+        "azimuth_deg": 0.0,
+        "height_fraction": 0.3,
+        "variant": "frictionless",
+        "width_m": 0.082872247,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      "wide_gap": {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, held, intact",
+        "conditions": {
+          "lifted": false,
+          "pinched": true,
+          "held": false,
+          "intact": false
+        },
+        "measured": {
+          "object_rise_m": 0.023662944204490798,
+          "hand_lift_m": 0.09670210623042369,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.11719623512499892,
+          "penetration_m": -0.005994313293603636
+        },
+        "azimuth_deg": 0.0,
+        "height_fraction": 0.3,
+        "variant": "wide_gap",
+        "width_m": 0.082872247,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      }
+    },
+    "verdict": "FAIL"
+  },
+  "A04": {
+    "poses": [
+      {
+        "verdict": "PASS",
+        "reason": "",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": true,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.09872374450021848,
+          "hand_lift_m": 0.10134726712282151,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.003166456640719279,
+          "penetration_m": -0.001243888682665617
+        },
+        "azimuth_deg": 0.0,
+        "height_fraction": 0.3,
+        "variant": "coacd",
+        "width_m": 0.129327003,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "PASS",
+        "reason": "",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": true,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.09381411529928438,
+          "hand_lift_m": 0.10074909589087241,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.008286937864179061,
+          "penetration_m": -0.0013487097373124923
+        },
+        "azimuth_deg": 0.0,
+        "height_fraction": 0.5,
+        "variant": "coacd",
+        "width_m": 0.130606005,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "PASS",
+        "reason": "",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": true,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.09370680338477008,
+          "hand_lift_m": 0.10061283829086605,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.008127994486496563,
+          "penetration_m": -0.0015351730102379634
+        },
+        "azimuth_deg": 0.0,
+        "height_fraction": 0.7,
+        "variant": "coacd",
+        "width_m": 0.130723998,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "PASS",
+        "reason": "",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": true,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.10712888635344306,
+          "hand_lift_m": 0.10276511636204902,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.004940050629028539,
+          "penetration_m": -0.0028202463393771663
+        },
+        "azimuth_deg": 30.0,
+        "height_fraction": 0.3,
+        "variant": "coacd",
+        "width_m": 0.11975487272063914,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "PASS",
+        "reason": "",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": true,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.0948446977185014,
+          "hand_lift_m": 0.10176022373066063,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.008886356635583454,
+          "penetration_m": -0.001962976456569733
+        },
+        "azimuth_deg": 30.0,
+        "height_fraction": 0.5,
+        "variant": "coacd",
+        "width_m": 0.12120173372117052,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "PASS",
+        "reason": "",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": true,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.09492533571566569,
+          "hand_lift_m": 0.1016200692689463,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.00857993785637485,
+          "penetration_m": -0.0019351512979139305
+        },
+        "azimuth_deg": 30.0,
+        "height_fraction": 0.7,
+        "variant": "coacd",
+        "width_m": 0.12125845306601499,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: held",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": false,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.13841103834728646,
+          "hand_lift_m": 0.10282686869172658,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.04164428729921319,
+          "penetration_m": -0.0024374602427188665
+        },
+        "azimuth_deg": 60.0,
+        "height_fraction": 0.3,
+        "variant": "coacd",
+        "width_m": 0.09362636046309157,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: held",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": false,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.09220705386907509,
+          "hand_lift_m": 0.09938337545753803,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.010216588588396506,
+          "penetration_m": -0.0035929605642430413
+        },
+        "azimuth_deg": 60.0,
+        "height_fraction": 0.5,
+        "variant": "coacd",
+        "width_m": 0.09665948550528272,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: held, intact",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": false,
+          "intact": false
+        },
+        "measured": {
+          "object_rise_m": 0.08853827869792028,
+          "hand_lift_m": 0.09994330620000808,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.014100946867229479,
+          "penetration_m": -0.005044363616572755
+        },
+        "azimuth_deg": 60.0,
+        "height_fraction": 0.7,
+        "variant": "coacd",
+        "width_m": 0.09680039102572302,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: held",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": false,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.13819585411215216,
+          "hand_lift_m": 0.10281543561908624,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.041412413273423015,
+          "penetration_m": -0.002438913604102623
+        },
+        "azimuth_deg": 90.0,
+        "height_fraction": 0.3,
+        "variant": "coacd",
+        "width_m": 0.093726999,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: held",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": false,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.09177625754450366,
+          "hand_lift_m": 0.09921528484837618,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.01035552386748914,
+          "penetration_m": -0.0036052101262101584
+        },
+        "azimuth_deg": 90.0,
+        "height_fraction": 0.5,
+        "variant": "coacd",
+        "width_m": 0.095983004,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: held, intact",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": false,
+          "intact": false
+        },
+        "measured": {
+          "object_rise_m": 0.08676854624712192,
+          "hand_lift_m": 0.09950828991729214,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.015799650119026523,
+          "penetration_m": -0.00508624496224745
+        },
+        "azimuth_deg": 90.0,
+        "height_fraction": 0.7,
+        "variant": "coacd",
+        "width_m": 0.096521999,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: held",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": false,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.13820006134630822,
+          "hand_lift_m": 0.10280921793251796,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.04149778325784207,
+          "penetration_m": -0.002453704181232995
+        },
+        "azimuth_deg": 120.0,
+        "height_fraction": 0.3,
+        "variant": "coacd",
+        "width_m": 0.09356143415071118,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: held",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": false,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.09173771276118957,
+          "hand_lift_m": 0.09925502836740793,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.01060821825313968,
+          "penetration_m": -0.0035915010023968245
+        },
+        "azimuth_deg": 120.0,
+        "height_fraction": 0.5,
+        "variant": "coacd",
+        "width_m": 0.0961557556672624,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: held, intact",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": false,
+          "intact": false
+        },
+        "measured": {
+          "object_rise_m": 0.08726963804070555,
+          "hand_lift_m": 0.09948253601301091,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.015290960648359378,
+          "penetration_m": -0.005048656004885184
+        },
+        "azimuth_deg": 120.0,
+        "height_fraction": 0.7,
+        "variant": "coacd",
+        "width_m": 0.09676797988082651,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "PASS",
+        "reason": "",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": true,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.10750522958542943,
+          "hand_lift_m": 0.1026403181629134,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.004724644240362171,
+          "penetration_m": -0.0027365449722989987
+        },
+        "azimuth_deg": 150.0,
+        "height_fraction": 0.3,
+        "variant": "coacd",
+        "width_m": 0.1204589074586694,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "PASS",
+        "reason": "",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": true,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.09364452298112313,
+          "hand_lift_m": 0.10087716485188718,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.0092988823831871,
+          "penetration_m": -0.0018997492846005702
+        },
+        "azimuth_deg": 150.0,
+        "height_fraction": 0.5,
+        "variant": "coacd",
+        "width_m": 0.12160561854503514,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      {
+        "verdict": "FAIL",
+        "reason": "failed: held",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": false,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.09126335349540263,
+          "hand_lift_m": 0.09995457265033017,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.010243151403424116,
+          "penetration_m": -0.00260706520883276
+        },
+        "azimuth_deg": 150.0,
+        "height_fraction": 0.7,
+        "variant": "coacd",
+        "width_m": 0.12180147658709128,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      }
+    ],
+    "poses_passed": 8,
+    "poses_total": 18,
+    "best": {
+      "verdict": "PASS",
+      "reason": "",
+      "conditions": {
+        "lifted": true,
+        "pinched": true,
+        "held": true,
+        "intact": true
+      },
+      "measured": {
+        "object_rise_m": 0.09872374450021848,
+        "hand_lift_m": 0.10134726712282151,
+        "distinct_finger_contacts": 2,
+        "slip_m": 0.003166456640719279,
+        "penetration_m": -0.001243888682665617
+      },
+      "azimuth_deg": 0.0,
+      "height_fraction": 0.3,
+      "variant": "coacd",
+      "width_m": 0.129327003,
+      "contacts_at_close": 2,
+      "contacts_at_end": 2,
+      "dropped_after_grip": false
+    },
+    "negatives": {
+      "no_hulls": {
+        "verdict": "FAIL",
+        "reason": "failed: lifted, pinched, held",
+        "conditions": {
+          "lifted": false,
+          "pinched": false,
+          "held": false,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": -63.73949399999964,
+          "hand_lift_m": 0.10758154000267856,
+          "distinct_finger_contacts": 0,
+          "slip_m": 51.29812354000241,
+          "penetration_m": 0.0
+        },
+        "azimuth_deg": 0.0,
+        "height_fraction": 0.3,
+        "variant": "no_hulls",
+        "width_m": 0.129327003,
+        "contacts_at_close": 0,
+        "contacts_at_end": 0,
+        "dropped_after_grip": false
+      },
+      "frictionless": {
+        "verdict": "PASS",
+        "reason": "",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": true,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.09869088981906254,
+          "hand_lift_m": 0.10135825267595588,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.0034247940463915426,
+          "penetration_m": -0.0012632743701888327
+        },
+        "azimuth_deg": 0.0,
+        "height_fraction": 0.3,
+        "variant": "frictionless",
+        "width_m": 0.129327003,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      },
+      "wide_gap": {
+        "verdict": "PASS",
+        "reason": "",
+        "conditions": {
+          "lifted": true,
+          "pinched": true,
+          "held": true,
+          "intact": true
+        },
+        "measured": {
+          "object_rise_m": 0.09872374450021848,
+          "hand_lift_m": 0.10134726712282151,
+          "distinct_finger_contacts": 2,
+          "slip_m": 0.003166456640719279,
+          "penetration_m": -0.001243888682665617
+        },
+        "azimuth_deg": 0.0,
+        "height_fraction": 0.3,
+        "variant": "wide_gap",
+        "width_m": 0.129327003,
+        "contacts_at_close": 2,
+        "contacts_at_end": 2,
+        "dropped_after_grip": false
+      }
+    },
+    "verdict": "PASS",
+    "cavity": {
+      "verdict": "PASS",
+      "effective_floor_z_m": -0.0003671818424706612,
+      "expected_inner_floor_z_m": 0.003448999,
+      "error_m": -0.003816180842470661,
+      "tolerance_m": 0.00397734119851843,
+      "reason": ""
+    }
+  },
+  "_non_discriminating": [
+    {
+      "asset": "A04",
+      "negative": "frictionless"
+    },
+    {
+      "asset": "A04",
+      "negative": "wide_gap"
+    }
+  ],
+  "summary": {
+    "verdict": "FAIL",
+    "counts": {
+      "PASS": 6,
+      "FAIL": 1,
+      "ERROR": 0
+    },
+    "exit_code": 1
+  }
+}

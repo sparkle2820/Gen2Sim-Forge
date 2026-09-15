@@ -1,0 +1,836 @@
+[
+ {
+  "asset": "A01",
+  "condim4": false,
+  "passed": 0,
+  "total": 18,
+  "grid": [
+   {
+    "az": 0.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 30.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 60.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 90.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 150.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 0.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 30.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 60.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 90.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 150.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 0.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 30.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 60.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 90.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 150.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   }
+  ],
+  "negatives": {
+   "no_hulls": "FAIL",
+   "frictionless": "FAIL",
+   "wide_gap": "FAIL"
+  }
+ },
+ {
+  "asset": "A01",
+  "condim4": true,
+  "passed": 0,
+  "total": 18,
+  "grid": [
+   {
+    "az": 0.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 30.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 60.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 90.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 150.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 0.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 30.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 60.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 90.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 150.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 0.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 30.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 60.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 1,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 90.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   },
+   {
+    "az": 150.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 0
+   }
+  ],
+  "negatives": {
+   "no_hulls": "FAIL",
+   "frictionless": "FAIL",
+   "wide_gap": "FAIL"
+  }
+ },
+ {
+  "asset": "A04",
+  "condim4": false,
+  "passed": 5,
+  "total": 18,
+  "grid": [
+   {
+    "az": 0.0,
+    "hf": 0.3,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 30.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 60.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 90.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 150.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 0.0,
+    "hf": 0.5,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 30.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 60.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 90.0,
+    "hf": 0.5,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 150.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 0.0,
+    "hf": 0.7,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 30.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 60.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 90.0,
+    "hf": 0.7,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 150.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   }
+  ],
+  "negatives": {
+   "no_hulls": "FAIL",
+   "frictionless": "PASS",
+   "wide_gap": "PASS"
+  }
+ },
+ {
+  "asset": "A04",
+  "condim4": true,
+  "passed": 5,
+  "total": 18,
+  "grid": [
+   {
+    "az": 0.0,
+    "hf": 0.3,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 30.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 60.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 90.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 150.0,
+    "hf": 0.3,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 0.0,
+    "hf": 0.5,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 30.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 60.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 90.0,
+    "hf": 0.5,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 150.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 0.0,
+    "hf": 0.7,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 30.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 60.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 90.0,
+    "hf": 0.7,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 150.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   }
+  ],
+  "negatives": {
+   "no_hulls": "FAIL",
+   "frictionless": "PASS",
+   "wide_gap": "PASS"
+  }
+ },
+ {
+  "asset": "A07",
+  "condim4": false,
+  "passed": 9,
+  "total": 18,
+  "grid": [
+   {
+    "az": 0.0,
+    "hf": 0.3,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 30.0,
+    "hf": 0.3,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 60.0,
+    "hf": 0.3,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 90.0,
+    "hf": 0.3,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.3,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 150.0,
+    "hf": 0.3,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 0.0,
+    "hf": 0.5,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 30.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 60.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 90.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 150.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 0.0,
+    "hf": 0.7,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 30.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 60.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 90.0,
+    "hf": 0.7,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 150.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   }
+  ],
+  "negatives": {
+   "no_hulls": "FAIL",
+   "frictionless": "PASS",
+   "wide_gap": "PASS"
+  }
+ },
+ {
+  "asset": "A07",
+  "condim4": true,
+  "passed": 11,
+  "total": 18,
+  "grid": [
+   {
+    "az": 0.0,
+    "hf": 0.3,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 30.0,
+    "hf": 0.3,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 60.0,
+    "hf": 0.3,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 90.0,
+    "hf": 0.3,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.3,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 150.0,
+    "hf": 0.3,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 0.0,
+    "hf": 0.5,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 30.0,
+    "hf": 0.5,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 60.0,
+    "hf": 0.5,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 90.0,
+    "hf": 0.5,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.5,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 150.0,
+    "hf": 0.5,
+    "verdict": "PASS",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 0.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 30.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 60.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 90.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 120.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   },
+   {
+    "az": 150.0,
+    "hf": 0.7,
+    "verdict": "FAIL",
+    "contacts_at_close": 2,
+    "contacts_at_end": 2
+   }
+  ],
+  "negatives": {
+   "no_hulls": "FAIL",
+   "frictionless": "PASS",
+   "wide_gap": "PASS"
+  }
+ }
+]

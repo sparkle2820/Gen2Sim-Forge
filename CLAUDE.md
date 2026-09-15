@@ -430,6 +430,25 @@ made it into `docs/`.
   `temperature_eval` and never reads `do_sample`, so runs sampled while
   recording `"do_sample": false`. **Assert that the effective value equals the
   requested one**; see `pipeline/legacy/rlinf/test_eval_protocol_integrity.py`.
+- **MuJoCo reads `euler` in DEGREES unless the model says otherwise.** The grasp
+  sweep wrote `euler="0 0 {yaw}"` with `yaw = math.radians(az)` and declared no
+  `<compiler angle="radian"/>`, so its six azimuths turned the hand by 0.00,
+  0.52, 1.05, 1.57, 2.09 and 2.62 degrees -- every pose approached from within
+  2.6 deg of world +x, while the gripper opening WAS computed along the
+  requested azimuth and so belonged to a direction the fingers never took. The
+  bug is invisible in the XML and obvious in the compiled model: read
+  `data.xmat[body]` and check where the axis actually points, never trust the
+  string you formatted. Fixing it moved A04 from 8/18 to 5/18 and A07 from
+  12/18 to 9/18. See `results/gen2sim2real_s1/w4e-*/decision.md`.
+- **`condim` defaults to 3, which discards the torsional and rolling friction
+  the geom declares.** Every geom in the grasp scene carried
+  `friction="1.2 0.02 0.002"` and only the first number was ever used. Setting
+  `condim="4"` did NOT rescue the asset it was hypothesised to (A01 stayed
+  0/18), so this is a config-key-nothing-reads defect, not an explanation --
+  but a declared coefficient that the solver ignores is exactly the class of
+  trap this list exists for. Also: `<flag multiccd="enable"/>` is silently
+  accepted by MuJoCo 3.13 while `mjENBL_MULTICCD` no longer exists in
+  `mjtEnableBit`, and `opt.enableflags` stays 0.
 - **A geometric statistic is a claim about the statistic until its controls
   pass.** w1c reported A07's collision hull as 12.8 mm NARROWER than its
   visual surface at the bowl rim and read it as a physics/appearance mismatch.
