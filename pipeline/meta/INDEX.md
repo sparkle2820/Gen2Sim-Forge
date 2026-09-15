@@ -93,6 +93,7 @@ their role reads as — see `legacy/README.md`.
 | `domain_randomization.py` | library | imported by 2 |
 | `golden_fixtures.py` | library | imported by 2 |
 | `image_orientation.py` | library | imported by 2 |
+| `mjwarp_ccd_kernel_cache_guard.py` | library | imported by 2 |
 | `mjwarp_gl_clamp.py` | library | imported by 3 |
 | `mjwarp_libero_env.py` | library | imported by 17 |
 | `mjwarp_newton_pivot_floor.py` | library | imported by 2 |
@@ -245,7 +246,7 @@ their role reads as — see `legacy/README.md`.
 
 | role | count |
 |---|---:|
-| library | 89 |
+| library | 90 |
 | tool | 27 |
 | one-off | 34 |
 
@@ -254,7 +255,7 @@ their role reads as — see `legacy/README.md`.
 | `appearance/` | 18 |
 | `assets/` | 22 |
 | `corpus/` | 8 |
-| `env/` | 26 |
+| `env/` | 27 |
 | `eval/` | 13 |
 | `experiments/` | 2 |
 | `experiments/preflight/` | 4 |
