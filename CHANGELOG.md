@@ -7,6 +7,15 @@ branch; this file records what moved.
 
 ## 2026-09-15
 
+### H1a — YCB pilot: five objects through CPU gates 1–7
+
+- Objects: 003_cracker_box, 005_tomato_soup_can, 024_bowl, 025_mug, 037_scissors.
+- 003_cracker_box and 005_tomato_soup_can pass all seven CPU gates.
+- 024_bowl and 025_mug fail `coacd` as `not adjudicable` on an open source mesh; 037_scissors fails `coacd` with normalized symmetric Hausdorff 0.02691 > 0.0265.
+- Cavity probes at 30/50/70/90% height found zero CoACD parts inside both open containers.
+- Pillow requirement not changed; the expected fresh-env PIL failure did not reproduce on 003_cracker_box/textured.obj.
+- Evidence: `results/horizontal/h1a-20260915T151052Z-d74378d-ycb-pilot/`.
+
 ### H0x — horizontal line foundation fixes: gate-suite refreeze, `_modpath` bootstrap, INDEX
 
 - **The gate-suite freeze never held.** `GATE_SUITE_SEMANTIC_SHA256` was written as `6a41800f…` in `b1a490d`, but that commit, `af8d6b5` and `ef3c8f2` all compute `969d14a3…`; the gate AST has not changed since `b1a490d`, so there is no semantic drift to chase. Refrozen as v2 with the computed hash. `test_asset_gates.py` collects again, and DuoBench's two `object:compile` ERRORs — the same import-time assert — are gone.

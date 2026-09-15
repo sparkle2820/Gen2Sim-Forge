@@ -1,0 +1,382 @@
+{
+  "collision_families": {
+    "collision:4031657abfda5690": {
+      "collision_hash": "4031657abfda5690",
+      "first_record_id": "ycb:003_cracker_box:collision",
+      "geometry_family_keys": [
+        "geometry:6f74c5bd964e2a76"
+      ],
+      "sources": [
+        "ycb"
+      ]
+    },
+    "collision:4919cfdaa078bfa5": {
+      "collision_hash": "4919cfdaa078bfa5",
+      "first_record_id": "ycb:005_tomato_soup_can:collision",
+      "geometry_family_keys": [
+        "geometry:2e674fb3b354fa87"
+      ],
+      "sources": [
+        "ycb"
+      ]
+    },
+    "collision:9b26bd2c7fa32f3b": {
+      "collision_hash": "9b26bd2c7fa32f3b",
+      "first_record_id": "ycb:024_bowl:collision",
+      "geometry_family_keys": [
+        "geometry:a2748c3610105246"
+      ],
+      "sources": [
+        "ycb"
+      ]
+    },
+    "collision:a8141a812f29b2c8": {
+      "collision_hash": "a8141a812f29b2c8",
+      "first_record_id": "ycb:025_mug:collision",
+      "geometry_family_keys": [
+        "geometry:628223085dd52611"
+      ],
+      "sources": [
+        "ycb"
+      ]
+    },
+    "collision:c35f23dba9555752": {
+      "collision_hash": "c35f23dba9555752",
+      "first_record_id": "ycb:037_scissors:collision",
+      "geometry_family_keys": [
+        "geometry:83dc0861b73141e6"
+      ],
+      "sources": [
+        "ycb"
+      ]
+    }
+  },
+  "derived_artifacts": {
+    "derived:19e955dfbe88a62b": {
+      "artifact_hash": "19e955dfbe88a62b",
+      "derivation": "coacd",
+      "derived_from": "geometry:2e674fb3b354fa87",
+      "first_record_id": "ycb:005_tomato_soup_can:coacd",
+      "root_family_key": "geometry:2e674fb3b354fa87"
+    },
+    "derived:2081312c29662e04": {
+      "artifact_hash": "2081312c29662e04",
+      "derivation": "coacd",
+      "derived_from": "geometry:6f74c5bd964e2a76",
+      "first_record_id": "ycb:003_cracker_box:coacd",
+      "root_family_key": "geometry:6f74c5bd964e2a76"
+    },
+    "derived:2e0fb5287b8b5276": {
+      "artifact_hash": "2e0fb5287b8b5276",
+      "derivation": "coacd",
+      "derived_from": "geometry:83dc0861b73141e6",
+      "first_record_id": "ycb:037_scissors:coacd",
+      "root_family_key": "geometry:83dc0861b73141e6"
+    },
+    "derived:34f0836e6e84d6c2": {
+      "artifact_hash": "34f0836e6e84d6c2",
+      "derivation": "coacd",
+      "derived_from": "geometry:628223085dd52611",
+      "first_record_id": "ycb:025_mug:coacd",
+      "root_family_key": "geometry:628223085dd52611"
+    },
+    "derived:93d49d8a696ce8c5": {
+      "artifact_hash": "93d49d8a696ce8c5",
+      "derivation": "coacd",
+      "derived_from": "geometry:a2748c3610105246",
+      "first_record_id": "ycb:024_bowl:coacd",
+      "root_family_key": "geometry:a2748c3610105246"
+    }
+  },
+  "geometry_families": {
+    "geometry:2e674fb3b354fa87": {
+      "benchmarks": [
+        "YCB"
+      ],
+      "canonical_object_ids": [
+        "YCB:005_tomato_soup_can"
+      ],
+      "first_record_id": "ycb:005_tomato_soup_can:object",
+      "geometry_hash": "2e674fb3b354fa87",
+      "object_aliases": [
+        {
+          "canonical_object_id": "005_tomato_soup_can",
+          "source": "ycb",
+          "source_object_id": "005_tomato_soup_can"
+        }
+      ],
+      "sources": [
+        "ycb"
+      ],
+      "upstream_lineages": [
+        [
+          "YCB"
+        ]
+      ]
+    },
+    "geometry:628223085dd52611": {
+      "benchmarks": [
+        "YCB"
+      ],
+      "canonical_object_ids": [
+        "YCB:025_mug"
+      ],
+      "first_record_id": "ycb:025_mug:object",
+      "geometry_hash": "628223085dd52611",
+      "object_aliases": [
+        {
+          "canonical_object_id": "025_mug",
+          "source": "ycb",
+          "source_object_id": "025_mug"
+        }
+      ],
+      "sources": [
+        "ycb"
+      ],
+      "upstream_lineages": [
+        [
+          "YCB"
+        ]
+      ]
+    },
+    "geometry:6f74c5bd964e2a76": {
+      "benchmarks": [
+        "YCB"
+      ],
+      "canonical_object_ids": [
+        "YCB:003_cracker_box"
+      ],
+      "first_record_id": "ycb:003_cracker_box:object",
+      "geometry_hash": "6f74c5bd964e2a76",
+      "object_aliases": [
+        {
+          "canonical_object_id": "003_cracker_box",
+          "source": "ycb",
+          "source_object_id": "003_cracker_box"
+        }
+      ],
+      "sources": [
+        "ycb"
+      ],
+      "upstream_lineages": [
+        [
+          "YCB"
+        ]
+      ]
+    },
+    "geometry:83dc0861b73141e6": {
+      "benchmarks": [
+        "YCB"
+      ],
+      "canonical_object_ids": [
+        "YCB:037_scissors"
+      ],
+      "first_record_id": "ycb:037_scissors:object",
+      "geometry_hash": "83dc0861b73141e6",
+      "object_aliases": [
+        {
+          "canonical_object_id": "037_scissors",
+          "source": "ycb",
+          "source_object_id": "037_scissors"
+        }
+      ],
+      "sources": [
+        "ycb"
+      ],
+      "upstream_lineages": [
+        [
+          "YCB"
+        ]
+      ]
+    },
+    "geometry:a2748c3610105246": {
+      "benchmarks": [
+        "YCB"
+      ],
+      "canonical_object_ids": [
+        "YCB:024_bowl"
+      ],
+      "first_record_id": "ycb:024_bowl:object",
+      "geometry_hash": "a2748c3610105246",
+      "object_aliases": [
+        {
+          "canonical_object_id": "024_bowl",
+          "source": "ycb",
+          "source_object_id": "024_bowl"
+        }
+      ],
+      "sources": [
+        "ycb"
+      ],
+      "upstream_lineages": [
+        [
+          "YCB"
+        ]
+      ]
+    }
+  },
+  "object_ids": {
+    "YCB:003_cracker_box": "geometry:6f74c5bd964e2a76",
+    "YCB:005_tomato_soup_can": "geometry:2e674fb3b354fa87",
+    "YCB:024_bowl": "geometry:a2748c3610105246",
+    "YCB:025_mug": "geometry:628223085dd52611",
+    "YCB:037_scissors": "geometry:83dc0861b73141e6"
+  },
+  "overlay_records": {},
+  "records": {
+    "ycb:003_cracker_box:coacd": {
+      "payload_sha256": "db1df7a571b907504582718392dbd7f1be4899b2c2b724f14ebdf3090d9f6e65",
+      "verdict": {
+        "family_key": "geometry:6f74c5bd964e2a76",
+        "merged_with": "geometry:6f74c5bd964e2a76",
+        "reason": "coacd is a derived artifact and opens no object lineage",
+        "record_id": "ycb:003_cracker_box:coacd",
+        "status": "DERIVED"
+      }
+    },
+    "ycb:003_cracker_box:collision": {
+      "payload_sha256": "6619a3a11b973c833ae5abf08bddffe6702df9c2a0a84180a89b946f850f9869",
+      "verdict": {
+        "family_key": "collision:4031657abfda5690",
+        "merged_with": null,
+        "reason": "collision_hash namespace is independent from visual geometry",
+        "record_id": "ycb:003_cracker_box:collision",
+        "status": "DISTINCT"
+      }
+    },
+    "ycb:003_cracker_box:object": {
+      "payload_sha256": "39637398dfc44e385863c706df1833dec17e54cd71ce7ee5daa9102f60971247",
+      "verdict": {
+        "family_key": "geometry:6f74c5bd964e2a76",
+        "merged_with": null,
+        "reason": "new geometry_hash candidate; asset gates have not run",
+        "record_id": "ycb:003_cracker_box:object",
+        "status": "DISTINCT"
+      }
+    },
+    "ycb:005_tomato_soup_can:coacd": {
+      "payload_sha256": "a05aa7d8a78667ae72d924679ca444e8fe95043b0c58a7cda58cd42bb9be5691",
+      "verdict": {
+        "family_key": "geometry:2e674fb3b354fa87",
+        "merged_with": "geometry:2e674fb3b354fa87",
+        "reason": "coacd is a derived artifact and opens no object lineage",
+        "record_id": "ycb:005_tomato_soup_can:coacd",
+        "status": "DERIVED"
+      }
+    },
+    "ycb:005_tomato_soup_can:collision": {
+      "payload_sha256": "2ff995b57d58392cdf76528a6a4bbdc7181b742b577212d8790e680a4c2796f2",
+      "verdict": {
+        "family_key": "collision:4919cfdaa078bfa5",
+        "merged_with": null,
+        "reason": "collision_hash namespace is independent from visual geometry",
+        "record_id": "ycb:005_tomato_soup_can:collision",
+        "status": "DISTINCT"
+      }
+    },
+    "ycb:005_tomato_soup_can:object": {
+      "payload_sha256": "61af4e120c4c665c960029b9e8c80f53eb6e5661cb63239fbae6fffec0b015c4",
+      "verdict": {
+        "family_key": "geometry:2e674fb3b354fa87",
+        "merged_with": null,
+        "reason": "new geometry_hash candidate; asset gates have not run",
+        "record_id": "ycb:005_tomato_soup_can:object",
+        "status": "DISTINCT"
+      }
+    },
+    "ycb:024_bowl:coacd": {
+      "payload_sha256": "703434576866ce88312f609841fee2bbca4f6f3f24a42475732bcd9785bfd5fd",
+      "verdict": {
+        "family_key": "geometry:a2748c3610105246",
+        "merged_with": "geometry:a2748c3610105246",
+        "reason": "coacd is a derived artifact and opens no object lineage",
+        "record_id": "ycb:024_bowl:coacd",
+        "status": "DERIVED"
+      }
+    },
+    "ycb:024_bowl:collision": {
+      "payload_sha256": "ffbb5151d08a54d75e6177076176918a947599f161ecbf187e9983fb29926fcc",
+      "verdict": {
+        "family_key": "collision:9b26bd2c7fa32f3b",
+        "merged_with": null,
+        "reason": "collision_hash namespace is independent from visual geometry",
+        "record_id": "ycb:024_bowl:collision",
+        "status": "DISTINCT"
+      }
+    },
+    "ycb:024_bowl:object": {
+      "payload_sha256": "5ef8b49320f167924004747bd34439d9f1340598015d85fbeb097813f152c029",
+      "verdict": {
+        "family_key": "geometry:a2748c3610105246",
+        "merged_with": null,
+        "reason": "new geometry_hash candidate; asset gates have not run",
+        "record_id": "ycb:024_bowl:object",
+        "status": "DISTINCT"
+      }
+    },
+    "ycb:025_mug:coacd": {
+      "payload_sha256": "23c9d984871abc5d187a64de6c8a922c1f74bddbe4988a5ac6cbda7e19e6b681",
+      "verdict": {
+        "family_key": "geometry:628223085dd52611",
+        "merged_with": "geometry:628223085dd52611",
+        "reason": "coacd is a derived artifact and opens no object lineage",
+        "record_id": "ycb:025_mug:coacd",
+        "status": "DERIVED"
+      }
+    },
+    "ycb:025_mug:collision": {
+      "payload_sha256": "5d44484490de162f79320bf561f1e8a4b936b3fd49fbdb37f619de5d9d389083",
+      "verdict": {
+        "family_key": "collision:a8141a812f29b2c8",
+        "merged_with": null,
+        "reason": "collision_hash namespace is independent from visual geometry",
+        "record_id": "ycb:025_mug:collision",
+        "status": "DISTINCT"
+      }
+    },
+    "ycb:025_mug:object": {
+      "payload_sha256": "ab1decce6c18a9e3a7aa9d06b49544d1b534a2adc6823cffdfa04280179957b8",
+      "verdict": {
+        "family_key": "geometry:628223085dd52611",
+        "merged_with": null,
+        "reason": "new geometry_hash candidate; asset gates have not run",
+        "record_id": "ycb:025_mug:object",
+        "status": "DISTINCT"
+      }
+    },
+    "ycb:037_scissors:coacd": {
+      "payload_sha256": "c2ca813602ca8b45558d7a90397e7f214bf27c094d5e94b14f79cc57be5fed77",
+      "verdict": {
+        "family_key": "geometry:83dc0861b73141e6",
+        "merged_with": "geometry:83dc0861b73141e6",
+        "reason": "coacd is a derived artifact and opens no object lineage",
+        "record_id": "ycb:037_scissors:coacd",
+        "status": "DERIVED"
+      }
+    },
+    "ycb:037_scissors:collision": {
+      "payload_sha256": "8bc0471c9a976cc55e162f8b1fd03cd9c5df302a899711b26b9edde415a26f91",
+      "verdict": {
+        "family_key": "collision:c35f23dba9555752",
+        "merged_with": null,
+        "reason": "collision_hash namespace is independent from visual geometry",
+        "record_id": "ycb:037_scissors:collision",
+        "status": "DISTINCT"
+      }
+    },
+    "ycb:037_scissors:object": {
+      "payload_sha256": "6fe0a906d9b07be8de573c78e04d21e76c79c0cf81441ca458d75da7f7a15e4d",
+      "verdict": {
+        "family_key": "geometry:83dc0861b73141e6",
+        "merged_with": null,
+        "reason": "new geometry_hash candidate; asset gates have not run",
+        "record_id": "ycb:037_scissors:object",
+        "status": "DISTINCT"
+      }
+    }
+  },
+  "robot_families": {},
+  "scene_families": {},
+  "schema_version": 1,
+  "variant_records": {}
+}

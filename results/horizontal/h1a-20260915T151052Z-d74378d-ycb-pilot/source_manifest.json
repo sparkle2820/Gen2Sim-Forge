@@ -1,0 +1,35 @@
+{
+  "source": "ycb",
+  "variant": "google_16k",
+  "base_url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/",
+  "license": "CC-BY-4.0",
+  "redistributable": true,
+  "retrieved_utc": "2026-09-15T15:12:30Z",
+  "files": [
+    {
+      "name": "003_cracker_box_google_16k.tgz",
+      "bytes": 11434893,
+      "sha256": "0f084b0212274700d416384b9bc290521257d2b15ab66f68768a6a22806226b6"
+    },
+    {
+      "name": "005_tomato_soup_can_google_16k.tgz",
+      "bytes": 10606298,
+      "sha256": "264f28559475e8e548b20420a7b6db944b4b27471039a73733d2c08a4ba2cc3d"
+    },
+    {
+      "name": "024_bowl_google_16k.tgz",
+      "bytes": 7253020,
+      "sha256": "ac73b566d4f17c3cd5956684875c3a20dd4c8777821df62f5fee81f6b7751868"
+    },
+    {
+      "name": "025_mug_google_16k.tgz",
+      "bytes": 7658239,
+      "sha256": "4b640afc1baaa940b66948d1e59426d8da2c5a16558c7c7a118bbe28d0737de5"
+    },
+    {
+      "name": "037_scissors_google_16k.tgz",
+      "bytes": 4725522,
+      "sha256": "a70d2be8fae0d79c398ffd360385c885eff32ac5eb608ff4f2ada4f585a994b8"
+    }
+  ]
+}

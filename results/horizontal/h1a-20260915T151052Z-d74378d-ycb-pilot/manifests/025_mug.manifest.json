@@ -1,0 +1,236 @@
+{
+  "assets": {
+    "ycb_025_mug": {
+      "collision": {
+        "collision_hash": "a8141a812f29b2c8",
+        "derived_from": "628223085dd52611",
+        "method": "coacd",
+        "params_sha256": "19a39953cd3b9b2d5816cada044b226913952d92f29b20746191d3d1ef838671",
+        "part_count": 42,
+        "upstream_verified_against_hardware": false
+      },
+      "extents_m": [
+        0.116984,
+        0.093131,
+        0.081303
+      ],
+      "gates": {
+        "coacd": {
+          "detail": "fidelity could not be measured: containment test agrees with known answers only 0.738 of the time (floor 0.9); outward 0.999 inward 0.476. The source is too open for a winding-number inside-test, so over-coverage cannot be separated from under-coverage on it. -- this is 'not adjudicable', NOT 'the asset is bad'",
+          "gate": "coacd",
+          "measured": {
+            "measurement": "REFUSED",
+            "old_surface_hausdorff": 0.0596032110747598,
+            "part_count": 42
+          },
+          "passed": false,
+          "threshold": {
+            "_gate_suite_semantic_sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79",
+            "_gate_suite_version": 2,
+            "containment_floor": 0.9
+          }
+        },
+        "collision": {
+          "detail": "43 collidable / 1 visual geoms, margin 0, 4399 contacts while settling",
+          "gate": "collision",
+          "measured": {
+            "collision_visual_offset": 0.03909601500577511,
+            "contacts_seen": 4399,
+            "max_geom_margin": 0.0,
+            "max_penetration_m": 1.4547145965821198e-07,
+            "n_collidable_geoms": 43,
+            "n_visual_geoms": 1
+          },
+          "passed": true,
+          "threshold": {
+            "_gate_suite_semantic_sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79",
+            "_gate_suite_version": 2,
+            "max_collision_visual_offset": 0.453,
+            "max_geom_margin": 0.0,
+            "max_penetration_m": 0.00016,
+            "settle_steps": 1500
+          }
+        },
+        "frame": {
+          "detail": "up axis -> z, circumradius round-trip residual 5.93e-08",
+          "gate": "frame",
+          "measured": {
+            "comparison_basis": "circumradius",
+            "compiled": 0.06651270619537093,
+            "expected": 0.06651271014281797,
+            "landed_up_axis": "z",
+            "rel_residual": 5.934876247616978e-08,
+            "source_signed_volume": 0.00013812094844812262
+          },
+          "passed": true,
+          "threshold": {
+            "_gate_suite_semantic_sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79",
+            "_gate_suite_version": 2,
+            "aabb_roundtrip_rel_tol": 0.0001
+          }
+        },
+        "friction": {
+          "detail": "mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15506.5 mm above atan(mu)",
+          "gate": "friction",
+          "measured": {
+            "compiled_friction": [
+              0.95,
+              0.3,
+              0.1
+            ],
+            "friction_source": "libero_convention",
+            "slide_above_atan_mu_m": 15.50654083847803,
+            "slide_below_atan_mu_m": 3.6666289493546625e-06,
+            "static_drift_m": null
+          },
+          "passed": true,
+          "threshold": {
+            "_gate_suite_semantic_sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79",
+            "_gate_suite_version": 2,
+            "friction_incline_margin_deg": 5.0,
+            "friction_slide_threshold_m": 0.005,
+            "max_sliding_friction": 2.0
+          }
+        },
+        "mass": {
+          "detail": "0.022148 kg, density 42.2 kg/m^3, inertia realizable",
+          "gate": "mass",
+          "measured": {
+            "compiled_mass_kg": 0.022148013759570467,
+            "declared_mass_kg": 0.022148013759570467,
+            "effective_density_kg_m3": 42.20413969956401,
+            "principal_inertia": [
+              2.2837015388579884e-05,
+              2.5711123311091384e-05,
+              2.823449934646708e-05
+            ],
+            "volume_m3": 0.0005247829695673021
+          },
+          "passed": true,
+          "threshold": {
+            "_gate_suite_semantic_sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79",
+            "_gate_suite_version": 2,
+            "mass_rel_tol": 1e-06,
+            "max_density_kg_m3": 11400.0,
+            "min_density_kg_m3": 15.0
+          }
+        },
+        "scale": {
+          "detail": "longest bbox edge 0.1170 m in [0.0316, 0.88]",
+          "gate": "scale",
+          "measured": {
+            "extents_m": [
+              0.116984,
+              0.093131,
+              0.081303
+            ],
+            "longest_edge_m": 0.116984
+          },
+          "passed": true,
+          "threshold": {
+            "_gate_suite_semantic_sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79",
+            "_gate_suite_version": 2,
+            "max_longest_edge_m": 0.88,
+            "min_longest_edge_m": 0.0316
+          }
+        },
+        "watertight": {
+          "detail": "42 parts all watertight and convex",
+          "gate": "watertight",
+          "measured": {
+            "max_relative_convexity_gap": 8.016632757536123e-06,
+            "n_parts": 42,
+            "total_part_volume_m3": 0.00022148013971233298,
+            "visual_mesh_faces": 16384,
+            "visual_mesh_watertight": false
+          },
+          "passed": true,
+          "threshold": {
+            "_gate_suite_semantic_sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79",
+            "_gate_suite_version": 2,
+            "min_part_volume_m3": 1e-12,
+            "part_convex_relative_volume_gap": 0.0007949999999999999
+          }
+        }
+      },
+      "geometry_hash": "628223085dd52611",
+      "libero": {
+        "bddl_object_category": null,
+        "body_name": "ycb_025_mug",
+        "collision_geom_group": 0,
+        "joint_type": "free",
+        "mjcf_path_rel": "<lxc>/embodied-data/derived/ycb/h1a-20260915T151052Z/mjcf/025_mug/ycb_025_mug.xml",
+        "mjcf_sha256": "2ed4a5e21a58895cd0072632de321bb99dcb4460fc5d625ffddaf02eef8317db",
+        "robosuite_object_class": "MujocoXMLObject",
+        "sites_present": {
+          "bottom_site": true,
+          "horizontal_radius_site": true,
+          "top_site": true
+        },
+        "success_predicate_ready": false,
+        "visual_geom_group": 1
+      },
+      "n_vertices": 10690,
+      "name": "ycb_025_mug",
+      "physics": {
+        "density_kg_m3": 100.0,
+        "friction": [
+          0.95,
+          0.3,
+          0.1
+        ],
+        "friction_source": "libero_convention",
+        "inertia_source": "mujoco_compiled",
+        "mass_kg": 0.022148013759570467,
+        "mass_source": "density_assumed"
+      },
+      "render": {
+        "cpu_render_ok": false,
+        "has_texture": true,
+        "has_uv": true,
+        "mjwarp_render_ok": false,
+        "render_mae_noise_floor": null,
+        "render_mae_vs_cpu": null,
+        "texture_files": [
+          "texture_map.png"
+        ]
+      },
+      "source": {
+        "archive_sha256": "4b640afc1baaa940b66948d1e59426d8da2c5a16558c7c7a118bbe28d0737de5",
+        "license_code": "CC-BY-4.0",
+        "license_scope": "assets",
+        "redistributable": true,
+        "retrieved_utc": "2026-09-15T15:16:41.367376+00:00",
+        "source": "ycb",
+        "upstream_lineage": [
+          "YCB"
+        ],
+        "upstream_url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/025_mug_google_16k.tgz"
+      },
+      "units": {
+        "axis_permutation": [
+          0,
+          1,
+          2
+        ],
+        "axis_sign": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "origin_convention": "mesh_origin",
+        "scale_to_meters": 1.0,
+        "source_handedness": "right",
+        "source_length_unit": "m",
+        "source_up_axis": "z"
+      },
+      "visual_mesh_sha256": "2d40b407e9e97402de788bebaa703ff03d682da95318db5ff9bfa1aa083b3a57"
+    }
+  },
+  "code_commit": "",
+  "code_dirty": true,
+  "code_module_sha256": "",
+  "notes": "{\"failures\": []}",
+  "schema_version": 1,
+  "source": "ycb"
+}

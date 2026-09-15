@@ -1,0 +1,8 @@
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%]
+0, NVIDIA GeForce RTX 3090, 24576 MiB, 363 MiB, 0 %
+1, NVIDIA GeForce RTX 3090, 24576 MiB, 6 MiB, 0 %
+gpu_uuid, pid, used_gpu_memory [MiB]
+GPU-e55d2963-c508-8446-fac1-9f288d8384e5, 440268, 348 MiB
+index, uuid
+0, GPU-e55d2963-c508-8446-fac1-9f288d8384e5
+1, GPU-7f92a31b-b558-935b-b3fd-ca61e6ef903f
