@@ -1,0 +1,69 @@
+{
+ "steps": 400,
+ "resolution": [
+  256,
+  256
+ ],
+ "stack": {
+  "mujoco": "3.9.0",
+  "mujoco_warp": "3.10.0.2",
+  "warp": "1.14.0"
+ },
+ "free_bodies": [
+  "bowl",
+  "mug",
+  "ball",
+  "box"
+ ],
+ "scene_travel_max_abs_qpos": 1.8256720900535583,
+ "comparisons": [
+  {
+   "pair": "A1 vs A2  (render off)",
+   "bitwise_identical": true,
+   "max_translation_m": 0.0,
+   "final_translation_m": 0.0,
+   "max_rotation_rad": 5.960464477539063e-08,
+   "max_rotation_deg": 3.4150945850063755e-06,
+   "onset_step_translation_1um": null,
+   "onset_step_translation_1mm": null,
+   "onset_step_rotation_0p01deg": null,
+   "onset_step_rotation_1deg": null,
+   "contacts_a_mean": 5.6,
+   "contacts_b_mean": 5.6,
+   "contacts_max_abs_diff": 0,
+   "contacts_first_differing_step": null
+  },
+  {
+   "pair": "A1 vs B   (render on)",
+   "bitwise_identical": false,
+   "max_translation_m": 3.332000937312528e-08,
+   "final_translation_m": 3.332000937312528e-08,
+   "max_rotation_rad": 7.420718430274012e-07,
+   "max_rotation_deg": 4.251758470096461e-05,
+   "onset_step_translation_1um": null,
+   "onset_step_translation_1mm": null,
+   "onset_step_rotation_0p01deg": null,
+   "onset_step_rotation_1deg": null,
+   "contacts_a_mean": 5.6,
+   "contacts_b_mean": 5.6,
+   "contacts_max_abs_diff": 0,
+   "contacts_first_differing_step": null
+  },
+  {
+   "pair": "A1 vs C   (+1e-9 qpos)",
+   "bitwise_identical": false,
+   "max_translation_m": 0.0346459386327268,
+   "final_translation_m": 0.0346459386327268,
+   "max_rotation_rad": 0.21608250618145686,
+   "max_rotation_deg": 12.380615630807,
+   "onset_step_translation_1um": 158,
+   "onset_step_translation_1mm": 194,
+   "onset_step_rotation_0p01deg": 158,
+   "onset_step_rotation_1deg": 164,
+   "contacts_a_mean": 5.6,
+   "contacts_b_mean": 5.4575,
+   "contacts_max_abs_diff": 4,
+   "contacts_first_differing_step": 158
+  }
+ ]
+}

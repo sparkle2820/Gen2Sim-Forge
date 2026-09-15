@@ -353,6 +353,22 @@ class WarpVecEnv:
             mjm, mjwarp_compatibility
         )
 
+        # MJWarp 3.13 raises inside the convex-narrowphase occupancy query the
+        # first time a process needs a given CCD kernel variant. The guard is
+        # installed here, at the lowest seam every warp env passes through,
+        # rather than only in MJWarpLiberoEnv: a probe or benchmark that builds
+        # a WarpVecEnv directly would otherwise have no protection. Code that
+        # drives `mujoco_warp` without a warp env has to call install() itself.
+        try:
+            import mjwarp_ccd_kernel_cache_guard
+
+            mjwarp_ccd_kernel_cache_guard.install()
+        except (ImportError, RuntimeError):
+            # Absent module, or an upstream that no longer matches the qualified
+            # source -- in which case the defect may be gone and the guard must
+            # not wrap something it has not qualified.
+            pass
+
         # Upload model + allocate batched data on the GPU.
         # NOTE: make_data's nconmax/njmax are already PER-WORLD (see its docstring;
         # naconmax is the all-worlds total). We previously multiplied by N here,

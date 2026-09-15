@@ -1,0 +1,102 @@
+{
+ "steps": 400,
+ "resolution": [
+  256,
+  256
+ ],
+ "stack": {
+  "mujoco": "3.9.0",
+  "mujoco_warp": "3.10.0.2",
+  "warp": "1.14.0"
+ },
+ "free_bodies": [
+  "bowl",
+  "mug",
+  "ball",
+  "box"
+ ],
+ "scene_travel_max_abs_qpos": 1.8256720900535583,
+ "comparisons": [
+  {
+   "pair": "A1 vs A2  off  vs off",
+   "bitwise_identical": true,
+   "max_translation_m": 0.0,
+   "final_translation_m": 0.0,
+   "max_rotation_rad": 5.960464477539063e-08,
+   "max_rotation_deg": 3.4150945850063755e-06,
+   "onset_step_translation_1um": null,
+   "onset_step_translation_1mm": null,
+   "onset_step_rotation_0p01deg": null,
+   "onset_step_rotation_1deg": null,
+   "contacts_a_mean": 5.6,
+   "contacts_b_mean": 5.6,
+   "contacts_max_abs_diff": 0,
+   "contacts_first_differing_step": null
+  },
+  {
+   "pair": "B1 vs B2  on   vs on",
+   "bitwise_identical": false,
+   "max_translation_m": 9.162323096843113e-05,
+   "final_translation_m": 9.162323096843113e-05,
+   "max_rotation_rad": 0.0008200554103051322,
+   "max_rotation_deg": 0.046985713977353114,
+   "onset_step_translation_1um": 370,
+   "onset_step_translation_1mm": null,
+   "onset_step_rotation_0p01deg": 385,
+   "onset_step_rotation_1deg": null,
+   "contacts_a_mean": 5.6025,
+   "contacts_b_mean": 5.595,
+   "contacts_max_abs_diff": 2,
+   "contacts_first_differing_step": 321
+  },
+  {
+   "pair": "A1 vs B1  off  vs on",
+   "bitwise_identical": false,
+   "max_translation_m": 9.143143292488194e-05,
+   "final_translation_m": 9.143143292488194e-05,
+   "max_rotation_rad": 0.0008187749064608022,
+   "max_rotation_deg": 0.046912346511422724,
+   "onset_step_translation_1um": 370,
+   "onset_step_translation_1mm": null,
+   "onset_step_rotation_0p01deg": 385,
+   "onset_step_rotation_1deg": null,
+   "contacts_a_mean": 5.6,
+   "contacts_b_mean": 5.6025,
+   "contacts_max_abs_diff": 2,
+   "contacts_first_differing_step": 343
+  },
+  {
+   "pair": "A1 vs C   +1e-9 qpos",
+   "bitwise_identical": false,
+   "max_translation_m": 0.0346459386327268,
+   "final_translation_m": 0.0346459386327268,
+   "max_rotation_rad": 0.21608250618145686,
+   "max_rotation_deg": 12.380615630807,
+   "onset_step_translation_1um": 158,
+   "onset_step_translation_1mm": 194,
+   "onset_step_rotation_0p01deg": 158,
+   "onset_step_rotation_1deg": 164,
+   "contacts_a_mean": 5.6,
+   "contacts_b_mean": 5.4575,
+   "contacts_max_abs_diff": 4,
+   "contacts_first_differing_step": 158
+  },
+  {
+   "pair": "A1 vs A1  metric floor",
+   "bitwise_identical": true,
+   "max_translation_m": 0.0,
+   "final_translation_m": 0.0,
+   "max_rotation_rad": 5.960464477539063e-08,
+   "max_rotation_deg": 3.4150945850063755e-06,
+   "onset_step_translation_1um": null,
+   "onset_step_translation_1mm": null,
+   "onset_step_rotation_0p01deg": null,
+   "onset_step_rotation_1deg": null,
+   "contacts_a_mean": 5.6,
+   "contacts_b_mean": 5.6,
+   "contacts_max_abs_diff": 0,
+   "contacts_first_differing_step": null
+  }
+ ],
+ "rotation_metric_noise_floor_deg": 3.4150945850063755e-06
+}
