@@ -1,0 +1,20 @@
+settle   vs settle    n=32
+   diagonal  max 4.481011e-04   mean 2.422752e-04
+   off-diag  min 5.019775e-02
+   nearest neighbour on the diagonal: 32/32
+   identification margin: 112.02x
+   identical post-settle sha: 0/32
+
+cached   vs cached    n=32
+   diagonal  max 0.000000e+00   mean 0.000000e+00
+   off-diag  min 5.020630e-02
+   nearest neighbour on the diagonal: 32/32
+   identification margin: infinite (diagonal is exactly zero)
+   identical post-settle sha: 32/32
+
+write    vs cached    n=32
+   diagonal  max 0.000000e+00   mean 0.000000e+00
+   off-diag  min 5.020630e-02
+   nearest neighbour on the diagonal: 32/32
+   identification margin: infinite (diagonal is exactly zero)
+   identical post-settle sha: 32/32
