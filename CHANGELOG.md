@@ -5,6 +5,32 @@ documents"). Each round adds its new changes and removes entries confirmed
 obsolete. Durable evidence lives in `results/*/decision.md` and the `docs`
 branch; this file records what moved.
 
+## 2026-09-15
+
+### W7 spike — MuJoCo 3.13 / MJWarp 3.13 / Warp 1.17 在克隆环境里跑通现有 OpenVLA-OFT 权重
+
+用户授权升级（落地计划 D2）。
+全部在 `conda create --clone openvla-oft` 出来的 `openvla-oft-mj313` 里做，原环境 `openvla-oft` 升级后复核仍是 mujoco 3.9.0 / mujoco-warp 3.10.0.2 / warp-lang 1.14.0。
+
+- **现有权重不用动。**
+  W3 native 臂在新栈上 5 局 5/5、20 局 20/20，`ONSETS=0`；gsplat 臂 20 局 20/20；两臂 settle 后 qpos 对角线最大 0.00038 L2，老栈是 0.053；归因探针（老栈关 pivot floor 仍 0.052，3.13 关 pivot floor 0.00028）说明跨进程 settle 不可复现是 3.10.0.2 / Warp 1.14 栈的性质，3.13 上基本消失。
+  与 3.9 栈的 `native20.json` 逐 episode 对齐，20 个最近邻全在对角线上，对角线最大 0.037 L2，升级没有改变 reset 取到的 bank 条目。
+- **墙钟 1147.8 → 641.2 s，MJWarp 渲染 448.4 → 9.35 s。**
+  ⚠️ 渲染的倍数是计时器读数，Warp 启动异步，同步点是否被 3.13 搬走未验；墙钟总降与渲染降一致，大头是真的。
+- **三处不兼容、两个根因，都在 MuJoCo 3.13 的 Python 绑定。**
+  根因 A：pybind 枚举的 `__eq__` 对 numpy 整数返回 False，`np.int32 in (enum, enum)` 对每个关节都为 False；命中 robosuite 1.4.1 `binding_utils.py:521,546` 与本仓库 `warp_libero_reward.py:477`（`close`/`turnon` 谓词被标 unsupported）。
+  根因 B：`mjData.qM` 移除，`mj_fullM` 改为 `(m, d, dst)`；命中 robosuite `base_controller.py:156` 的 OSC 质量矩阵。
+  robosuite 两处只在克隆环境打补丁（`patches/*.patch`），仓库一处 int 化两侧，3.9 上同一组测试 21/21 不变。
+- ⚠️ **仓库的 NEWTON pivot floor 在 3.13 上装不上。**
+  `mjwarp_newton_pivot_floor.py` 按名字绑 3.10.0.2 的 solver 符号；3.13 把 blocked 路径搬进 `block_cholesky` 并改成带 `vector_size` 的 `_newton_func`，小 nv kernel 改 7 参，两条路径仍无 pivot 检查。
+  本轮新栈全部运行 pivot floor 关闭；`pipeline/env` 全套新栈 203 passed，新增失败 46 个全部归它。
+- ⚠️ **ccd 碰撞 kernel 的模块在本进程内现编译会崩，从预填缓存加载则正常。**
+  两臂并行 `KeyError: 'ccd_kernel_builder…_smem_bytes'`；错峰 6 分钟 gsplat 仍崩；gsplat 单独 + 默认缓存在两张卡各 1 局正常；gsplat 单独 + 全新空缓存在第一次 reset 就崩，native 臂 + 空缓存也以同一哈希崩。
+  对策：先跑一次测试或冒烟把缓存填满，同一时间只让一个 mujoco_warp 进程用它；两臂并行这一条在 3.13 栈上暂时不成立。
+- **上游内置 splat 渲染是世界系静态的。**
+  `types.py:2605` "Splat centers in world coordinates"，无 body 绑定；只能替换静态背景，被抓物体仍走 socket 服务或每步变换 + `refit`。
+- 证据：`results/gen2sim2real_s1/w7-20260915T040000Z-0c3b985-mj313-spike/`。
+
 ## 2026-09-14
 
 ### W3 — 策略第一次在实际 gsplat 渲染上闭环，两臂初态配对核验到 bank 层

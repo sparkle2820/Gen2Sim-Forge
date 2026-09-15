@@ -1,0 +1,73 @@
+=== chain start 2026-09-15T02:14:05+00:00 ===
+CLONE_RC=0
+=== env: /root/miniconda3/envs/openvla-oft-mj313 ===
+prefix ok /root/miniconda3/envs/openvla-oft-mj313
+=== before ===
+mujoco                       3.9.0
+mujoco-warp                  3.10.0.2
+numpy                        1.26.4
+robosuite                    1.4.1
+torch                        2.2.0+cu121
+warp-lang                    1.14.0
+=== pip install ===
+  Attempting uninstall: warp-lang
+    Found existing installation: warp-lang 1.14.0
+    Uninstalling warp-lang-1.14.0:
+      Successfully uninstalled warp-lang-1.14.0
+  Attempting uninstall: mujoco
+    Found existing installation: mujoco 3.9.0
+    Uninstalling mujoco-3.9.0:
+      Successfully uninstalled mujoco-3.9.0
+  Attempting uninstall: mujoco-warp
+    Found existing installation: mujoco-warp 3.10.0.2
+    Uninstalling mujoco-warp-3.10.0.2:
+      Successfully uninstalled mujoco-warp-3.10.0.2
+
+Successfully installed mujoco-3.13.0 mujoco-warp-3.13.0 warp-lang-1.14.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+INSTALL_RC=0
+=== after ===
+absl-py                      2.4.0
+etils                        1.13.0
+mujoco                       3.13.0
+mujoco-warp                  3.13.0
+numpy                        1.26.4
+robosuite                    1.4.1
+torch                        2.2.0+cu121
+warp-lang                    1.14.0
+=== pip check ===
+WARNING: Error parsing dependencies of warp-lang: [Errno 2] No such file or directory: '/root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/warp_lang-1.14.0.dist-info/METADATA'
+WARNING: No metadata found in ./miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages
+flash-attn 2.5.5 requires ninja, which is not installed.
+mujoco-warp 3.13.0 requires warp-lang, which is not installed.
+=== import smoke ===
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+mujoco 3.13.0 | mujoco_warp 3.13.0 | warp 1.17.0 | torch 2.2.0+cu121
+Warp 1.17.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.3
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 3090" (24 GiB, sm_86, mempool enabled)
+   Kernel cache:
+     /root/.cache/warp/1.17.0
+warp devices ['cpu', 'cuda:0']
+ray_splat files: ['/root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/mujoco_warp/_src/__pycache__/render.cpython-310.pyc', '/root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/mujoco_warp/_src/render.py']
+robosuite 1.4.1
+libero import ok
+SMOKE_RC=0
+=== original env untouched? ===
+mujoco                       3.9.0
+mujoco-warp                  3.10.0.2
+warp-lang                    1.14.0
+=== env suite on mj313 (GPU 1) 2026-09-15T03:22:32+00:00 ===
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] pipeline/env/test_mjwarp_libero_env.py:635: could not import 'rlinf.envs': No module named 'rlinf'
+24 failed, 195 passed, 1 skipped, 1 warning, 38 errors in 59.80s
+SUITE_RC=1
+=== W3 native 5-episode smoke on mj313 (GPU 1) 2026-09-15T03:23:34+00:00 ===
+W3_SMOKE_RC=0
+[w3] stack mujoco 3.13.0 mujoco_warp 3.13.0 warp 1.17.0
+=== chain done 2026-09-15T03:23:56+00:00 ===

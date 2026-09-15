@@ -1,0 +1,8 @@
+1
+[w3] mode=explicit distinct=5/5 effective_equals_requested=True cursor=5 -> /root/w3_reset/old_nopivot_A.json
+[w3] mode=explicit distinct=5/5 effective_equals_requested=True cursor=5 -> /root/w3_reset/old_nopivot_B.json
+[w3] mode=explicit distinct=5/5 effective_equals_requested=True cursor=5 -> /root/w3_reset/mj313_nopivot_A.json
+[w3] mode=explicit distinct=5/5 effective_equals_requested=True cursor=5 -> /root/w3_reset/mj313_nopivot_B.json
+OLD stack, pivot OFF                     diag max 0.052323  off-diag min 0.09112  nearest-is-diagonal True
+mj313, pivot OFF                         diag max 0.000283  off-diag min 0.09110  nearest-is-diagonal True
+OLD stack, pivot ON (W3 probe A vs B)    diag max 0.041412  off-diag min 0.09827  nearest-is-diagonal True

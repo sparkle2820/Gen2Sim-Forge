@@ -1,0 +1,2 @@
+service ready: {"protocol": "w3_gs_service_v1", "socket": "/tmp/w3_gs_gsplat20_mj313.sock", "asset": "A01", "artifact_sha256": "ba66368dda14a6dc602f0d5a5f15e78d2607dc56933706681598103f7d4309a7", "point_count": 149976, "backend": "gsplat_cuda"}
+[w3] stack mujoco 3.13.0 mujoco_warp 3.13.0 warp 1.17.0

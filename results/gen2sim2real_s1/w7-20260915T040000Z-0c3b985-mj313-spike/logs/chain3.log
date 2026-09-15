@@ -1,0 +1,23 @@
+=== gsplat20 alone, default cache 2026-09-15T04:32:41+00:00 ===
+[w3] wrote /root/w3_run/gsplat20_mj313.json
+[w3] timing {"wall": 899.9, "policy": 127.9, "sim_chunk_step": 685.1, "mjwarp_render": 9.94, "gs_service": 193.41, "composite": 37.58, "observation_frames": 5780}
+[mjwarp-env] NONFINITE-SUMMARY (close) mode=handling hits=0 distinct_worlds=0 [] control_steps=5760 world_control_steps=5760 hits_per_1k_world_steps=0.0000 ONSETS=0 onsets_per_1k_world_steps=0.0000 obs_only_blind_spot=0  osc_substep_aborts=0 osc_quarantined_wo
+gsplat20 successes: 20
+=== discriminator: native 1 ep, FRESH cache dir 2026-09-15T04:48:08+00:00 ===
+Traceback (most recent call last):
+KeyError: 'ccd_kernel_builder__locals__ccd_kernel_86b78355_cuda_kernel_forward_smem_bytes'
+=== pairing mj313: native vs gsplat ===
+arms: warp/native/cpu (n=20)  vs  warp/gsplat/cpu (n=20)
+diagonal  L2: max 0.00038  mean 0.00022
+off-diag  L2: min 0.07011
+nearest-neighbour is the diagonal for every episode: True
+separation margin (off-diag min / diagonal max): 185.02x
+A: distinct sha 20/20, within-arm pairwise L2 min 0.07012
+B: distinct sha 20/20, within-arm pairwise L2 min 0.07011
+
+cpu_judge  A 20/20   B 20/20
+warp_judge A 20/20   B 20/20
+per-episode cpu_judge agreement: 20/20
+A cpu per-episode: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+B cpu per-episode: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+=== chain3 done 2026-09-15T04:48:53+00:00 ===

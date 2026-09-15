@@ -474,8 +474,12 @@ def _articulation_spec(mjm, env, pred, target_name):
         jid = mujoco.mj_name2id(mjm, mujoco.mjtObj.mjOBJ_JOINT, jn)
         if jid < 0:
             raise KeyError(f"joint '{jn}' of '{target_name}' not in compiled model")
-        if mjm.jnt_type[jid] not in (
-            mujoco.mjtJoint.mjJNT_SLIDE, mujoco.mjtJoint.mjJNT_HINGE
+        # int() on both sides: from mujoco 3.13 the pybind enum's __eq__ answers
+        # False (not NotImplemented) for a numpy int, so `np.int32 in (enum, enum)`
+        # is False for every joint while `np.int32 == enum` still holds.  robosuite
+        # 1.4.1 has the identical defect in get_joint_qpos_addr.
+        if int(mjm.jnt_type[jid]) not in (
+            int(mujoco.mjtJoint.mjJNT_SLIDE), int(mujoco.mjtJoint.mjJNT_HINGE)
         ):
             raise KeyError(f"joint '{jn}' is not a 1-DoF articulation joint")
         qadrs.append(int(mjm.jnt_qposadr[jid]))

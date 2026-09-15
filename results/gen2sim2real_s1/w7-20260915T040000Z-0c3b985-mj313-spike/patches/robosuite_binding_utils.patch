@@ -1,0 +1,20 @@
+--- utils/binding_utils.py.orig-1.4.1	2026-09-15 03:37:33.929417841 +0000
++++ utils/binding_utils.py	2026-09-15 03:37:33.944417755 +0000
+@@ -518,7 +518,7 @@
+         elif joint_type == mujoco.mjtJoint.mjJNT_BALL:
+             ndim = 4
+         else:
+-            assert joint_type in (mujoco.mjtJoint.mjJNT_HINGE, mujoco.mjtJoint.mjJNT_SLIDE)
++            assert int(joint_type) in (int(mujoco.mjtJoint.mjJNT_HINGE), int(mujoco.mjtJoint.mjJNT_SLIDE))  # mj313: enum.__eq__(np.int32) is False under mujoco>=3.13
+             ndim = 1
+ 
+         if ndim == 1:
+@@ -543,7 +543,7 @@
+         elif joint_type == mujoco.mjtJoint.mjJNT_BALL:
+             ndim = 3
+         else:
+-            assert joint_type in (mujoco.mjtJoint.mjJNT_HINGE, mujoco.mjtJoint.mjJNT_SLIDE)
++            assert int(joint_type) in (int(mujoco.mjtJoint.mjJNT_HINGE), int(mujoco.mjtJoint.mjJNT_SLIDE))  # mj313: enum.__eq__(np.int32) is False under mujoco>=3.13
+             ndim = 1
+ 
+         if ndim == 1:

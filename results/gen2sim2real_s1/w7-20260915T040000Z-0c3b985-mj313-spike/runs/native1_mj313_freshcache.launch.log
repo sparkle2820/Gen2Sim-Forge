@@ -1,0 +1,60 @@
+[w3] stack mujoco 3.13.0 mujoco_warp 3.13.0 warp 1.17.0
+2026-09-15 04:48:11.418360: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-09-15 04:48:11.418401: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-09-15 04:48:11.419149: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-09-15 04:48:11.423206: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-09-15 04:48:11.963253: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+2026-09-15 04:48:15.070015: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+2026-09-15 04:48:15.073222: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+2026-09-15 04:48:15.075571: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+Using LIBERO constants:
+  NUM_ACTIONS_CHUNK = 8
+  ACTION_DIM = 7
+  PROPRIO_DIM = 8
+  ACTION_PROPRIO_NORMALIZATION_TYPE = bounds_q99
+If needed, manually set the correct constants in `prismatic/vla/constants.py`!
+Instantiating pretrained VLA policy...
+Created backup of original config at: /root/turbovla_assets/weights/openvla-7b-oft-finetuned-libero-10/config.json.back.20260915_044821
+Updated config.json at: /root/turbovla_assets/weights/openvla-7b-oft-finetuned-libero-10/config.json
+Changes made:
+  - Set AutoConfig to "configuration_prismatic.OpenVLAConfig"
+  - Set AutoModelForVision2Seq to "modeling_prismatic.OpenVLAForActionPrediction"
+WARNING: `modeling_prismatic.py` is not found anywhere in the current directory.
+WARNING: `configuration_prismatic.py` is not found anywhere in the current directory.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  3.79it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  4.10it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  4.20it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  4.33it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  4.23it/s]
+[robosuite WARNING] No private macro file found! (macros.py:53)
+Loaded model: <class 'transformers_modules.openvla-7b-oft-finetuned-libero-10.modeling_prismatic.OpenVLAForActionPrediction'>
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+09/15 [04:48:25] WARNING  | >> No private macro file found!         macros.py:53
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[mjwarp-env] physics_solver=NEWTON source=override original=NEWTON newton_pivot_floor=DISABLED_EXPLICITLY task=libero_10:1
+[warp-flow-observation] gl_clamp_order=1 source=environment
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[w3] target cream_cheese_1_main (body 22), visual geoms [104]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[w3] task: put both the cream cheese box and the butter in the basket
+Traceback (most recent call last):
+  File "/root/w3_closed_loop_mj313.py", line 576, in <module>
+  File "/root/w3_closed_loop_mj313.py", line 470, in main
+  File "/root/pipeline/env/mjwarp_libero_env.py", line 1175, in reset
+  File "/root/ConvexWarp-MJ/pipeline/env/warp_vec_env.py", line 563, in reset
+  File "/root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/mujoco_warp/_src/warp_util.py", line 123, in wrapper
+  File "/root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/mujoco_warp/_src/forward.py", line 1797, in forward
+  File "/root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/mujoco_warp/_src/warp_util.py", line 123, in wrapper
+  File "/root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/mujoco_warp/_src/forward.py", line 1087, in fwd_position
+  File "/root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/mujoco_warp/_src/warp_util.py", line 123, in wrapper
+  File "/root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/mujoco_warp/_src/collision_driver.py", line 933, in collision
+  File "/root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/mujoco_warp/_src/collision_driver.py", line 877, in _narrowphase
+  File "/root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/mujoco_warp/_src/warp_util.py", line 123, in wrapper
+  File "/root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/mujoco_warp/_src/collision_convex.py", line 1414, in convex_narrowphase
+  File "/root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/mujoco_warp/_src/collision_convex.py", line 1208, in _ccd_grid_size
+  File "/root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/warp/_src/context.py", line 11860, in get_suggested_block_size
+  File "/root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/warp/_src/context.py", line 3636, in get_kernel_hooks
+KeyError: 'ccd_kernel_builder__locals__ccd_kernel_86b78355_cuda_kernel_forward_smem_bytes'

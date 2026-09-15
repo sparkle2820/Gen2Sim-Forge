@@ -1,0 +1,11 @@
+=== chain2 start 2026-09-15T03:37:34+00:00 ===
+warp 1.17.0
+=== env suite rerun on mj313 (GPU 1) 2026-09-15T03:57:53+00:00 ===
+SKIPPED [1] pipeline/env/test_mjwarp_libero_env.py:635: could not import 'rlinf.envs': No module named 'rlinf'
+24 failed, 195 passed, 1 skipped, 1 warning, 38 errors in 22.12s
+SUITE_RC=1
+=== W3 native 5-episode smoke, pivot floor OFF, mj313 (GPU 1) 2026-09-15T03:58:18+00:00 ===
+[w3] stack mujoco 3.13.0 mujoco_warp 3.13.0 warp 1.17.0
+Traceback (most recent call last):
+AttributeError: 'MjData' object has no attribute 'qM'. Did you mean: 'M'?
+=== chain2 done 2026-09-15T03:58:37+00:00 ===
