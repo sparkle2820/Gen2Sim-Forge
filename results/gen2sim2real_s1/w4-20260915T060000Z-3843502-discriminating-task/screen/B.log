@@ -1,0 +1,25 @@
+=== task 6 cap 304 2026-09-15T05:46:51+00:00 ===
+[wwc] libero_10/t6 ep8 cpu=True warp=True steps=304
+[wwc] libero_10/t6 ep9 cpu=True warp=True steps=304
+[mjwarp-env] NONFINITE-SUMMARY (close) mode=handling hits=0 distinct_worlds=0 [] control_steps=3040 world_control_steps=3040 hits_per_1k_world_steps=0.0000 ONSETS=0 onsets_per_1k_world_steps=0.0000 obs_only_blind_spot=0  osc_substep_aborts=0 osc_quarantined_worlds=0  <-- compare ONSETS across arms, not hits
+[wwc] DONE libero_10/t6 cpu=0.80 warp=0.80
+[wwc] ALL_DONE
+=== task 7 cap 312 2026-09-15T05:52:24+00:00 ===
+[wwc] libero_10/t7 ep8 cpu=False warp=False steps=312
+[wwc] libero_10/t7 ep9 cpu=True warp=True steps=312
+[mjwarp-env] NONFINITE-SUMMARY (close) mode=handling hits=0 distinct_worlds=0 [] control_steps=3120 world_control_steps=3120 hits_per_1k_world_steps=0.0000 ONSETS=0 onsets_per_1k_world_steps=0.0000 obs_only_blind_spot=0  osc_substep_aborts=0 osc_quarantined_worlds=0  <-- compare ONSETS across arms, not hits
+[wwc] DONE libero_10/t7 cpu=0.70 warp=0.70
+[wwc] ALL_DONE
+=== task 8 cap 472 2026-09-15T05:58:25+00:00 ===
+[wwc] libero_10/t8 ep8 cpu=False warp=False steps=472
+[wwc] libero_10/t8 ep9 cpu=False warp=False steps=472
+[mjwarp-env] NONFINITE-SUMMARY (close) mode=handling hits=0 distinct_worlds=0 [] control_steps=4720 world_control_steps=4720 hits_per_1k_world_steps=0.0000 ONSETS=0 onsets_per_1k_world_steps=0.0000 obs_only_blind_spot=0  osc_substep_aborts=0 osc_quarantined_worlds=0  <-- compare ONSETS across arms, not hits
+[wwc] DONE libero_10/t8 cpu=0.30 warp=0.20
+[wwc] ALL_DONE
+=== task 9 cap 376 2026-09-15T06:06:40+00:00 ===
+[wwc] libero_10/t9 ep8 cpu=True warp=True steps=376
+[wwc] libero_10/t9 ep9 cpu=True warp=True steps=376
+[mjwarp-env] NONFINITE-SUMMARY (close) mode=handling hits=0 distinct_worlds=0 [] control_steps=3760 world_control_steps=3760 hits_per_1k_world_steps=0.0000 ONSETS=0 onsets_per_1k_world_steps=0.0000 obs_only_blind_spot=0  osc_substep_aborts=0 osc_quarantined_worlds=0  <-- compare ONSETS across arms, not hits
+[wwc] DONE libero_10/t9 cpu=0.90 warp=0.90
+[wwc] ALL_DONE
+DONE_B 2026-09-15T06:13:49+00:00

@@ -1,0 +1,72 @@
+[w4] stack 3.13.0 3.13.0 1.17.0
+[robosuite WARNING] No private macro file found! (macros.py:53)
+Loaded model: <class 'transformers_modules.openvla-7b-oft-finetuned-libero-10.modeling_prismatic.OpenVLAForActionPrediction'>
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+09/15 [06:14:42] WARNING  | >> No private macro file found!         macros.py:53
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[mjwarp-env] physics_solver=NEWTON source=override original=NEWTON newton_pivot_floor=ACTIVE task=libero_10:7
+[warp-flow-observation] gl_clamp_order=1 source=environment
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[w3] target cream_cheese_1_main (body 22), visual geoms [104]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[w3] task: put both the alphabet soup and the cream cheese box in the basket
+[w3] native/libero_10 t7 ep0 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep1 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep2 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep3 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep4 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep5 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep6 cpu=False warp=False steps=312
+[w3] native/libero_10 t7 ep7 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep8 cpu=False warp=False steps=312
+[w3] native/libero_10 t7 ep9 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep10 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep11 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep12 cpu=False warp=False steps=312
+[w3] native/libero_10 t7 ep13 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep14 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep15 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep16 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep17 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep18 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep19 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep20 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep21 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep22 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep23 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep24 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep25 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep26 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep27 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep28 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep29 cpu=False warp=False steps=312
+[w3] native/libero_10 t7 ep30 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep31 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep32 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep33 cpu=False warp=False steps=312
+[w3] native/libero_10 t7 ep34 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep35 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep36 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep37 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep38 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep39 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep40 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep41 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep42 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep43 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep44 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep45 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep46 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep47 cpu=False warp=False steps=312
+[w3] native/libero_10 t7 ep48 cpu=True warp=True steps=312
+[w3] native/libero_10 t7 ep49 cpu=True warp=True steps=312
+[w3] wrote /root/w4_run/w4_native_t7.json
+[w3] timing {"wall": 1847.8, "policy": 392.0, "sim_chunk_step": 1193.6, "mjwarp_render": 34.11, "gs_service": 0.0, "composite": 0.0, "observation_frames": 15650}
+[mjwarp-env] NONFINITE-SUMMARY (close) mode=handling hits=0 distinct_worlds=0 [] control_steps=15600 world_control_steps=15600 hits_per_1k_world_steps=0.0000 ONSETS=0 onsets_per_1k_world_steps=0.0000 obs_only_blind_spot=0  osc_substep_aborts=0 osc_quarantined_worlds=0  <-- compare ONSETS across arms, not hits
+W4_RC=0

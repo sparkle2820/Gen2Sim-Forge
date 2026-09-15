@@ -1,0 +1,83 @@
+{
+ "policy": "openvla_oft",
+ "checkpoint": "/root/turbovla_assets/weights/openvla-7b-oft-finetuned-libero-10",
+ "config": "warp/warp/cpu",
+ "solver": "newton",
+ "gl_clamp_order": "1",
+ "episodes_per_task": 10,
+ "steps": 296,
+ "tasks": [
+  {
+   "suite": "libero_10",
+   "task_id": 4,
+   "language": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "episodes": 10,
+   "cpu_judge_successes": 9,
+   "warp_judge_successes": 9,
+   "cpu_judge_rate": 0.9,
+   "warp_judge_rate": 0.9,
+   "rows": [
+    {
+     "episode": 0,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 296
+    },
+    {
+     "episode": 1,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 296
+    },
+    {
+     "episode": 2,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 296
+    },
+    {
+     "episode": 3,
+     "cpu_judge": false,
+     "warp_judge": false,
+     "steps": 296
+    },
+    {
+     "episode": 4,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 296
+    },
+    {
+     "episode": 5,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 296
+    },
+    {
+     "episode": 6,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 296
+    },
+    {
+     "episode": 7,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 296
+    },
+    {
+     "episode": 8,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 296
+    },
+    {
+     "episode": 9,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 296
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+task libero_10/t7  steps=312  episodes=50 per arm
+channels: warp/native/cpu  vs  warp/gsplat/cpu
+language: put both the alphabet soup and the cream cheese box in the basket
+
+[cpu_judge]
+  native  44/50 = 0.880  Wilson 95% [0.762, 0.944]
+  gsplat  42/50 = 0.840  Wilson 95% [0.715, 0.917]
+  difference +0.040   two-proportion z=+0.58  p=0.564
+  smallest gap this n could resolve at ~80% power: 0.182
+
+[warp_judge]
+  native  44/50 = 0.880  Wilson 95% [0.762, 0.944]
+  gsplat  42/50 = 0.840  Wilson 95% [0.715, 0.917]
+  difference +0.040   two-proportion z=+0.58  p=0.564
+  smallest gap this n could resolve at ~80% power: 0.182
+
+per-episode cpu_judge agreement: 46/50
+  episodes that differ (native, gsplat): [(12, False, True), (13, True, False), (19, True, False), (44, True, False)]
+  ⚠️ not a paired test: the arms share the bank entry per episode, not the settled state.
+
+initial-state pairing: nearest-neighbour is the diagonal for every episode: True
+  diagonal max 0.00170  mean 0.00027  off-diagonal min 0.05022  margin 29.62x
+  distinct settled sha: native 50/50, gsplat 50/50
+
+native timing_s: {"wall": 1847.8, "policy": 392.0, "sim_chunk_step": 1193.6, "mjwarp_render": 34.11, "gs_service": 0.0, "composite": 0.0, "observation_frames": 15650}
+gsplat timing_s: {"wall": 2445.0, "policy": 350.8, "sim_chunk_step": 1857.8, "mjwarp_render": 32.25, "gs_service": 569.9, "composite": 105.55, "observation_frames": 15650}
+gsplat gs_service: renders=31300 sha=['ba66368dda14a6dc602f0d5a5f15e78d2607dc56933706681598103f7d4309a7'] backends=['gsplat_cuda']

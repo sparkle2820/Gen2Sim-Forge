@@ -1,0 +1,83 @@
+{
+ "policy": "openvla_oft",
+ "checkpoint": "/root/turbovla_assets/weights/openvla-7b-oft-finetuned-libero-10",
+ "config": "warp/warp/cpu",
+ "solver": "newton",
+ "gl_clamp_order": "1",
+ "episodes_per_task": 10,
+ "steps": 352,
+ "tasks": [
+  {
+   "suite": "libero_10",
+   "task_id": 0,
+   "language": "put both the alphabet soup and the tomato sauce in the basket",
+   "episodes": 10,
+   "cpu_judge_successes": 6,
+   "warp_judge_successes": 6,
+   "cpu_judge_rate": 0.6,
+   "warp_judge_rate": 0.6,
+   "rows": [
+    {
+     "episode": 0,
+     "cpu_judge": false,
+     "warp_judge": false,
+     "steps": 352
+    },
+    {
+     "episode": 1,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 352
+    },
+    {
+     "episode": 2,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 352
+    },
+    {
+     "episode": 3,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 352
+    },
+    {
+     "episode": 4,
+     "cpu_judge": false,
+     "warp_judge": false,
+     "steps": 352
+    },
+    {
+     "episode": 5,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 352
+    },
+    {
+     "episode": 6,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 352
+    },
+    {
+     "episode": 7,
+     "cpu_judge": true,
+     "warp_judge": true,
+     "steps": 352
+    },
+    {
+     "episode": 8,
+     "cpu_judge": false,
+     "warp_judge": false,
+     "steps": 352
+    },
+    {
+     "episode": 9,
+     "cpu_judge": false,
+     "warp_judge": false,
+     "steps": 352
+    }
+   ]
+  }
+ ]
+}
