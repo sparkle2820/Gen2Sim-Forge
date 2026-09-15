@@ -1,0 +1,63 @@
+{
+ "probe_radius_m": 0.008,
+ "tolerance_m": 0.0033253664347499146,
+ "w1c_inner_floor_mm_above_outer": 1.0885,
+ "ray_inner_floor_mm_above_outer": 7.801889820513376,
+ "true_mesh_rest_above_ray_floor_mm": 8.09962275482367,
+ "rows": [
+  {
+   "tag": "nomerge",
+   "hulls": 4,
+   "rest_above_ray_floor_mm": 16.499231537603773,
+   "error_ray_mm": 8.499231537603773,
+   "error_w1c_floor_mm": 15.212621358117149,
+   "residual_vs_true_mesh_mm": 8.399608782780104,
+   "tolerance_mm": 3.3253664347499146
+  },
+  {
+   "tag": "nomerge_t01_pr200",
+   "hulls": 14,
+   "rest_above_ray_floor_mm": 9.59955289460583,
+   "error_ray_mm": 1.599552894605831,
+   "error_w1c_floor_mm": 8.312942715119208,
+   "residual_vs_true_mesh_mm": 1.4999301397821616,
+   "tolerance_mm": 3.3253664347499146
+  },
+  {
+   "tag": "nomerge_t02",
+   "hulls": 11,
+   "rest_above_ray_floor_mm": 10.199524950518693,
+   "error_ray_mm": 2.199524950518693,
+   "error_w1c_floor_mm": 8.912914771032069,
+   "residual_vs_true_mesh_mm": 2.0999021956950235,
+   "tolerance_mm": 3.3253664347499146
+  },
+  {
+   "tag": "nomerge_t02_pr200",
+   "hulls": 11,
+   "rest_above_ray_floor_mm": 9.59955289460583,
+   "error_ray_mm": 1.599552894605831,
+   "error_w1c_floor_mm": 8.312942715119208,
+   "residual_vs_true_mesh_mm": 1.4999301397821616,
+   "tolerance_mm": 3.3253664347499146
+  },
+  {
+   "tag": "pr200",
+   "hulls": 4,
+   "rest_above_ray_floor_mm": 16.199245509647344,
+   "error_ray_mm": 8.199245509647342,
+   "error_w1c_floor_mm": 14.912635330160718,
+   "residual_vs_true_mesh_mm": 8.099622754823674,
+   "tolerance_mm": 3.3253664347499146
+  },
+  {
+   "tag": "shipped",
+   "hulls": 4,
+   "rest_above_ray_floor_mm": 16.499231537603773,
+   "error_ray_mm": 8.499231537603773,
+   "error_w1c_floor_mm": 15.212621358117149,
+   "residual_vs_true_mesh_mm": 8.399608782780104,
+   "tolerance_mm": 3.3253664347499146
+  }
+ ]
+}

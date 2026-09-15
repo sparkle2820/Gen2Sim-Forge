@@ -1,0 +1,50 @@
+{
+ "tolerance_m": 0.0033253664347499146,
+ "probe_radius_m": 0.008,
+ "w1c_floor_z_m": 0.0030885,
+ "ray_floor_z_m": 0.0101099802874836,
+ "cases": [
+  {
+   "case": "shipped_4hull_t05_merge",
+   "hulls": 4,
+   "probe_rest_z_m": 0.023370150067059545,
+   "with_w1c_floor": {
+    "verdict": "FAIL",
+    "effective_floor_z_m": 0.015370150067059545,
+    "expected_inner_floor_z_m": 0.0030885,
+    "error_m": 0.012281650067059544,
+    "tolerance_m": 0.0033253664347499146,
+    "reason": "cavity floor is +0.0123 m from the geometry's; the hulls intrude into the cavity"
+   },
+   "with_ray_floor": {
+    "verdict": "FAIL",
+    "effective_floor_z_m": 0.015370150067059545,
+    "expected_inner_floor_z_m": 0.0101099802874836,
+    "error_m": 0.005260169779575944,
+    "tolerance_m": 0.0033253664347499146,
+    "reason": "cavity floor is +0.0053 m from the geometry's; the hulls intrude into the cavity"
+   }
+  },
+  {
+   "case": "rebuilt_11hull_t02_nomerge",
+   "hulls": 11,
+   "probe_rest_z_m": 0.018867930840408074,
+   "with_w1c_floor": {
+    "verdict": "FAIL",
+    "effective_floor_z_m": 0.010867930840408074,
+    "expected_inner_floor_z_m": 0.0030885,
+    "error_m": 0.007779430840408074,
+    "tolerance_m": 0.0033253664347499146,
+    "reason": "cavity floor is +0.0078 m from the geometry's; the hulls intrude into the cavity"
+   },
+   "with_ray_floor": {
+    "verdict": "PASS",
+    "effective_floor_z_m": 0.010867930840408074,
+    "expected_inner_floor_z_m": 0.0101099802874836,
+    "error_m": 0.0007579505529244739,
+    "tolerance_m": 0.0033253664347499146,
+    "reason": ""
+   }
+  }
+ ]
+}

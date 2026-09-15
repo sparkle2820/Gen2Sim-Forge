@@ -1,0 +1,207 @@
+{
+ "inner_floor_mm_above_outer": 7.801889820513376,
+ "axis_xy": [
+  0.003536018475849634,
+  0.000647363946448041
+ ],
+ "rows": [
+  {
+   "tag": "shipped",
+   "params": {
+    "threshold": 0.05,
+    "max_convex_hull": -1,
+    "preprocess_mode": "auto",
+    "preprocess_resolution": 50,
+    "resolution": 2000,
+    "mcts_nodes": 20,
+    "mcts_iterations": 150,
+    "mcts_max_depth": 3,
+    "seed": 0,
+    "real_metric": true,
+    "merge": true,
+    "max_ch_vertex": 256,
+    "apx_mode": "ch",
+    "decimate": false,
+    "extrude": false,
+    "extrude_margin": 0.01,
+    "pca": false
+   },
+   "hulls": 4,
+   "seconds": 12.6,
+   "coverage": {
+    "frac_outside": 0.0,
+    "worst_protrusion_mm": -0.00020181081370959641
+   },
+   "above_inner_floor_mm": {
+    "r0mm": -7.801889820513376,
+    "r5mm": 11.991268450163316,
+    "r6mm": 13.57472111181745
+   }
+  },
+  {
+   "tag": "nomerge",
+   "params": {
+    "threshold": 0.05,
+    "max_convex_hull": -1,
+    "preprocess_mode": "auto",
+    "preprocess_resolution": 50,
+    "resolution": 2000,
+    "mcts_nodes": 20,
+    "mcts_iterations": 150,
+    "mcts_max_depth": 3,
+    "seed": 0,
+    "real_metric": true,
+    "merge": false,
+    "max_ch_vertex": 256,
+    "apx_mode": "ch",
+    "decimate": false,
+    "extrude": false,
+    "extrude_margin": 0.01,
+    "pca": false
+   },
+   "hulls": 4,
+   "seconds": 11.9,
+   "coverage": {
+    "frac_outside": 0.0,
+    "worst_protrusion_mm": -0.00020181081370959641
+   },
+   "above_inner_floor_mm": {
+    "r0mm": -7.801889820513376,
+    "r5mm": 11.991268450163316,
+    "r6mm": 13.57472111181745
+   }
+  },
+  {
+   "tag": "nomerge_t02",
+   "params": {
+    "threshold": 0.02,
+    "max_convex_hull": -1,
+    "preprocess_mode": "auto",
+    "preprocess_resolution": 50,
+    "resolution": 2000,
+    "mcts_nodes": 20,
+    "mcts_iterations": 150,
+    "mcts_max_depth": 3,
+    "seed": 0,
+    "real_metric": true,
+    "merge": false,
+    "max_ch_vertex": 256,
+    "apx_mode": "ch",
+    "decimate": false,
+    "extrude": false,
+    "extrude_margin": 0.01,
+    "pca": false
+   },
+   "hulls": 11,
+   "seconds": 16.1,
+   "coverage": {
+    "frac_outside": 0.0,
+    "worst_protrusion_mm": 0.0009692105962001707
+   },
+   "above_inner_floor_mm": {
+    "r0mm": -7.801889820513376,
+    "r5mm": 6.977001688258551,
+    "r6mm": 8.032636796027976
+   }
+  },
+  {
+   "tag": "nomerge_t02_pr200",
+   "params": {
+    "threshold": 0.02,
+    "max_convex_hull": -1,
+    "preprocess_mode": "auto",
+    "preprocess_resolution": 200,
+    "resolution": 2000,
+    "mcts_nodes": 20,
+    "mcts_iterations": 150,
+    "mcts_max_depth": 3,
+    "seed": 0,
+    "real_metric": true,
+    "merge": false,
+    "max_ch_vertex": 256,
+    "apx_mode": "ch",
+    "decimate": false,
+    "extrude": false,
+    "extrude_margin": 0.01,
+    "pca": false
+   },
+   "hulls": 11,
+   "seconds": 153.8,
+   "coverage": {
+    "frac_outside": 0.0,
+    "worst_protrusion_mm": 0.0009871886081855297
+   },
+   "above_inner_floor_mm": {
+    "r0mm": -7.801889820513376,
+    "r5mm": 6.449184134373835,
+    "r6mm": 7.50481924214326
+   }
+  },
+  {
+   "tag": "nomerge_t01_pr200",
+   "params": {
+    "threshold": 0.01,
+    "max_convex_hull": -1,
+    "preprocess_mode": "auto",
+    "preprocess_resolution": 200,
+    "resolution": 2000,
+    "mcts_nodes": 20,
+    "mcts_iterations": 150,
+    "mcts_max_depth": 3,
+    "seed": 0,
+    "real_metric": true,
+    "merge": false,
+    "max_ch_vertex": 256,
+    "apx_mode": "ch",
+    "decimate": false,
+    "extrude": false,
+    "extrude_margin": 0.01,
+    "pca": false
+   },
+   "hulls": 14,
+   "seconds": 150.3,
+   "coverage": {
+    "frac_outside": 0.0,
+    "worst_protrusion_mm": 0.0009871886081855297
+   },
+   "above_inner_floor_mm": {
+    "r0mm": -7.801889820513376,
+    "r5mm": 6.449184134373835,
+    "r6mm": 7.50481924214326
+   }
+  },
+  {
+   "tag": "pr200",
+   "params": {
+    "threshold": 0.05,
+    "max_convex_hull": -1,
+    "preprocess_mode": "auto",
+    "preprocess_resolution": 200,
+    "resolution": 2000,
+    "mcts_nodes": 20,
+    "mcts_iterations": 150,
+    "mcts_max_depth": 3,
+    "seed": 0,
+    "real_metric": true,
+    "merge": true,
+    "max_ch_vertex": 256,
+    "apx_mode": "ch",
+    "decimate": false,
+    "extrude": false,
+    "extrude_margin": 0.01,
+    "pca": false
+   },
+   "hulls": 4,
+   "seconds": 116.5,
+   "coverage": {
+    "frac_outside": 0.0,
+    "worst_protrusion_mm": -0.00031215556453958234
+   },
+   "above_inner_floor_mm": {
+    "r0mm": -7.801889820513376,
+    "r5mm": 11.595405284749775,
+    "r6mm": 13.046903557932733
+   }
+  }
+ ]
+}

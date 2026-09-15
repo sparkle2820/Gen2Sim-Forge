@@ -279,3 +279,75 @@ def cavity_depth_error(probe_rest_z_m, probe_radius_m, expected_inner_floor_z_m,
                 "cavity floor is %+.4f m from the geometry's; the hulls %s"
                 % (error, "intrude into the cavity" if error > 0
                    else "sit below the surface"))}
+
+
+def cavity_floor_z(vertices, faces, *, axis_xy=None) -> dict:
+    """Where the *cavity's* floor is, for ``cavity_depth_error``'s third argument.
+
+    The obvious rule -- a low percentile of the z of the vertices near the
+    vertical axis -- silently measures the wrong surface on anything open at the
+    top, because the object's UNDERSIDE is near the axis too.  On A07 (a bowl)
+    it put the "inner floor" 1.09 mm above the outer floor when the cavity's
+    floor is at 7.80 mm.  Fed to ``cavity_depth_error`` that made the check
+    report **+6.81 mm of error against the exact visual mesh**, against a 3.3 mm
+    tolerance: every decomposition failed, a perfect one included, and the
+    number was read as a defect in the asset.
+
+    Taking a HIGH percentile instead does not fix it.  A bowl's wall flares
+    outward, so near-axis vertices at radius r sit at height ~r and the answer
+    just tracks whatever neighbourhood radius was chosen.  No percentile of a
+    vertex cloud defines this quantity.
+
+    What defines it is the ray: come down the vertical axis and the first
+    surface hit IS the bottom of the cavity.  This intersects that ray with the
+    triangles exactly (a vertical ray reduces to a point-in-triangle test in xy
+    plus one barycentric interpolation for z), and returns the highest hit.
+
+    ``rim_z`` and ``depth`` are returned alongside so a caller can tell a
+    cavity from a closed lid: a closed object's highest axis hit IS its top, so
+    ``depth`` comes back at or near zero and the cavity check does not apply.
+    """
+    import numpy as np
+
+    v = np.asarray(vertices, dtype=float)
+    f = np.asarray(faces)
+    if v.ndim != 2 or v.shape[1] != 3 or len(v) == 0:
+        return {"verdict": ERROR, "reason": "vertices must be a non-empty (N,3) array"}
+    if f.ndim != 2 or f.shape[1] != 3 or len(f) == 0:
+        return {"verdict": ERROR, "reason": "faces must be a non-empty (M,3) array"}
+    if not np.isfinite(v).all():
+        return {"verdict": ERROR, "reason": "vertices contain non-finite values"}
+    if int(f.max()) >= len(v) or int(f.min()) < 0:
+        return {"verdict": ERROR, "reason": "faces index vertices that do not exist"}
+
+    lo, hi = v.min(axis=0), v.max(axis=0)
+    if axis_xy is None:
+        axis_xy = ((lo[0] + hi[0]) / 2.0, (lo[1] + hi[1]) / 2.0)
+    px, py = float(axis_xy[0]), float(axis_xy[1])
+
+    a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]
+    # signed areas of the three sub-triangles, in xy
+    def cross(p, q, r):
+        return ((q[..., 0] - p[..., 0]) * (r[..., 1] - p[..., 1])
+                - (q[..., 1] - p[..., 1]) * (r[..., 0] - p[..., 0]))
+
+    total = cross(a, b, c)
+    nz = np.abs(total) > 1e-15            # skip triangles seen edge-on
+    p = np.array([px, py, 0.0])
+    w0 = cross(b[nz], c[nz], p)
+    w1 = cross(c[nz], a[nz], p)
+    w2 = cross(a[nz], b[nz], p)
+    t = total[nz]
+    u, w, s = w0 / t, w1 / t, w2 / t
+    inside = (u >= -1e-9) & (w >= -1e-9) & (s >= -1e-9)
+    if not inside.any():
+        return {"verdict": ERROR,
+                "reason": "the vertical axis at (%.4g, %.4g) misses the mesh"
+                          % (px, py)}
+    zs = (u[inside] * a[nz][inside][:, 2] + w[inside] * b[nz][inside][:, 2]
+          + s[inside] * c[nz][inside][:, 2])
+    floor_z = float(zs.max())
+    rim_z = float(hi[2])
+    return {"verdict": PASS, "inner_floor_z": floor_z, "rim_z": rim_z,
+            "underside_z": float(zs.min()), "depth": rim_z - floor_z,
+            "axis_hits": int(inside.sum()), "axis_xy": (px, py), "reason": ""}

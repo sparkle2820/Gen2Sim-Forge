@@ -30,6 +30,7 @@ from physics_acceptance import (  # noqa: E402
     PASS,
     ContainerSpec,
     cavity_depth_error,
+    cavity_floor_z,
     contained_and_supported,
     grasp_outcome,
     hull_manifest,
@@ -285,3 +286,110 @@ def test_cavity_depth_error_measures_how_far_off_the_floor_is():
 def test_cavity_depth_error_rejects_non_finite_input():
     r = cavity_depth_error(float("nan"), 0.012, 0.002, 0.003)
     assert r["verdict"] == ERROR
+
+
+def _disc(radius, z, n, rings=4, flip=False):
+    """A disc as concentric rings, the way a scanned surface is -- not a fan.
+
+    The distinction matters: a fan puts exactly one vertex near the axis, so a
+    vertex-percentile rule looks fine on it and the bug this file is about does
+    not reproduce.  A07 has 20487 vertices near its axis.
+    """
+    import numpy as np
+
+    ang = np.linspace(0.0, 2.0 * np.pi, n, endpoint=False)
+    radii = np.linspace(0.0, radius, rings + 1)[1:]
+    verts = [[0.0, 0.0, z]]
+    for rad in radii:
+        verts += [[rad * np.cos(t), rad * np.sin(t), z] for t in ang]
+    faces = []
+    for i in range(n):
+        j = (i + 1) % n
+        faces.append([0, 1 + i, 1 + j])
+        for k in range(rings - 1):
+            a0, b0 = 1 + k * n + i, 1 + k * n + j
+            a1, b1 = 1 + (k + 1) * n + i, 1 + (k + 1) * n + j
+            faces += [[a0, a1, b1], [a0, b1, b0]]
+    faces = [f[::-1] for f in faces] if flip else faces
+    return np.asarray(verts, dtype=float), np.asarray(faces)
+
+
+def _bowl_mesh(floor_z=0.008, rim_z=0.05, r_floor=0.02, r_rim=0.05, n=32):
+    """An open bowl: a flared inner wall, a cavity floor, and a flat base."""
+    import numpy as np
+
+    ang = np.linspace(0.0, 2.0 * np.pi, n, endpoint=False)
+    ring = lambda rad, z: np.stack(  # noqa: E731
+        [rad * np.cos(ang), rad * np.sin(ang), np.full(n, z)], axis=1)
+    fv, ff = _disc(r_floor, floor_z, n)          # cavity floor, faces up
+    bv, bf = _disc(r_rim, 0.0, n, flip=True)     # base, faces down
+    verts = np.vstack([ring(r_rim, rim_z), ring(r_floor, floor_z),
+                       ring(r_rim, 0.0), fv, bv])
+    off_f, off_b = 3 * n, 3 * n + len(fv)
+    faces = []
+    for i in range(n):
+        j = (i + 1) % n
+        faces += [[i, j, n + j], [i, n + j, n + i]]              # inner wall
+        faces += [[2 * n + i, 2 * n + j, j], [2 * n + i, j, i]]  # outer wall
+    faces += [[a + off_f for a in f] for f in ff]
+    faces += [[a + off_b for a in f] for f in bf]
+    return verts, np.asarray(faces)
+
+
+def test_cavity_floor_z_finds_the_cavity_floor_not_the_underside():
+    verts, faces = _bowl_mesh(floor_z=0.008, rim_z=0.05)
+    got = cavity_floor_z(verts, faces)
+    assert got["verdict"] == PASS
+    assert got["inner_floor_z"] == pytest.approx(0.008, abs=1e-9)
+    assert got["underside_z"] == pytest.approx(0.0, abs=1e-9)
+    assert got["depth"] == pytest.approx(0.042, abs=1e-9)
+
+
+def test_the_vertex_percentile_rule_this_replaces_picks_the_wrong_surface():
+    """The bug that made a perfect decomposition fail the cavity check.
+
+    w1c took the 5th percentile of the z of vertices within 25% of the max xy
+    extent of the axis.  A bowl's base is near the axis too, so that lands on
+    the underside -- here 8 mm below the cavity floor, the same sign and order
+    as the 6.7 mm bias measured on A07.
+    """
+    import numpy as np
+
+    verts, faces = _bowl_mesh(floor_z=0.008, rim_z=0.05)
+    v = np.asarray(verts)
+    lo, hi = v.min(axis=0), v.max(axis=0)
+    near = v[np.hypot(v[:, 0], v[:, 1]) < 0.25 * float(max(hi[0] - lo[0], hi[1] - lo[1]))]
+    old_rule = float(np.sort(near[:, 2])[len(near) // 20])
+    assert old_rule == pytest.approx(0.0, abs=1e-9)          # the underside
+    assert cavity_floor_z(verts, faces)["inner_floor_z"] == pytest.approx(0.008, abs=1e-9)
+    # and the bias is what turns a good decomposition into a FAIL
+    good = cavity_depth_error(0.008 + 0.008, 0.008, old_rule, tolerance_m=0.0033)
+    assert good["verdict"] == FAIL
+    better = cavity_depth_error(0.008 + 0.008, 0.008,
+                                cavity_floor_z(verts, faces)["inner_floor_z"],
+                                tolerance_m=0.0033)
+    assert better["verdict"] == PASS
+
+
+def test_cavity_floor_z_reports_a_closed_object_as_having_no_depth():
+    verts, faces = _bowl_mesh(floor_z=0.05, rim_z=0.05)
+    got = cavity_floor_z(verts, faces)
+    assert got["verdict"] == PASS
+    assert got["depth"] == pytest.approx(0.0, abs=1e-9)
+
+
+def test_cavity_floor_z_errors_when_the_axis_misses_the_mesh():
+    verts, faces = _bowl_mesh()
+    got = cavity_floor_z(verts, faces, axis_xy=(10.0, 10.0))
+    assert got["verdict"] == ERROR
+    assert "misses the mesh" in got["reason"]
+
+
+def test_cavity_floor_z_rejects_malformed_geometry():
+    verts, faces = _bowl_mesh()
+    assert cavity_floor_z([], faces)["verdict"] == ERROR
+    assert cavity_floor_z(verts, [])["verdict"] == ERROR
+    assert cavity_floor_z(verts, [[0, 1, 10 ** 9]])["verdict"] == ERROR
+    bad = [list(v) for v in verts]
+    bad[0][2] = float("nan")
+    assert cavity_floor_z(bad, faces)["verdict"] == ERROR

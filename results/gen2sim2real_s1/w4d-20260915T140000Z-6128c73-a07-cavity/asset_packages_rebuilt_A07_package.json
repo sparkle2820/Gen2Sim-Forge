@@ -1,0 +1,151 @@
+{
+ "appearance": {
+  "T_object_splat": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "artifact": {
+   "bytes": 8400276,
+   "path": "A07_gs_dense300.npz",
+   "sha256": "28d02e48ca5c1dea52faed280344abd53a13150395d3109261e012f3aac8ed6d"
+  },
+  "color_encoding": "direct_linear_rgb"
+ },
+ "asset_id": "A07",
+ "physics": {
+  "canonical_mesh": {
+   "bytes": 10068064,
+   "path": "/root/stage1a_run/canonical_asset/A07/canonical.obj",
+   "sha256": "5a6ff19153f6ac0cb09177a003edded3c857a8087e98808605c9e32355563f9a"
+  },
+  "collision_hulls": [
+   {
+    "path": "/root/a07_official/assets/canonical-5a6ff19153/part_000.obj",
+    "bytes": 51543,
+    "sha256": "ac752d962d274c4a7a5a9774913c10689b49a5a7b8ba54cde7ac62a8c79df46c"
+   },
+   {
+    "path": "/root/a07_official/assets/canonical-5a6ff19153/part_001.obj",
+    "bytes": 42058,
+    "sha256": "f3bfa4395d8238359397964a6de2316a2fb3b450100dd1fcf8fd3c3939f8ab8c"
+   },
+   {
+    "path": "/root/a07_official/assets/canonical-5a6ff19153/part_002.obj",
+    "bytes": 50929,
+    "sha256": "a1d3d41313dc8ebc32f60861b30bfd9bca429f09ed6bc6bd0c0a3ed5d2047847"
+   },
+   {
+    "path": "/root/a07_official/assets/canonical-5a6ff19153/part_003.obj",
+    "bytes": 62886,
+    "sha256": "2e71d242b5a9e30100ae2671d01808937fdfe6a5c087470dfd28a00682f19c31"
+   },
+   {
+    "path": "/root/a07_official/assets/canonical-5a6ff19153/part_004.obj",
+    "bytes": 58285,
+    "sha256": "b5a6fae1de7ddb0be0451392999897b8fd3cbd53e0fcc02b7db277a60d372218"
+   },
+   {
+    "path": "/root/a07_official/assets/canonical-5a6ff19153/part_005.obj",
+    "bytes": 9222,
+    "sha256": "34c6b8fe2df4c3dab49cfb474adbaad8691b24b9e29c79df98667ae7be74a5fb"
+   },
+   {
+    "path": "/root/a07_official/assets/canonical-5a6ff19153/part_006.obj",
+    "bytes": 32097,
+    "sha256": "f80d0ef4a1ebdd978e874224e7bdb7df284db365dd9a0371c5079af65484d5ae"
+   },
+   {
+    "path": "/root/a07_official/assets/canonical-5a6ff19153/part_007.obj",
+    "bytes": 16160,
+    "sha256": "62f597b31e69b5042c9821bd4b6fc7950f9b9f93cb0f4c4309a895fe6f06c8fb"
+   },
+   {
+    "path": "/root/a07_official/assets/canonical-5a6ff19153/part_008.obj",
+    "bytes": 12239,
+    "sha256": "82466272227158ee9785ffc3413150b32290c28ccaa280283b203185b82e0a42"
+   },
+   {
+    "path": "/root/a07_official/assets/canonical-5a6ff19153/part_009.obj",
+    "bytes": 53898,
+    "sha256": "07b6d3d3536abe3a7f5580703555de3fe03b76b7fe23fa0973296e6ddaab91f6"
+   },
+   {
+    "path": "/root/a07_official/assets/canonical-5a6ff19153/part_010.obj",
+    "bytes": 28776,
+    "sha256": "d19b289d877da2f5bc36b704e6d22eb21c38d1030a9082ada8dff942e96da653"
+   }
+  ],
+  "hull_count": 4,
+  "mjcf": {
+   "path": "A07.xml",
+   "bytes": 2640,
+   "sha256": "24897d8456f1e4e27446c49d0cfe895b1ebfb361a396e91d63535ef15840d3d7"
+  },
+  "properties": {
+   "canonical_volume_m3": 5.285022303442199e-05,
+   "inertia_diag_kg_m2": [
+    4.822317711930081e-05,
+    4.85644369654189e-05,
+    7.710713318683379e-05
+   ],
+   "inertia_source": "canonical mesh moment of inertia rescaled to the benchmark mass; NOT inferred from the hulls",
+   "mass_kg": 0.045899781662,
+   "source": "benchmark MJCF total mass, recorded by stage1a_asset_import as total_mass_kg (mjcf_used=/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/akita_black_bowl.xml)"
+  },
+  "coacd_parameters": {
+   "apx_mode": "ch",
+   "decimate": false,
+   "extrude": false,
+   "extrude_margin": 0.01,
+   "max_ch_vertex": 256,
+   "max_convex_hull": -1,
+   "mcts_iterations": 150,
+   "mcts_max_depth": 3,
+   "mcts_nodes": 20,
+   "merge": false,
+   "pca": false,
+   "preprocess_mode": "auto",
+   "preprocess_resolution": 50,
+   "real_metric": true,
+   "resolution": 2000,
+   "seed": 0,
+   "threshold": 0.02
+  }
+ },
+ "provenance": {
+  "appearance_artifact_sha256": "28d02e48ca5c1dea52faed280344abd53a13150395d3109261e012f3aac8ed6d",
+  "appearance_release_reason": "300-view fit; passes the repaired geometry gate where the shipped 72-view artifact fails, but W2 independent-view acceptance has not run",
+  "appearance_release_status": "candidate",
+  "canonical_geometry_hash": "2bfba156422c59c0",
+  "coacd_directory": "canonical-5a6ff19153",
+  "physics_snapshot_sha256": "dc36396d3539e491a309f4f690818a4859ec274fb256919e997aa8f8a453d8dc",
+  "qa_report": {
+   "bytes": 3636,
+   "path": "A07_qa.json",
+   "sha256": "06bcaa06eae08e723f919d89662a58443e81e259f64808df4f0006900614e247"
+  }
+ },
+ "schema": "gen2sim2real_asset_package_v1"
+}

@@ -373,6 +373,25 @@ made it into `docs/`.
   `temperature_eval` and never reads `do_sample`, so runs sampled while
   recording `"do_sample": false`. **Assert that the effective value equals the
   requested one**; see `pipeline/legacy/rlinf/test_eval_protocol_integrity.py`.
+- **A geometric statistic is a claim about the statistic until its controls
+  pass.** w1c reported A07's collision hull as 12.8 mm NARROWER than its
+  visual surface at the bowl rim and read it as a physics/appearance mismatch.
+  The rule measured the spread of **vertices** inside a height band: the mesh
+  has 127566 of them there, a convex hull has tens, and a convex
+  cross-section is widest on an edge, not at a vertex. Measured as a true
+  cross-section the hull is **+2.4 mm wider**; measured as "is any surface
+  point outside every hull", **0.00% is outside**. Before a geometric number
+  is allowed to mean anything, run the controls that must fail: shrink the
+  hulls 5% (must report protrusion) and keep only one (must report most of
+  the surface outside). See `results/gen2sim2real_s1/w4d-*/decision.md`.
+- **A low percentile of near-axis vertices finds the UNDERSIDE, not the cavity
+  floor.** Anything open at the top has its base near the axis too. On A07 that
+  put the "inner floor" 7.0 mm low, and `cavity_depth_error` fed with it reports
+  **+6.81 mm of error against the exact visual mesh** at a 3.3 mm tolerance --
+  every decomposition fails, a perfect one included. A high percentile does not
+  fix it either: a flaring wall puts near-axis vertices at height ~r, so the
+  answer tracks the neighbourhood radius. Use `cavity_floor_z()`, which casts
+  the axis ray and takes the highest hit.
 - **The ordered sweep is exact; `settle()` is not.** Fingerprinting the qpos
   after each reset separates two layers that otherwise read as one. The bank
   state `reset` writes is byte-identical across processes and across GPUs
