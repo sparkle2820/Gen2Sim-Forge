@@ -90,10 +90,15 @@ import hashlib
 import json
 import os
 import copy
+import sys
 from dataclasses import dataclass
 from typing import Any, Dict, Iterable, Mapping, Optional, Sequence
 
 import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+from _modpath import setup as _modpath_setup; _modpath_setup()
 
 from appearance_manifest import APPEARANCE_KINDS, AppearanceAssetManifest
 
