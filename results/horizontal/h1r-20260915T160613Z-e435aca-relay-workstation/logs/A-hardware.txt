@@ -1,0 +1,63 @@
+== cpu
+CPU(s):                                  16
+Model name:                              Intel(R) Core(TM) i5-14400F
+Thread(s) per core:                      2
+Core(s) per socket:                      10
+Socket(s):                               1
+CPU(s) scaling MHz:                      38%
+16
+== mem
+               total        used        free      shared  buff/cache   available
+Mem:              15           3           8           0           3          12
+Swap:              3           0           3
+== gpu
+name, memory.total [MiB], driver_version
+NVIDIA GeForce RTX 5060, 8151 MiB, 595.71.05
+Wed Sep 16 00:07:11 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+== disks
+NAME          SIZE TYPE FSTYPE   LABEL MODEL              MOUNTPOINTS
+loop0           4K loop squashfs                          /snap/bare/5
+loop1         1.9G loop squashfs                          /snap/clion/481
+loop2         1.9G loop squashfs                          /snap/clion/493
+loop3        63.8M loop squashfs                          /snap/core20/2866
+loop4          74M loop squashfs                          /snap/core22/2292
+loop5        66.8M loop squashfs                          /snap/core24/1643
+loop6          74M loop squashfs                          /snap/core22/2411
+loop7       252.4M loop squashfs                          /snap/firefox/8504
+loop8       252.4M loop squashfs                          /snap/firefox/8521
+loop9        18.5M loop squashfs                          /snap/firmware-updater/210
+loop10       16.5M loop squashfs                          /snap/firmware-updater/226
+loop11      531.4M loop squashfs                          /snap/gnome-42-2204/247
+loop12      531.5M loop squashfs                          /snap/gnome-42-2204/263
+loop13      606.1M loop squashfs                          /snap/gnome-46-2404/153
+loop14       91.7M loop squashfs                          /snap/gtk-common-themes/1535
+loop15        395M loop squashfs                          /snap/mesa-2404/1165
+loop16        1.3G loop squashfs                          /snap/pycharm/115
+loop17        1.3G loop squashfs                          /snap/pycharm/97
+loop18       10.8M loop squashfs                          /snap/snap-store/1270
+loop19       15.7M loop squashfs                          /snap/snap-store/1367
+loop20       50.1M loop squashfs                          /snap/snapd/27591
+loop21       50.3M loop squashfs                          /snap/snapd/27738
+loop22        828K loop squashfs                          /snap/snapd-desktop-integration/387
+loop23        828K loop squashfs                          /snap/snapd-desktop-integration/391
+sda         476.9G disk                SSD 512GB          
+├─sda1          1G part vfat                              /boot/efi
+└─sda2      475.9G part ext4                              /
+nvme0n1     931.5G disk                WD Blue SN5000 1TB 
+├─nvme0n1p1   300M part vfat                              
+├─nvme0n1p2    16M part                                   
+├─nvme0n1p3   200G part ntfs     OS                       
+├─nvme0n1p4 351.6G part ntfs                              
+└─nvme0n1p5 379.6G part ntfs                              
+== df
+Filesystem     Type      Size  Used Avail Use% Mounted on
+/dev/sda2      ext4      468G  415G   30G  94% /
+efivarfs       efivarfs  256K  133K  119K  53% /sys/firmware/efi/efivars
+/dev/sda1      vfat      1.1G  6.2M  1.1G   1% /boot/efi
+== inode
+Filesystem       Inodes  IUsed    IFree IUse% Mounted on
+/dev/sda2      31195136 994280 30200856    4% /
