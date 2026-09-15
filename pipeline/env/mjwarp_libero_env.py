@@ -222,7 +222,18 @@ def apply_newton_pivot_floor(mjm, effective_solver: int, cfg) -> dict:
     import mjwarp_newton_pivot_floor
 
     result = mjwarp_newton_pivot_floor.install_for_model(mjm)
-    return {"requested": True, **result}
+
+    # MJWarp 3.13 sizes the convex-narrowphase launch through an occupancy
+    # query that raises on the first process to need a given CCD variant. It is
+    # unrelated to the pivot floor but shares its requirement -- install before
+    # the first kernel is compiled -- so it is installed from the same seam.
+    import mjwarp_ccd_kernel_cache_guard
+
+    try:
+        ccd = mjwarp_ccd_kernel_cache_guard.install()
+    except RuntimeError as exc:  # upstream drifted; the defect may be gone
+        ccd = {"installed": False, "reason": str(exc).split(":")[0]}
+    return {"requested": True, "ccd_kernel_cache_guard": ccd, **result}
 
 
 class _TaskWorlds:

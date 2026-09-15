@@ -12,7 +12,7 @@ MuJoCo-Warp while preserving MuJoCo/LIBERO task semantics.**
 [![Status](https://img.shields.io/badge/status-research%20preview-orange)](#project-status)
 [![Platform](https://img.shields.io/badge/platform-Linux--64-lightgrey)](#getting-started)
 [![MuJoCo](https://img.shields.io/badge/MuJoCo-3.9.0-blue)](https://github.com/google-deepmind/mujoco)
-[![MuJoCo--Warp](https://img.shields.io/badge/MuJoCo--Warp-3.10.0.2-76B900)](https://github.com/google-deepmind/mujoco_warp)
+[![MuJoCo--Warp](https://img.shields.io/badge/MuJoCo--Warp-3.13.0-76B900)](https://github.com/google-deepmind/mujoco_warp)
 [![RL](https://img.shields.io/badge/online%20RL-RLinf-purple)](https://github.com/RLinf/RLinf)
 [![License](https://img.shields.io/badge/license-private-critical)](NOTICE.md)
 
@@ -191,7 +191,7 @@ GPU tests and full policy checks require the external runtime described below.
 The training lane depends on external checkouts and weights that are intentionally
 not vendored here:
 
-- [MuJoCo-Warp](https://github.com/google-deepmind/mujoco_warp) `3.10.0.2`
+- [MuJoCo-Warp](https://github.com/google-deepmind/mujoco_warp) `3.13.0`
 - [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO)
 - [OpenVLA-OFT](https://github.com/moojink/openvla-oft)
 - TurboVLA checkpoints, DINOv3, and BERT weights

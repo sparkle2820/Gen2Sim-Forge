@@ -31,7 +31,17 @@ from mujoco_warp._src.block_cholesky import (  # noqa: E402
 from mujoco_warp._src.solver import (  # noqa: E402
     _update_gradient_cholesky as stock_small_nv_factory,
 )
+from mujoco_warp._src import block_cholesky  # noqa: E402
 from mujoco_warp._src import solver  # noqa: E402
+
+
+def _installed_blocked_factory():
+    """The private factory both public wrappers funnel through in 3.13.
+
+    The guard replaces this one attribute, so it is also where an install
+    has to become visible.
+    """
+    return getattr(block_cholesky, pivot_floor._BLOCKED_PRIVATE_FACTORY)
 
 
 _BLOCK = 16
@@ -66,8 +76,10 @@ def _guarded_augmented_kernel(
     x: wp.array3d[float],
 ):
     world = wp.tid()
+    # (False, 0) is what 3.13's plain public wrapper passes; the Newton
+    # wrapper's (True, vector_size) tail is exercised by the closed loop.
     wp.static(pivot_floor.create_floored_blocked_factorize_solve_func(
-        _BLOCK, _MATRIX
+        _BLOCK, _MATRIX, False, 0
     ))(h[world], b[world], _MATRIX, u[world], x[world])
 
 
@@ -80,7 +92,7 @@ def test_qualified_source_anchors_still_reach_the_blocked_newton_kernel():
     """
     if pivot_floor.status()["blocked_installed"]:
         assert (
-            solver.create_blocked_cholesky_augmented_factorize_solve_func
+            _installed_blocked_factory()
             is pivot_floor.create_floored_blocked_factorize_solve_func
         )
     else:
@@ -90,7 +102,7 @@ def test_qualified_source_anchors_still_reach_the_blocked_newton_kernel():
 def test_qualified_source_anchors_still_reach_the_small_nv_newton_kernel():
     """Same discipline as the blocked gate, for the nv<=32 single-tile path.
 
-    ``solver._update_gradient_cholesky`` is the exact function 3.10.0.2
+    ``solver._update_gradient_cholesky`` is the exact function 3.13
     dispatches for LIBERO's smaller-DOF task models (t3 nv=24, t8 nv=22,
     among others in the 1..32 range). An upstream edit here must also
     produce a refusal, never an apparent install.
@@ -143,7 +155,7 @@ def test_install_is_idempotent_and_reports_the_path_the_model_will_use():
     assert second["nv_pad"] == 48
     assert first["path"] == second["path"] == "blocked"
     assert (
-        solver.create_blocked_cholesky_augmented_factorize_solve_func
+        _installed_blocked_factory()
         is pivot_floor.create_floored_blocked_factorize_solve_func
     )
 
@@ -181,7 +193,7 @@ def test_small_nv_install_is_idempotent_across_libero_dims_and_coexists_with_blo
         is pivot_floor.create_floored_small_nv_cholesky_func
     )
     assert (
-        solver.create_blocked_cholesky_augmented_factorize_solve_func
+        _installed_blocked_factory()
         is pivot_floor.create_floored_blocked_factorize_solve_func
     )
 
@@ -301,30 +313,36 @@ def test_real_warp_kernel_small_nv_preserves_healthy_and_repairs_bad_pivot(nv):
     done = wp.zeros((nworld,), dtype=bool, device="cuda:0")
 
     def launch(kernel):
-        mgrad = wp.zeros((nworld, nv), dtype=float, device="cuda:0")
+        # 3.13 writes three outputs where 3.10.0.2 wrote one: the negated
+        # solution (``search``) plus the two scalar reductions.  The RED/GREEN
+        # contract below is stated on ``search``; negation is exact in IEEE,
+        # so bit-identity and finiteness carry over from ``Mgrad`` unchanged.
+        search = wp.zeros((nworld, nv), dtype=float, device="cuda:0")
+        search_dot = wp.zeros((nworld,), dtype=float, device="cuda:0")
+        decrement = wp.zeros((nworld,), dtype=float, device="cuda:0")
         wp.launch_tiled(
             kernel,
             dim=nworld,
             inputs=[grad_wp, h_wp, state_changed_count, done],
-            outputs=[mgrad],
+            outputs=[search, search_dot, decrement],
             block_dim=64,
             device="cuda:0",
         )
         wp.synchronize()
-        return mgrad.numpy()
+        return search.numpy()
 
-    stock_mgrad = launch(stock_small_nv_factory(nv, False))
-    guard_mgrad = launch(pivot_floor.create_floored_small_nv_cholesky_func(nv, False))
+    stock_search = launch(stock_small_nv_factory(nv, False))
+    guard_search = launch(pivot_floor.create_floored_small_nv_cholesky_func(nv, False))
 
     # healthy_spd: no-op contract, bit-identical.
-    np.testing.assert_array_equal(guard_mgrad[0], stock_mgrad[0])
-    assert np.isfinite(stock_mgrad[0]).all()
+    np.testing.assert_array_equal(guard_search[0], stock_search[0])
+    assert np.isfinite(stock_search[0]).all()
 
     # tiny_pivot: finite positive pivot must be preserved exactly, even
     # though float32 makes the solution huge.
-    assert np.isfinite(stock_mgrad[1]).all()
-    np.testing.assert_array_equal(guard_mgrad[1], stock_mgrad[1])
+    assert np.isfinite(stock_search[1]).all()
+    np.testing.assert_array_equal(guard_search[1], stock_search[1])
 
     # negative_pivot: stock must be the RED leg (non-finite); guard is GREEN.
-    assert not np.isfinite(stock_mgrad[2]).all()
-    assert np.isfinite(guard_mgrad[2]).all()
+    assert not np.isfinite(stock_search[2]).all()
+    assert np.isfinite(guard_search[2]).all()

@@ -39,7 +39,10 @@ def cpu_osc(model, qpos, qvel, site_id, arm_dofs, arm_qpos, action):
     mujoco.mj_jac(model, data, jacp, jacr, data.site_xpos[site_id], body_id)
     jac = np.concatenate((jacp[:, arm_dofs], jacr[:, arm_dofs]), axis=0)
     mass_full = np.zeros((model.nv, model.nv))
-    mujoco.mj_fullM(model, mass_full, data.qM)
+    if hasattr(data, "qM"):  # mujoco < 3.10: legacy sparse ancestor-walk mjData.qM
+        mujoco.mj_fullM(model, mass_full, data.qM)
+    else:  # mujoco >= 3.10 keeps only the CSR mjData.M and takes (m, d, dst)
+        mujoco.mj_fullM(model, data, mass_full)
     mass = mass_full[np.ix_(arm_dofs, arm_dofs)]
 
     axis_angle = action[3:6] * 0.5

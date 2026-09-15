@@ -7,29 +7,36 @@ branch; this file records what moved.
 
 ## 2026-09-15
 
-### W7 spike — MuJoCo 3.13 / MJWarp 3.13 / Warp 1.17 在克隆环境里跑通现有 OpenVLA-OFT 权重
+### W7 — 主线切到 MuJoCo 3.13 / MJWarp 3.13 / Warp 1.17
 
-用户授权升级（落地计划 D2）。
-全部在 `conda create --clone openvla-oft` 出来的 `openvla-oft-mj313` 里做，原环境 `openvla-oft` 升级后复核仍是 mujoco 3.9.0 / mujoco-warp 3.10.0.2 / warp-lang 1.14.0。
+用户授权升级并裁决切换（落地计划 D2）。
+先在 `conda create --clone openvla-oft` 出来的 `openvla-oft-mj313` 里做 spike，再按裁决把主线切过去；原环境 `openvla-oft` 全程未动，仍是 mujoco 3.9.0 / mujoco-warp 3.10.0.2 / warp-lang 1.14.0，作为归档基线。
 
-- **现有权重不用动。**
-  W3 native 臂在新栈上 5 局 5/5、20 局 20/20，`ONSETS=0`；gsplat 臂 20 局 20/20；两臂 settle 后 qpos 对角线最大 0.00038 L2，老栈是 0.053；归因探针（老栈关 pivot floor 仍 0.052，3.13 关 pivot floor 0.00028）说明跨进程 settle 不可复现是 3.10.0.2 / Warp 1.14 栈的性质，3.13 上基本消失。
-  与 3.9 栈的 `native20.json` 逐 episode 对齐，20 个最近邻全在对角线上，对角线最大 0.037 L2，升级没有改变 reset 取到的 bank 条目。
-- **墙钟 1147.8 → 641.2 s，MJWarp 渲染 448.4 → 9.35 s。**
-  ⚠️ 渲染的倍数是计时器读数，Warp 启动异步，同步点是否被 3.13 搬走未验；墙钟总降与渲染降一致，大头是真的。
-- **三处不兼容、两个根因，都在 MuJoCo 3.13 的 Python 绑定。**
-  根因 A：pybind 枚举的 `__eq__` 对 numpy 整数返回 False，`np.int32 in (enum, enum)` 对每个关节都为 False；命中 robosuite 1.4.1 `binding_utils.py:521,546` 与本仓库 `warp_libero_reward.py:477`（`close`/`turnon` 谓词被标 unsupported）。
-  根因 B：`mjData.qM` 移除，`mj_fullM` 改为 `(m, d, dst)`；命中 robosuite `base_controller.py:156` 的 OSC 质量矩阵。
-  robosuite 两处只在克隆环境打补丁（`patches/*.patch`），仓库一处 int 化两侧，3.9 上同一组测试 21/21 不变。
-- ⚠️ **仓库的 NEWTON pivot floor 在 3.13 上装不上。**
-  `mjwarp_newton_pivot_floor.py` 按名字绑 3.10.0.2 的 solver 符号；3.13 把 blocked 路径搬进 `block_cholesky` 并改成带 `vector_size` 的 `_newton_func`，小 nv kernel 改 7 参，两条路径仍无 pivot 检查。
-  本轮新栈全部运行 pivot floor 关闭；`pipeline/env` 全套新栈 203 passed，新增失败 46 个全部归它。
-- ⚠️ **ccd 碰撞 kernel 的模块在本进程内现编译会崩，从预填缓存加载则正常。**
-  两臂并行 `KeyError: 'ccd_kernel_builder…_smem_bytes'`；错峰 6 分钟 gsplat 仍崩；gsplat 单独 + 默认缓存在两张卡各 1 局正常；gsplat 单独 + 全新空缓存在第一次 reset 就崩，native 臂 + 空缓存也以同一哈希崩。
-  对策：先跑一次测试或冒烟把缓存填满，同一时间只让一个 mujoco_warp 进程用它；两臂并行这一条在 3.13 栈上暂时不成立。
-- **上游内置 splat 渲染是世界系静态的。**
-  `types.py:2605` "Splat centers in world coordinates"，无 body 绑定；只能替换静态背景，被抓物体仍走 socket 服务或每步变换 + `refit`。
-- 证据：`results/gen2sim2real_s1/w7-20260915T040000Z-0c3b985-mj313-spike/`。
+- **验收是逐用例对齐，不是「跑通了」。**
+  在**全新** Warp 缓存上跑 `pipeline/env` 全套：251 passed / 5 failed / 2 skipped，与 3.10.0.2 基线计数完全相同，`NEW bad on mj313 only: 0`，那 5 个失败是基线里就有的同一批。
+  这条覆盖 CPU oracle 逐步 parity、质量 parity、有序 reset 扫描与区域谓词。
+- **现有 OpenVLA-OFT 权重不用改。**
+  W3 闭环 native 臂 20 局 20/20、gsplat 臂 20 局 20/20，`ONSETS=0`；与 3.9 栈的 `native20.json` 逐 episode 对齐，20 个最近邻全在对角线上。
+  墙钟 1147.8 → 641.2 s，MJWarp 渲染 448.4 → 9.35 s（⚠️ 倍数是计时器读数，Warp 启动异步、同步点是否被搬走未验）。
+- **三处绑定不兼容，两个根因，都在 MuJoCo 3.13 的 Python 绑定。**
+  根因 A：pybind 枚举的 `__eq__` 对 numpy 整数返回 False，于是 `np.int32 == enum` 为真而 `np.int32 in (enum, enum)` 为假；命中 robosuite 1.4.1 两处与本仓库 `warp_libero_reward.py:477`（`close`/`turnon` 被误判为不支持的谓词）。
+  根因 B：`mjData.qM` 移除、`mj_fullM` 改签名；命中 robosuite OSC 与 `test_warp_torque_osc.py`。
+  robosuite 两处只在环境内打补丁并写进 `pipeline/meta/README_warp.md`，仓库两处 int 化/分版本，老栈行为不变。
+- **NEWTON pivot floor 已移植到 3.13 并重新鉴定。**
+  关键是拦截点：3.13 的两个公开包装都转调同一个私有工厂，替换它一处覆盖两条路径；分解循环逐行未变，仍是裸的 `wp.tile_cholesky_inplace`，变的只有尾部与小 nv kernel 的参数个数。
+  尾部复用上游自己的 `_create_newton_decrement_func`，所以不触发修复的世界与 stock 逐位相同。
+  `test_mjwarp_newton_pivot_floor.py` 9/9，含 nv=57 与 nv=22/24 的真实 CUDA RED/GREEN。
+- ⚠️ **新增 `mjwarp_ccd_kernel_cache_guard.py`：CCD kernel 的名字会与编译出的符号错位。**
+  `Kernel.get_mangled_name` 会缓存带哈希后缀的名字，而 Warp 可能在注册后重算 `kernel.hash`；CCD kernel 是 `module="unique"`，一旦两者不一致，加载的二进制里就没有这个符号，`wp_cuda_get_kernel` 打印 `named symbol not found`，随后 `meta[...]` 抛 `KeyError`。
+  守卫捕获后清掉 `_mangled_name` 并 `module.mark_modified()` 重查一次，第二次仍失败就原样抛出；只改启动网格宽度的计算，不碰接触、求解器、几何、增益、奖励或谓词。
+- ⚠️ **两条 spike 段写错的结论，已就地更正。**
+  「预先填满缓存即可绕开」不成立：已填满的缓存上 stock 仍会在没见过的变体上崩，全套 33 个失败就是在填满的缓存上发生的。
+  「回落到 `naconmax` 会让凸体窄相位完全不跑」也不成立：三种条件下每 chunk 活跃接触数都在 30–45。
+  回落方案被否的真实理由是它留着陈旧名字、让 Warp 每次启动继续打印 `named symbol not found`——把响亮的崩溃换成安静的崩溃。
+- **判别方法本身是本轮的教训。**
+  `qpos` 有限、不抛异常、接触数正常，这三项在被否决的方案下同样成立；接触数在 stock 自己两次运行之间就摆动 29–46。
+  把三个候选分开的是仓库自己的门跑成什么样，不是任何单一物理量。
+- 证据：`results/gen2sim2real_s1/w7-20260915T040000Z-0c3b985-mj313-switch/`。
 
 ## 2026-09-14
 

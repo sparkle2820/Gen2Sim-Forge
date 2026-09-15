@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Fail-closed NEWTON pivot floor for MJWarp 3.10.0.2.
+"""Fail-closed NEWTON pivot floor for MJWarp 3.13.
 
 LIBERO's source MJCF uses NEWTON with stiff elliptic contacts.  In float32 the
 assembled constraint Hessian can lose positive definiteness even when the
-underlying problem is positive definite.  MJWarp 3.10.0.2 dispatches the
+underlying problem is positive definite.  MJWarp dispatches the
 Newton-direction Cholesky solve on two different, unguarded code paths keyed
-purely by ``nv`` (see ``solver._BLOCK_CHOLESKY_DIM = 32``):
+purely by ``nv`` (see ``solver._BLOCK_CHOLESKY_DIM = 32``) -- the split is the
+same in 3.10.0.2 and 3.13, and neither version guards either path:
 
 * ``nv > 32`` -- an augmented *blocked* Cholesky factorization
-  (``create_blocked_cholesky_augmented_factorize_solve_func``), panelled into
-  tiles with an augmented RHS border in the final block.
+  (``block_cholesky._create_blocked_cholesky_augmented_factorize_solve_func``
+  in 3.13), panelled into tiles with an augmented RHS border in the final
+  block.
 * ``nv <= 32`` -- a single dense *unblocked* tile factorization
   (``_update_gradient_cholesky``): one ``wp.tile_cholesky_inplace`` call over
   the whole ``nv x nv`` block, fed straight into ``wp.tile_cholesky_solve``.
@@ -55,6 +57,29 @@ Important limits:
 * source anchors are checked before replacement on *both* paths.  An upgraded
   MJWarp must be re-qualified instead of accepting a patch that no longer
   reaches its target.
+
+Ported from 3.10.0.2 on 2026-09-15.  The factorization loop needed no change --
+3.13's ``_create_blocked_cholesky_augmented_factorize_solve_func`` is
+line-for-line the stock 3.10.0.2 algorithm, still calling bare
+``wp.tile_cholesky_inplace`` with no pivot check on both paths.  Three things
+moved:
+
+* the blocked factory left ``solver`` for ``block_cholesky``, and both public
+  wrappers (plain and ``_newton_``) now funnel through one private factory
+  that takes ``(block_size, matrix_size_static, with_newton_decrement,
+  vector_size_static)``.  Patching that private factory covers both wrappers;
+* the Newton variant no longer just stores the solution -- it negates it into
+  ``search`` and returns ``wp.vec2(search_dot, newton_decrement)``.  Upstream's
+  own ``_create_newton_decrement_func`` is reused for that tail rather than
+  reimplemented, so a world that needs no repair stays bit-identical;
+* the ``nv<=32`` kernel grew from 5 to 7 arguments (``ctx_search_out``,
+  ``ctx_search_dot_out``, ``ctx_newton_decrement_out`` replace
+  ``ctx_Mgrad_out``) and gained ``grid_stride=False``.
+
+This module targets 3.13 only.  Against 3.10.0.2 the source anchors fail
+closed, which is the intended behaviour: that stack is the archived baseline
+(see ``results/gen2sim2real_s1/w7-20260915T040000Z-0c3b985-mj313-switch/``), not
+a supported target.
 """
 from __future__ import annotations
 
@@ -65,6 +90,19 @@ from typing import Any
 import warp as wp
 
 from mujoco_warp._src.types import MJ_MINVAL
+
+# 3.13-only symbols.  Importing them at module scope would turn "this MJWarp is
+# not the qualified one" into an ImportError raised from inside whatever
+# imported this module, which is the opposite of the fail-closed contract
+# below: the refusal has to come from the qualification gate, naming what it
+# checked.  On 3.10.0.2 these stay None and `_assert_supported_source` raises
+# E_NEWTON_PIVOT_FLOOR_SOURCE_UNREADABLE.
+try:  # pragma: no cover - exercised by whichever MJWarp is installed
+    from mujoco_warp._src.block_cholesky import _create_newton_decrement_func
+    from mujoco_warp._src.block_cholesky import solve_search_sums
+except ImportError:  # MJWarp < 3.13
+    _create_newton_decrement_func = None
+    solve_search_sums = None
 
 
 FLOAT32_EPS = 1.1920929e-07
@@ -78,7 +116,17 @@ _EXPECTED_FACTORY_MARKERS = (
     "return blocked_cholesky_augmented_factorize_solve_func",
 )
 _EXPECTED_CALLER_MARKER = (
-    "create_blocked_cholesky_augmented_factorize_solve_func(TILE_SIZE, matrix_size)"
+    "create_blocked_cholesky_augmented_factorize_solve_newton_func("
+    "TILE_SIZE, matrix_size, vector_size)"
+)
+# The private factory both public wrappers funnel through; patching it is what
+# makes one replacement cover the plain and the Newton variant.
+_BLOCKED_PRIVATE_FACTORY = "_create_blocked_cholesky_augmented_factorize_solve_func"
+_EXPECTED_WRAPPER_MARKERS = (
+    "return _create_blocked_cholesky_augmented_factorize_solve_func("
+    "block_size, matrix_size_static, False, 0)",
+    "return _create_blocked_cholesky_augmented_factorize_solve_func("
+    "block_size, matrix_size_static, True, vector_size_static)",
 )
 
 # --- nv<=32 unblocked single-tile path (solver._update_gradient_cholesky) ---
@@ -90,6 +138,9 @@ _SMALL_NV_EXPECTED_FACTORY_MARKERS = (
     'wp.tile_cholesky_inplace(mat_tile, fill_mode="upper")',
     "input_tile = wp.tile_load(ctx_grad_in[worldid], shape=TILE_SIZE)",
     'output_tile = wp.tile_cholesky_solve(mat_tile, input_tile, fill_mode="upper")',
+    # 3.13 folds the negation and both reductions into the same kernel.
+    "sums = wp.tile_reduce(wp.add, wp.tile_map("
+    "solve_search_sums, input_tile, output_tile))[0]",
 )
 _SMALL_NV_EXPECTED_CALLER_MARKER = "_update_gradient_cholesky(m.nv, skip_noflip)"
 
@@ -196,9 +247,19 @@ def tile_zero_deficient_rows(
 
 @lru_cache(maxsize=None)
 def create_floored_blocked_factorize_solve_func(
-    block_size: int, matrix_size_static: int
+    block_size: int,
+    matrix_size_static: int,
+    with_newton_decrement: bool,
+    vector_size_static: int,
 ):
-    """Stock augmented blocked solve plus a deficient-pivot repair path."""
+    """Stock augmented blocked solve plus a deficient-pivot repair path.
+
+    The signature mirrors 3.13's private
+    ``_create_blocked_cholesky_augmented_factorize_solve_func``: the plain
+    public wrapper passes ``(False, 0)`` and the Newton one passes
+    ``(True, vector_size)``.
+    """
+    WITH_NEWTON_DECREMENT = with_newton_decrement
     border_size = block_size - 1
 
     @wp.func
@@ -412,7 +473,21 @@ def create_floored_blocked_factorize_solve_func(
             )
             wp.tile_upper_solve_inplace(u_block, value)
 
-        wp.tile_store(x, rhs_tile, offset=(0, 0), bounds_check=False)
+        # 3.13 tail.  The Newton variant negates the solution into ``search``
+        # and returns (search_dot, newton_decrement); the plain variant only
+        # stores.  Upstream's own decrement func is reused rather than
+        # reimplemented, so a world that needed no repair comes out
+        # bit-identical to stock.
+        sums = wp.vec2(0.0)
+        if wp.static(WITH_NEWTON_DECREMENT):
+            sums = wp.static(
+                _create_newton_decrement_func(
+                    matrix_size_static, vector_size_static
+                )
+            )(rhs_tile, b, x)
+        else:
+            wp.tile_store(x, rhs_tile, offset=(0, 0), bounds_check=False)
+        return sums
 
     return factorize_solve
 
@@ -445,7 +520,7 @@ def create_floored_small_nv_cholesky_func(tile_size: int, skip_noflip: bool = Fa
     """
     SKIP_NOFLIP = skip_noflip
 
-    @wp.kernel(module="unique", enable_backward=False)
+    @wp.kernel(module="unique", enable_backward=False, grid_stride=False)
     def kernel(
         # In:
         ctx_grad_in: wp.array2d[float],
@@ -453,7 +528,9 @@ def create_floored_small_nv_cholesky_func(tile_size: int, skip_noflip: bool = Fa
         state_changed_count_in: wp.array[int],
         ctx_done_in: wp.array[bool],
         # Out:
-        ctx_Mgrad_out: wp.array2d[float],
+        ctx_search_out: wp.array2d[float],
+        ctx_search_dot_out: wp.array[float],
+        ctx_newton_decrement_out: wp.array[float],
     ):
         worldid = wp.tid()
         TILE_SIZE = wp.static(tile_size)
@@ -485,33 +562,76 @@ def create_floored_small_nv_cholesky_func(tile_size: int, skip_noflip: bool = Fa
 
         input_tile = wp.tile_load(ctx_grad_in[worldid], shape=TILE_SIZE)
         output_tile = wp.tile_cholesky_solve(mat_tile, input_tile, fill_mode="upper")
-        wp.tile_store(ctx_Mgrad_out[worldid], output_tile)
+        sums = wp.tile_reduce(
+            wp.add, wp.tile_map(solve_search_sums, input_tile, output_tile)
+        )[0]
+        ctx_search_dot_out[worldid] = sums[0]
+        ctx_newton_decrement_out[worldid] = sums[1]
+        wp.tile_store(
+            ctx_search_out[worldid], wp.tile_map(wp.mul, output_tile, -1.0)
+        )
 
     return kernel
 
 
+def _normalize(text: str) -> str:
+    """Collapse whitespace so a marker survives upstream re-wrapping.
+
+    Upstream writes these calls on one long line; this module wraps them to
+    stay readable.  Comparing on collapsed whitespace keeps the anchor about
+    the code rather than the line breaks.
+    """
+    return " ".join(text.split())
+
+
 def _assert_supported_source(solver) -> None:
+    from mujoco_warp._src import block_cholesky
+
     try:
         factory_source = inspect.getsource(
-            solver.create_blocked_cholesky_augmented_factorize_solve_func
+            getattr(block_cholesky, _BLOCKED_PRIVATE_FACTORY)
         )
-        caller_source = inspect.getsource(
-            solver._update_gradient_cholesky_blocked
+        wrapper_source = _normalize(
+            inspect.getsource(
+                block_cholesky.create_blocked_cholesky_augmented_factorize_solve_func
+            )
+            + inspect.getsource(
+                block_cholesky
+                .create_blocked_cholesky_augmented_factorize_solve_newton_func
+            )
         )
-    except (OSError, TypeError) as exc:
+        caller_source = _normalize(
+            inspect.getsource(solver._update_gradient_cholesky_blocked)
+        )
+    except (OSError, TypeError, AttributeError) as exc:
         raise RuntimeError(
             "E_NEWTON_PIVOT_FLOOR_SOURCE_UNREADABLE: cannot verify MJWarp "
-            "blocked Cholesky before patching"
+            "blocked Cholesky before patching. On MJWarp 3.10.0.2 the factory "
+            "still lives in `solver`; this module targets 3.13. To run the "
+            "archived 3.10.0.2 baseline, either set `newton_pivot_floor: "
+            "False` or check out this file from before the 2026-09-15 port."
         ) from exc
+    if _create_newton_decrement_func is None:
+        raise RuntimeError(
+            "E_NEWTON_PIVOT_FLOOR_SOURCE_UNREADABLE: MJWarp is missing "
+            "`block_cholesky._create_newton_decrement_func`, so this is not "
+            "the qualified 3.13 layout. See the message above for the two "
+            "ways to run the archived 3.10.0.2 baseline."
+        )
     missing = [
         marker for marker in _EXPECTED_FACTORY_MARKERS
         if marker not in factory_source
     ]
-    if missing or _EXPECTED_CALLER_MARKER not in caller_source:
+    missing += [
+        marker for marker in _EXPECTED_WRAPPER_MARKERS
+        if _normalize(marker) not in wrapper_source
+    ]
+    if missing or _normalize(_EXPECTED_CALLER_MARKER) not in caller_source:
         raise RuntimeError(
             "E_NEWTON_PIVOT_FLOOR_UPSTREAM_DRIFT: MJWarp's blocked Cholesky "
-            f"no longer matches the qualified 3.10.0.2 source; missing={missing}, "
-            f"caller_match={_EXPECTED_CALLER_MARKER in caller_source}. "
+            f"no longer matches the qualified 3.13 source; missing={missing}, "
+            "caller_match="
+            f"{_normalize(_EXPECTED_CALLER_MARKER) in caller_source}. "
             "Re-derive and re-run the RED/locality/closed-loop gates."
         )
 
@@ -525,14 +645,16 @@ def _assert_supported_small_nv_source(solver) -> None:
             "E_NEWTON_PIVOT_FLOOR_SMALL_NV_SOURCE_UNREADABLE: cannot verify "
             "MJWarp's nv<=32 single-tile Cholesky before patching"
         ) from exc
+    factory_source = _normalize(factory_source)
+    caller_source = _normalize(caller_source)
     missing = [
         marker for marker in _SMALL_NV_EXPECTED_FACTORY_MARKERS
-        if marker not in factory_source
+        if _normalize(marker) not in factory_source
     ]
     if missing or _SMALL_NV_EXPECTED_CALLER_MARKER not in caller_source:
         raise RuntimeError(
             "E_NEWTON_PIVOT_FLOOR_SMALL_NV_UPSTREAM_DRIFT: MJWarp's nv<=32 "
-            f"single-tile Cholesky no longer matches the qualified 3.10.0.2 "
+            f"single-tile Cholesky no longer matches the qualified 3.13 "
             f"source; missing={missing}, caller_match="
             f"{_SMALL_NV_EXPECTED_CALLER_MARKER in caller_source}. Re-derive "
             "and re-run the small-nv RED/GREEN gate before admitting this "
@@ -571,7 +693,7 @@ def install_for_model(mjm) -> dict:
     """Install once per path and validate that this model uses a guarded path.
 
     Both the ``nv>32`` blocked path and the ``nv<=32`` single-tile path are
-    unguarded in stock MJWarp 3.10.0.2 (see module docstring for the real
+    unguarded in stock MJWarp 3.13 (see module docstring for the real
     CUDA kernel evidence).  A process that evaluates a mix of task models
     (LIBERO nv ranges roughly 22-57) installs whichever guard(s) its models
     actually dispatch to; the two patches touch different ``solver``
@@ -612,12 +734,18 @@ def install_for_model(mjm) -> dict:
             **model,
         }
 
+    from mujoco_warp._src import block_cholesky
+
     _assert_supported_source(solver)
-    _ORIGINAL_FACTORY = (
-        solver.create_blocked_cholesky_augmented_factorize_solve_func
-    )
-    solver.create_blocked_cholesky_augmented_factorize_solve_func = (
-        create_floored_blocked_factorize_solve_func
+    # Patch the ONE private factory both public wrappers call, so the plain and
+    # the Newton variant are covered by a single replacement.  The wrappers
+    # resolve it as a module global at call time, so solver's import-time
+    # binding of the wrappers does not need touching.
+    _ORIGINAL_FACTORY = getattr(block_cholesky, _BLOCKED_PRIVATE_FACTORY)
+    setattr(
+        block_cholesky,
+        _BLOCKED_PRIVATE_FACTORY,
+        create_floored_blocked_factorize_solve_func,
     )
     _INSTALLED = True
     return {

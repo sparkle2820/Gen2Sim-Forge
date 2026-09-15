@@ -329,6 +329,24 @@ made it into `docs/`.
 - **Check whether an upstream issue's fix is already in the installed version**
   before citing it as a cause. `mujoco_warp#1500` was written into memory as
   the root cause; its fix is right there in `solver.py` of the pinned 3.10.0.2.
+- **A pybind enum compares equal to a numpy int but is not *in* a tuple of
+  them.** From MuJoCo 3.13, `mjtJoint.__eq__` answers `False` (not
+  `NotImplemented`) for a `numpy.int32`, so Python never tries the reflected
+  comparison. `m.jnt_type[jid] == mujoco.mjtJoint.mjJNT_HINGE` is still `True`
+  while `m.jnt_type[jid] in (mjJNT_HINGE, mjJNT_SLIDE)` is `False` **for every
+  joint** — a membership test that silently classifies the whole model as
+  unsupported. It cost three separate sites: robosuite 1.4.1's
+  `get_joint_qpos_addr`/`get_joint_qvel_addr` (every LIBERO env failed to
+  construct) and this repo's `warp_libero_reward._articulation_spec`, where it
+  turned `close`/`turnon` into "unsupported goal predicate" on t3/t8. Write
+  `int(...)` on both sides. Grep for `in (mujoco.mjt` across a *multi-line*
+  match — the repo's one occurrence was wrapped across three lines.
+- **`mjData.qM` no longer exists.** MuJoCo 3.10 removed the legacy sparse
+  ancestor-walk inertia matrix; the joint-space inertia lives only in the CSR
+  `mjData.M`, and `mj_fullM` changed from `(m, dst, M)` to `(m, d, dst)`. The
+  failure is loud (`AttributeError`), but it lands inside robosuite's OSC
+  controller, so it reads as a robosuite bug rather than a version bump.
+  Pinned by the version branch in `test_warp_torque_osc.py`.
 - **n=1 outcome flips are not mechanism evidence.** 528 steps of contact-rich
   manipulation is chaotic; even changing batch size perturbs it through cuBLAS
   reduction order. Establish a noise floor first — the measured one here is

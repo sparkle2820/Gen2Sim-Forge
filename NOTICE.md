@@ -7,7 +7,7 @@
 | [CoACD](https://github.com/SarahWeiii/CoACD) | MIT | release `1.0.11`，commit `b678aa0802996fa03e1ec0e68bd05acf8cd20cf9`（submodule `3rd/cdt` = `ec03b30`，`CDT/tests/Catch2` = `914aeec`，shallow） | 只作为 Python 包 `coacd==1.0.11` 调用，**未修改源码**。官方 wheel SHA256 `a60f700a52e5b40462e508c14bb756cd63ce7e6a95ff72ae0b1592be1dbb0106`，与 PyPI 公布 digest 一致 |
 | [openvla-oft](https://github.com/moojink/openvla-oft) | MIT | fork 自 upstream main | 我们的改动以 `pipeline/upstream_patches/*.patch` 形式交付，**不复制上游源码** |
 | [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) | 见上游 | `0.1.0` (editable) | 只读使用其任务、资产、initial states 和 `_check_success`；**未覆盖任何原始 MJCF / mesh** |
-| [mujoco_warp](https://github.com/google-deepmind/mujoco_warp) | Apache-2.0 | 官方 PyPI `3.10.0.2`（Google DeepMind × NVIDIA，Newton 项目的一部分） | 只作为依赖调用，**未打本地物理补丁** |
+| [mujoco_warp](https://github.com/google-deepmind/mujoco_warp) | Apache-2.0 | 官方 PyPI `3.13.0`（Google DeepMind × NVIDIA，Newton 项目的一部分） | 只作为依赖调用，**未打本地物理补丁** |
 | [MuJoCo](https://github.com/google-deepmind/mujoco) | Apache-2.0 | `3.9.0`（评估侧另用 `3.2.3`） | 只作为依赖调用 |
 | [robosuite](https://github.com/ARISE-Initiative/robosuite) | MIT | `1.4.1` | 只作为依赖调用 |
 | [manifold3d](https://github.com/elalish/manifold) | Apache-2.0 | `3.4.1` | 仅用于 `simple_rack` 的 watertight boolean union 预处理 |

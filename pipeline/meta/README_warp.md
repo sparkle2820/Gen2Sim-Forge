@@ -17,7 +17,7 @@ for large-scale GPU RL.
 Use the official PyPI package on Python 3.10 or newer:
 
 ```bash
-pip install "mujoco-warp>=3.10.0.2,<4"
+pip install "mujoco-warp>=3.13.0,<4" "mujoco>=3.13.0"
 export MUJOCO_GL=osmesa  # only needed while LIBERO compiles the host MjModel
 ```
 
@@ -26,11 +26,28 @@ development, but its repository root (the directory containing the
 `mujoco_warp/` package) must be on `PYTHONPATH`. Do not put the checkout's parent
 directory there: Python may resolve an empty namespace package.
 
-The minimum version is intentional. A 500-world, 220-control-step stress test on
-the original LIBERO collision model produced non-finite worlds with the older
-2026-06-17 source commit `f2203cb`; official `mujoco-warp 3.10.0.2` completed the
-same test with zero failures. This is a measured compatibility floor, not a
-machine-specific patch.
+The minimum version is intentional, and it has moved twice. A 500-world,
+220-control-step stress test on the original LIBERO collision model produced
+non-finite worlds with the 2026-06-17 source commit `f2203cb`; `mujoco-warp
+3.10.0.2` completed the same test with zero failures. The floor moved again to
+`3.13.0` on 2026-09-15 when the whole stack was upgraded (see the W7 entry in
+`CHANGELOG.md`): `mujoco-warp 3.13` requires `mujoco>=3.12`, and MuJoCo 3.10
+removed `mjData.qM`, so the two cannot be mixed. These are measured
+compatibility floors, not machine-specific patches.
+
+Two consumers outside this repo need a source edit under 3.13, because
+robosuite 1.4.1 predates both binding changes:
+
+* `robosuite/utils/binding_utils.py` — `get_joint_qpos_addr` and
+  `get_joint_qvel_addr` test `joint_type in (mjJNT_HINGE, mjJNT_SLIDE)`, which
+  is `False` for every joint once the enum stops comparing equal to a numpy
+  int. Wrap both sides in `int()`.
+* `robosuite/controllers/base_controller.py` — the OSC mass matrix reads
+  `sim.data.qM`, removed in MuJoCo 3.10. Branch on `hasattr(data, "qM")` and
+  call `mj_fullM(m, d, dst)` otherwise.
+
+Both patches, and the diffs as applied on the GPU box, are archived under
+`results/gen2sim2real_s1/w7-20260915T040000Z-0c3b985-mj313-switch/patches/`.
 
 ## Run the throughput benchmark (the proof)
 
