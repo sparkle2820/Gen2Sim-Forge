@@ -1,0 +1,137 @@
+[
+ {
+  "file": "sample_512.glb",
+  "before": {
+   "vertices": 696496,
+   "faces": 964362,
+   "watertight": false,
+   "euler_number": 16196,
+   "volume_cm3": null
+  },
+  "routes": {
+   "fill_holes": {
+    "seconds": 4.7,
+    "vertices": 696479,
+    "faces": 975764,
+    "watertight": false,
+    "euler_number": 26650,
+    "volume_cm3": null,
+    "deviation": {
+     "a_to_b_mean_mm": 3.8755243353440756e-05,
+     "a_to_b_p99_mm": 5.721958498152797e-14,
+     "a_to_b_max_mm": 0.07019025327097143,
+     "b_to_a_mean_mm": 5.006612268833525e-05,
+     "b_to_a_p99_mm": 5.721958498152797e-14,
+     "b_to_a_max_mm": 0.18203094065689795
+    }
+   },
+   "manifold": {
+    "seconds": 0.2,
+    "vertices": 0,
+    "faces": 0,
+    "watertight": false,
+    "euler_number": 0,
+    "volume_cm3": null,
+    "deviation": {}
+   },
+   "voxel_1/256": {
+    "error": "ModuleNotFoundError: No module named 'skimage'",
+    "seconds": 8.0
+   },
+   "voxel_1/512": {
+    "error": "ModuleNotFoundError: No module named 'skimage'",
+    "seconds": 32.9
+   }
+  }
+ },
+ {
+  "file": "sample_1024_cascade.glb",
+  "before": {
+   "vertices": 800792,
+   "faces": 970194,
+   "watertight": false,
+   "euler_number": 37327,
+   "volume_cm3": null
+  },
+  "routes": {
+   "fill_holes": {
+    "seconds": 5.6,
+    "vertices": 800767,
+    "faces": 995103,
+    "watertight": false,
+    "euler_number": 61302,
+    "volume_cm3": null,
+    "deviation": {
+     "a_to_b_mean_mm": 9.14824101555819e-05,
+     "a_to_b_p99_mm": 5.887846720064156e-14,
+     "a_to_b_max_mm": 0.11630765013226654,
+     "b_to_a_mean_mm": 0.00011140425651463862,
+     "b_to_a_p99_mm": 6.206335383118183e-14,
+     "b_to_a_max_mm": 0.17398159012211686
+    }
+   },
+   "manifold": {
+    "seconds": 0.1,
+    "vertices": 0,
+    "faces": 0,
+    "watertight": false,
+    "euler_number": 0,
+    "volume_cm3": null,
+    "deviation": {}
+   },
+   "voxel_1/256": {
+    "error": "ModuleNotFoundError: No module named 'skimage'",
+    "seconds": 10.0
+   },
+   "voxel_1/512": {
+    "error": "ModuleNotFoundError: No module named 'skimage'",
+    "seconds": 40.8
+   }
+  }
+ },
+ {
+  "file": "sample_1024.glb",
+  "before": {
+   "vertices": 868051,
+   "faces": 983096,
+   "watertight": false,
+   "euler_number": 51946,
+   "volume_cm3": null
+  },
+  "routes": {
+   "fill_holes": {
+    "seconds": 6.2,
+    "vertices": 868013,
+    "faces": 1018984,
+    "watertight": false,
+    "euler_number": 87032,
+    "volume_cm3": null,
+    "deviation": {
+     "a_to_b_mean_mm": 6.974981390460518e-05,
+     "a_to_b_p99_mm": 5.78732454931545e-14,
+     "a_to_b_max_mm": 0.0903020897014047,
+     "b_to_a_mean_mm": 0.00015265023396448233,
+     "b_to_a_p99_mm": 6.206335383118183e-14,
+     "b_to_a_max_mm": 0.35885624594301263
+    }
+   },
+   "manifold": {
+    "seconds": 0.1,
+    "vertices": 0,
+    "faces": 0,
+    "watertight": false,
+    "euler_number": 0,
+    "volume_cm3": null,
+    "deviation": {}
+   },
+   "voxel_1/256": {
+    "error": "ModuleNotFoundError: No module named 'skimage'",
+    "seconds": 11.1
+   },
+   "voxel_1/512": {
+    "error": "ModuleNotFoundError: No module named 'skimage'",
+    "seconds": 45.2
+   }
+  }
+ }
+]

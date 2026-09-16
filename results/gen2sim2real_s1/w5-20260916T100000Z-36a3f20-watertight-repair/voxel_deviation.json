@@ -1,0 +1,78 @@
+[
+ {
+  "pitch": "1/64",
+  "faces": 29278,
+  "vertices": 14467,
+  "watertight": true,
+  "euler": -172,
+  "volume_unitbox": 0.11493190129597981,
+  "orig_to_rep_mm": {
+   "mean": 18.485468365457177,
+   "p99": 47.89062428602608,
+   "max": 70.27526486319559
+  },
+  "rep_to_orig_mm": {
+   "mean": 9.867676839323737,
+   "p99": 16.85372456374585,
+   "max": 22.803548588253943
+  },
+  "method": "nearest-vertex KD-tree; upper bound on surface distance"
+ },
+ {
+  "pitch": "1/128",
+  "faces": 215574,
+  "vertices": 107175,
+  "watertight": true,
+  "euler": -612,
+  "volume_unitbox": 0.05072967211405436,
+  "orig_to_rep_mm": {
+   "mean": 7.01848134557672,
+   "p99": 22.60889112810907,
+   "max": 42.71861998150438
+  },
+  "rep_to_orig_mm": {
+   "mean": 5.139321905094927,
+   "p99": 8.479605740612213,
+   "max": 10.360368279117122
+  },
+  "method": "nearest-vertex KD-tree; upper bound on surface distance"
+ },
+ {
+  "pitch": "1/256",
+  "faces": 976138,
+  "vertices": 487035,
+  "watertight": true,
+  "euler": -1034,
+  "volume_unitbox": 0.03606884926557541,
+  "orig_to_rep_mm": {
+   "mean": 3.688045022158272,
+   "p99": 19.06449851374557,
+   "max": 40.74166292101572
+  },
+  "rep_to_orig_mm": {
+   "mean": 3.1614820395790852,
+   "p99": 5.194561229768443,
+   "max": 6.811666136795042
+  },
+  "method": "nearest-vertex KD-tree; upper bound on surface distance"
+ },
+ {
+  "pitch": "1/384",
+  "faces": 2299414,
+  "vertices": 1148177,
+  "watertight": true,
+  "euler": -1530,
+  "volume_unitbox": 0.030695492885106118,
+  "orig_to_rep_mm": {
+   "mean": 2.5736537009269473,
+   "p99": 14.698788447704874,
+   "max": 40.27689245110176
+  },
+  "rep_to_orig_mm": {
+   "mean": 2.5815521621498836,
+   "p99": 4.6185700132731,
+   "max": 6.611610248604941
+  },
+  "method": "nearest-vertex KD-tree; upper bound on surface distance"
+ }
+]
