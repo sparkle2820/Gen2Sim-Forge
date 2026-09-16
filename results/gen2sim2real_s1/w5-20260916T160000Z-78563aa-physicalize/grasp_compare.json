@@ -1,0 +1,46 @@
+[
+ {
+  "tag": "benchmark",
+  "hulls": 1,
+  "mass_kg": 0.024563735950476957,
+  "poses_passed": 0,
+  "poses_total": 18,
+  "verdict": "FAIL",
+  "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    d    s    s    s    d\n     h=0.5:  s    d    d    s    d    d\n     h=0.7:  d    d    d    s    d    d\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+  "negatives": {
+   "no_hulls": "FAIL",
+   "frictionless": "FAIL",
+   "wide_gap": "FAIL"
+  },
+  "non_discriminating": [],
+  "cavity": {
+   "verdict": "NOT_APPLICABLE",
+   "cavity_depth_m": 0.0,
+   "probe_radius_m": 0.008,
+   "reason": "cavity is 0.0 mm deep; the 16.0 mm probe cannot enter"
+  },
+  "best": null
+ },
+ {
+  "tag": "generated",
+  "hulls": 1,
+  "mass_kg": 0.02517443253515427,
+  "poses_passed": 0,
+  "poses_total": 18,
+  "verdict": "FAIL",
+  "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    s    s    s    s    s\n     h=0.5:  s    s    s    s    s    s\n     h=0.7:  s    s    s    s    s    s\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+  "negatives": {
+   "no_hulls": "FAIL",
+   "frictionless": "FAIL",
+   "wide_gap": "FAIL"
+  },
+  "non_discriminating": [],
+  "cavity": {
+   "verdict": "NOT_APPLICABLE",
+   "cavity_depth_m": 0.010812499999999996,
+   "probe_radius_m": 0.008,
+   "reason": "cavity is 10.8 mm deep; the 16.0 mm probe cannot enter"
+  },
+  "best": null
+ }
+]

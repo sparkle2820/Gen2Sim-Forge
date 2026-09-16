@@ -1,0 +1,114 @@
+[
+ {
+  "tag": "benchmark",
+  "source": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/textured.obj",
+  "raw": {
+   "vertices": 16222,
+   "faces": 28588,
+   "watertight": false,
+   "euler": 69
+  },
+  "extents_mm": [
+   66.46979999999999,
+   82.84671,
+   70.19821000000002
+  ],
+  "repaired": {
+   "vertices": 205024,
+   "faces": 410272,
+   "watertight": true,
+   "euler": -112,
+   "volume_cm3": 245.6373595047696,
+   "pitch_m": 0.000497331753094379,
+   "surface_voxels": 125933,
+   "filled_voxels": 1996425,
+   "volume_fraction_of_bbox": 0.6354315051919307
+  },
+  "decimated": {
+   "faces": 410272,
+   "watertight": true,
+   "applied": false
+  },
+  "coacd": {
+   "seconds": 2.9,
+   "hulls": 1,
+   "params": "threshold 0.02, real_metric, no_merge"
+  },
+  "inertial": {
+   "com": [
+    -7.684104079415909e-05,
+    -0.0006597249143437882,
+    -0.002024757162696437
+   ],
+   "mass_kg": 0.024563735950476957,
+   "inertia_diag": [
+    1.3580007696292519e-05,
+    1.8033598521341912e-05,
+    1.8066178800586742e-05
+   ],
+   "density_kg_m3": 100.0,
+   "source": "repaired watertight mesh at a fixed density"
+  },
+  "visual": "/root/w5_phys/benchmark/canonical.obj",
+  "hulls": [
+   "/root/w5_phys/benchmark/coacd/assets/canonical-b8f14ac86f/part_000.obj"
+  ],
+  "total_s": 14.0
+ },
+ {
+  "tag": "generated",
+  "source": "/root/w5_gen/tomato_sauce_seed43.glb",
+  "raw": {
+   "vertices": 656922,
+   "faces": 950187,
+   "watertight": false,
+   "euler": 4127
+  },
+  "extents_mm": [
+   66.64612829093934,
+   72.23043941338062,
+   87.83397148654463
+  ],
+  "repaired": {
+   "vertices": 142429,
+   "faces": 283886,
+   "watertight": true,
+   "euler": 486,
+   "volume_cm3": 251.74432535154273,
+   "pitch_m": 0.0005148809342177293,
+   "surface_voxels": 178197,
+   "filled_voxels": 1843257,
+   "volume_fraction_of_bbox": 0.5953906194143239
+  },
+  "decimated": {
+   "faces": 283886,
+   "watertight": true,
+   "applied": false
+  },
+  "coacd": {
+   "seconds": 2.0,
+   "hulls": 1,
+   "params": "threshold 0.02, real_metric, no_merge"
+  },
+  "inertial": {
+   "com": [
+    9.139682957264321e-05,
+    -5.707962893216071e-05,
+    -0.0030091021473758316
+   ],
+   "mass_kg": 0.02517443253515427,
+   "inertia_diag": [
+    1.3701446335828645e-05,
+    1.8890612869691744e-05,
+    1.90413680860841e-05
+   ],
+   "density_kg_m3": 100.0,
+   "source": "repaired watertight mesh at a fixed density"
+  },
+  "visual": "/root/w5_phys/generated/canonical.obj",
+  "hulls": [
+   "/root/w5_phys/generated/coacd/assets/canonical-8232415299/part_000.obj"
+  ],
+  "total_s": 17.3
+ }
+]
