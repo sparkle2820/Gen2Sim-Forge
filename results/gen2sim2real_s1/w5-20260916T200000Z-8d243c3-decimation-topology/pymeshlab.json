@@ -1,0 +1,482 @@
+[
+ {
+  "tag": "benchmark",
+  "reference_faces": 410272,
+  "reference_volume_cm3": 245.637356336435,
+  "runs": [
+   {
+    "label": "mc_collapse",
+    "filter": "meshing_decimation_edge_collapse_for_marching_cube_meshes",
+    "params": {},
+    "seconds": 0.36,
+    "target": null,
+    "faces": 410272,
+    "reached_target": true,
+    "watertight": true,
+    "euler": -112,
+    "volume_cm3": 245.637356336435,
+    "volume_error_pct": 0.0,
+    "ref_to_dec_mm": {
+     "mean": 0.1821395290992073,
+     "max": 0.3501480552914351
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.1821395290992073,
+     "max": 0.3501480552914351
+    }
+   },
+   {
+    "label": "qec_preserve_200000",
+    "filter": "meshing_decimation_quadric_edge_collapse",
+    "params": {
+     "targetfacenum": 200000,
+     "preservetopology": true,
+     "preserveboundary": true,
+     "preservenormal": true,
+     "planarquadric": true,
+     "autoclean": true
+    },
+    "seconds": 2.43,
+    "target": 200000,
+    "faces": 200000,
+    "reached_target": true,
+    "watertight": true,
+    "euler": -112,
+    "volume_cm3": 245.72539696437735,
+    "volume_error_pct": 0.03584170960615786,
+    "ref_to_dec_mm": {
+     "mean": 0.2708001074484419,
+     "max": 0.6117274224720984
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.19466510878705592,
+     "max": 0.4361116095554057
+    }
+   },
+   {
+    "label": "qec_plain_200000",
+    "filter": "meshing_decimation_quadric_edge_collapse",
+    "params": {
+     "targetfacenum": 200000,
+     "preservetopology": false,
+     "autoclean": true
+    },
+    "seconds": 2.33,
+    "target": 200000,
+    "faces": 200000,
+    "reached_target": true,
+    "watertight": false,
+    "euler": 277,
+    "volume_cm3": 245.736163286731,
+    "volume_error_pct": 0.04022472467936206,
+    "ref_to_dec_mm": {
+     "mean": 0.27185645992603147,
+     "max": 1.5841235616880422
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.19512066289876714,
+     "max": 0.4337113254488201
+    }
+   },
+   {
+    "label": "qec_preserve_60000",
+    "filter": "meshing_decimation_quadric_edge_collapse",
+    "params": {
+     "targetfacenum": 60000,
+     "preservetopology": true,
+     "preserveboundary": true,
+     "preservenormal": true,
+     "planarquadric": true,
+     "autoclean": true
+    },
+    "seconds": 3.89,
+    "target": 60000,
+    "faces": 60000,
+    "reached_target": true,
+    "watertight": true,
+    "euler": -112,
+    "volume_cm3": 245.71064656024137,
+    "volume_error_pct": 0.02983675809716255,
+    "ref_to_dec_mm": {
+     "mean": 0.4804307657965023,
+     "max": 1.068648971555783
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.21087432906153444,
+     "max": 0.6862599883465704
+    }
+   },
+   {
+    "label": "qec_plain_60000",
+    "filter": "meshing_decimation_quadric_edge_collapse",
+    "params": {
+     "targetfacenum": 60000,
+     "preservetopology": false,
+     "autoclean": true
+    },
+    "seconds": 3.54,
+    "target": 60000,
+    "faces": 60000,
+    "reached_target": true,
+    "watertight": false,
+    "euler": 111,
+    "volume_cm3": 245.76197764824687,
+    "volume_error_pct": 0.05073385973148896,
+    "ref_to_dec_mm": {
+     "mean": 0.4820141527847511,
+     "max": 1.671975052006396
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.21003909844046081,
+     "max": 0.6331664373017809
+    }
+   },
+   {
+    "label": "qec_preserve_20000",
+    "filter": "meshing_decimation_quadric_edge_collapse",
+    "params": {
+     "targetfacenum": 20000,
+     "preservetopology": true,
+     "preserveboundary": true,
+     "preservenormal": true,
+     "planarquadric": true,
+     "autoclean": true
+    },
+    "seconds": 4.19,
+    "target": 20000,
+    "faces": 20000,
+    "reached_target": true,
+    "watertight": true,
+    "euler": -112,
+    "volume_cm3": 245.27297326936235,
+    "volume_error_pct": -0.14834187784270791,
+    "ref_to_dec_mm": {
+     "mean": 0.8000327228106124,
+     "max": 1.8624903752873143
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.23510590555479527,
+     "max": 1.1376983307250434
+    }
+   },
+   {
+    "label": "qec_plain_20000",
+    "filter": "meshing_decimation_quadric_edge_collapse",
+    "params": {
+     "targetfacenum": 20000,
+     "preservetopology": false,
+     "autoclean": true
+    },
+    "seconds": 3.86,
+    "target": 20000,
+    "faces": 20000,
+    "reached_target": true,
+    "watertight": false,
+    "euler": 83,
+    "volume_cm3": 245.37772931760344,
+    "volume_error_pct": -0.10569525039016048,
+    "ref_to_dec_mm": {
+     "mean": 0.7878674004602388,
+     "max": 2.482484855655338
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.23275367329131616,
+     "max": 1.131934218102995
+    }
+   },
+   {
+    "label": "qec_preserve_5000",
+    "filter": "meshing_decimation_quadric_edge_collapse",
+    "params": {
+     "targetfacenum": 5000,
+     "preservetopology": true,
+     "preserveboundary": true,
+     "preservenormal": true,
+     "planarquadric": true,
+     "autoclean": true
+    },
+    "seconds": 4.36,
+    "target": 5000,
+    "faces": 5000,
+    "reached_target": true,
+    "watertight": true,
+    "euler": -112,
+    "volume_cm3": 242.3505173429854,
+    "volume_error_pct": -1.338085966430862,
+    "ref_to_dec_mm": {
+     "mean": 1.6300504368460165,
+     "max": 3.963423280981102
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.35704245763839965,
+     "max": 2.421522468919311
+    }
+   },
+   {
+    "label": "qec_plain_5000",
+    "filter": "meshing_decimation_quadric_edge_collapse",
+    "params": {
+     "targetfacenum": 5000,
+     "preservetopology": false,
+     "autoclean": true
+    },
+    "seconds": 4.03,
+    "target": 5000,
+    "faces": 5000,
+    "reached_target": true,
+    "watertight": false,
+    "euler": 31,
+    "volume_cm3": 243.72191510384766,
+    "volume_error_pct": -0.7797841749948953,
+    "ref_to_dec_mm": {
+     "mean": 1.4907338023077976,
+     "max": 3.6791127570476405
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.31848982575427365,
+     "max": 2.171284587064731
+    }
+   }
+  ]
+ },
+ {
+  "tag": "generated",
+  "reference_faces": 283886,
+  "reference_volume_cm3": 251.74432950021995,
+  "runs": [
+   {
+    "label": "mc_collapse",
+    "filter": "meshing_decimation_edge_collapse_for_marching_cube_meshes",
+    "params": {},
+    "seconds": 0.2,
+    "target": null,
+    "faces": 283886,
+    "reached_target": true,
+    "watertight": true,
+    "euler": 486,
+    "volume_cm3": 251.74432950021995,
+    "volume_error_pct": 0.0,
+    "ref_to_dec_mm": {
+     "mean": 0.18296554043491936,
+     "max": 0.36250423402661036
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.18296554043491936,
+     "max": 0.36250423402661036
+    }
+   },
+   {
+    "label": "qec_preserve_200000",
+    "filter": "meshing_decimation_quadric_edge_collapse",
+    "params": {
+     "targetfacenum": 200000,
+     "preservetopology": true,
+     "preserveboundary": true,
+     "preservenormal": true,
+     "planarquadric": true,
+     "autoclean": true
+    },
+    "seconds": 1.03,
+    "target": 200000,
+    "faces": 200000,
+    "reached_target": true,
+    "watertight": true,
+    "euler": 486,
+    "volume_cm3": 251.7899911333413,
+    "volume_error_pct": 0.018138097971061227,
+    "ref_to_dec_mm": {
+     "mean": 0.21772418931703766,
+     "max": 0.5006945781959612
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.1958637736241517,
+     "max": 0.3808377442544036
+    }
+   },
+   {
+    "label": "qec_plain_200000",
+    "filter": "meshing_decimation_quadric_edge_collapse",
+    "params": {
+     "targetfacenum": 200000,
+     "preservetopology": false,
+     "autoclean": true
+    },
+    "seconds": 0.97,
+    "target": 200000,
+    "faces": 200000,
+    "reached_target": true,
+    "watertight": false,
+    "euler": 743,
+    "volume_cm3": 251.80332648221815,
+    "volume_error_pct": 0.023435277416309932,
+    "ref_to_dec_mm": {
+     "mean": 0.21865331613186992,
+     "max": 1.879606817658525
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.1960638032416122,
+     "max": 0.39208109644546085
+    }
+   },
+   {
+    "label": "qec_preserve_60000",
+    "filter": "meshing_decimation_quadric_edge_collapse",
+    "params": {
+     "targetfacenum": 60000,
+     "preservetopology": true,
+     "preserveboundary": true,
+     "preservenormal": true,
+     "planarquadric": true,
+     "autoclean": true
+    },
+    "seconds": 2.4,
+    "target": 60000,
+    "faces": 60000,
+    "reached_target": true,
+    "watertight": true,
+    "euler": 486,
+    "volume_cm3": 251.5558547550272,
+    "volume_error_pct": -0.07486752355729652,
+    "ref_to_dec_mm": {
+     "mean": 0.4066047998082002,
+     "max": 0.8844970980615329
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.21817135136919535,
+     "max": 0.6342148103783312
+    }
+   },
+   {
+    "label": "qec_plain_60000",
+    "filter": "meshing_decimation_quadric_edge_collapse",
+    "params": {
+     "targetfacenum": 60000,
+     "preservetopology": false,
+     "autoclean": true
+    },
+    "seconds": 2.16,
+    "target": 60000,
+    "faces": 60000,
+    "reached_target": true,
+    "watertight": false,
+    "euler": 257,
+    "volume_cm3": 251.64132386523934,
+    "volume_error_pct": -0.04091676471327016,
+    "ref_to_dec_mm": {
+     "mean": 0.4273507665080602,
+     "max": 1.981081044726411
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.21403707128120628,
+     "max": 0.5448985831197756
+    }
+   },
+   {
+    "label": "qec_preserve_20000",
+    "filter": "meshing_decimation_quadric_edge_collapse",
+    "params": {
+     "targetfacenum": 20000,
+     "preservetopology": true,
+     "preserveboundary": true,
+     "preservenormal": true,
+     "planarquadric": true,
+     "autoclean": true
+    },
+    "seconds": 2.73,
+    "target": 20000,
+    "faces": 20000,
+    "reached_target": true,
+    "watertight": true,
+    "euler": 486,
+    "volume_cm3": 250.54426551269955,
+    "volume_error_pct": -0.4766995109295385,
+    "ref_to_dec_mm": {
+     "mean": 0.7357413088399144,
+     "max": 1.6747374857913124
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.25810626820887406,
+     "max": 1.0632298360195882
+    }
+   },
+   {
+    "label": "qec_plain_20000",
+    "filter": "meshing_decimation_quadric_edge_collapse",
+    "params": {
+     "targetfacenum": 20000,
+     "preservetopology": false,
+     "autoclean": true
+    },
+    "seconds": 2.44,
+    "target": 20000,
+    "faces": 20000,
+    "reached_target": true,
+    "watertight": false,
+    "euler": 74,
+    "volume_cm3": 250.97064313305836,
+    "volume_error_pct": -0.3073302062841149,
+    "ref_to_dec_mm": {
+     "mean": 0.704607164096945,
+     "max": 2.1418033413158337
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.2465437472647299,
+     "max": 0.8821892048221126
+    }
+   },
+   {
+    "label": "qec_preserve_5000",
+    "filter": "meshing_decimation_quadric_edge_collapse",
+    "params": {
+     "targetfacenum": 5000,
+     "preservetopology": true,
+     "preserveboundary": true,
+     "preservenormal": true,
+     "planarquadric": true,
+     "autoclean": true
+    },
+    "seconds": 2.93,
+    "target": 5000,
+    "faces": 5000,
+    "reached_target": true,
+    "watertight": true,
+    "euler": 486,
+    "volume_cm3": 245.45155992043212,
+    "volume_error_pct": -2.49966686132739,
+    "ref_to_dec_mm": {
+     "mean": 1.7098619299424016,
+     "max": 4.317046868960783
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.4398924451358713,
+     "max": 2.418635940418727
+    }
+   },
+   {
+    "label": "qec_plain_5000",
+    "filter": "meshing_decimation_quadric_edge_collapse",
+    "params": {
+     "targetfacenum": 5000,
+     "preservetopology": false,
+     "autoclean": true
+    },
+    "seconds": 2.56,
+    "target": 5000,
+    "faces": 5000,
+    "reached_target": true,
+    "watertight": false,
+    "euler": 5,
+    "volume_cm3": 248.72652502755784,
+    "volume_error_pct": -1.1987576755564895,
+    "ref_to_dec_mm": {
+     "mean": 1.3235381431537472,
+     "max": 2.886937878075213
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.3318115026463745,
+     "max": 1.8891006530375876
+    }
+   }
+  ]
+ }
+]

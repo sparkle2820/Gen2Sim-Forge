@@ -381,6 +381,12 @@ made it into `docs/`.
   second would have been recorded as "the 5000-face result". Read the achieved
   face count back and assert it, the way the repo already insists for effective
   config values. See `results/gen2sim2real_s1/w5-*-decimation/decision.md`.
+  The same round first concluded that quadric decimation inherently tears a
+  high-genus surface open -- and that was wrong: `pymeshlab` runs the SAME
+  algorithm with `preservetopology=True` and keeps every target watertight with
+  the Euler number unchanged. The defect was a missing option, not a property
+  of the method. A tool without the switch you need is not evidence about the
+  method; survey the tools before concluding about the algorithm.
 - **MuJoCo reads `euler` in DEGREES unless the model says otherwise.** The grasp
   sweep wrote `euler="0 0 {yaw}"` with `yaw = math.radians(az)` and declared no
   `<compiler angle="radian"/>`, so its six azimuths turned the hand by 0.00,
