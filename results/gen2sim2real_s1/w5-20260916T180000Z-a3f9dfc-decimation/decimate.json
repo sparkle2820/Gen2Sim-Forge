@@ -1,0 +1,218 @@
+[
+ {
+  "tag": "benchmark",
+  "reference_faces": 410272,
+  "reference_volume_cm3": 245.637356336435,
+  "reference_coacd": {
+   "seconds": 2.9,
+   "hulls": 1,
+   "hull_volume_cm3": 291.81921527624263
+  },
+  "targets": [
+   {
+    "target": 200000,
+    "seconds": 0.24,
+    "faces": 200000,
+    "watertight": false,
+    "euler": 58,
+    "volume_cm3": 245.7083790102549,
+    "volume_error_pct": 0.02891362896880446,
+    "ref_to_dec_mm": {
+     "mean": 0.29545256412747517,
+     "p99": 0.6922961072498761,
+     "max": 1.0079865197925013
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.18642773759556502,
+     "p99": 0.32452166899981955,
+     "max": 0.36460450820179857
+    },
+    "coacd": {
+     "seconds": 1.1,
+     "hulls": 1,
+     "hull_volume_cm3": 300.88275368844313
+    }
+   },
+   {
+    "target": 60000,
+    "seconds": 0.26,
+    "faces": 60000,
+    "watertight": false,
+    "euler": 202,
+    "volume_cm3": 245.7515532989856,
+    "volume_error_pct": 0.046490063341261094,
+    "ref_to_dec_mm": {
+     "mean": 0.5287246850062042,
+     "p99": 1.150300732857771,
+     "max": 2.120844126321458
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.19561747753153197,
+     "p99": 0.3380880519596424,
+     "max": 0.6179911929735447
+    },
+    "coacd": {
+     "seconds": 0.8,
+     "hulls": 1,
+     "hull_volume_cm3": 300.5991682104507
+    }
+   },
+   {
+    "target": 20000,
+    "seconds": 0.28,
+    "faces": 20000,
+    "watertight": false,
+    "euler": 131,
+    "volume_cm3": 245.56392837055844,
+    "volume_error_pct": -0.02989283347276852,
+    "ref_to_dec_mm": {
+     "mean": 0.8842302978116597,
+     "p99": 2.1050343184962768,
+     "max": 3.3610182287837307
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.20709072234048032,
+     "p99": 0.37879354508633156,
+     "max": 0.7792802976590053
+    },
+    "coacd": {
+     "seconds": 0.7,
+     "hulls": 1,
+     "hull_volume_cm3": 299.749329348248
+    }
+   },
+   {
+    "target": 5000,
+    "seconds": 0.29,
+    "faces": 5000,
+    "watertight": false,
+    "euler": 81,
+    "volume_cm3": 244.78828277069522,
+    "volume_error_pct": -0.3456614166523028,
+    "ref_to_dec_mm": {
+     "mean": 1.691611422504215,
+     "p99": 4.155039828452875,
+     "max": 6.438612560976499
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.24044551184446075,
+     "p99": 0.6469446199587571,
+     "max": 2.4579068950346272
+    },
+    "coacd": {
+     "seconds": 0.6,
+     "hulls": 1,
+     "hull_volume_cm3": 298.31665165768885
+    }
+   }
+  ]
+ },
+ {
+  "tag": "generated",
+  "reference_faces": 283886,
+  "reference_volume_cm3": 251.74432950021995,
+  "reference_coacd": {
+   "seconds": 2.0,
+   "hulls": 1,
+   "hull_volume_cm3": 300.29478456175144
+  },
+  "targets": [
+   {
+    "target": 200000,
+    "seconds": 0.11,
+    "faces": 200000,
+    "watertight": false,
+    "euler": 611,
+    "volume_cm3": 251.83789670992476,
+    "volume_error_pct": 0.037167554038087566,
+    "ref_to_dec_mm": {
+     "mean": 0.2310974413161309,
+     "p99": 0.5060798641902535,
+     "max": 0.7547424338955618
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.18551229678097297,
+     "p99": 0.32898600606093104,
+     "max": 0.36130343329841486
+    },
+    "coacd": {
+     "seconds": 1.1,
+     "hulls": 1,
+     "hull_volume_cm3": 310.1255954616219
+    }
+   },
+   {
+    "target": 60000,
+    "seconds": 0.16,
+    "faces": 60000,
+    "watertight": false,
+    "euler": 777,
+    "volume_cm3": 251.9362554150568,
+    "volume_error_pct": 0.07623842619131418,
+    "ref_to_dec_mm": {
+     "mean": 0.45327961873361555,
+     "p99": 1.2093819702422852,
+     "max": 2.0890463228447906
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.19782713129285287,
+     "p99": 0.34669675288745827,
+     "max": 0.5061867778926115
+    },
+    "coacd": {
+     "seconds": 0.7,
+     "hulls": 1,
+     "hull_volume_cm3": 309.7764862929824
+    }
+   },
+   {
+    "target": 20000,
+    "seconds": 0.18,
+    "faces": 20000,
+    "watertight": false,
+    "euler": 310,
+    "volume_cm3": 251.7446971494132,
+    "volume_error_pct": 0.00014604070486713003,
+    "ref_to_dec_mm": {
+     "mean": 0.7966779557770987,
+     "p99": 1.9914409610664952,
+     "max": 5.161933549188848
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.2135974631425108,
+     "p99": 0.39191367218640544,
+     "max": 0.6833682272741887
+    },
+    "coacd": {
+     "seconds": 0.6,
+     "hulls": 1,
+     "hull_volume_cm3": 309.335858027338
+    }
+   },
+   {
+    "target": 5000,
+    "seconds": 0.19,
+    "faces": 5000,
+    "watertight": false,
+    "euler": 90,
+    "volume_cm3": 250.64946724925176,
+    "volume_error_pct": -0.43491039227846223,
+    "ref_to_dec_mm": {
+     "mean": 1.5731780833934905,
+     "p99": 4.25784870042411,
+     "max": 6.307278259476398
+    },
+    "dec_to_ref_mm": {
+     "mean": 0.24866406035382815,
+     "p99": 0.5989179578636911,
+     "max": 1.4094249898863387
+    },
+    "coacd": {
+     "seconds": 0.6,
+     "hulls": 1,
+     "hull_volume_cm3": 308.59304753752883
+    }
+   }
+  ]
+ }
+]

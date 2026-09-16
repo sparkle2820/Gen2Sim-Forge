@@ -373,6 +373,14 @@ made it into `docs/`.
   `temperature_eval` and never reads `do_sample`, so runs sampled while
   recording `"do_sample": false`. **Assert that the effective value equals the
   requested one**; see `pipeline/legacy/rlinf/test_eval_protocol_integrity.py`.
+- **`simplify_quadric_decimation(face_count=N)` returns a BIGGER mesh when it
+  cannot reach N, silently.** On a high-genus surface (a voxel remesh of a
+  generated asset, Euler 4127) it stalled at 40491 faces and returned that same
+  mesh for a 20000 target and a 5000 target alike -- no error, no warning. It
+  was caught only because two sweep rows came out byte-identical; otherwise the
+  second would have been recorded as "the 5000-face result". Read the achieved
+  face count back and assert it, the way the repo already insists for effective
+  config values. See `results/gen2sim2real_s1/w5-*-decimation/decision.md`.
 - **MuJoCo reads `euler` in DEGREES unless the model says otherwise.** The grasp
   sweep wrote `euler="0 0 {yaw}"` with `yaw = math.radians(az)` and declared no
   `<compiler angle="radian"/>`, so its six azimuths turned the hand by 0.00,

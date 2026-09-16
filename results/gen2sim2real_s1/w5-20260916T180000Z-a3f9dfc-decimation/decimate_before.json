@@ -1,0 +1,102 @@
+[
+ {
+  "tag": "benchmark",
+  "reference": {
+   "faces": 410272,
+   "repair_s": 4.9,
+   "volume_cm3": 245.6373595047696
+  },
+  "rows": [
+   {
+    "target": 20000,
+    "decimate_s": 0.01,
+    "pre_faces": 19999,
+    "pre_watertight": false,
+    "repair_s": 6.0,
+    "post_faces": 428250,
+    "post_watertight": true,
+    "volume_cm3": 245.53450035853703,
+    "vs_reference_mm": {
+     "ref_to_dec_mean": 0.18593473048046405,
+     "ref_to_dec_max": 0.8292744857729065,
+     "dec_to_ref_mean": 0.41439743589650285,
+     "dec_to_ref_max": 16.533446074801965
+    }
+   },
+   {
+    "target": 5000,
+    "decimate_s": 0.02,
+    "pre_faces": 4999,
+    "pre_watertight": false,
+    "repair_s": 6.3,
+    "post_faces": 504238,
+    "post_watertight": true,
+    "volume_cm3": 245.15854977779776,
+    "vs_reference_mm": {
+     "ref_to_dec_mean": 0.20378910596045352,
+     "ref_to_dec_max": 1.089920846946919,
+     "dec_to_ref_mean": 1.2034862571896712,
+     "dec_to_ref_max": 17.252223222312423
+    }
+   }
+  ]
+ },
+ {
+  "tag": "generated",
+  "reference": {
+   "faces": 283886,
+   "repair_s": 6.6,
+   "volume_cm3": 251.74432535154273
+  },
+  "rows": [
+   {
+    "target": 60000,
+    "decimate_s": 1.09,
+    "pre_faces": 60000,
+    "pre_watertight": false,
+    "repair_s": 10.1,
+    "post_faces": 382240,
+    "post_watertight": true,
+    "volume_cm3": 249.6368253281441,
+    "vs_reference_mm": {
+     "ref_to_dec_mean": 0.23367463819291773,
+     "ref_to_dec_max": 1.4903619348091885,
+     "dec_to_ref_mean": 1.1869123570350477,
+     "dec_to_ref_max": 14.929395048092715
+    }
+   },
+   {
+    "target": 20000,
+    "decimate_s": 1.59,
+    "pre_faces": 40491,
+    "pre_watertight": false,
+    "repair_s": 12.4,
+    "post_faces": 946230,
+    "post_watertight": true,
+    "volume_cm3": 213.82775318972494,
+    "vs_reference_mm": {
+     "ref_to_dec_mean": 0.3155404992238543,
+     "ref_to_dec_max": 2.3383505147018147,
+     "dec_to_ref_mean": 2.746063239496907,
+     "dec_to_ref_max": 16.808289527766735
+    }
+   },
+   {
+    "target": 5000,
+    "decimate_s": 1.59,
+    "pre_faces": 40491,
+    "pre_watertight": false,
+    "repair_s": 12.4,
+    "post_faces": 946230,
+    "post_watertight": true,
+    "volume_cm3": 213.82775318972494,
+    "vs_reference_mm": {
+     "ref_to_dec_mean": 0.3155404992238543,
+     "ref_to_dec_max": 2.3383505147018147,
+     "dec_to_ref_mean": 2.746063239496907,
+     "dec_to_ref_max": 16.808289527766735
+    }
+   }
+  ]
+ }
+]
