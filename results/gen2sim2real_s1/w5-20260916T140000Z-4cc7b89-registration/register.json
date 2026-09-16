@@ -1,0 +1,95 @@
+[
+ {
+  "file": "tomato_sauce_seed42",
+  "align_s": 46.9,
+  "icp_cost": 4.227822907067631e-05,
+  "recovered_scale": 8.95669070700884,
+  "reflected": false,
+  "metres_per_unit_box": 0.08956690707008841,
+  "aligned_extents_mm": [
+   71.71701036917787,
+   90.28218468608839,
+   66.63231432924123
+  ],
+  "benchmark_extents_mm": [
+   66.46979999999999,
+   82.84670999999999,
+   70.19821000000002
+  ],
+  "bench_to_gen_mm": {
+   "mean": 1.396840289868459,
+   "p95": 5.400880746696357,
+   "p99": 5.915151502505656,
+   "max": 6.685758939142083
+  },
+  "gen_to_bench_mm": {
+   "mean": 2.160046239224505,
+   "p95": 6.164743245972929,
+   "p99": 10.549853399820261,
+   "max": 14.518431563700467
+  },
+  "method": "trimesh.registration.mesh_other + nearest-vertex KD-tree; distances are an upper bound on surface distance"
+ },
+ {
+  "file": "tomato_sauce_seed43",
+  "align_s": 44.7,
+  "icp_cost": 4.179252760055246e-06,
+  "recovered_scale": 8.75758842926009,
+  "reflected": false,
+  "metres_per_unit_box": 0.08757588429260091,
+  "aligned_extents_mm": [
+   70.84438365006318,
+   87.69712840778894,
+   66.56906870129025
+  ],
+  "benchmark_extents_mm": [
+   66.46979999999999,
+   82.84670999999999,
+   70.19821000000002
+  ],
+  "bench_to_gen_mm": {
+   "mean": 0.6613966622816143,
+   "p95": 1.6348997909564946,
+   "p99": 2.626406703154986,
+   "max": 4.412275559777495
+  },
+  "gen_to_bench_mm": {
+   "mean": 1.1158886820207887,
+   "p95": 2.024597917373085,
+   "p99": 2.4100803379158333,
+   "max": 5.649405251322842
+  },
+  "method": "trimesh.registration.mesh_other + nearest-vertex KD-tree; distances are an upper bound on surface distance"
+ },
+ {
+  "file": "tomato_sauce_seed44",
+  "align_s": 45.7,
+  "icp_cost": 1.4923458501664774e-05,
+  "recovered_scale": 8.923809080892507,
+  "reflected": false,
+  "metres_per_unit_box": 0.08923809080892507,
+  "aligned_extents_mm": [
+   70.4185184660579,
+   89.58058797590162,
+   71.91571190629844
+  ],
+  "benchmark_extents_mm": [
+   66.46979999999999,
+   82.84670999999999,
+   70.19821000000002
+  ],
+  "bench_to_gen_mm": {
+   "mean": 1.010532368043934,
+   "p95": 3.5071451841596795,
+   "p99": 4.04524721233858,
+   "max": 5.870860441745047
+  },
+  "gen_to_bench_mm": {
+   "mean": 1.5658724755693343,
+   "p95": 3.673346051390568,
+   "p99": 7.168999605444549,
+   "max": 10.924103120794433
+  },
+  "method": "trimesh.registration.mesh_other + nearest-vertex KD-tree; distances are an upper bound on surface distance"
+ }
+]
