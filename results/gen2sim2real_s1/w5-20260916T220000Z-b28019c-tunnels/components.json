@@ -1,0 +1,3074 @@
+[
+ {
+  "tag": "benchmark",
+  "total_volume_cm3": 245.637356336435,
+  "faces": 410272,
+  "euler": -112,
+  "components": 15,
+  "main": {
+   "index": 0,
+   "faces": 408758,
+   "volume_cm3": 245.66030274949455,
+   "volume_fraction": 1.0000934158118364,
+   "watertight": true,
+   "euler": -138,
+   "genus": 70,
+   "extents_mm": [
+    67.13978,
+    83.0544,
+    70.62111
+   ]
+  },
+  "stray_volume_cm3": 0.0229464130594331,
+  "main_only": {
+   "faces": 408758,
+   "watertight": true,
+   "euler": -138,
+   "genus": 70,
+   "volume_cm3": 245.66030274949455
+  },
+  "all_components": [
+   {
+    "index": 0,
+    "faces": 408758,
+    "volume_cm3": 245.66030274949455,
+    "volume_fraction": 1.0000934158118364,
+    "watertight": true,
+    "euler": -138,
+    "genus": 70,
+    "extents_mm": [
+     67.13978,
+     83.0544,
+     70.62111
+    ]
+   },
+   {
+    "index": 1,
+    "faces": 416,
+    "volume_cm3": 0.006355469539924009,
+    "volume_fraction": 2.5873383571264694e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     9.449309999999999,
+     0.49733000000000416,
+     10.9413
+    ]
+   },
+   {
+    "index": 2,
+    "faces": 256,
+    "volume_cm3": 0.004571834935372892,
+    "volume_fraction": 1.861213214292666e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     4.4759899999999995,
+     0.4973299999999972,
+     5.470650000000001
+    ]
+   },
+   {
+    "index": 3,
+    "faces": 188,
+    "volume_cm3": 0.003495580500865044,
+    "volume_fraction": 1.4230655112886632e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     2.983989999999999,
+     0.4973399999999989,
+     3.9786599999999983
+    ]
+   },
+   {
+    "index": 4,
+    "faces": 178,
+    "volume_cm3": 0.002998371861538549,
+    "volume_fraction": 1.2206497848119874e-05,
+    "watertight": true,
+    "euler": 0,
+    "genus": 1,
+    "extents_mm": [
+     1.4919900000000021,
+     0.9946699999999962,
+     4.475980000000001
+    ]
+   },
+   {
+    "index": 5,
+    "faces": 152,
+    "volume_cm3": 0.002511435133423929,
+    "volume_fraction": 1.02241579655505e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.4919899999999986,
+     0.4973299999999972,
+     4.97332
+    ]
+   },
+   {
+    "index": 6,
+    "faces": 124,
+    "volume_cm3": 0.001742623222921549,
+    "volume_fraction": 7.094292370313498e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.9946600000000005,
+     0.4973299999999972,
+     4.973320000000003
+    ]
+   },
+   {
+    "index": 7,
+    "faces": 56,
+    "volume_cm3": 0.0003895349543864079,
+    "volume_fraction": 1.5858131686325626e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.4973299999999972,
+     0.4973399999999989,
+     3.4813199999999997
+    ]
+   },
+   {
+    "index": 8,
+    "faces": 40,
+    "volume_cm3": 0.0002665181232461933,
+    "volume_fraction": 1.085006479556632e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.4973300000000007,
+     0.4973299999999972,
+     2.4866599999999983
+    ]
+   },
+   {
+    "index": 9,
+    "faces": 24,
+    "volume_cm3": 0.00017426261085213792,
+    "volume_fraction": 7.094304117711668e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.9946699999999996,
+     0.4973299999999972,
+     0.9946599999999997
+    ]
+   },
+   {
+    "index": 10,
+    "faces": 24,
+    "volume_cm3": 0.00017426199250517165,
+    "volume_fraction": 7.094278944546824e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.9946599999999979,
+     0.4973299999999972,
+     0.99467
+    ]
+   },
+   {
+    "index": 11,
+    "faces": 16,
+    "volume_cm3": 8.200751069492041e-05,
+    "volume_fraction": 3.338560222191919e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.4973400000000006,
+     0.4973299999999972,
+     0.9946699999999996
+    ]
+   },
+   {
+    "index": 12,
+    "faces": 16,
+    "volume_cm3": 8.200586177243916e-05,
+    "volume_fraction": 3.338493093864785e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.9946700000000013,
+     0.4973299999999972,
+     0.49732999999999983
+    ]
+   },
+   {
+    "index": 13,
+    "faces": 16,
+    "volume_cm3": 8.200544954389111e-05,
+    "volume_fraction": 3.338476311867364e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.4973300000000007,
+     0.4973299999999972,
+     0.9946599999999997
+    ]
+   },
+   {
+    "index": 14,
+    "faces": 8,
+    "volume_cm3": 2.0501362385972778e-05,
+    "volume_fraction": 8.34619077966841e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.4973300000000007,
+     0.49733000000000416,
+     0.49733000000000005
+    ]
+   }
+  ]
+ },
+ {
+  "tag": "generated",
+  "total_volume_cm3": 251.74432950021995,
+  "faces": 283886,
+  "euler": 486,
+  "components": 282,
+  "main": {
+   "index": 0,
+   "faces": 261366,
+   "volume_cm3": 252.00962106921682,
+   "volume_fraction": 1.0010538134841946,
+   "watertight": true,
+   "euler": -50,
+   "genus": 26,
+   "extents_mm": [
+    66.93451999999999,
+    72.59822000000001,
+    88.04463999999999
+   ]
+  },
+  "stray_volume_cm3": 0.26529156899682055,
+  "main_only": {
+   "faces": 261366,
+   "watertight": true,
+   "euler": -50,
+   "genus": 26,
+   "volume_cm3": 252.00962106921682
+  },
+  "all_components": [
+   {
+    "index": 0,
+    "faces": 261366,
+    "volume_cm3": 252.00962106921682,
+    "volume_fraction": 1.0010538134841946,
+    "watertight": true,
+    "euler": -50,
+    "genus": 26,
+    "extents_mm": [
+     66.93451999999999,
+     72.59822000000001,
+     88.04463999999999
+    ]
+   },
+   {
+    "index": 1,
+    "faces": 1812,
+    "volume_cm3": 0.033395938156072724,
+    "volume_fraction": 0.00013265815449496965,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     1.5446400000000007,
+     70.53869
+    ]
+   },
+   {
+    "index": 2,
+    "faces": 1350,
+    "volume_cm3": 0.02422234219169069,
+    "volume_fraction": 9.621802500885934e-05,
+    "watertight": true,
+    "euler": -4,
+    "genus": 3,
+    "extents_mm": [
+     12.87202,
+     2.5744099999999994,
+     33.467259999999996
+    ]
+   },
+   {
+    "index": 3,
+    "faces": 1268,
+    "volume_cm3": 0.02264704375392378,
+    "volume_fraction": 8.996049205511098e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     2.0595300000000005,
+     50.458330000000004
+    ]
+   },
+   {
+    "index": 4,
+    "faces": 1420,
+    "volume_cm3": 0.021145452014349676,
+    "volume_fraction": 8.399574304743654e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.0297600000000011,
+     2.5743999999999994,
+     65.90476000000001
+    ]
+   },
+   {
+    "index": 5,
+    "faces": 1000,
+    "volume_cm3": 0.013535824163741857,
+    "volume_fraction": 5.3768139249110795e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     2.0595199999999987,
+     2.0595199999999987,
+     22.13988
+    ]
+   },
+   {
+    "index": 6,
+    "faces": 1072,
+    "volume_cm3": 0.00909971032250312,
+    "volume_fraction": 3.6146634724875384e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148800000000001,
+     68.99404000000001
+    ]
+   },
+   {
+    "index": 7,
+    "faces": 452,
+    "volume_cm3": 0.009008713820174546,
+    "volume_fraction": 3.5785170764558076e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.5446400000000033,
+     11.32738,
+     3.0892900000000014
+    ]
+   },
+   {
+    "index": 8,
+    "faces": 560,
+    "volume_cm3": 0.008428624096753783,
+    "volume_fraction": 3.348088957350842e-05,
+    "watertight": true,
+    "euler": 0,
+    "genus": 1,
+    "extents_mm": [
+     3.6041700000000003,
+     6.69345,
+     4.119049999999999
+    ]
+   },
+   {
+    "index": 9,
+    "faces": 792,
+    "volume_cm3": 0.006711166903432705,
+    "volume_fraction": 2.665866165389374e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148900000000001,
+     50.97321
+    ]
+   },
+   {
+    "index": 10,
+    "faces": 744,
+    "volume_cm3": 0.006301549429261814,
+    "volume_fraction": 2.5031544669832607e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000006,
+     47.88393000000001
+    ]
+   },
+   {
+    "index": 11,
+    "faces": 728,
+    "volume_cm3": 0.006165053571179842,
+    "volume_fraction": 2.448934434161488e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     46.85416000000001
+    ]
+   },
+   {
+    "index": 12,
+    "faces": 720,
+    "volume_cm3": 0.00609680586305682,
+    "volume_fraction": 2.4218245055054927e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000006,
+     46.33928
+    ]
+   },
+   {
+    "index": 13,
+    "faces": 262,
+    "volume_cm3": 0.006085474655392801,
+    "volume_fraction": 2.417323427889757e-05,
+    "watertight": true,
+    "euler": 0,
+    "genus": 1,
+    "extents_mm": [
+     4.11905,
+     1.5446500000000016,
+     3.604159999999995
+    ]
+   },
+   {
+    "index": 14,
+    "faces": 348,
+    "volume_cm3": 0.005380253750813564,
+    "volume_fraction": 2.1371896485195167e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.5446500000000016,
+     4.1190500000000005,
+     6.693449999999997
+    ]
+   },
+   {
+    "index": 15,
+    "faces": 632,
+    "volume_cm3": 0.005346183579762679,
+    "volume_fraction": 2.1236560086085307e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000006,
+     40.67559000000001
+    ]
+   },
+   {
+    "index": 16,
+    "faces": 434,
+    "volume_cm3": 0.005340397962131031,
+    "volume_fraction": 2.1213577969097273e-05,
+    "watertight": true,
+    "euler": -8,
+    "genus": 5,
+    "extents_mm": [
+     8.238100000000001,
+     7.208330000000003,
+     2.0595200000000022
+    ]
+   },
+   {
+    "index": 17,
+    "faces": 496,
+    "volume_cm3": 0.004185867384594721,
+    "volume_fraction": 1.662745450078177e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     31.92262
+    ]
+   },
+   {
+    "index": 18,
+    "faces": 220,
+    "volume_cm3": 0.003321412763067155,
+    "volume_fraction": 1.3193595143378405e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     2.5744099999999994,
+     6.178579999999999,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 19,
+    "faces": 178,
+    "volume_cm3": 0.0027867814150280557,
+    "volume_fraction": 1.1069887534549694e-05,
+    "watertight": true,
+    "euler": 0,
+    "genus": 1,
+    "extents_mm": [
+     2.574400000000001,
+     1.5446399999999998,
+     3.604159999999995
+    ]
+   },
+   {
+    "index": 20,
+    "faces": 150,
+    "volume_cm3": 0.002621849453730473,
+    "volume_fraction": 1.0414730925362044e-05,
+    "watertight": true,
+    "euler": 0,
+    "genus": 1,
+    "extents_mm": [
+     2.0595200000000005,
+     1.5446399999999998,
+     3.0892799999999996
+    ]
+   },
+   {
+    "index": 21,
+    "faces": 124,
+    "volume_cm3": 0.0025422271275868154,
+    "volume_fraction": 1.0098448424374915e-05,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.5446399999999998,
+     1.0297600000000011,
+     3.604159999999995
+    ]
+   },
+   {
+    "index": 22,
+    "faces": 288,
+    "volume_cm3": 0.002411422996872055,
+    "volume_fraction": 9.578857254339659e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     18.535710000000005
+    ]
+   },
+   {
+    "index": 23,
+    "faces": 176,
+    "volume_cm3": 0.0023431885438882534,
+    "volume_fraction": 9.307810620958619e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     3.089289999999998,
+     2.0595300000000005,
+     2.5744099999999994
+    ]
+   },
+   {
+    "index": 24,
+    "faces": 180,
+    "volume_cm3": 0.0022067085919340707,
+    "volume_fraction": 8.765673476399565e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     2.0595300000000005,
+     1.5446500000000016,
+     5.148809999999997
+    ]
+   },
+   {
+    "index": 25,
+    "faces": 248,
+    "volume_cm3": 0.0020701844562563145,
+    "volume_fraction": 8.223360821537415e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000006,
+     15.961309999999996
+    ]
+   },
+   {
+    "index": 26,
+    "faces": 164,
+    "volume_cm3": 0.0020360650205516746,
+    "volume_fraction": 8.087828729226235e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     2.0595199999999987,
+     2.0595200000000022,
+     2.5744099999999994
+    ]
+   },
+   {
+    "index": 27,
+    "faces": 240,
+    "volume_cm3": 0.002001936748133186,
+    "volume_fraction": 7.952261534977045e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     15.446429999999998
+    ]
+   },
+   {
+    "index": 28,
+    "faces": 216,
+    "volume_cm3": 0.001797193623763789,
+    "volume_fraction": 7.138963675295887e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148799999999988,
+     13.901789999999997
+    ]
+   },
+   {
+    "index": 29,
+    "faces": 136,
+    "volume_cm3": 0.0016948260381088927,
+    "volume_fraction": 6.732330541361457e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     2.0595300000000023,
+     1.5446399999999998,
+     3.0892900000000014
+    ]
+   },
+   {
+    "index": 30,
+    "faces": 164,
+    "volume_cm3": 0.0015924478483802602,
+    "volume_fraction": 6.325655285033417e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.5446399999999998,
+     1.5446399999999998,
+     6.693450000000002
+    ]
+   },
+   {
+    "index": 31,
+    "faces": 184,
+    "volume_cm3": 0.0015242014657641785,
+    "volume_fraction": 6.054561263763627e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000022,
+     11.842260000000003
+    ]
+   },
+   {
+    "index": 32,
+    "faces": 176,
+    "volume_cm3": 0.0014560103132616466,
+    "volume_fraction": 5.783686632196316e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148899999999987,
+     11.327380000000002
+    ]
+   },
+   {
+    "index": 33,
+    "faces": 176,
+    "volume_cm3": 0.0014559537576410498,
+    "volume_fraction": 5.783461977203255e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148799999999988,
+     11.327380000000002
+    ]
+   },
+   {
+    "index": 34,
+    "faces": 124,
+    "volume_cm3": 0.0013536017467371405,
+    "volume_fraction": 5.3768907106046965e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.0297600000000011,
+     1.0297699999999992,
+     4.633930000000001
+    ]
+   },
+   {
+    "index": 35,
+    "faces": 160,
+    "volume_cm3": 0.0013195095949355797,
+    "volume_fraction": 5.241466997708192e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148899999999987,
+     0.5148900000000005,
+     10.29762
+    ]
+   },
+   {
+    "index": 36,
+    "faces": 104,
+    "volume_cm3": 0.001319463532964138,
+    "volume_fraction": 5.241284026470932e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.5446399999999998,
+     1.544649999999998,
+     2.5744099999999994
+    ]
+   },
+   {
+    "index": 37,
+    "faces": 144,
+    "volume_cm3": 0.001182962041477118,
+    "volume_fraction": 4.699061320767841e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000022,
+     9.267860000000002
+    ]
+   },
+   {
+    "index": 38,
+    "faces": 100,
+    "volume_cm3": 0.001114717536662745,
+    "volume_fraction": 4.42797475865994e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.5446399999999998,
+     1.5446399999999998,
+     3.604170000000004
+    ]
+   },
+   {
+    "index": 39,
+    "faces": 136,
+    "volume_cm3": 0.001114713891518273,
+    "volume_fraction": 4.4279602791104745e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148800000000001,
+     8.752970000000003
+    ]
+   },
+   {
+    "index": 40,
+    "faces": 128,
+    "volume_cm3": 0.0010464869497069469,
+    "volume_fraction": 4.156943482240511e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148900000000005,
+     8.238099999999998
+    ]
+   },
+   {
+    "index": 41,
+    "faces": 98,
+    "volume_cm3": 0.0010123410038265133,
+    "volume_fraction": 4.021306083979257e-06,
+    "watertight": true,
+    "euler": 0,
+    "genus": 1,
+    "extents_mm": [
+     2.0595199999999987,
+     2.5743999999999976,
+     1.0297599999999976
+    ]
+   },
+   {
+    "index": 42,
+    "faces": 64,
+    "volume_cm3": 0.0009099712089845678,
+    "volume_fraction": 3.6146641745262143e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.0297600000000002,
+     0.5148799999999953,
+     2.5744099999999994
+    ]
+   },
+   {
+    "index": 43,
+    "faces": 112,
+    "volume_cm3": 0.0009099707671488882,
+    "volume_fraction": 3.614662419429365e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999997,
+     0.5148800000000022,
+     7.208329999999999
+    ]
+   },
+   {
+    "index": 44,
+    "faces": 92,
+    "volume_cm3": 0.0008758455875802452,
+    "volume_fraction": 3.479107510858472e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     2.0595199999999987,
+     2.0595200000000022,
+     2.0595200000000005
+    ]
+   },
+   {
+    "index": 45,
+    "faces": 52,
+    "volume_cm3": 0.0007393501713339715,
+    "volume_fraction": 2.9369089377376644e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     1.5446399999999998,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 46,
+    "faces": 56,
+    "volume_cm3": 0.000705238909641075,
+    "volume_fraction": 2.8014093149234524e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.0297699999999992,
+     0.5148799999999988,
+     2.5744099999999994
+    ]
+   },
+   {
+    "index": 47,
+    "faces": 68,
+    "volume_cm3": 0.0007052263172724039,
+    "volume_fraction": 2.8013592944574655e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.0297600000000011,
+     1.0297599999999976,
+     2.059519999999995
+    ]
+   },
+   {
+    "index": 48,
+    "faces": 60,
+    "volume_cm3": 0.0006028547550877016,
+    "volume_fraction": 2.3947103646168713e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.0297600000000011,
+     1.0297600000000011,
+     2.059519999999995
+    ]
+   },
+   {
+    "index": 49,
+    "faces": 72,
+    "volume_cm3": 0.0005687423887626613,
+    "volume_fraction": 2.259206353889947e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000006,
+     4.633929999999999
+    ]
+   },
+   {
+    "index": 50,
+    "faces": 52,
+    "volume_cm3": 0.0005687338834170488,
+    "volume_fraction": 2.2591725682407152e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.0297599999999993,
+     0.5148800000000022,
+     2.5744099999999994
+    ]
+   },
+   {
+    "index": 51,
+    "faces": 64,
+    "volume_cm3": 0.0005004845184100723,
+    "volume_fraction": 1.988066700066962e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148800000000022,
+     4.119050000000002
+    ]
+   },
+   {
+    "index": 52,
+    "faces": 64,
+    "volume_cm3": 0.0005004845184100693,
+    "volume_fraction": 1.9880667000669503e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     4.119049999999999
+    ]
+   },
+   {
+    "index": 53,
+    "faces": 64,
+    "volume_cm3": 0.0005004845184100665,
+    "volume_fraction": 1.9880667000669393e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148800000000006,
+     4.119049999999999
+    ]
+   },
+   {
+    "index": 54,
+    "faces": 52,
+    "volume_cm3": 0.0005004831929029994,
+    "volume_fraction": 1.9880614347762783e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.0297600000000011,
+     1.0297600000000011,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 55,
+    "faces": 56,
+    "volume_cm3": 0.0004322368102869337,
+    "volume_fraction": 1.7169674135065516e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148800000000022,
+     3.6041700000000003
+    ]
+   },
+   {
+    "index": 56,
+    "faces": 56,
+    "volume_cm3": 0.00043223681028692904,
+    "volume_fraction": 1.716967413506533e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     3.6041699999999968
+    ]
+   },
+   {
+    "index": 57,
+    "faces": 56,
+    "volume_cm3": 0.0004322354847798604,
+    "volume_fraction": 1.7169621482158659e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148799999999988,
+     3.6041600000000003
+    ]
+   },
+   {
+    "index": 58,
+    "faces": 56,
+    "volume_cm3": 0.000432235484779856,
+    "volume_fraction": 1.7169621482158483e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148800000000022,
+     3.6041599999999985
+    ]
+   },
+   {
+    "index": 59,
+    "faces": 36,
+    "volume_cm3": 0.0003981116307182933,
+    "volume_fraction": 1.581412504935669e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.0297600000000011,
+     0.5148799999999988,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 60,
+    "faces": 48,
+    "volume_cm3": 0.00036400235738898265,
+    "volume_fraction": 1.4459207804665351e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.514889999999997,
+     3.0892899999999996
+    ]
+   },
+   {
+    "index": 61,
+    "faces": 48,
+    "volume_cm3": 0.0003639961715605859,
+    "volume_fraction": 1.4458962085986842e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.514889999999997,
+     3.0892899999999948
+    ]
+   },
+   {
+    "index": 62,
+    "faces": 48,
+    "volume_cm3": 0.0003639891021637937,
+    "volume_fraction": 1.4458681269461352e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     3.0892899999999948
+    ]
+   },
+   {
+    "index": 63,
+    "faces": 48,
+    "volume_cm3": 0.0003639891021637937,
+    "volume_fraction": 1.4458681269461352e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000006,
+     3.089289999999998
+    ]
+   },
+   {
+    "index": 64,
+    "faces": 48,
+    "volume_cm3": 0.0003639882184924171,
+    "volume_fraction": 1.445864616752367e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000001,
+     0.5148800000000022,
+     3.0892899999999996
+    ]
+   },
+   {
+    "index": 65,
+    "faces": 48,
+    "volume_cm3": 0.00036398777665672073,
+    "volume_fraction": 1.4458628616554507e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000006,
+     3.0892800000000014
+    ]
+   },
+   {
+    "index": 66,
+    "faces": 48,
+    "volume_cm3": 0.00036398777665672013,
+    "volume_fraction": 1.4458628616554486e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999953,
+     3.0892799999999996,
+     0.5148799999999953
+    ]
+   },
+   {
+    "index": 67,
+    "faces": 40,
+    "volume_cm3": 0.00029574581239756446,
+    "volume_fraction": 1.1747863913546703e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148900000000005,
+     2.574400000000001
+    ]
+   },
+   {
+    "index": 68,
+    "faces": 40,
+    "volume_cm3": 0.00029574581239756283,
+    "volume_fraction": 1.1747863913546637e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148799999999997,
+     2.5743999999999976
+    ]
+   },
+   {
+    "index": 69,
+    "faces": 40,
+    "volume_cm3": 0.0002957413940406628,
+    "volume_fraction": 1.1747688403857551e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148800000000001,
+     2.57441
+    ]
+   },
+   {
+    "index": 70,
+    "faces": 40,
+    "volume_cm3": 0.0002957413940406601,
+    "volume_fraction": 1.174768840385744e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     2.5744099999999994
+    ]
+   },
+   {
+    "index": 71,
+    "faces": 40,
+    "volume_cm3": 0.0002957400685335902,
+    "volume_fraction": 1.1747635750950723e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000022,
+     2.5743999999999976
+    ]
+   },
+   {
+    "index": 72,
+    "faces": 40,
+    "volume_cm3": 0.00029574006853359016,
+    "volume_fraction": 1.174763575095072e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000001,
+     0.5148800000000022,
+     2.574400000000001
+    ]
+   },
+   {
+    "index": 73,
+    "faces": 40,
+    "volume_cm3": 0.00029574006853358924,
+    "volume_fraction": 1.1747635750950683e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999997,
+     2.5743999999999976
+    ]
+   },
+   {
+    "index": 74,
+    "faces": 40,
+    "volume_cm3": 0.000295740068533587,
+    "volume_fraction": 1.1747635750950594e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     2.5743999999999976
+    ]
+   },
+   {
+    "index": 75,
+    "faces": 28,
+    "volume_cm3": 0.00029574006853358697,
+    "volume_fraction": 1.1747635750950592e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.0297599999999998,
+     0.5148799999999953,
+     1.0297599999999976
+    ]
+   },
+   {
+    "index": 76,
+    "faces": 28,
+    "volume_cm3": 0.0002957400685335862,
+    "volume_fraction": 1.1747635750950562e-06,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999953,
+     1.02976,
+     1.0297600000000044
+    ]
+   },
+   {
+    "index": 77,
+    "faces": 32,
+    "volume_cm3": 0.00022750163906293315,
+    "volume_fraction": 9.037011459784813e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148899999999987,
+     0.5148900000000005,
+     2.059530000000004
+    ]
+   },
+   {
+    "index": 78,
+    "faces": 32,
+    "volume_cm3": 0.00022749722061163392,
+    "volume_fraction": 9.03683594634592e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000022,
+     2.059530000000004
+    ]
+   },
+   {
+    "index": 79,
+    "faces": 32,
+    "volume_cm3": 0.0002274967787673633,
+    "volume_fraction": 9.036818395036165e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000022,
+     2.0595200000000022
+    ]
+   },
+   {
+    "index": 80,
+    "faces": 32,
+    "volume_cm3": 0.00022749677876736222,
+    "volume_fraction": 9.036818395036121e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000022,
+     2.059519999999995
+    ]
+   },
+   {
+    "index": 81,
+    "faces": 32,
+    "volume_cm3": 0.00022749677876735696,
+    "volume_fraction": 9.036818395035914e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000006,
+     2.0595200000000005
+    ]
+   },
+   {
+    "index": 82,
+    "faces": 32,
+    "volume_cm3": 0.00022749368591752671,
+    "volume_fraction": 9.036695538253542e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148800000000022,
+     2.0595300000000005
+    ]
+   },
+   {
+    "index": 83,
+    "faces": 32,
+    "volume_cm3": 0.00022749368591752642,
+    "volume_fraction": 9.03669553825353e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     2.059529999999997
+    ]
+   },
+   {
+    "index": 84,
+    "faces": 32,
+    "volume_cm3": 0.0002274936859175231,
+    "volume_fraction": 9.036695538253399e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     2.0595300000000005
+    ]
+   },
+   {
+    "index": 85,
+    "faces": 32,
+    "volume_cm3": 0.00022749280224614423,
+    "volume_fraction": 9.036660436315626e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148799999999988,
+     2.059530000000004
+    ]
+   },
+   {
+    "index": 86,
+    "faces": 32,
+    "volume_cm3": 0.00022749236041045507,
+    "volume_fraction": 9.03664288534675e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     2.05952
+    ]
+   },
+   {
+    "index": 87,
+    "faces": 32,
+    "volume_cm3": 0.00022749236041045396,
+    "volume_fraction": 9.036642885346706e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148799999999988,
+     2.0595200000000022
+    ]
+   },
+   {
+    "index": 88,
+    "faces": 32,
+    "volume_cm3": 0.00022749236041045285,
+    "volume_fraction": 9.036642885346663e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148799999999988,
+     2.059519999999995
+    ]
+   },
+   {
+    "index": 89,
+    "faces": 32,
+    "volume_cm3": 0.0002274923604104512,
+    "volume_fraction": 9.036642885346597e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     2.059519999999995
+    ]
+   },
+   {
+    "index": 90,
+    "faces": 32,
+    "volume_cm3": 0.00022749236041045063,
+    "volume_fraction": 9.036642885346574e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     2.0595199999999987
+    ]
+   },
+   {
+    "index": 91,
+    "faces": 24,
+    "volume_cm3": 0.00019336894818457493,
+    "volume_fraction": 7.681164003513572e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     1.0297699999999992,
+     1.0297600000000044
+    ]
+   },
+   {
+    "index": 92,
+    "faces": 28,
+    "volume_cm3": 0.00019336850634888464,
+    "volume_fraction": 7.681146452544652e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     1.0297599999999976,
+     1.0297600000000011,
+     1.0297599999999976
+    ]
+   },
+   {
+    "index": 93,
+    "faces": 24,
+    "volume_cm3": 0.00015925083804705566,
+    "volume_fraction": 6.325895735693881e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.514889999999997,
+     0.5148900000000005,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 94,
+    "faces": 24,
+    "volume_cm3": 0.00015925083804705566,
+    "volume_fraction": 6.325895735693881e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.514889999999997,
+     1.5446400000000007
+    ]
+   },
+   {
+    "index": 95,
+    "faces": 24,
+    "volume_cm3": 0.00015924907066996988,
+    "volume_fraction": 6.325825530454729e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148900000000005,
+     1.5446500000000016
+    ]
+   },
+   {
+    "index": 96,
+    "faces": 24,
+    "volume_cm3": 0.00015924907066996877,
+    "volume_fraction": 6.325825530454684e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148799999999988,
+     1.5446499999999999
+    ]
+   },
+   {
+    "index": 97,
+    "faces": 24,
+    "volume_cm3": 0.00015924907066996845,
+    "volume_fraction": 6.325825530454672e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148900000000005,
+     1.5446499999999945
+    ]
+   },
+   {
+    "index": 98,
+    "faces": 24,
+    "volume_cm3": 0.00015924774513715207,
+    "volume_fraction": 6.325772876525227e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148900000000005,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 99,
+    "faces": 24,
+    "volume_cm3": 0.00015924774513715204,
+    "volume_fraction": 6.325772876525225e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148900000000005,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 100,
+    "faces": 24,
+    "volume_cm3": 0.00015924774513715166,
+    "volume_fraction": 6.32577287652521e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148899999999987,
+     0.5148800000000022,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 101,
+    "faces": 24,
+    "volume_cm3": 0.00015924774513715,
+    "volume_fraction": 6.325772876525144e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148900000000005,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 102,
+    "faces": 24,
+    "volume_cm3": 0.00015924597779438726,
+    "volume_fraction": 6.325702672649401e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000022,
+     1.544649999999998
+    ]
+   },
+   {
+    "index": 103,
+    "faces": 24,
+    "volume_cm3": 0.00015924465228731865,
+    "volume_fraction": 6.325650019742729e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000006,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 104,
+    "faces": 24,
+    "volume_cm3": 0.00015924465228731824,
+    "volume_fraction": 6.325650019742714e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 105,
+    "faces": 24,
+    "volume_cm3": 0.00015924465228731808,
+    "volume_fraction": 6.325650019742707e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999997,
+     0.5148800000000022,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 106,
+    "faces": 24,
+    "volume_cm3": 0.00015924465228731808,
+    "volume_fraction": 6.325650019742707e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148800000000022,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 107,
+    "faces": 24,
+    "volume_cm3": 0.00015924465228731754,
+    "volume_fraction": 6.325650019742686e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000022,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 108,
+    "faces": 24,
+    "volume_cm3": 0.00015924465228731738,
+    "volume_fraction": 6.325650019742679e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999997,
+     0.5148800000000022,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 109,
+    "faces": 24,
+    "volume_cm3": 0.000159244652287317,
+    "volume_fraction": 6.325650019742664e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148799999999988,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 110,
+    "faces": 24,
+    "volume_cm3": 0.00015924465228731643,
+    "volume_fraction": 6.325650019742642e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148800000000022,
+     1.5446400000000007
+    ]
+   },
+   {
+    "index": 111,
+    "faces": 24,
+    "volume_cm3": 0.00015924465228731589,
+    "volume_fraction": 6.32565001974262e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 112,
+    "faces": 24,
+    "volume_cm3": 0.00015924465228731589,
+    "volume_fraction": 6.32565001974262e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000022,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 113,
+    "faces": 24,
+    "volume_cm3": 0.00015924465228731534,
+    "volume_fraction": 6.325650019742598e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 114,
+    "faces": 24,
+    "volume_cm3": 0.00015924465228731396,
+    "volume_fraction": 6.325650019742543e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     1.5446399999999998
+    ]
+   },
+   {
+    "index": 115,
+    "faces": 16,
+    "volume_cm3": 9.100092073688547e-05,
+    "volume_fraction": 3.614815114904344e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148899999999987,
+     0.5148900000000005,
+     1.0297699999999992
+    ]
+   },
+   {
+    "index": 116,
+    "faces": 16,
+    "volume_cm3": 9.099871150694555e-05,
+    "volume_fraction": 3.614727358014475e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148900000000005,
+     1.0297600000000002
+    ]
+   },
+   {
+    "index": 117,
+    "faces": 16,
+    "volume_cm3": 9.099871150694388e-05,
+    "volume_fraction": 3.614727358014409e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148900000000005,
+     1.0297600000000011
+    ]
+   },
+   {
+    "index": 118,
+    "faces": 16,
+    "volume_cm3": 9.099738599987224e-05,
+    "volume_fraction": 3.614674705107617e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     1.0297699999999992
+    ]
+   },
+   {
+    "index": 119,
+    "faces": 16,
+    "volume_cm3": 9.099738599987087e-05,
+    "volume_fraction": 3.6146747051075626e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     1.0297699999999992
+    ]
+   },
+   {
+    "index": 120,
+    "faces": 16,
+    "volume_cm3": 9.099694416418251e-05,
+    "volume_fraction": 3.61465715413872e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     1.0297600000000011
+    ]
+   },
+   {
+    "index": 121,
+    "faces": 16,
+    "volume_cm3": 9.099694416418224e-05,
+    "volume_fraction": 3.6146571541387087e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000022,
+     1.02976
+    ]
+   },
+   {
+    "index": 122,
+    "faces": 16,
+    "volume_cm3": 9.099694416418196e-05,
+    "volume_fraction": 3.6146571541386976e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000022,
+     1.0297600000000011
+    ]
+   },
+   {
+    "index": 123,
+    "faces": 16,
+    "volume_cm3": 9.099694416418196e-05,
+    "volume_fraction": 3.6146571541386976e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148800000000022,
+     1.0297600000000002
+    ]
+   },
+   {
+    "index": 124,
+    "faces": 16,
+    "volume_cm3": 9.099694416418155e-05,
+    "volume_fraction": 3.614657154138681e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     1.0297599999999993
+    ]
+   },
+   {
+    "index": 125,
+    "faces": 16,
+    "volume_cm3": 9.099694416418142e-05,
+    "volume_fraction": 3.614657154138676e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148799999999988,
+     1.0297600000000011
+    ]
+   },
+   {
+    "index": 126,
+    "faces": 16,
+    "volume_cm3": 9.099694416418142e-05,
+    "volume_fraction": 3.614657154138676e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000006,
+     1.0297600000000002
+    ]
+   },
+   {
+    "index": 127,
+    "faces": 16,
+    "volume_cm3": 9.099694416418113e-05,
+    "volume_fraction": 3.614657154138665e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999953,
+     0.5148799999999999,
+     1.0297600000000044
+    ]
+   },
+   {
+    "index": 128,
+    "faces": 16,
+    "volume_cm3": 9.099694416418113e-05,
+    "volume_fraction": 3.614657154138665e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148800000000022,
+     1.0297600000000011
+    ]
+   },
+   {
+    "index": 129,
+    "faces": 16,
+    "volume_cm3": 9.099694416418113e-05,
+    "volume_fraction": 3.614657154138665e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148800000000006,
+     1.0297599999999993
+    ]
+   },
+   {
+    "index": 130,
+    "faces": 16,
+    "volume_cm3": 9.099694416418086e-05,
+    "volume_fraction": 3.614657154138654e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148800000000006,
+     1.0297599999999993
+    ]
+   },
+   {
+    "index": 131,
+    "faces": 16,
+    "volume_cm3": 9.099694416418086e-05,
+    "volume_fraction": 3.614657154138654e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000022,
+     1.0297600000000011
+    ]
+   },
+   {
+    "index": 132,
+    "faces": 16,
+    "volume_cm3": 9.099694416418059e-05,
+    "volume_fraction": 3.614657154138643e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999953,
+     0.5148799999999999,
+     1.0297600000000044
+    ]
+   },
+   {
+    "index": 133,
+    "faces": 16,
+    "volume_cm3": 9.099694416418059e-05,
+    "volume_fraction": 3.614657154138643e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000022,
+     1.0297599999999976
+    ]
+   },
+   {
+    "index": 134,
+    "faces": 16,
+    "volume_cm3": 9.099694416418059e-05,
+    "volume_fraction": 3.614657154138643e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     1.0297599999999976
+    ]
+   },
+   {
+    "index": 135,
+    "faces": 16,
+    "volume_cm3": 9.099694416418059e-05,
+    "volume_fraction": 3.614657154138643e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     1.0297600000000011
+    ]
+   },
+   {
+    "index": 136,
+    "faces": 16,
+    "volume_cm3": 9.099694416418059e-05,
+    "volume_fraction": 3.614657154138643e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     1.0297599999999976
+    ]
+   },
+   {
+    "index": 137,
+    "faces": 16,
+    "volume_cm3": 9.099694416418059e-05,
+    "volume_fraction": 3.614657154138643e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     1.0297600000000011
+    ]
+   },
+   {
+    "index": 138,
+    "faces": 16,
+    "volume_cm3": 9.099694416418003e-05,
+    "volume_fraction": 3.6146571541386214e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000006,
+     1.0297600000000011
+    ]
+   },
+   {
+    "index": 139,
+    "faces": 16,
+    "volume_cm3": 9.099694416418003e-05,
+    "volume_fraction": 3.6146571541386214e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     1.0297600000000011
+    ]
+   },
+   {
+    "index": 140,
+    "faces": 16,
+    "volume_cm3": 9.099694416418003e-05,
+    "volume_fraction": 3.6146571541386214e-07,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     1.0297599999999976
+    ]
+   },
+   {
+    "index": 141,
+    "faces": 8,
+    "volume_cm3": 2.2750561573861554e-05,
+    "volume_fraction": 9.037169424641074e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.514889999999997,
+     0.514889999999997
+    ]
+   },
+   {
+    "index": 142,
+    "faces": 8,
+    "volume_cm3": 2.275011972100811e-05,
+    "volume_fraction": 9.036993908134178e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.514889999999997,
+     0.5148799999999988
+    ]
+   },
+   {
+    "index": 143,
+    "faces": 8,
+    "volume_cm3": 2.275011972100811e-05,
+    "volume_fraction": 9.036993908134178e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.514889999999997,
+     0.5148799999999988
+    ]
+   },
+   {
+    "index": 144,
+    "faces": 8,
+    "volume_cm3": 2.275011972100811e-05,
+    "volume_fraction": 9.036993908134178e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.514889999999997,
+     0.5148800000000022
+    ]
+   },
+   {
+    "index": 145,
+    "faces": 8,
+    "volume_cm3": 2.275011972100811e-05,
+    "volume_fraction": 9.036993908134178e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.514889999999997,
+     0.5148800000000022
+    ]
+   },
+   {
+    "index": 146,
+    "faces": 8,
+    "volume_cm3": 2.275011972100797e-05,
+    "volume_fraction": 9.036993908134123e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148899999999987,
+     0.5148800000000022,
+     0.5148900000000005
+    ]
+   },
+   {
+    "index": 147,
+    "faces": 8,
+    "volume_cm3": 2.2750119721007556e-05,
+    "volume_fraction": 9.036993908133959e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.514889999999997,
+     0.5148900000000005,
+     0.5148799999999999
+    ]
+   },
+   {
+    "index": 148,
+    "faces": 8,
+    "volume_cm3": 2.2749677876736665e-05,
+    "volume_fraction": 9.036818395036297e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000022,
+     0.5148900000000005
+    ]
+   },
+   {
+    "index": 149,
+    "faces": 8,
+    "volume_cm3": 2.2749677876736665e-05,
+    "volume_fraction": 9.036818395036297e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148900000000001,
+     0.5148800000000001
+    ]
+   },
+   {
+    "index": 150,
+    "faces": 8,
+    "volume_cm3": 2.2749677876736387e-05,
+    "volume_fraction": 9.036818395036187e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148800000000022,
+     0.514890000000004
+    ]
+   },
+   {
+    "index": 151,
+    "faces": 8,
+    "volume_cm3": 2.2749677876736387e-05,
+    "volume_fraction": 9.036818395036187e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000022,
+     0.5148800000000022
+    ]
+   },
+   {
+    "index": 152,
+    "faces": 8,
+    "volume_cm3": 2.2749677876736387e-05,
+    "volume_fraction": 9.036818395036187e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     0.514890000000004
+    ]
+   },
+   {
+    "index": 153,
+    "faces": 8,
+    "volume_cm3": 2.274967787673625e-05,
+    "volume_fraction": 9.036818395036133e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000022,
+     0.5148799999999997
+    ]
+   },
+   {
+    "index": 154,
+    "faces": 8,
+    "volume_cm3": 2.274967787673625e-05,
+    "volume_fraction": 9.036818395036133e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999997,
+     0.5148800000000022,
+     0.5148900000000001
+    ]
+   },
+   {
+    "index": 155,
+    "faces": 8,
+    "volume_cm3": 2.274967787673625e-05,
+    "volume_fraction": 9.036818395036133e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148900000000005,
+     0.5148799999999999
+    ]
+   },
+   {
+    "index": 156,
+    "faces": 8,
+    "volume_cm3": 2.274967787673611e-05,
+    "volume_fraction": 9.036818395036077e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148900000000005,
+     0.5148800000000022
+    ]
+   },
+   {
+    "index": 157,
+    "faces": 8,
+    "volume_cm3": 2.274967787673611e-05,
+    "volume_fraction": 9.036818395036077e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000022,
+     0.5148799999999997
+    ]
+   },
+   {
+    "index": 158,
+    "faces": 8,
+    "volume_cm3": 2.274967787673611e-05,
+    "volume_fraction": 9.036818395036077e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000022,
+     0.5148800000000022
+    ]
+   },
+   {
+    "index": 159,
+    "faces": 8,
+    "volume_cm3": 2.274967787673611e-05,
+    "volume_fraction": 9.036818395036077e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000022,
+     0.5148800000000006
+    ]
+   },
+   {
+    "index": 160,
+    "faces": 8,
+    "volume_cm3": 2.274967787673611e-05,
+    "volume_fraction": 9.036818395036077e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000022,
+     0.51488
+    ]
+   },
+   {
+    "index": 161,
+    "faces": 8,
+    "volume_cm3": 2.274967787673611e-05,
+    "volume_fraction": 9.036818395036077e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000022,
+     0.5148799999999988
+    ]
+   },
+   {
+    "index": 162,
+    "faces": 8,
+    "volume_cm3": 2.274967787673611e-05,
+    "volume_fraction": 9.036818395036077e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.514889999999997,
+     0.5148800000000022
+    ]
+   },
+   {
+    "index": 163,
+    "faces": 8,
+    "volume_cm3": 2.274967787673611e-05,
+    "volume_fraction": 9.036818395036077e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999997,
+     0.514889999999997
+    ]
+   },
+   {
+    "index": 164,
+    "faces": 8,
+    "volume_cm3": 2.2749677876736042e-05,
+    "volume_fraction": 9.03681839503605e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148900000000005,
+     0.5148800000000006
+    ]
+   },
+   {
+    "index": 165,
+    "faces": 8,
+    "volume_cm3": 2.274967787673597e-05,
+    "volume_fraction": 9.036818395036023e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148900000000005,
+     0.5148799999999988
+    ]
+   },
+   {
+    "index": 166,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735903e-05,
+    "volume_fraction": 9.036818395035995e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148900000000005,
+     0.5148799999999988
+    ]
+   },
+   {
+    "index": 167,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735903e-05,
+    "volume_fraction": 9.036818395035995e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999997,
+     0.5148900000000005,
+     0.5148799999999988
+    ]
+   },
+   {
+    "index": 168,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735903e-05,
+    "volume_fraction": 9.036818395035995e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148900000000005,
+     0.5148799999999988
+    ]
+   },
+   {
+    "index": 169,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735903e-05,
+    "volume_fraction": 9.036818395035995e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148900000000005,
+     0.5148799999999988
+    ]
+   },
+   {
+    "index": 170,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735835e-05,
+    "volume_fraction": 9.036818395035969e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000006,
+     0.5148800000000022
+    ]
+   },
+   {
+    "index": 171,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735835e-05,
+    "volume_fraction": 9.036818395035969e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.514889999999997,
+     0.5148800000000022
+    ]
+   },
+   {
+    "index": 172,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735835e-05,
+    "volume_fraction": 9.036818395035969e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148799999999988,
+     0.5148899999999987
+    ]
+   },
+   {
+    "index": 173,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735835e-05,
+    "volume_fraction": 9.036818395035969e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000006,
+     0.5148799999999988,
+     0.514889999999997
+    ]
+   },
+   {
+    "index": 174,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735835e-05,
+    "volume_fraction": 9.036818395035969e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148799999999988,
+     0.5148799999999997
+    ]
+   },
+   {
+    "index": 175,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735835e-05,
+    "volume_fraction": 9.036818395035969e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     0.5148900000000005
+    ]
+   },
+   {
+    "index": 176,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735835e-05,
+    "volume_fraction": 9.036818395035969e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     0.514889999999997
+    ]
+   },
+   {
+    "index": 177,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735835e-05,
+    "volume_fraction": 9.036818395035969e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148900000000005,
+     0.51488
+    ]
+   },
+   {
+    "index": 178,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735696e-05,
+    "volume_fraction": 9.036818395035913e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.514889999999997,
+     0.5148799999999988
+    ]
+   },
+   {
+    "index": 179,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735696e-05,
+    "volume_fraction": 9.036818395035913e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     0.5148900000000005
+    ]
+   },
+   {
+    "index": 180,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735557e-05,
+    "volume_fraction": 9.036818395035859e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000006,
+     0.5148800000000001
+    ]
+   },
+   {
+    "index": 181,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735557e-05,
+    "volume_fraction": 9.036818395035859e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000006,
+     0.5148800000000022
+    ]
+   },
+   {
+    "index": 182,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735557e-05,
+    "volume_fraction": 9.036818395035859e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000006,
+     0.5148799999999988
+    ]
+   },
+   {
+    "index": 183,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735557e-05,
+    "volume_fraction": 9.036818395035859e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.514889999999997,
+     0.5148799999999997
+    ]
+   },
+   {
+    "index": 184,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735557e-05,
+    "volume_fraction": 9.036818395035859e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148800000000006,
+     0.5148900000000005
+    ]
+   },
+   {
+    "index": 185,
+    "faces": 8,
+    "volume_cm3": 2.2749677876735557e-05,
+    "volume_fraction": 9.036818395035859e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148900000000005,
+     0.5148800000000006,
+     0.5148800000000022
+    ]
+   },
+   {
+    "index": 186,
+    "faces": 8,
+    "volume_cm3": 2.2749236041045835e-05,
+    "volume_fraction": 9.036642885346882e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148799999999988,
+     0.5148799999999988,
+     0.5148799999999988
+    ]
+   },
+   {
+    "index": 187,
+    "faces": 8,
+    "volume_cm3": 2.2749236041045835e-05,
+    "volume_fraction": 9.036642885346882e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148800000000022,
+     0.5148800000000022
+    ]
+   },
+   {
+    "index": 188,
+    "faces": 8,
+    "volume_cm3": 2.2749236041045835e-05,
+    "volume_fraction": 9.036642885346882e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     0.5148800000000022
+    ]
+   },
+   {
+    "index": 189,
+    "faces": 8,
+    "volume_cm3": 2.2749236041045835e-05,
+    "volume_fraction": 9.036642885346882e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     0.5148800000000006
+    ]
+   },
+   {
+    "index": 190,
+    "faces": 8,
+    "volume_cm3": 2.2749236041045835e-05,
+    "volume_fraction": 9.036642885346882e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     0.5148800000000022
+    ]
+   },
+   {
+    "index": 191,
+    "faces": 8,
+    "volume_cm3": 2.2749236041045835e-05,
+    "volume_fraction": 9.036642885346882e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148800000000022,
+     0.5148800000000022
+    ]
+   },
+   {
+    "index": 192,
+    "faces": 8,
+    "volume_cm3": 2.2749236041045835e-05,
+    "volume_fraction": 9.036642885346882e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     0.5148799999999988
+    ]
+   },
+   {
+    "index": 193,
+    "faces": 8,
+    "volume_cm3": 2.2749236041045767e-05,
+    "volume_fraction": 9.036642885346855e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     0.5148800000000022
+    ]
+   },
+   {
+    "index": 194,
+    "faces": 8,
+    "volume_cm3": 2.2749236041045767e-05,
+    "volume_fraction": 9.036642885346855e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     0.5148799999999988
+    ]
+   },
+   {
+    "index": 195,
+    "faces": 8,
+    "volume_cm3": 2.2749236041045767e-05,
+    "volume_fraction": 9.036642885346855e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     0.5148799999999988
+    ]
+   },
+   {
+    "index": 196,
+    "faces": 8,
+    "volume_cm3": 2.2749236041045696e-05,
+    "volume_fraction": 9.036642885346826e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148800000000006,
+     0.5148800000000022
+    ]
+   },
+   {
+    "index": 197,
+    "faces": 8,
+    "volume_cm3": 2.2749236041045696e-05,
+    "volume_fraction": 9.036642885346826e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     0.5148800000000022
+    ]
+   },
+   {
+    "index": 198,
+    "faces": 8,
+    "volume_cm3": 2.2749236041045696e-05,
+    "volume_fraction": 9.036642885346826e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     0.5148800000000001
+    ]
+   },
+   {
+    "index": 199,
+    "faces": 8,
+    "volume_cm3": 2.2749236041045696e-05,
+    "volume_fraction": 9.036642885346826e-08,
+    "watertight": true,
+    "euler": 2,
+    "genus": 0,
+    "extents_mm": [
+     0.5148800000000022,
+     0.5148799999999988,
+     0.5148799999999997
+    ]
+   }
+  ]
+ }
+]

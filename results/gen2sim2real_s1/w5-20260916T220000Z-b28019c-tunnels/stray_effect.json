@@ -1,0 +1,58 @@
+[
+ {
+  "tag": "benchmark",
+  "strays": 14,
+  "strays_outside_main_box": 0,
+  "worst_outside_mm": 0.0,
+  "hulls": {
+   "with_strays": {
+    "hulls": 1,
+    "seconds": 2.9,
+    "hull_volume_cm3": 291.81921527624263,
+    "hull_extents_mm": [
+     67.13978,
+     83.0544,
+     70.62111
+    ]
+   },
+   "main_only": {
+    "hulls": 1,
+    "seconds": 1.8,
+    "hull_volume_cm3": 291.81922642080895,
+    "hull_extents_mm": [
+     67.13978,
+     83.0544,
+     70.62111
+    ]
+   }
+  }
+ },
+ {
+  "tag": "generated",
+  "strays": 281,
+  "strays_outside_main_box": 0,
+  "worst_outside_mm": 0.0,
+  "hulls": {
+   "with_strays": {
+    "hulls": 1,
+    "seconds": 2.0,
+    "hull_volume_cm3": 300.29478456175144,
+    "hull_extents_mm": [
+     66.93451999999999,
+     72.59822000000001,
+     88.04463999999999
+    ]
+   },
+   "main_only": {
+    "hulls": 1,
+    "seconds": 1.3,
+    "hull_volume_cm3": 300.2948368743878,
+    "hull_extents_mm": [
+     66.93451999999999,
+     72.59822000000001,
+     88.04463999999999
+    ]
+   }
+  }
+ }
+]
