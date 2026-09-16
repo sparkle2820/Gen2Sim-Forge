@@ -1,0 +1,43 @@
+{
+ "image": "/root/w5_input/tomato_sauce_az035.png",
+ "pipeline_type": "512",
+ "out": "/root/w5_gen/generate.json",
+ "seeds": [
+  {
+   "seed": 42,
+   "run_s": 34.6,
+   "mesh_vertices": 1890145,
+   "mesh_faces": 3800978,
+   "to_glb_s": 44.4,
+   "webp_error": "AttributeError: module 'PIL._webp' has no attribute 'HAVE_WEBPANIM'",
+   "texture_format": "png",
+   "glb_bytes": 63587840,
+   "path": "/root/w5_gen/tomato_sauce_seed42.glb"
+  },
+  {
+   "seed": 43,
+   "run_s": 20.7,
+   "mesh_vertices": 1092997,
+   "mesh_faces": 2199304,
+   "to_glb_s": 59.8,
+   "webp_error": "TypeError: function takes exactly 9 arguments (11 given)",
+   "texture_format": "png",
+   "glb_bytes": 64351612,
+   "path": "/root/w5_gen/tomato_sauce_seed43.glb"
+  },
+  {
+   "seed": 44,
+   "run_s": 23.6,
+   "mesh_vertices": 1840227,
+   "mesh_faces": 3711894,
+   "to_glb_s": 60.1,
+   "webp_error": "TypeError: function takes exactly 9 arguments (11 given)",
+   "texture_format": "png",
+   "glb_bytes": 64391764,
+   "path": "/root/w5_gen/tomato_sauce_seed44.glb"
+  }
+ ],
+ "peak_nvidia_smi_mib": 4984,
+ "load_s": 93.2,
+ "peak_torch_allocated_mib": 3338.1
+}
