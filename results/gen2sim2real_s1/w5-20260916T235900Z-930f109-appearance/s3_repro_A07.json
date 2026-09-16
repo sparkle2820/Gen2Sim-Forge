@@ -1,0 +1,43 @@
+{
+  "A07": [
+    {
+      "tag": "frozen 72 @2k",
+      "train_views": 72,
+      "iters": 2000,
+      "visits_per_view": 27.8,
+      "train_s": 11.6,
+      "psnr_mean": 33.869719186396374,
+      "psnr_min": 28.252351582685424,
+      "ssim_mean": 0.9469852447509766,
+      "ssim_min": 0.8698821663856506,
+      "floater_frac_mean": 0.015373928204627215,
+      "floater_frac_max": 0.028974514563106797
+    },
+    {
+      "tag": "dense 300 @2k",
+      "train_views": 300,
+      "iters": 2000,
+      "visits_per_view": 6.7,
+      "train_s": 11.3,
+      "psnr_mean": 34.94244461334577,
+      "psnr_min": 28.19213191921813,
+      "ssim_mean": 0.9553632140159607,
+      "ssim_min": 0.8920081257820129,
+      "floater_frac_mean": 0.013539896904866074,
+      "floater_frac_max": 0.02020820575627679
+    },
+    {
+      "tag": "dense 300 @8k-match",
+      "train_views": 300,
+      "iters": 8333,
+      "visits_per_view": 27.8,
+      "train_s": 46.8,
+      "psnr_mean": 37.90253035529067,
+      "psnr_min": 30.08472736041928,
+      "ssim_mean": 0.9831908941268921,
+      "ssim_min": 0.9547505378723145,
+      "floater_frac_mean": 0.010190565361414515,
+      "floater_frac_max": 0.01864406779661017
+    }
+  ]
+}

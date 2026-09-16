@@ -61,7 +61,11 @@ SCHEMA = "stage1a_asset_import_v1"
 # porcelain_mug and 24 for cream_cheese).  A07 akita_black_bowl replaces it:
 # real scanned texture, complete CoACD coverage (20 hulls, 5.59 mm Hausdorff),
 # and a concave shape neither the A01 box nor the A04 mug covers.
-KNOWN_IDS = ("A01", "A04", "A06", "A07")
+# G01 is the first GENERATED asset (TRELLIS.2 of LIBERO's tomato_sauce, seed 43).
+# It is kept out of ACTIVE_IDS: the frozen Stage1 A run and the gates hashed from
+# it must stay reproducible, and a generated asset is not a pilot -- it is the
+# thing the pilots exist to be compared against.
+KNOWN_IDS = ("A01", "A04", "A06", "A07", "G01")
 ACTIVE_IDS = ("A01", "A04", "A07")
 PILOT_IDS = ACTIVE_IDS  # kept as the historical name used by callers
 
@@ -105,6 +109,16 @@ SEMANTIC_CONSTRAINTS = {
         "task_relevance": "slot openings are contact-relevant; no source texture exists",
         "must_preserve": ["slot openings", "procedural truth clearly marked synthetic"],
         "source": "plan execution-plan.md sections 3 and 5 / L06, L08",
+    },
+    "G01": {
+        "identity": "generated tomato-sauce can (TRELLIS.2-4B, seed 43, from a "
+        "MuJoCo render of LIBERO's own tomato_sauce)",
+        "task_relevance": "the object LIVING_ROOM_SCENE2's task language names; "
+        "this is the generated stand-in whose fidelity the line is measuring",
+        "must_preserve": ["cylindrical silhouette", "label layout and colours",
+                          "lid rim profile"],
+        "source": "W5 2026-09-16; appearance face uses the ORIGINAL textured mesh, "
+        "physics face the voxel-repaired one, differing by ~0.3 mm",
     },
     "A07": {
         "identity": "black ceramic bowl (LIBERO stable_scanned_objects)",

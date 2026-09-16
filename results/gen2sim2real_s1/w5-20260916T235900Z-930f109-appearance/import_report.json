@@ -1,0 +1,28 @@
+{
+  "schema": "stage1a_asset_import_v1",
+  "inventory": "/root/w5_appearance/asset-inventory-G01.json",
+  "code_baseline": "930f109",
+  "assets": [
+    {
+      "asset_id": "G01",
+      "candidate_id": "trellis2_tomato_sauce_seed43",
+      "mjcf_used": "/root/w5_appearance/source/G01/G01.xml",
+      "canonical_obj": "/root/w5_appearance/run/canonical_asset/G01/canonical.obj",
+      "vertex_count": 656935,
+      "face_count": 950187,
+      "has_texcoords": false,
+      "bbox_diag_m": 0.1318095171854765,
+      "canonical_geometry_hash": "709ef94ce6c59557",
+      "source_obj_geometry_hash": "709ef94ce6c59557",
+      "canonical_matches_candidate_hash": true,
+      "physics_snapshot_sha256": "a26215372cfd49606aa74861137af22a28e9252ba873940d60b111045a85e7cc",
+      "joint_count": 0,
+      "site_count": 0,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 1
+      },
+      "total_mass_kg": 0.422822122389
+    }
+  ]
+}
