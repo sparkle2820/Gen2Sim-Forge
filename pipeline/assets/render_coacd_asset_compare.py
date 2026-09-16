@@ -20,6 +20,9 @@ VIEWS = {
     "side": (90.0, 0.0),
 }
 MODES = ("collision", "visual", "overlay")
+# Green-screen bright green distinguishes collision geometry from most household
+# objects; use --collision-rgba when the object itself is green.
+DEFAULT_COLLISION_RGBA = (0.0, 1.0, 0.25, 1.0)
 
 
 def sha256_file(path: Path) -> str:
@@ -55,6 +58,7 @@ def render_one(
     mode: str,
     collision_groups: tuple[int, ...],
     visual_groups: tuple[int, ...],
+    collision_rgba: tuple[float, float, float, float],
 ) -> np.ndarray:
     data = mujoco.MjData(model)
     mujoco.mj_forward(model, data)
@@ -62,7 +66,7 @@ def render_one(
     collision_ids = np.flatnonzero(np.isin(model.geom_group, collision_groups))
     visual_ids = np.flatnonzero(np.isin(model.geom_group, visual_groups))
     if mode in ("collision", "overlay"):
-        model.geom_rgba[collision_ids] = (1.0, 0.16, 0.04, 1.0)
+        model.geom_rgba[collision_ids] = collision_rgba
     if mode == "overlay":
         model.geom_rgba[collision_ids, 3] = 0.72
         model.geom_rgba[visual_ids, 3] = 0.32
@@ -133,6 +137,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--height", type=int, default=384)
     parser.add_argument("--collision-groups", nargs="+", type=int, default=(0,))
     parser.add_argument("--visual-groups", nargs="+", type=int, default=(1,))
+    parser.add_argument("--collision-rgba", nargs=4, type=float,
+                        default=DEFAULT_COLLISION_RGBA)
     parser.add_argument("--max-visual-mean-abs-diff", type=float, default=0.5)
     return parser.parse_args()
 
@@ -150,6 +156,9 @@ def main() -> None:
         raise ValueError("render dimensions must be at least 64 pixels")
     if args.max_visual_mean_abs_diff < 0:
         raise ValueError("--max-visual-mean-abs-diff must be nonnegative")
+    collision_rgba = tuple(float(v) for v in args.collision_rgba)
+    if len(collision_rgba) != 4 or any(v < 0.0 or v > 1.0 for v in collision_rgba):
+        raise ValueError("--collision-rgba must contain four values in [0, 1]")
     collision_groups = validate_groups(list(args.collision_groups), "collision")
     visual_groups = validate_groups(list(args.visual_groups), "visual")
     overlap = set(collision_groups) & set(visual_groups)
@@ -184,6 +193,7 @@ def main() -> None:
                     mode=mode,
                     collision_groups=collision_groups,
                     visual_groups=visual_groups,
+                    collision_rgba=collision_rgba,
                 )
                 image_path = output_dir / f"{variant}.{view}.{mode}.png"
                 Image.fromarray(frame).save(image_path)
@@ -235,6 +245,7 @@ def main() -> None:
         "views": VIEWS,
         "collision_groups": list(collision_groups),
         "visual_groups": list(visual_groups),
+        "collision_rgba": list(collision_rgba),
         "visual_pixel_diffs": visual_diffs,
         "visual_identity_pass": maximum_mean <= args.max_visual_mean_abs_diff,
         "max_visual_mean_abs_diff": args.max_visual_mean_abs_diff,
