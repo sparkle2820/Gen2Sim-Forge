@@ -314,13 +314,19 @@ def cavity_check(hulls, mesh, probe_radius_m: float = 0.008) -> dict:
   <worldbody>
     <geom type="plane" size="2 2 0.1" pos="0 0 0"/>
     <body name="obj" pos="0 0 {z}">{geoms}</body>
-    <body name="probe" pos="0 0 {pz}"><freejoint/>
+    <body name="probe" pos="{px} {py} {pz}"><freejoint/>
       <geom type="sphere" size="{r}" density="800"/></body>
   </worldbody></mujoco>""".format(
         assets="".join('<mesh name="h%d" file="%s"/>' % (i, h)
                        for i, h in enumerate(hulls)),
         geoms="".join('<geom type="mesh" mesh="h%d"/>' % i for i in range(len(hulls))),
-        z=lift, pz=float(hi[2]) + lift + 0.05, r=probe_radius_m)
+        z=lift, pz=float(hi[2]) + lift + 0.05, r=probe_radius_m,
+        # drop the probe ON the axis the floor was measured on.  It used to
+        # start at the mesh origin, which only coincides with the cavity axis
+        # by luck -- A04/A07/G01 happened to be modelled that way -- and the
+        # "strayed" test below then charged the object for the probe's own
+        # starting offset.
+        px=floor["axis_xy"][0], py=floor["axis_xy"][1])
     model = mujoco.MjModel.from_xml_string(xml)
     data = mujoco.MjData(model)
     for _ in range(2500):

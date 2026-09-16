@@ -198,3 +198,61 @@ def test_a_solid_object_is_not_scored_for_a_cavity_it_does_not_have(box_obj):
     got = cavity_check([box_obj], _Mesh(), probe_radius_m=0.008)
     assert got["verdict"] == NOT_APPLICABLE
     assert "cannot enter" in got["reason"]
+
+
+def _bowl_obj(tmp_path, dx: float):
+    """An open bowl (rim r=50 mm, floor 8 mm up) with its ORIGIN displaced by dx.
+
+    The cavity axis is at (dx, 0); the mesh origin is not.  Dropping the probe
+    at the origin then misses the bowl entirely once dx exceeds the rim radius.
+    """
+    import numpy as np
+
+    n, r_rim, r_floor, floor_z, rim_z = 32, 0.05, 0.02, 0.008, 0.05
+    ang = np.linspace(0.0, 2.0 * np.pi, n, endpoint=False)
+    ring = lambda rad, z: np.stack(  # noqa: E731
+        [rad * np.cos(ang) + dx, rad * np.sin(ang), np.full(n, z)], axis=1)
+    verts = np.vstack([ring(r_rim, rim_z), ring(r_floor, floor_z),
+                       ring(r_rim, 0.0), [[dx, 0.0, floor_z]], [[dx, 0.0, 0.0]]])
+    c_in, c_out = 3 * n, 3 * n + 1
+    faces = []
+    for i in range(n):
+        j = (i + 1) % n
+        faces += [[i, j, n + j], [i, n + j, n + i],          # inner wall
+                  [2 * n + i, 2 * n + j, j], [2 * n + i, j, i],  # outer wall
+                  [n + i, n + j, c_in], [2 * n + j, 2 * n + i, c_out]]
+    faces = np.asarray(faces)
+    p = tmp_path / ("bowl_dx%03d.obj" % int(dx * 1000))
+    lines = ["v %.6f %.6f %.6f" % tuple(v) for v in verts]
+    lines += ["f %d %d %d" % tuple(f + 1) for f in faces]
+    p.write_text(chr(10).join(lines) + chr(10))
+
+    class _M:
+        pass
+    m = _M()
+    m.vertices, m.faces = verts, faces
+    m.bounds = np.array([verts.min(axis=0), verts.max(axis=0)])
+    return str(p), m
+
+
+def test_cavity_probe_is_dropped_on_the_cavity_axis_not_the_mesh_origin(tmp_path):
+    """The probe used to start at (0, 0) while the floor was measured on the
+    rim centroid.  For an asset modelled with its origin off the cavity axis the
+    two differ, and a probe that starts outside the bowl reports "never entered"
+    about a cavity that is wide open.
+    """
+    from grasp_harness import cavity_check
+    from physics_acceptance import PASS
+
+    # MuJoCo convexifies a mesh geom, so this hull fills its own bowl and the
+    # verdict would be FAIL either way.  The defect under test is the LANDING
+    # POINT, so that is what the assertions read: on the axis, not at the
+    # origin, and therefore not reported as "never entered".
+    obj, mesh = _bowl_obj(tmp_path, dx=0.08)      # axis 80 mm from the origin
+    got = cavity_check([obj], mesh, probe_radius_m=0.008)
+    assert "probe_rest_xy_m" in got, got
+    rx, ry = got["probe_rest_xy_m"]
+    # a probe dropped at the origin lands ~80 mm from the axis and is reported
+    # as "never entered"; dropped on the axis it stays within the rim
+    assert abs(rx - 0.08) < 0.05 and abs(ry) < 0.05, got
+    assert "never entered" not in got.get("reason", ""), got
