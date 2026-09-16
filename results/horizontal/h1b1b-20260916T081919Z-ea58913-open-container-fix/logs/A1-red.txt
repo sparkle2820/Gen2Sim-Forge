@@ -1,0 +1,12 @@
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                undefined = _undefined_in_function(node, top_level)
+                if undefined:
+                    failures.append(f"{node.name} uses undefined name: {sorted(undefined)}")
+>       assert not failures, "\n".join(failures)
+E       AssertionError: ingest_one uses undefined name: ['CSM']
+E       assert not ["ingest_one uses undefined name: ['CSM']"]
+
+pipeline/assets/test_ingest_ycb_names.py:125: AssertionError
+=========================== short test summary info ============================
+FAILED pipeline/assets/test_ingest_ycb_names.py::test_ingest_ycb_has_no_undefined_names_in_top_level_functions
+1 failed in 0.02s

@@ -1,0 +1,31 @@
+024_bowl rc=0
+  ladder t=0.05 status=NOT_ADJUDICABLE parts=42 sym=REFUSED
+  [PASS] watertight  42 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.1615 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 3.34e-08
+  [FAIL] coacd       fidelity could not be measured: containment test agrees with known answers only 0.532 of the time (floor 0.9); outward 1.000 inward 0.064. The source is too open for a winding-number inside-test, so over-coverage cannot be separated from under-coverage on it. -- this is 'not adjudicable', NOT 'the asset is bad'
+  [PASS] collision   43 collidable / 1 visual geoms, margin 0, 4452 contacts while settling
+  [PASS] mass        0.0157794 kg, density 21.1 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15411.3 mm above atan(mu)
+ingested 1 / 1;  failures: 0
+037_scissors rc=0
+  ladder t=0.05 status=FAIL parts=11 sym=0.02696
+  ladder t=0.03 status=PASS parts=19 sym=0.01456
+  [PASS] watertight  19 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.2015 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 4.69e-08
+  [PASS] coacd       Hausdorff 0.01456 of bbox diagonal, 19 parts
+  [PASS] collision   20 collidable / 1 visual geoms, margin 0, 4436 contacts while settling
+  [PASS] mass        0.00708486 kg, density 55.1 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15648.4 mm above atan(mu)
+ingested 1 / 1;  failures: 0
+003_cracker_box rc=0
+  ladder t=0.05 status=PASS parts=3 sym=0.01962
+  [PASS] watertight  3 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.2134 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 4.40e-09
+  [PASS] coacd       Hausdorff 0.01962 of bbox diagonal, 3 parts
+  [PASS] collision   4 collidable / 1 visual geoms, margin 0, 2884 contacts while settling
+  [PASS] mass        0.233871 kg, density 101.3 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15595.2 mm above atan(mu)
+ingested 1 / 1;  failures: 0

@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset='utf-8'><title>H1b-1b review</title>
+<style>body{font-family:sans-serif;max-width:1200px;margin:2rem auto;line-height:1.5}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #bbb;padding:4px 8px}
+img{margin:4px;border:1px solid #ddd}.q{background:#fff7e6;border:1px solid #f0c36d;padding:1rem;margin:1rem 0}
+</style></head><body>
+<h1>H1b-1b 人工复核页</h1>
+<p>轮次：H1b-1b；时间：2026-09-16；提交：<code>f64b25e</code>；结论：开口容器崩溃已修复，三件均重新入库；存疑项如下。</p>
+<h2>存疑项</h2>
+<div class='q'><h3>Q1</h3><p>024_bowl 的 coacd 不可裁决：内腔探针在 30/50/70/90% 高度都没有部件包住，当前度量对开口网格不适用。</p><p>选项：(a) 等 H1c 的新度量方法，暂不入库；(b) 其他。</p>
+<a href='overlays/024_bowl/candidate.oblique.overlay.png'><img width='320' src='overlays/024_bowl/candidate.oblique.overlay.png'></a>
+<a href='overlays/024_bowl/candidate.side.overlay.png'><img width='320' src='overlays/024_bowl/candidate.side.overlay.png'></a>
+<a href='overlays/024_bowl/candidate.top.overlay.png'><img width='320' src='overlays/024_bowl/candidate.top.overlay.png'></a>
+<p>负责人裁决：____________________</p></div>
+<div class='q'><h3>Q2</h3><p>037_scissors 的阶梯结果：0.05 FAIL 后 0.03 PASS，部件数从 11 变 19。</p><p>选项：(a) 接受 chosen 那一次；(b) 其他。</p>
+<a href='overlays/037_scissors/candidate.oblique.overlay.png'><img width='320' src='overlays/037_scissors/candidate.oblique.overlay.png'></a>
+<a href='overlays/037_scissors/candidate.side.overlay.png'><img width='320' src='overlays/037_scissors/candidate.side.overlay.png'></a>
+<a href='overlays/037_scissors/candidate.top.overlay.png'><img width='320' src='overlays/037_scissors/candidate.top.overlay.png'></a>
+<p>负责人裁决：____________________</p></div>
+<div class='q'><h3>Q3</h3><p>003_cracker_box 的装填状态：YCB 实测质量 453 g，编译质量与有效密度见下表。</p><p>选项：(a) 记为 packaged_full_uniform；(b) 记为 unknown_fill；(c) 其他。</p>
+<a href='overlays/003_cracker_box/candidate.oblique.overlay.png'><img width='320' src='overlays/003_cracker_box/candidate.oblique.overlay.png'></a>
+<a href='overlays/003_cracker_box/candidate.side.overlay.png'><img width='320' src='overlays/003_cracker_box/candidate.side.overlay.png'></a>
+<a href='overlays/003_cracker_box/candidate.top.overlay.png'><img width='320' src='overlays/003_cracker_box/candidate.top.overlay.png'></a>
+<p>负责人裁决：____________________</p></div>
+<h2>024_bowl</h2>
+<table><thead><tr><th>次序</th><th>threshold</th><th>status</th><th>部件数</th><th>solid_under</th><th>chosen</th></tr></thead><tbody>
+<tr><td>1</td><td>0.05</td><td>NOT_ADJUDICABLE</td><td>42</td><td>REFUSED</td><td>yes</td></tr>
+</tbody></table>
+<table><thead><tr><th>门</th><th>状态</th><th>detail</th></tr></thead><tbody>
+<tr><td>watertight</td><td>PASS</td><td>42 parts all watertight and convex</td></tr>
+<tr><td>scale</td><td>PASS</td><td>longest bbox edge 0.1615 m in [0.0316, 0.88]</td></tr>
+<tr><td>frame</td><td>PASS</td><td>up axis -&gt; z, circumradius round-trip residual 3.34e-08</td></tr>
+<tr><td>coacd</td><td>FAIL</td><td>fidelity could not be measured: containment test agrees with known answers only 0.532 of the time (floor 0.9); outward 1.000 inward 0.064. The source is too open for a winding-number inside-test, so over-coverage cannot </td></tr>
+<tr><td>collision</td><td>PASS</td><td>43 collidable / 1 visual geoms, margin 0, 4452 contacts while settling</td></tr>
+<tr><td>mass</td><td>PASS</td><td>0.0157794 kg, density 21.1 kg/m^3, inertia realizable</td></tr>
+<tr><td>friction</td><td>PASS</td><td>mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15411.3 mm above atan(mu)</td></tr>
+</tbody></table>
+<table><thead><tr><th>type</th><th>value</th></tr></thead><tbody>
+<tr><td>compiled mass kg</td><td>0.015779376825731883</td></tr>
+<tr><td>density kg/m3</td><td>100.0</td></tr>
+<tr><td>parts</td><td>42</td></tr>
+<tr><td>extents m</td><td>[0.16146300000000002, 0.161164, 0.055009]</td></tr>
+</tbody></table>
+<a href='overlays/024_bowl/candidate.oblique.collision.png'><img width='320' src='overlays/024_bowl/candidate.oblique.collision.png'></a>
+<a href='overlays/024_bowl/candidate.oblique.visual.png'><img width='320' src='overlays/024_bowl/candidate.oblique.visual.png'></a>
+<a href='overlays/024_bowl/candidate.oblique.overlay.png'><img width='320' src='overlays/024_bowl/candidate.oblique.overlay.png'></a>
+<a href='overlays/024_bowl/candidate.side.collision.png'><img width='320' src='overlays/024_bowl/candidate.side.collision.png'></a>
+<a href='overlays/024_bowl/candidate.side.visual.png'><img width='320' src='overlays/024_bowl/candidate.side.visual.png'></a>
+<a href='overlays/024_bowl/candidate.side.overlay.png'><img width='320' src='overlays/024_bowl/candidate.side.overlay.png'></a>
+<a href='overlays/024_bowl/candidate.top.collision.png'><img width='320' src='overlays/024_bowl/candidate.top.collision.png'></a>
+<a href='overlays/024_bowl/candidate.top.visual.png'><img width='320' src='overlays/024_bowl/candidate.top.visual.png'></a>
+<a href='overlays/024_bowl/candidate.top.overlay.png'><img width='320' src='overlays/024_bowl/candidate.top.overlay.png'></a>
+<h2>037_scissors</h2>
+<table><thead><tr><th>次序</th><th>threshold</th><th>status</th><th>部件数</th><th>solid_under</th><th>chosen</th></tr></thead><tbody>
+<tr><td>1</td><td>0.05</td><td>FAIL</td><td>11</td><td>0.0013300365668792505</td><td>no</td></tr>
+<tr><td>2</td><td>0.03</td><td>PASS</td><td>19</td><td>0.0013300365668792505</td><td>yes</td></tr>
+</tbody></table>
+<table><thead><tr><th>门</th><th>状态</th><th>detail</th></tr></thead><tbody>
+<tr><td>watertight</td><td>PASS</td><td>19 parts all watertight and convex</td></tr>
+<tr><td>scale</td><td>PASS</td><td>longest bbox edge 0.2015 m in [0.0316, 0.88]</td></tr>
+<tr><td>frame</td><td>PASS</td><td>up axis -&gt; z, circumradius round-trip residual 4.69e-08</td></tr>
+<tr><td>coacd</td><td>PASS</td><td>Hausdorff 0.01456 of bbox diagonal, 19 parts</td></tr>
+<tr><td>collision</td><td>PASS</td><td>20 collidable / 1 visual geoms, margin 0, 4436 contacts while settling</td></tr>
+<tr><td>mass</td><td>PASS</td><td>0.00708486 kg, density 55.1 kg/m^3, inertia realizable</td></tr>
+<tr><td>friction</td><td>PASS</td><td>mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15648.4 mm above atan(mu)</td></tr>
+</tbody></table>
+<table><thead><tr><th>type</th><th>value</th></tr></thead><tbody>
+<tr><td>compiled mass kg</td><td>0.00708486405448017</td></tr>
+<tr><td>density kg/m3</td><td>100.0</td></tr>
+<tr><td>parts</td><td>19</td></tr>
+<tr><td>extents m</td><td>[0.09608, 0.20152399999999998, 0.015671]</td></tr>
+</tbody></table>
+<a href='overlays/037_scissors/candidate.oblique.collision.png'><img width='320' src='overlays/037_scissors/candidate.oblique.collision.png'></a>
+<a href='overlays/037_scissors/candidate.oblique.visual.png'><img width='320' src='overlays/037_scissors/candidate.oblique.visual.png'></a>
+<a href='overlays/037_scissors/candidate.oblique.overlay.png'><img width='320' src='overlays/037_scissors/candidate.oblique.overlay.png'></a>
+<a href='overlays/037_scissors/candidate.side.collision.png'><img width='320' src='overlays/037_scissors/candidate.side.collision.png'></a>
+<a href='overlays/037_scissors/candidate.side.visual.png'><img width='320' src='overlays/037_scissors/candidate.side.visual.png'></a>
+<a href='overlays/037_scissors/candidate.side.overlay.png'><img width='320' src='overlays/037_scissors/candidate.side.overlay.png'></a>
+<a href='overlays/037_scissors/candidate.top.collision.png'><img width='320' src='overlays/037_scissors/candidate.top.collision.png'></a>
+<a href='overlays/037_scissors/candidate.top.visual.png'><img width='320' src='overlays/037_scissors/candidate.top.visual.png'></a>
+<a href='overlays/037_scissors/candidate.top.overlay.png'><img width='320' src='overlays/037_scissors/candidate.top.overlay.png'></a>
+<h2>003_cracker_box</h2>
+<table><thead><tr><th>次序</th><th>threshold</th><th>status</th><th>部件数</th><th>solid_under</th><th>chosen</th></tr></thead><tbody>
+<tr><td>1</td><td>0.05</td><td>PASS</td><td>3</td><td>0.0007884659981043253</td><td>yes</td></tr>
+</tbody></table>
+<table><thead><tr><th>门</th><th>状态</th><th>detail</th></tr></thead><tbody>
+<tr><td>watertight</td><td>PASS</td><td>3 parts all watertight and convex</td></tr>
+<tr><td>scale</td><td>PASS</td><td>longest bbox edge 0.2134 m in [0.0316, 0.88]</td></tr>
+<tr><td>frame</td><td>PASS</td><td>up axis -&gt; z, circumradius round-trip residual 4.40e-09</td></tr>
+<tr><td>coacd</td><td>PASS</td><td>Hausdorff 0.01962 of bbox diagonal, 3 parts</td></tr>
+<tr><td>collision</td><td>PASS</td><td>4 collidable / 1 visual geoms, margin 0, 2884 contacts while settling</td></tr>
+<tr><td>mass</td><td>PASS</td><td>0.233871 kg, density 101.3 kg/m^3, inertia realizable</td></tr>
+<tr><td>friction</td><td>PASS</td><td>mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15595.2 mm above atan(mu)</td></tr>
+</tbody></table>
+<table><thead><tr><th>type</th><th>value</th></tr></thead><tbody>
+<tr><td>compiled mass kg</td><td>0.23387135256172048</td></tr>
+<tr><td>density kg/m3</td><td>100.0</td></tr>
+<tr><td>parts</td><td>3</td></tr>
+<tr><td>extents m</td><td>[0.0718, 0.16403600000000002, 0.213437]</td></tr>
+</tbody></table>
+<a href='overlays/003_cracker_box/candidate.oblique.collision.png'><img width='320' src='overlays/003_cracker_box/candidate.oblique.collision.png'></a>
+<a href='overlays/003_cracker_box/candidate.oblique.visual.png'><img width='320' src='overlays/003_cracker_box/candidate.oblique.visual.png'></a>
+<a href='overlays/003_cracker_box/candidate.oblique.overlay.png'><img width='320' src='overlays/003_cracker_box/candidate.oblique.overlay.png'></a>
+<a href='overlays/003_cracker_box/candidate.side.collision.png'><img width='320' src='overlays/003_cracker_box/candidate.side.collision.png'></a>
+<a href='overlays/003_cracker_box/candidate.side.visual.png'><img width='320' src='overlays/003_cracker_box/candidate.side.visual.png'></a>
+<a href='overlays/003_cracker_box/candidate.side.overlay.png'><img width='320' src='overlays/003_cracker_box/candidate.side.overlay.png'></a>
+<a href='overlays/003_cracker_box/candidate.top.collision.png'><img width='320' src='overlays/003_cracker_box/candidate.top.collision.png'></a>
+<a href='overlays/003_cracker_box/candidate.top.visual.png'><img width='320' src='overlays/003_cracker_box/candidate.top.visual.png'></a>
+<a href='overlays/003_cracker_box/candidate.top.overlay.png'><img width='320' src='overlays/003_cracker_box/candidate.top.overlay.png'></a>
+<footer><p>证据目录：<code><relay>/horizontal_runs/h1b1b-20260916T081919Z</code></p></footer></body></html>

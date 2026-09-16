@@ -2,6 +2,15 @@
 
 ## 2026-09-16
 
+### H1b-1b — open-container NameError fix and review page
+
+- Fixed `ingest_one` referencing `CSM` after the ladder refactor moved the import into `_run_one_coacd`; the open-container branch raised NameError and failed whole assets (`024_bowl: ingested 0/1`).
+- Added a static AST test that finds undefined names in top-level functions; red showed `ingest_one uses undefined name: ['CSM']`.
+- `gates["coacd"]` now reuses the chosen ladder GateResult, so REFUSED detail is emitted exactly once; `ladder.json` stores the complete detail.
+- Fresh rerun: all three assets `ingested 1 / 1; failures: 0`; `037_scissors` 0.05 FAIL -> 0.03 PASS; `003_cracker_box` 0.05 PASS; `024_bowl` 0.05 NOT_ADJUDICABLE.
+- Review page: `/home/admin001/horizontal_review/h1b1b-20260916T081919Z/index.html` (rendered at 640x480 because 768 exceeds the default framebuffer).
+- Evidence: `results/horizontal/h1b1b-20260916T081919Z-ea58913-open-container-fix/`.
+
 ### H1b-1 — team log, Pillow pin, and a declared CoACD threshold ladder
 
 - Created `/root/team_log/` on LXC and copied the two planning-provided team-log files verbatim.

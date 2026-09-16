@@ -1,0 +1,8 @@
+pipeline/meta/test_scripts_index.py::test_index_matches_the_directory
+pipeline/meta/test_scripts_index.py::test_no_dead_modules
+pipeline/meta/test_scripts_index.py::test_every_override_is_still_needed
+pipeline/meta/test_modpath_bootstrap.py::test_bootstrap_reaches_modpath[env/test_mjwarp_libero_env.py]
+  <unknown>:1135: SyntaxWarning: invalid escape sequence '\.'
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+218 passed, 4 warnings in 3.53s

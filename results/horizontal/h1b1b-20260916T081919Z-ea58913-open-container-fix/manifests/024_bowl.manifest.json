@@ -1,0 +1,236 @@
+{
+  "assets": {
+    "ycb_024_bowl": {
+      "collision": {
+        "collision_hash": "2bd6b3df412d4257",
+        "derived_from": "a2748c3610105246",
+        "method": "coacd",
+        "params_sha256": "19a39953cd3b9b2d5816cada044b226913952d92f29b20746191d3d1ef838671",
+        "part_count": 42,
+        "upstream_verified_against_hardware": false
+      },
+      "extents_m": [
+        0.16146300000000002,
+        0.161164,
+        0.055009
+      ],
+      "gates": {
+        "coacd": {
+          "detail": "fidelity could not be measured: containment test agrees with known answers only 0.532 of the time (floor 0.9); outward 1.000 inward 0.064. The source is too open for a winding-number inside-test, so over-coverage cannot be separated from under-coverage on it. -- this is 'not adjudicable', NOT 'the asset is bad'",
+          "gate": "coacd",
+          "measured": {
+            "measurement": "REFUSED",
+            "old_surface_hausdorff": 0.027449704461661433,
+            "part_count": 42
+          },
+          "passed": false,
+          "threshold": {
+            "_gate_suite_semantic_sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79",
+            "_gate_suite_version": 2,
+            "containment_floor": 0.9
+          }
+        },
+        "collision": {
+          "detail": "43 collidable / 1 visual geoms, margin 0, 4452 contacts while settling",
+          "gate": "collision",
+          "measured": {
+            "collision_visual_offset": 0.03160704924738901,
+            "contacts_seen": 4452,
+            "max_geom_margin": 0.0,
+            "max_penetration_m": 1.5571951119059194e-07,
+            "n_collidable_geoms": 43,
+            "n_visual_geoms": 1
+          },
+          "passed": true,
+          "threshold": {
+            "_gate_suite_semantic_sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79",
+            "_gate_suite_version": 2,
+            "max_collision_visual_offset": 0.453,
+            "max_geom_margin": 0.0,
+            "max_penetration_m": 0.00016,
+            "settle_steps": 1500
+          }
+        },
+        "frame": {
+          "detail": "up axis -> z, circumradius round-trip residual 3.34e-08",
+          "gate": "frame",
+          "measured": {
+            "comparison_basis": "circumradius",
+            "compiled": 0.08543300429116052,
+            "expected": 0.08543300143751775,
+            "landed_up_axis": "z",
+            "rel_residual": 3.340211298345393e-08,
+            "source_signed_volume": 3.335824015809766e-05
+          },
+          "passed": true,
+          "threshold": {
+            "_gate_suite_semantic_sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79",
+            "_gate_suite_version": 2,
+            "aabb_roundtrip_rel_tol": 0.0001
+          }
+        },
+        "friction": {
+          "detail": "mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15411.3 mm above atan(mu)",
+          "gate": "friction",
+          "measured": {
+            "compiled_friction": [
+              0.95,
+              0.3,
+              0.1
+            ],
+            "friction_source": "libero_convention",
+            "slide_above_atan_mu_m": 15.411333554011037,
+            "slide_below_atan_mu_m": 3.666628949679923e-06,
+            "static_drift_m": null
+          },
+          "passed": true,
+          "threshold": {
+            "_gate_suite_semantic_sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79",
+            "_gate_suite_version": 2,
+            "friction_incline_margin_deg": 5.0,
+            "friction_slide_threshold_m": 0.005,
+            "max_sliding_friction": 2.0
+          }
+        },
+        "mass": {
+          "detail": "0.0157794 kg, density 21.1 kg/m^3, inertia realizable",
+          "gate": "mass",
+          "measured": {
+            "compiled_mass_kg": 0.015779376825731883,
+            "declared_mass_kg": 0.015779376825731883,
+            "effective_density_kg_m3": 21.06629767456133,
+            "principal_inertia": [
+              3.3928152154027073e-05,
+              3.4945035767175685e-05,
+              5.88850298992174e-05
+            ],
+            "volume_m3": 0.0007490341715234716
+          },
+          "passed": true,
+          "threshold": {
+            "_gate_suite_semantic_sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79",
+            "_gate_suite_version": 2,
+            "mass_rel_tol": 1e-06,
+            "max_density_kg_m3": 11400.0,
+            "min_density_kg_m3": 15.0
+          }
+        },
+        "scale": {
+          "detail": "longest bbox edge 0.1615 m in [0.0316, 0.88]",
+          "gate": "scale",
+          "measured": {
+            "extents_m": [
+              0.16146300000000002,
+              0.161164,
+              0.055009
+            ],
+            "longest_edge_m": 0.16146300000000002
+          },
+          "passed": true,
+          "threshold": {
+            "_gate_suite_semantic_sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79",
+            "_gate_suite_version": 2,
+            "max_longest_edge_m": 0.88,
+            "min_longest_edge_m": 0.0316
+          }
+        },
+        "watertight": {
+          "detail": "42 parts all watertight and convex",
+          "gate": "watertight",
+          "measured": {
+            "max_relative_convexity_gap": 1.2941786721095408e-06,
+            "n_parts": 42,
+            "total_part_volume_m3": 0.0001577937688125821,
+            "visual_mesh_faces": 16384,
+            "visual_mesh_watertight": false
+          },
+          "passed": true,
+          "threshold": {
+            "_gate_suite_semantic_sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79",
+            "_gate_suite_version": 2,
+            "min_part_volume_m3": 1e-12,
+            "part_convex_relative_volume_gap": 0.0007949999999999999
+          }
+        }
+      },
+      "geometry_hash": "a2748c3610105246",
+      "libero": {
+        "bddl_object_category": null,
+        "body_name": "ycb_024_bowl",
+        "collision_geom_group": 0,
+        "joint_type": "free",
+        "mjcf_path_rel": "<relay>/embodied-data/derived/ycb/h1b1b-20260916T081919Z/mjcf/024_bowl/ycb_024_bowl.xml",
+        "mjcf_sha256": "b0287d736cc3b3a4de40a48ed3e49c0299e4be00ce46b17a1e208736481800a8",
+        "robosuite_object_class": "MujocoXMLObject",
+        "sites_present": {
+          "bottom_site": true,
+          "horizontal_radius_site": true,
+          "top_site": true
+        },
+        "success_predicate_ready": false,
+        "visual_geom_group": 1
+      },
+      "n_vertices": 8485,
+      "name": "ycb_024_bowl",
+      "physics": {
+        "density_kg_m3": 100.0,
+        "friction": [
+          0.95,
+          0.3,
+          0.1
+        ],
+        "friction_source": "libero_convention",
+        "inertia_source": "mujoco_compiled",
+        "mass_kg": 0.015779376825731883,
+        "mass_source": "density_assumed"
+      },
+      "render": {
+        "cpu_render_ok": false,
+        "has_texture": true,
+        "has_uv": true,
+        "mjwarp_render_ok": false,
+        "render_mae_noise_floor": null,
+        "render_mae_vs_cpu": null,
+        "texture_files": [
+          "texture_map.png"
+        ]
+      },
+      "source": {
+        "archive_sha256": "ac73b566d4f17c3cd5956684875c3a20dd4c8777821df62f5fee81f6b7751868",
+        "license_code": "CC-BY-4.0",
+        "license_scope": "assets",
+        "redistributable": true,
+        "retrieved_utc": "2026-09-16T08:21:48.698746+00:00",
+        "source": "ycb",
+        "upstream_lineage": [
+          "YCB"
+        ],
+        "upstream_url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/024_bowl_google_16k.tgz"
+      },
+      "units": {
+        "axis_permutation": [
+          0,
+          1,
+          2
+        ],
+        "axis_sign": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "origin_convention": "mesh_origin",
+        "scale_to_meters": 1.0,
+        "source_handedness": "right",
+        "source_length_unit": "m",
+        "source_up_axis": "z"
+      },
+      "visual_mesh_sha256": "0f134a66c903353a157d8bb10c901c824462438e4dbf7b72d800d535190f0c35"
+    }
+  },
+  "code_commit": "",
+  "code_dirty": true,
+  "code_module_sha256": "",
+  "notes": "{\"failures\": [], \"coacd_ladder\": {\"ycb_024_bowl\": [{\"threshold\": 0.05, \"status\": \"NOT_ADJUDICABLE\", \"part_count\": 42, \"params_sha\": \"19a39953cd3b9b2d5816cada044b226913952d92f29b20746191d3d1ef838671\", \"normalized_hausdorff\": 0.027449704461661433, \"under\": null, \"over\": null, \"detail\": \"fidelity could not be measured: containment test agrees with known answers only 0.532 of the time (floor 0.9); outward 1.000 inward 0.064. The source is too open for a winding-number inside-test, so over-coverage cannot be separated from under-coverage on it. -- this is 'not adjudicable', NOT 'the asset is bad'\"}]}}",
+  "schema_version": 1,
+  "source": "ycb"
+}
