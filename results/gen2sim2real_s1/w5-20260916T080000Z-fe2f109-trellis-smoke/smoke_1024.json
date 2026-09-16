@@ -1,0 +1,28 @@
+{
+ "pipeline_type": "1024",
+ "gpu": 0,
+ "image": "/root/TRELLIS2/assets/example_image/T.png",
+ "seed": 42,
+ "free_at_start_mib": 23760,
+ "baseline_mib": 363,
+ "after_weights_mib": 624,
+ "weights_mib": 261,
+ "peak_nvidia_smi_mib": 14466,
+ "peak_torch_allocated_mib": 9392.5,
+ "peak_torch_reserved_mib": 10082.0,
+ "stages_s": {
+  "import": 2.84,
+  "from_pretrained": 82.17,
+  "to_cuda": 0.14,
+  "run": 73.84,
+  "simplify": 0.01,
+  "to_glb": 41.02,
+  "export": 12.51
+ },
+ "total_s": 212.53,
+ "mesh_vertices": 6934920,
+ "mesh_faces": 14226060,
+ "glb_bytes": 82520852,
+ "texture_format": "png",
+ "glb_webp_error": "AttributeError: module 'PIL._webp' has no attribute 'HAVE_WEBPANIM'"
+}
