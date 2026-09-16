@@ -358,6 +358,7 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
                archive_sha: str) -> IngestedAsset:
     import mujoco
     import trimesh
+    import coacd_solid_metrics as CSM
     sys.path.insert(0, os.path.dirname(HERE))
     from _modpath import setup as _modpath_setup; _modpath_setup()
     from coacd_surface_metrics import measure_surface_hausdorff
@@ -405,7 +406,7 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
             "normalized_hausdorff": a["normalized_hausdorff"],
             "under": a["under"],
             "over": a["over"],
-            "detail": a["detail"][:300],
+            "detail": a["detail"],
         }
         for a in ladder_attempts
     ], ensure_ascii=False))
@@ -465,19 +466,7 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
             source_circumradius=AG.invariant_scale(AR._load_vertices(str(obj))),
             compiled_circumradius=AG.invariant_scale(
                 compiled_mesh_verts(model, f"{name}_vis")))),
-        ("coacd", lambda: (
-            AG.check_coacd(nh, len(parts), all(p["convex"] for p in rec["parts"]),
-                           under_coverage=solid["under_coverage_normalized"],
-                           over_coverage=solid["over_coverage_normalized"],
-                           measurement="solid_over_under_coverage_v1")
-            if solid else
-            GateResult(gate="coacd", passed=False,
-                       measured={"measurement": "REFUSED", "part_count": len(parts),
-                                 "old_surface_hausdorff": nh_old},
-                       threshold=frozen_gate_threshold(
-                           {"containment_floor": CSM.MIN_CONTAINMENT_AGREEMENT}),
-                       detail=("fidelity could not be measured: " + solid_err +
-                               " -- this is 'not adjudicable', NOT 'the asset is bad'")))),
+        ("coacd", lambda: chosen["gate"]),
         ("collision", lambda: AG.check_collision(
             model, contacts_seen=settle["contacts_seen"],
             max_penetration=settle["max_penetration"],
