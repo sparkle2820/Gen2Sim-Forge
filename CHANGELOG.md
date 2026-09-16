@@ -2,6 +2,14 @@
 
 ## 2026-09-16
 
+### H1c-1 — thin-wall metrics: adaptive containment vs bilateral surface distance
+
+- Corrected thickness measurement (epsilon, >2ε first hit, ±normal fallback): synthetic 1 mm/3 mm shells read 0.9978/2.9969 mm, errors 0.22%/0.10%.
+- Q2 holds: YCB `024_bowl` median thickness 0.934959 mm, inside the H1c-0 transition band 0.47–1.17 mm.
+- Adaptive containment (Q3) fails on the open synthetic shell (`shell_1mm_open` agreement 0.45725) while all other samples reach >=1.0; it is not a standalone fix for open boundaries.
+- Bilateral surface distance separates the controls: filled/good p95 ratio 13.71 and missing/good 11.89; YCB bowl p95 4.1436 mm vs LIBERO akita 29.5086 mm.
+- Review page: `horizontal_review/h1c1-20260916T130518Z/index.html`; evidence: `results/horizontal/h1c1-20260916T130518Z-28d5e5a-thin-wall-metrics/`.
+
 ### H1c-0 — thin-wall containment diagnosis and green collision overlays
 
 - Corrected the earlier over-broad "open containers" statement in a new team_log note; LIBERO's open `akita_black_bowl` passes CoACD, while YCB `024_bowl` fails on thin-wall containment probes.

@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset='utf-8'><title>H1c-1 review</title>
+<style>body{font-family:sans-serif;max-width:1400px;margin:2rem auto;line-height:1.5}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #bbb;padding:4px 8px}
+img{margin:4px;border:1px solid #ddd}.note{color:#a33}.q{background:#fff7e6;border:1px solid #f0c36d;padding:1rem;margin:1rem 0}
+</style></head><body>
+<h1>H1c-1 薄壁度量双方案对照复核页</h1>
+<p>提交：<code>3ee142a</code>。结论：Q1/Q2/Q4/Q5 成立，Q3 因 shell_1mm_open 不成立。</p>
+<h2>1 方法说明</h2><pre>local_thickness: ε = 1e-5×diag；起点 pts∓n·ε，multiple_hits=True；取 &gt;2ε 的首个交点，双向取较小者。
+adaptive_containment: step_i = min(0.01×diag, 0.5×t_i)，t_i=nan 的点排除。
+surface_distance: 视觉→碰撞最近凸部件表面距离；碰撞→视觉采样后剔除落在其他凸部件内部的点，再求到视觉表面距离。</pre>
+<h2>2 表头说明</h2><p>thickness 单位 mm；median/p10/p90 越大表示壁厚越大；agreement 越大越好；distance 单位 mm，越小越好；normalized 已除以包围盒对角线。</p>
+<h2>3 分组/分带定义</h2><p>无分带。所有样本坐标系沿用各自 OBJ/MJCF；合成样本外半径 60 mm，碗口朝 +z。</p>
+<h2>4 样本清单</h2>
+<table><thead><tr><th>样本</th><th>路径</th><th>真值/说明</th><th>watertight</th><th>面数</th></tr></thead><tbody>
+<tr><td>shell_1mm</td><td><relay>/embodied-data/scratch/h1c1-20260916T130518Z/synth/shell_1mm.obj</td><td>{&#x27;outer_radius_m&#x27;: 0.06, &#x27;thickness_m&#x27;: 0.001, &#x27;closed&#x27;: True}</td><td>True</td><td>36480</td></tr>
+<tr><td>shell_3mm</td><td><relay>/embodied-data/scratch/h1c1-20260916T130518Z/synth/shell_3mm.obj</td><td>{&#x27;outer_radius_m&#x27;: 0.06, &#x27;thickness_m&#x27;: 0.003, &#x27;closed&#x27;: True}</td><td>True</td><td>36480</td></tr>
+<tr><td>shell_1mm_open</td><td><relay>/embodied-data/scratch/h1c1-20260916T130518Z/synth/shell_1mm_open.obj</td><td>{&#x27;outer_radius_m&#x27;: 0.06, &#x27;thickness_m&#x27;: 0.001, &#x27;closed&#x27;: False}</td><td>False</td><td>36384</td></tr>
+<tr><td>solid_box</td><td><relay>/embodied-data/scratch/h1c1-20260916T130518Z/synth/solid_box.obj</td><td>{&#x27;extents_m&#x27;: [0.06, 0.04, 0.1]}</td><td>True</td><td>12</td></tr>
+</tbody></table>
+<h3>合成碰撞体对照</h3>
+<table><thead><tr><th>名称</th><th>路径</th><th>部件数</th><th>全员凸</th></tr></thead><tbody>
+<tr><td>good</td><td><relay>/embodied-data/scratch/h1c1-20260916T130518Z/parts/good</td><td>64</td><td>True</td></tr>
+<tr><td>filled</td><td><relay>/embodied-data/scratch/h1c1-20260916T130518Z/parts/filled</td><td>1</td><td>True</td></tr>
+<tr><td>missing</td><td><relay>/embodied-data/scratch/h1c1-20260916T130518Z/parts/missing</td><td>48</td><td>True</td></tr>
+</tbody></table>
+<p>真实碰撞体：003=3@0.05，024=42@0.05，025=42@H1a，037=19@0.03，akita=15@promoted。</p>
+<h2>5 预测与判定</h2>
+<table><thead><tr><th>编号</th><th>判定规则</th><th>实测</th><th>判定</th></tr></thead><tbody>
+<tr><td>Q1</td><td>壁厚中位数误差 ≤10%，p10 &gt; 2ε</td><td>shell_1mm 0.997757 mm；shell_3mm 2.996908 mm；p10 &gt; 2ε</td><td>成立</td></tr>
+<tr><td>Q2</td><td>024_bowl 壁厚中位数 ∈ [0.47, 1.17] mm</td><td>0.934959 mm</td><td>成立</td></tr>
+<tr><td>Q3</td><td>方案 a 全部 agreement ≥0.90 且排除 ≤10%</td><td>shell_1mm_open agreement=0.45725；其余样本 ≥1.0；排除均 0.0</td><td>不成立</td></tr>
+<tr><td>Q4</td><td>filled/good p95 ≥3 且 missing/good p95 ≥3</td><td>35.2093/2.5676=13.71；30.5234/2.5676=11.89</td><td>成立</td></tr>
+<tr><td>Q5</td><td>bowl p95 ≤1.5×akita p95</td><td>4.1436 ≤ 1.5×29.5086</td><td>成立</td></tr>
+</tbody></table>
+<h2>6 数值合理性自检</h2>
+<table><thead><tr><th>表</th><th>检查</th><th>结论</th></tr></thead><tbody>
+<tr><td>壁厚表</td><td>无 NaN；shell_1mm_open 有 62.75% 仅 +n 有效；其余样本 nan=0</td><td>无异常</td></tr>
+<tr><td>方案 a 步长</td><td>solid_box/003_cracker_box/037_scissors 的步长恰好等于 base_frac×diag 上限</td><td>上限生效，非伪影</td></tr>
+<tr><td>方案 b 距离</td><td>全部有限；filled 的 c2v p50 为 5.7e-7 mm，表示多数碰撞采样点贴近视觉表面</td><td>已解释</td></tr>
+</tbody></table>
+<h2>7 数据与图</h2><h3>壁厚分布（HTML 表代替直方图）</h3>
+<table><thead><tr><th>样本</th><th>真值 mm</th><th>中位数 mm</th><th>p10 mm</th><th>p90 mm</th><th>nan 比例</th><th>仅+n比例</th><th>ε mm</th></tr></thead><tbody>
+<tr><td>shell_1mm</td><td>1.0</td><td>0.9977573135940445</td><td>0.9976347371625544</td><td>0.9980620209324647</td><td>0.0</td><td>0.0</td><td>0.0018000000000000002</td></tr>
+<tr><td>shell_3mm</td><td>3.0</td><td>2.9969077052616675</td><td>2.9965062570447207</td><td>2.9978950942134315</td><td>0.0</td><td>0.0</td><td>0.0018000000000000002</td></tr>
+<tr><td>shell_1mm_open</td><td>1.0</td><td>0.9978599614436802</td><td>0.9976370805752491</td><td>14.425780971990395</td><td>0.0</td><td>0.6275</td><td>0.0018000000000000002</td></tr>
+<tr><td>solid_box</td><td>None</td><td>59.99876711719941</td><td>39.99876711719941</td><td>99.9987671171994</td><td>0.0</td><td>0.0</td><td>0.0012328828005937955</td></tr>
+<tr><td>003_cracker_box</td><td>None</td><td>68.96357525465663</td><td>61.46783286959607</td><td>212.07959289356793</td><td>0.0</td><td>0.0</td><td>0.0027860079372643578</td></tr>
+<tr><td>024_bowl</td><td>None</td><td>0.9349592228394812</td><td>0.7823347532220066</td><td>1.3510587875588242</td><td>0.0</td><td>0.0</td><td>0.0023467024810571967</td></tr>
+<tr><td>025_mug</td><td>None</td><td>1.5639726389700777</td><td>1.07573505001345</td><td>19.76658474774681</td><td>0.0</td><td>0.0</td><td>0.0017020228325730536</td></tr>
+<tr><td>037_scissors</td><td>None</td><td>10.232713995299754</td><td>4.53788185178041</td><td>16.447977320985032</td><td>0.0</td><td>0.0</td><td>0.002238054271392899</td></tr>
+<tr><td>akita_black_bowl</td><td>None</td><td>4.343450925914004</td><td>3.184428078748061</td><td>7.181648904761416</td><td>0.0</td><td>0.0</td><td>0.0023752617441873645</td></tr>
+<tr><td>white_bowl</td><td>None</td><td>5.353362757858261</td><td>4.5964575413309605</td><td>7.043235645517475</td><td>0.0</td><td>0.0</td><td>0.0024796105928552577</td></tr>
+<tr><td>plate</td><td>None</td><td>4.669859687217316</td><td>3.114587139787342</td><td>7.462386343643289</td><td>0.0</td><td>0.0</td><td>0.0038925103409496553</td></tr>
+</tbody></table>
+<h3>方案 a 自适应步长</h3>
+<table><thead><tr><th>样本</th><th>agreement</th><th>排除比例</th><th>步长 p10</th><th>步长中位</th><th>步长 p90</th></tr></thead><tbody>
+<tr><td>shell_1mm</td><td>1.0</td><td>0.0</td><td>0.4988173685812772</td><td>0.49887865679702226</td><td>0.4990310104662323</td></tr>
+<tr><td>shell_3mm</td><td>1.0</td><td>0.0</td><td>1.4982531285223604</td><td>1.4984538526308337</td><td>1.4989475471067157</td></tr>
+<tr><td>shell_1mm_open</td><td>0.45725</td><td>0.0</td><td>0.49881854028762457</td><td>0.4989299807218401</td><td>1.8</td></tr>
+<tr><td>solid_box</td><td>1.0</td><td>0.0</td><td>1.2328828005937953</td><td>1.2328828005937953</td><td>1.2328828005937953</td></tr>
+<tr><td>003_cracker_box</td><td>1.0</td><td>0.0</td><td>2.786007937264358</td><td>2.786007937264358</td><td>2.786007937264358</td></tr>
+<tr><td>024_bowl</td><td>1.0</td><td>0.0</td><td>0.3911673766110033</td><td>0.4674796114197406</td><td>0.6755293937794121</td></tr>
+<tr><td>025_mug</td><td>1.0</td><td>0.0</td><td>0.537867525006725</td><td>0.7819863194850388</td><td>1.7020228325730535</td></tr>
+<tr><td>037_scissors</td><td>1.0</td><td>0.0</td><td>2.238054271392899</td><td>2.238054271392899</td><td>2.238054271392899</td></tr>
+<tr><td>akita_black_bowl</td><td>1.0</td><td>0.0</td><td>1.5922140393740305</td><td>2.171725462957002</td><td>2.3752617441873647</td></tr>
+<tr><td>white_bowl</td><td>1.0</td><td>0.0</td><td>2.2982287706654803</td><td>2.4796105928552574</td><td>2.4796105928552574</td></tr>
+<tr><td>plate</td><td>1.0</td><td>0.0</td><td>1.557293569893671</td><td>2.334929843608658</td><td>3.7311931718216447</td></tr>
+</tbody></table>
+<h3>方案 b 双向距离（HTML 表代替 CDF）</h3>
+<table><thead><tr><th>样本</th><th>部件数</th><th>v2c p50</th><th>v2c p95</th><th>v2c max</th><th>c2v p50</th><th>c2v p95</th><th>c2v max</th><th>双向 p95</th><th>归一化</th></tr></thead><tbody>
+<tr><td>003_cracker_box</td><td>3</td><td>1.3036520936739142</td><td>2.2264627353437185</td><td>5.53491380776947</td><td>1.454823503950343</td><td>22.691911138910033</td><td>31.47093751652672</td><td>22.691911138910033</td><td>0.08144955667711312</td></tr>
+<tr><td>024_bowl</td><td>42</td><td>1.081256215394519</td><td>2.062221951185722</td><td>3.023424394349364</td><td>1.0521150318225192</td><td>4.14364426792148</td><td>6.391228271700513</td><td>4.14364426792148</td><td>0.017657305522832005</td></tr>
+<tr><td>025_mug</td><td>42</td><td>0.8773803142289022</td><td>2.7264128774500778</td><td>6.01592403635183</td><td>0.9835931543593662</td><td>4.239784317574853</td><td>9.963323036174911</td><td>4.239784317574853</td><td>0.024910266986050405</td></tr>
+<tr><td>037_scissors</td><td>19</td><td>1.1049360461403943</td><td>2.394232095283811</td><td>4.228745352727663</td><td>1.1131783797250985</td><td>2.954062795807777</td><td>7.242676022437776</td><td>2.954062795807777</td><td>0.013199245583840358</td></tr>
+<tr><td>akita_black_bowl</td><td>15</td><td>10.190619760586722</td><td>29.508604844754217</td><td>32.6978480478209</td><td>7.023051595759814</td><td>14.097265072869819</td><td>17.282683901898704</td><td>29.508604844754217</td><td>0.12423306575355904</td></tr>
+<tr><td>good</td><td>64</td><td>0.24737227560410804</td><td>1.01351371306481</td><td>1.9532715492006454</td><td>0.24538984596234986</td><td>2.567626800293539</td><td>3.587954072961946</td><td>2.567626800293539</td><td>0.014264593334964106</td></tr>
+<tr><td>filled</td><td>1</td><td>0.03775169950700425</td><td>1.0025120333215372</td><td>1.0195584903101795</td><td>6.054913128054769e-07</td><td>35.2093047986913</td><td>58.63291616976837</td><td>35.2093047986913</td><td>0.19560724888161832</td></tr>
+<tr><td>missing</td><td>48</td><td>0.6685743144658853</td><td>30.523421530114565</td><td>47.08261487862279</td><td>0.2370687862544165</td><td>2.5820581425020666</td><td>3.4848832427382774</td><td>30.523421530114565</td><td>0.16957456405619203</td></tr>
+</tbody></table>
+<h3>绿色碰撞体叠加图</h3>
+<a href='overlays/024_bowl_grid.png'><img width='700' src='overlays/024_bowl_grid.png'></a>
+<a href='overlays/akita_black_bowl_grid.png'><img width='700' src='overlays/akita_black_bowl_grid.png'></a>
+<h2>8 选项</h2><div class='q'><p>(a) 只用自适应步长；(b) 只用双向距离并重标 LIBERO 阈值；(c) 两者都作为门禁条件；(d) b 做门禁、a 只做报告。</p><p>负责人裁决：____________________</p></div>
+<h2>9 已知局限</h2><p>合成样本只有半球形；真实样本量小；双向距离阈值尚未在 LIBERO 群体标定；shell_1mm_open 证明方案 a 在开放边界上仍失效。</p>
+<h2>10 复现命令</h2><pre>cd $HOME/cwmj-horizontal
+PY=&quot;env -u PYTHONPATH $HOME/venvs/cwmj-assets/bin/python&quot;
+$PY &lt;R&gt;/make_synth.py --synth $W/synth --parts $W/parts
+$PY &lt;R&gt;/run_h1c1.py --synth $W/synth --samples $S0 --parts $W/parts --out $RRUN/out</pre>
+<footer><p>证据目录：<code><relay>/horizontal_runs/h1c1-20260916T130518Z</code></p></footer></body></html>

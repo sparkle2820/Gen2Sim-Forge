@@ -1,0 +1,19 @@
+10 数据盘迁移已完成，最终选择方案 A：分区 p5 改成 ext4。四条命令输出如下：
+
+$ df -hT /mnt/relaydata
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/nvme0n1p5 ext4  373G   28K  354G   1% /mnt/relaydata
+
+$ touch /mnt/relaydata/.write_test && rm /mnt/relaydata/.write_test && echo WRITE_OK
+WRITE_OK
+
+$ dd if=/dev/zero of=/mnt/relaydata/.speed bs=1M count=2000 oflag=direct status=progress; rm /mnt/relaydata/.speed
+2000+0 records in
+2000+0 records out
+2097152000 bytes (2.1 GB, 2.0 GiB) copied, 0.620982 s, 3.4 GB/s
+
+$ findmnt /mnt/relaydata
+TARGET         SOURCE         FSTYPE OPTIONS
+/mnt/relaydata /dev/nvme0n1p5 ext4   rw,noatime
+
+重启后自动挂载了。

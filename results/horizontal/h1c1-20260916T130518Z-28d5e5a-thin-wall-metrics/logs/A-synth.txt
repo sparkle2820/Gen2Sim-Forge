@@ -1,0 +1,8 @@
+shell_1mm watertight True faces 36480
+shell_3mm watertight True faces 36480
+shell_1mm_open watertight False faces 36384
+solid_box watertight True faces 12
+parts good 64 all_convex True
+parts filled 1 all_convex True
+parts missing 48 all_convex True
+wrote <relay>/embodied-data/scratch/h1c1-20260916T130518Z/synth/synth_manifest.json

@@ -1,0 +1,74 @@
+{
+  "samples": [
+    {
+      "name": "shell_1mm",
+      "path": "<relay>/embodied-data/scratch/h1c1-20260916T130518Z/synth/shell_1mm.obj",
+      "truth": {
+        "outer_radius_m": 0.06,
+        "thickness_m": 0.001,
+        "closed": true
+      },
+      "watertight": true,
+      "vertices": 18242,
+      "faces": 36480
+    },
+    {
+      "name": "shell_3mm",
+      "path": "<relay>/embodied-data/scratch/h1c1-20260916T130518Z/synth/shell_3mm.obj",
+      "truth": {
+        "outer_radius_m": 0.06,
+        "thickness_m": 0.003,
+        "closed": true
+      },
+      "watertight": true,
+      "vertices": 18242,
+      "faces": 36480
+    },
+    {
+      "name": "shell_1mm_open",
+      "path": "<relay>/embodied-data/scratch/h1c1-20260916T130518Z/synth/shell_1mm_open.obj",
+      "truth": {
+        "outer_radius_m": 0.06,
+        "thickness_m": 0.001,
+        "closed": false
+      },
+      "watertight": false,
+      "vertices": 18242,
+      "faces": 36384
+    },
+    {
+      "name": "solid_box",
+      "path": "<relay>/embodied-data/scratch/h1c1-20260916T130518Z/synth/solid_box.obj",
+      "truth": {
+        "extents_m": [
+          0.06,
+          0.04,
+          0.1
+        ]
+      },
+      "watertight": true,
+      "vertices": 8,
+      "faces": 12
+    }
+  ],
+  "parts": [
+    {
+      "name": "good",
+      "count": 64,
+      "all_convex": true,
+      "path": "<relay>/embodied-data/scratch/h1c1-20260916T130518Z/parts/good"
+    },
+    {
+      "name": "filled",
+      "count": 1,
+      "all_convex": true,
+      "path": "<relay>/embodied-data/scratch/h1c1-20260916T130518Z/parts/filled"
+    },
+    {
+      "name": "missing",
+      "count": 48,
+      "all_convex": true,
+      "path": "<relay>/embodied-data/scratch/h1c1-20260916T130518Z/parts/missing"
+    }
+  ]
+}

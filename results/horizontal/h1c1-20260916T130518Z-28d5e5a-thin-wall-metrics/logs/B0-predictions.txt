@@ -1,0 +1,5 @@
+Q1: 修正后的壁厚测量在 shell_1mm 与 shell_3mm 上中位数误差 <= 10%，p10 > 2ε
+Q2: YCB 024_bowl 修正后的壁厚中位数落在 0.47-1.17 mm
+Q3: 方案 a 在 7 个真实样本与 4 个合成样本上 agreement 全部 >= 0.90，且排除探针比例 <= 10%
+Q4: 方案 b 能分开碰撞体对照：filled_p95/good_p95 >= 3 且 missing_p95/good_p95 >= 3
+Q5: 方案 b 下，YCB 024_bowl chosen 碰撞体的双向 p95 <= 1.5 * LIBERO akita_black_bowl

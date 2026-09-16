@@ -1,0 +1,19 @@
+thickness shell_1mm
+thickness shell_3mm
+thickness shell_1mm_open
+thickness solid_box
+thickness 003_cracker_box
+thickness 024_bowl
+thickness 025_mug
+thickness 037_scissors
+thickness akita_black_bowl
+thickness white_bowl
+thickness plate
+distance 003_cracker_box
+distance 024_bowl
+<relay>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/triangles.py:659: RuntimeWarning: invalid value encountered in divide
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+distance 025_mug
+distance 037_scissors
+distance akita_black_bowl
+wrote <relay>/horizontal_runs/h1c1-20260916T130518Z/out
