@@ -1,0 +1,22 @@
+A1 done
+<relay>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+<relay>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
+A2 done
+A2b done
+distance_v3 003_cracker_box
+distance_v3 024_bowl
+<relay>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/triangles.py:659: RuntimeWarning: invalid value encountered in divide
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+distance_v3 037_scissors
+distance_v3 025_mug
+distance_v3 akita_promoted
+distance_v3 akita_libero_original
+distance_v3 good
+distance_v3 filled
+distance_v3 missing
+distance_v3 box_split2
+distance_v3 box_split8
+A3 done
+wrote <relay>/horizontal_runs/h1c3-20260916T144754Z/out

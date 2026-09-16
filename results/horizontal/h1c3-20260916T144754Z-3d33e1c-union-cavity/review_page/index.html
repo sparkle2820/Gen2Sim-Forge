@@ -1,0 +1,111 @@
+<!doctype html><html><head><meta charset='utf-8'><title>H1c-3 review</title>
+<style>body{font-family:sans-serif;max-width:1600px;margin:2rem auto;line-height:1.5}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #bbb;padding:4px 8px;font-size:13px}
+.red{color:#b00;font-weight:bold}.q{background:#fff7e6;border:1px solid #f0c36d;padding:1rem;margin:1rem 0}
+pre{background:#f7f7f7;padding:10px;overflow:auto}</style></head><body>
+<h1>H1c-3 并集内腔诊断复核页</h1>
+<p>提交：<code>81ad9f0</code>。结论：H1、H2 成立；H3、H4、H5 不成立。003 的离群点来自与外壳连成同一分量的内部缝面（z≈146.7 / 184.7 mm），最外层壳修正对它无效。</p>
+<h2>1 方法说明</h2><pre>surfaces_from_mjcf: v_world = v @ R.T + p（R=MjData.geom_xmat, p=MjData.geom_xpos）。
+union_exterior: manifold3d batch_boolean(OpType.Add) -&gt; 并集网格。
+union_outer_shell: mesh.split(only_watertight=False)；若某分量 bbox 被另一分量 bbox 完全包住
+  且其任一顶点落在该分量内部（contains），判为内腔并丢弃；其余合并。
+c2v: 在（外层壳）网格表面采样 20000 点（seed=0）到视觉表面最近距离；v2c 不变。
+参数：n=20000, seed=0, 离群阈值 5.0 mm, tol_frac=1e-4, collision_groups=(0,), visual_groups=(1,)。</pre>
+<h2>2 表头说明</h2><p>距离 mm，越小越好；<code>change_pct</code> 为最外层壳修正前后的双向 p95 相对变化；面积 mm²；<code>n_inner_shells</code> 为被判为内腔而丢弃的分量数。</p>
+<h2>3 分组 / 分带</h2><p>本卡无分带。全部几何使用编译后的世界坐标。</p>
+<h2>4 样本清单</h2>
+<table class=''><thead><tr><th>样本</th><th>来源</th><th>MJCF sha 前16</th><th>表面取法</th></tr></thead><tbody>
+<tr><td>003_cracker_box</td><td><relay>/embodied-data/derived/ycb/h1b1b-20260916T081919Z/mjcf/003_cracker_box/ycb_003_cracker_box.xml</td><td>3529067f6514ff20</td><td>compiled geom_xmat/geom_xpos</td></tr>
+<tr><td>024_bowl</td><td><relay>/embodied-data/derived/ycb/h1b1b-20260916T081919Z/mjcf/024_bowl/ycb_024_bowl.xml</td><td>b0287d736cc3b3a4</td><td>compiled geom_xmat/geom_xpos</td></tr>
+<tr><td>037_scissors</td><td><relay>/embodied-data/derived/ycb/h1b1b-20260916T081919Z/mjcf/037_scissors/ycb_037_scissors.xml</td><td>569cabfb31e117c0</td><td>compiled geom_xmat/geom_xpos</td></tr>
+<tr><td>025_mug</td><td><relay>/embodied-data/scratch/h1c2-20260916T133438Z/h1a/mjcf/025_mug/ycb_025_mug.xml</td><td>2ed4a5e21a58895c</td><td>compiled geom_xmat/geom_xpos</td></tr>
+<tr><td>akita_promoted</td><td><relay>/embodied-data/scratch/h1c2-20260916T133438Z/akita_promoted/akita_black_bowl.xml</td><td>beb7ad3515c5a81e</td><td>compiled geom_xmat/geom_xpos</td></tr>
+<tr><td>akita_libero_original</td><td><relay>/embodied-data/scratch/h1c2-20260916T133438Z/akita_libero_original/akita_black_bowl.xml</td><td>18c1074cfa09baea</td><td>compiled geom_xmat/geom_xpos</td></tr>
+<tr><td>good/filled/missing</td><td><relay>/embodied-data/scratch/h1c1-20260916T130518Z/parts</td><td>—</td><td>H1c-1 convolution parts</td></tr>
+<tr><td>box_split2/8</td><td><relay>/embodied-data/scratch/h1c2-20260916T133438Z/parts</td><td>—</td><td>H1c-2 split boxes, truth 0</td></tr>
+</tbody></table>
+<h2>5 预测与判定</h2>
+<table class=''><thead><tr><th>编号</th><th>判定规则</th><th>实测</th><th>判定</th></tr></thead><tbody>
+<tr><td>H1</td><td>003 离群点 &gt;5mm 中 ≥90% 在视觉包围盒内且离外表面 ≥5mm</td><td>离群点 2532 个；盒内比例 1.0000；离盒面 ≥5mm 比例 0.9961</td><td>成立</td></tr>
+<tr><td>H2</td><td>并集 &gt;1 连通分量，或离群面片法向朝内</td><td>分量数 42；朝内比例 0.5130</td><td>成立</td></tr>
+<tr><td>H3</td><td>3 对部件中至少一对最近距离在 (0.01, 5) mm</td><td>(0,1)=0.000000 mm；(0,2)=37.212047 mm；(1,2)=0.004918 mm</td><td>不成立</td></tr>
+<tr><td>H4</td><td>只留最外层壳后 003 的 c2v p95 ≤5.0 mm</td><td>17.350315 mm（旧 18.902709）</td><td>不成立</td></tr>
+<tr><td>H5</td><td>其余样本变化 ≤5%，box_split2/8 仍 ≤0.05 mm</td><td>024_bowl -2.0935%；037_scissors -0.3156%；025_mug +5.1109%；akita_promoted -1.3864%；akita_libero_original +0.0000%；good -1.2687%；filled +0.0000%；missing +0.0000%；box_split2 0.000001、box_split8 0.000001 mm</td><td>不成立</td></tr>
+</tbody></table>
+<h2>6 数值合理性自检</h2>
+<table class=''><thead><tr><th>项</th><th>检查</th><th>结论</th></tr></thead><tbody>
+<tr><td>NaN / inf</td><td>distance_v3 与 outliers 均无 NaN/inf</td><td>正常</td></tr>
+<tr><td>box_split2/8 真值</td><td>最外层壳后 c2v p95 = 1e-6 mm ≤0.05 mm，A3 实现有效</td><td>正常</td></tr>
+<tr><td>参照样本</td><td>good 2.6836→2.6495 mm；akita_promoted 5.6637→5.5852 mm；同量级</td><td>正常</td></tr>
+<tr><td>恰好为 0 的变化</td><td>filled / missing / akita_libero_original / box_split* 变化恰为 0（都是 n_inner_shells=0 且单分量或保序）</td><td>正常</td></tr>
+<tr><td>分量重排抖动</td><td>good −1.27%、akita_promoted −1.39%：0 内腔样本理论上应不变，差异来自 concatenate 后取点顺序变化，≤1.4%</td><td>需注意</td></tr>
+<tr><td>003 内部面</td><td>233 个面（21,255 mm²，占并集面积 15.46%）离视觉面 &gt;5 mm，分属两个大分量（11,151 + 10,060 mm²），z≈146.7 与 184.7</td><td>关键发现</td></tr>
+</tbody></table>
+<h2>7 诊断结果</h2>
+<h3>7.1 003 离群点定位</h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>并集方法 / 失败部件</td><td>union / 0</td></tr>
+<tr><td>并集面数</td><td>5222</td></tr>
+<tr><td>采样数 / seed / 阈值</td><td>20000 / 0 / 5.0 mm</td></tr>
+<tr><td>离群点数</td><td>2532</td></tr>
+<tr><td>在视觉包围盒内比例</td><td>1.000000</td></tr>
+<tr><td>离包围盒外表面 ≥5 mm 比例</td><td>0.996051</td></tr>
+<tr><td>并集面片法向朝内比例</td><td>0.513033</td></tr>
+<tr><td>离视觉面 &gt;5 mm 的面数 / 面积</td><td>233 / 21255.461 mm²</td></tr>
+<tr><td>占并集总面积比例</td><td>0.1546</td></tr>
+<tr><td>这些面质心的 z 位置 mm（min/p50/p95/max）</td><td>146.22/146.721/184.557/184.731</td></tr>
+</tbody></table>
+<p>离视觉面 &gt;5 mm 的面积按连通分量拆分：</p>
+<table class=''><thead><tr><th>分量</th><th>面数</th><th>面积 mm²</th><th>其中 &gt;5 mm 的面数</th><th>其中 &gt;5 mm 的面积 mm²</th></tr></thead><tbody>
+<tr><td>0</td><td>3738</td><td>94953.83</td><td>148</td><td>11150.66</td></tr>
+<tr><td>1</td><td>1072</td><td>42337.55</td><td>33</td><td>10060.22</td></tr>
+<tr><td>2</td><td>36</td><td>61.11</td><td>0</td><td>0.0</td></tr>
+</tbody></table>
+<h3>7.2 离群点三视图</h3>
+<p>matplotlib 未安装在本 venv（<code>ModuleNotFoundError: matplotlib</code>），按卡内要求跳过 matplotlib 并以纯 Python SVG + Pillow PNG 等价呈现：点色越深＝离视觉表面越远（黄→红），绿色框为视觉网格包围盒。</p>
+<p><img src='outliers_003_threeview.png' width='1240'></p>
+<p>矢量版：<a href='outliers_003_threeview.svg'>outliers_003_threeview.svg</a></p>
+<h3>7.3 并集结构</h3>
+<table class=''><thead><tr><th>样本</th><th>分量数</th><th>判为内腔数</th><th>最大分量面积 mm²</th><th>最大分量包围盒 mm</th><th>内腔总面积 mm²</th><th>并集总面积 mm²</th></tr></thead><tbody>
+<tr><td>003_cracker_box</td><td>42</td><td>40</td><td>94953.83</td><td>[74.06069, 165.42837, 166.113427]</td><td>174.677</td><td>137466.05</td></tr>
+<tr><td>024_bowl</td><td>51</td><td>49</td><td>79107.16</td><td>[162.409194, 162.079923, 56.472737]</td><td>79.847</td><td>80100.89</td></tr>
+<tr><td>037_scissors</td><td>61</td><td>55</td><td>15771.15</td><td>[74.865568, 183.037613, 17.148249]</td><td>106.806</td><td>24443.88</td></tr>
+<tr><td>025_mug</td><td>20</td><td>18</td><td>67052.06</td><td>[107.068151, 93.999432, 82.422394]</td><td>6.643</td><td>69897.08</td></tr>
+<tr><td>akita_promoted</td><td>8</td><td>0</td><td>17333.61</td><td>[94.600562, 85.266463, 53.233492]</td><td>0.000</td><td>41832.27</td></tr>
+<tr><td>akita_libero_original</td><td>1</td><td>0</td><td>38428.09</td><td>[107.199941, 107.007194, 50.541929]</td><td>0.000</td><td>38428.09</td></tr>
+<tr><td>good</td><td>61</td><td>0</td><td>1499.83</td><td>[35.74319, 34.743869, 14.65613]</td><td>0.000</td><td>44439.43</td></tr>
+<tr><td>filled</td><td>1</td><td>0</td><td>33912.28</td><td>[119.999997, 119.999997, 59.999999]</td><td>0.000</td><td>33912.28</td></tr>
+<tr><td>missing</td><td>48</td><td>0</td><td>920.30</td><td>[14.98403, 38.253902, 14.65613]</td><td>0.000</td><td>33304.90</td></tr>
+<tr><td>box_split2</td><td>1</td><td>0</td><td>24800.00</td><td>[59.999999, 39.999999, 100.000001]</td><td>0.000</td><td>24800.00</td></tr>
+<tr><td>box_split8</td><td>1</td><td>0</td><td>24800.00</td><td>[59.999999, 39.999999, 100.000001]</td><td>0.000</td><td>24800.00</td></tr>
+</tbody></table>
+<h3>7.4 003 部件两两间隙</h3>
+<table class=''><thead><tr><th>对</th><th>最近距离 mm</th><th>A 落在 B 内比例</th><th>B 落在 A 内比例</th></tr></thead><tbody>
+<tr><td>(0,1)</td><td>0.000000</td><td>0.000000</td><td>0.000000</td></tr>
+<tr><td>(0,2)</td><td>37.212047</td><td>0.000000</td><td>0.000000</td></tr>
+<tr><td>(1,2)</td><td>0.004918</td><td>0.000000</td><td>0.000000</td></tr>
+</tbody></table>
+<h3>7.5 最外层壳修正前后（distance_v3）</h3>
+<table class=''><thead><tr><th>样本</th><th>分量数</th><th>内腔数</th><th>部件</th><th>v2c p95</th><th>c2v p95 旧</th><th>c2v p95 新</th><th>双向 p95 旧</th><th>双向 p95 新</th><th>变化 %</th></tr></thead><tbody>
+<tr><td>003_cracker_box</td><td>42</td><td>40</td><td>3</td><td>2.226463</td><td>18.902709</td><td>17.350315</td><td>18.902709</td><td>17.350315</td><td>-8.2125</td></tr>
+<tr><td>024_bowl</td><td>51</td><td>49</td><td>42</td><td>2.062220</td><td>4.204247</td><td>4.116231</td><td>4.204247</td><td>4.116231</td><td>-2.0935</td></tr>
+<tr><td>037_scissors</td><td>61</td><td>55</td><td>19</td><td>2.394230</td><td>2.754102</td><td>2.745409</td><td>2.754102</td><td>2.745409</td><td>-0.3156</td></tr>
+<tr><td>025_mug</td><td>20</td><td>18</td><td>42</td><td>2.726413</td><td>4.144099</td><td>4.355899</td><td>4.144099</td><td>4.355899</td><td>+5.1109</td></tr>
+<tr><td>akita_promoted</td><td>8</td><td>0</td><td>15</td><td>3.907924</td><td>5.663691</td><td>5.585171</td><td>5.663691</td><td>5.585171</td><td>-1.3864</td></tr>
+<tr><td>akita_libero_original</td><td>1</td><td>0</td><td>40</td><td>3.643789</td><td>3.797573</td><td>3.797573</td><td>3.797573</td><td>3.797573</td><td>+0.0000</td></tr>
+<tr><td>good</td><td>61</td><td>0</td><td>64</td><td>1.013514</td><td>2.683556</td><td>2.649511</td><td>2.683556</td><td>2.649511</td><td>-1.2687</td></tr>
+<tr><td>filled</td><td>1</td><td>0</td><td>1</td><td>1.002512</td><td>36.011966</td><td>36.011966</td><td>36.011966</td><td>36.011966</td><td>+0.0000</td></tr>
+<tr><td>missing</td><td>48</td><td>0</td><td>48</td><td>30.523422</td><td>2.616265</td><td>2.616265</td><td>30.523422</td><td>30.523422</td><td>+0.0000</td></tr>
+<tr><td>box_split2</td><td>1</td><td>0</td><td>2</td><td>0.000000</td><td>0.000001</td><td>0.000001</td><td>0.000001</td><td>0.000001</td><td>+0.0000</td></tr>
+<tr><td>box_split8</td><td>1</td><td>0</td><td>8</td><td>0.000000</td><td>0.000001</td><td>0.000001</td><td>0.000001</td><td>0.000001</td><td>+0.0000</td></tr>
+</tbody></table>
+<h2>8 选项（给负责人）</h2>
+<div class='q'><p>若 H4 成立，是否把「最外层壳」并入候选度量 b 的定义：</p><p>(a) 并入；(b) 不并入，改为要求 CoACD 部件之间不得有缝（在生成阶段修）；(c) 两者都做；(d) 其他。</p><p><b>本卡 H4 不成立</b>，故该选项暂不触发；但按卡内停止条件，003 的内部缝面属于「与外壳连成同一分量的深槽」，需另立处置方案。</p><p>负责人裁决：____________________</p></div>
+<h2>9 已知局限</h2>
+<ul><li>003 的 21,255 mm² 内部面与外壳同属一个连通分量，「最外层壳」按定义无法去掉（H4 不成立）。</li><li>外轮廓仍是盒面 + 内部缝面的并集，采样会把内部点计入 c2v，该度量对「部件只接触不重叠」的拆分方式不稳健。</li><li>本卡未实现新的修正（卡内明确禁止自行设计），机制结论止于诊断。</li><li>并集分量数受布尔输出的顶点排布影响；同一实体的不同布尔实现可能给出不同分量数。</li></ul>
+<h2>10 复现命令</h2><pre>cd $HOME/cwmj-horizontal
+RRUN=$HOME/horizontal_runs/h1c3-&lt;TS&gt;
+PY=&quot;env -u PYTHONPATH $HOME/venvs/cwmj-assets/bin/python&quot;
+$PY &lt;R&gt;/diag_union_cavity.py --out $RRUN/out
+$PY &lt;R&gt;/make_review_page.py --run-dir $RRUN --out $HOME/horizontal_review/h1c3-&lt;TS&gt; --commit PENDING</pre>
+<footer><p>证据目录：<code><relay>/horizontal_runs/h1c3-20260916T144754Z</code></p></footer></body></html>

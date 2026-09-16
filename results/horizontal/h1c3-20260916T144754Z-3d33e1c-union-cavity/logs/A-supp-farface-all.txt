@@ -1,0 +1,14 @@
+<relay>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/triangles.py:659: RuntimeWarning: invalid value encountered in divide
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+sample                      faces   far_area_mm2       frac   n_comp
+003_cracker_box              5222       21255.46    0.15462       42
+024_bowl                    38398        4190.93    0.05232       51
+037_scissors                12774          61.54    0.00252       61
+025_mug                     32120        4479.10    0.06408       20
+akita_promoted               2220        4260.58    0.10185        8
+akita_libero_original        2588          59.21    0.00154        1
+good                        18950           0.00    0.00000       61
+filled                      18238       10763.18    0.31738        1
+missing                     14160           0.00    0.00000       48
+box_split2                     20           0.00    0.00000        1
+box_split8                     48           0.00    0.00000        1

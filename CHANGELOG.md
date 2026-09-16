@@ -2,6 +2,15 @@
 
 ## 2026-09-16
 
+### H1c-3 — the `003_cracker_box` bilateral outlier is an unremoved seam wall, not a cavity
+
+- Located the 2,532 outlier samples of `003_cracker_box`: all sit inside the visual bounding box and 99.6% are >=5 mm from its surface, so they are interior points — H1 holds, H3/H4/H5 fail.
+- The outliers live on 233 union faces covering 21,255.46 mm2 (15.46% of the union surface area), and their centroids collapse onto two planes at z ~ 146.7 mm and z ~ 184.7 mm. They are full-cross-section seam walls left behind because the three CoACD parts only touch (gaps 0.0 mm and 0.0049 mm) and never overlap in volume.
+- Those walls belong to the two large connected components, so the outer-shell rule cannot drop them: c2v p95 only moves 18.9027 -> 17.3503 mm (-8.21%), nowhere near the 5 mm target. The dropped "inner shells" are slivers totalling 174.677 mm2 (0.13%).
+- Cross-check: the far-face area fraction separates the controls cleanly — `good`/`missing`/`box_split2`/`box_split8` are exactly 0.00%, `filled` is 31.74%, and `003_cracker_box` is 15.46%, second only to the deliberately wrong body.
+- H5 fails only on `025_mug` (+5.1109%), a sampling-composition artefact after dropping slivers; `box_split2/8` stay at 1e-6 mm. matplotlib is absent, so the three-view outlier plot is emitted as Pillow PNG plus a pure-Python SVG.
+- Review page: `horizontal_review/h1c3-20260916T144754Z/index.html`; evidence: `results/horizontal/h1c3-20260916T144754Z-3d33e1c-union-cavity/`.
+
 ### H1c-2 — relay data migration and corrected bilateral surface distance
 
 - Migrated `<relay>/embodied-data` (195M, 886 files) to the new ext4 disk: `SHA_IDENTICAL` + `LINKS_IDENTICAL`, `~/embodied-data` is now a symlink to `/mnt/relaydata/embodied-data`, and the post-move smoke run reports `ingested 1 / 1; failures: 0` with all seven gates PASS.

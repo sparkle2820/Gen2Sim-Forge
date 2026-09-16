@@ -1,0 +1,12 @@
+n_components 42 watertight True union_area_mm2 137466.1
+visual bbox mm [-48.79 -96.16  20.  ] [ 23.01  67.88 233.44]
+comp 0 area_mm2 94953.8 watertight True bbox_mm [-49.92 -97.27  18.89] [ 24.14  68.16 185.  ]
+comp 41 area_mm2 42337.5 watertight True bbox_mm [-48.44 -96.04 183.32] [ 21.7   68.79 234.58]
+comp 18 area_mm2 61.1 watertight True bbox_mm [-49.01 -27.35 146.28] [-43.56  45.48 146.74]
+union faces total 5222 far faces 233
+far face area mm2 21255.5  = 15.46% of union area
+graphcomp 0 faces 3738 area_mm2 94953.8 far_area_mm2 11150.7
+graphcomp 41 faces 1072 area_mm2 42337.5 far_area_mm2 10060.2
+visual z range mm 20.0 233.44
+far-face centroid z: min 146.22 p50 146.72 p95 184.56 max 184.73
+far-face dist mm: p50 13.02 p95 27.04 max 30.62
