@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset='utf-8'><title>H1c-2 review</title>
+<style>body{font-family:sans-serif;max-width:1500px;margin:2rem auto;line-height:1.5}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #bbb;padding:4px 8px}
+.red{color:#b00;font-weight:bold}.q{background:#fff7e6;border:1px solid #f0c36d;padding:1rem;margin:1rem 0}
+img{margin:4px;border:1px solid #ddd}</style></head><body>
+<h1>H1c-2 数据迁移与距离度量修正复核页</h1>
+<p>提交：<code>8411d14</code>。结论：R1/R3/R4/R5 成立，R2 不成立；037_scissors 的 z 包围盒差需注意。</p>
+<h2>1 方法说明</h2><pre>surfaces_from_mjcf: v_world = v @ R.T + p, R=MjData.geom_xmat, p=MjData.geom_xpos；box/sphere/capsule/cylinder 非 mesh 碰撞体按 geom_size 构造。
+union_exterior: manifold3d.Manifold(Mesh(...)) + batch_boolean(..., OpType.Add) -&gt; union mesh；失败时 tolerance_fallback。
+surface_distance_v2: v2c=视觉采样到最近部件表面；c2v=并集外表面采样到视觉表面的距离；bilateral p95=max(v2c p95,c2v p95)。
+参数：n=20000, seed=0, tol_frac=1e-4, collision_groups=(0,), visual_groups=(1,).</pre>
+<h2>2 表头说明</h2><p>距离单位 mm，越小越好；v2c/视觉→碰撞、c2v/碰撞→视觉；归一化已除包围盒对角线。</p>
+<h2>3 分组/分带</h2><p>无分带。所有几何使用编译后的世界坐标。</p>
+<h2>4 样本清单</h2>
+<table class=''><thead><tr><th>样本</th><th>来源</th><th>MJCF sha 前16</th><th>部件</th><th>方法</th><th>失败部件</th><th>非mesh碰撞</th></tr></thead><tbody>
+<tr><td>003_cracker_box</td><td><relay>/embodied-data/derived/ycb/h1b1b-20260916T081919Z/mjcf/003_cracker_box/ycb_003_cracker_box.xml</td><td>3529067f6514ff20</td><td>3</td><td>union</td><td>0</td><td>0</td></tr>
+<tr><td>024_bowl</td><td><relay>/embodied-data/derived/ycb/h1b1b-20260916T081919Z/mjcf/024_bowl/ycb_024_bowl.xml</td><td>b0287d736cc3b3a4</td><td>42</td><td>union</td><td>0</td><td>0</td></tr>
+<tr><td>037_scissors</td><td><relay>/embodied-data/derived/ycb/h1b1b-20260916T081919Z/mjcf/037_scissors/ycb_037_scissors.xml</td><td>569cabfb31e117c0</td><td>19</td><td>union</td><td>0</td><td>0</td></tr>
+<tr><td>025_mug</td><td><relay>/embodied-data/scratch/h1c2-20260916T133438Z/h1a/mjcf/025_mug/ycb_025_mug.xml</td><td>2ed4a5e21a58895c</td><td>42</td><td>union</td><td>0</td><td>0</td></tr>
+<tr><td>akita_promoted</td><td><relay>/embodied-data/scratch/h1c2-20260916T133438Z/akita_promoted/akita_black_bowl.xml</td><td>beb7ad3515c5a81e</td><td>15</td><td>union</td><td>0</td><td>0</td></tr>
+<tr><td>akita_libero_original</td><td><relay>/embodied-data/scratch/h1c2-20260916T133438Z/akita_libero_original/akita_black_bowl.xml</td><td>18c1074cfa09baea</td><td>40</td><td>union</td><td>0</td><td>40</td></tr>
+<tr><td>good</td><td><relay>/embodied-data/scratch/h1c1-20260916T130518Z/parts/good</td><td></td><td>64</td><td>union</td><td>0</td><td>0</td></tr>
+<tr><td>filled</td><td><relay>/embodied-data/scratch/h1c1-20260916T130518Z/parts/filled</td><td></td><td>1</td><td>union</td><td>0</td><td>0</td></tr>
+<tr><td>missing</td><td><relay>/embodied-data/scratch/h1c1-20260916T130518Z/parts/missing</td><td></td><td>48</td><td>union</td><td>0</td><td>0</td></tr>
+<tr><td>box_split2</td><td><relay>/embodied-data/scratch/h1c2-20260916T133438Z/parts/box_split2</td><td></td><td>2</td><td>union</td><td>0</td><td>0</td></tr>
+<tr><td>box_split8</td><td><relay>/embodied-data/scratch/h1c2-20260916T133438Z/parts/box_split8</td><td></td><td>8</td><td>union</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<h2>5 预测与判定</h2>
+<table class=''><thead><tr><th>编号</th><th>规则</th><th>实测</th><th>判定</th></tr></thead><tbody>
+<tr><td>R1</td><td>box_split2/8 旧 c2v p95 ≥10，新 ≤0.05</td><td>旧 10.6239 / 19.9617；新 7.45e-7 / 7.45e-7</td><td>成立</td></tr>
+<tr><td>R2</td><td>003 新 c2v p95 ≤5.0</td><td>18.9027</td><td>不成立</td></tr>
+<tr><td>R3</td><td>akita_promoted v2c p50 ≤2.0</td><td>0.823504</td><td>成立</td></tr>
+<tr><td>R4</td><td>024 双向 p95 ≤1.5×akita</td><td>4.2042 ≤ 1.5×5.6637</td><td>成立</td></tr>
+<tr><td>R5</td><td>filled/good 与 missing/good ≥3</td><td>13.42 与 11.37</td><td>成立</td></tr>
+</tbody></table>
+<h2>6 数值合理性自检</h2>
+<table class=''><thead><tr><th>项</th><th>检查</th><th>结论</th></tr></thead><tbody>
+<tr><td>distance_v2</td><td>无 NaN/inf；box_split* 的 new distance 接近机器精度</td><td>正常</td></tr>
+<tr><td>参照样本</td><td>akita_promoted v2c p50 0.8235 mm；003/024/037/025/akita 均编译并测距</td><td>正常</td></tr>
+<tr><td>包围盒差异</td><td>标红 [(&#x27;037_scissors&#x27;, 0.1194, [96.07999468586209, 201.52399909099472, 15.671000209827493], [97.75587890375418, 202.94422776378562, 17.542219012865907])]</td><td>需注意</td></tr>
+</tbody></table>
+<p class='red'>包围盒差异 >10% 标红：[(&#x27;037_scissors&#x27;, 0.1194, [96.07999468586209, 201.52399909099472, 15.671000209827493], [97.75587890375418, 202.94422776378562, 17.542219012865907])]</p>
+<h2>7 数据与图</h2><h3>distance_v2</h3>
+<table class=''><thead><tr><th>样本</th><th>方法</th><th>部件</th><th>v2c p50</th><th>v2c p95</th><th>v2c max</th><th>c2v p50</th><th>c2v p95</th><th>c2v max</th><th>双向 p95</th><th>归一化</th><th>视觉bbox</th><th>碰撞bbox</th></tr></thead><tbody>
+<tr><td>003_cracker_box</td><td>union</td><td>3</td><td>1.303665</td><td>2.226463</td><td>5.534916</td><td>1.375167</td><td>18.902709</td><td>31.38933</td><td>18.902709</td><td>0.06784872</td><td>[71.80000086990468, 164.0360055305275, 213.437002544631]</td><td>[74.06069201481213, 166.05617857965794, 215.68971409094678]</td></tr>
+<tr><td>024_bowl</td><td>union</td><td>42</td><td>1.081255</td><td>2.06222</td><td>3.023424</td><td>1.091471</td><td>4.204247</td><td>6.379392</td><td>4.204247</td><td>0.01791555</td><td>[161.46299944042997, 161.16399587340962, 55.008998131210404]</td><td>[162.40919366193353, 162.07992284625072, 56.47274063741273]</td></tr>
+<tr><td>037_scissors</td><td>union</td><td>19</td><td>1.104961</td><td>2.39423</td><td>4.228745</td><td>1.110475</td><td>2.754102</td><td>6.547264</td><td>2.754102</td><td>0.01230579</td><td>[96.07999468586209, 201.52399909099472, 15.671000209827493]</td><td>[97.75587890375418, 202.94422776378562, 17.542219012865907]</td></tr>
+<tr><td>025_mug</td><td>union</td><td>42</td><td>0.877376</td><td>2.726413</td><td>6.015925</td><td>0.986204</td><td>4.144099</td><td>10.358341</td><td>4.144099</td><td>0.02434808</td><td>[116.98400358084477, 93.13099947963674, 81.30300015073247]</td><td>[117.94876337806988, 93.99943244212547, 82.42239726863245]</td></tr>
+<tr><td>akita_promoted</td><td>union</td><td>15</td><td>0.823504</td><td>3.907924</td><td>7.551524</td><td>1.115908</td><td>5.663691</td><td>7.73247</td><td>5.663691</td><td>0.03406356</td><td>[111.7780988320709, 111.26009954968153, 52.64980163490045]</td><td>[112.31277073061439, 111.8904798204216, 53.41099044315872]</td></tr>
+<tr><td>akita_libero_original</td><td>union</td><td>40</td><td>1.124322</td><td>3.643789</td><td>5.315355</td><td>1.247655</td><td>3.797573</td><td>5.903271</td><td>3.797573</td><td>0.02284003</td><td>[111.7780988320709, 111.26009954968153, 52.64980163490045]</td><td>[107.19994032407797, 107.00720136999809, 50.54192852348779]</td></tr>
+<tr><td>good</td><td>union</td><td>64</td><td>0.247372</td><td>1.013514</td><td>1.953272</td><td>0.238336</td><td>2.683556</td><td>3.596545</td><td>2.683556</td><td>0.01490865</td><td>[120.0, 120.0, 60.0]</td><td>[120.0, 120.0, 60.0]</td></tr>
+<tr><td>filled</td><td>union</td><td>1</td><td>0.037752</td><td>1.002512</td><td>1.019558</td><td>1e-06</td><td>36.011966</td><td>57.851591</td><td>36.011966</td><td>0.20006648</td><td>[120.0, 120.0, 60.0]</td><td>[120.0, 120.0, 60.0]</td></tr>
+<tr><td>missing</td><td>union</td><td>48</td><td>0.668574</td><td>30.523422</td><td>47.082615</td><td>0.244173</td><td>2.616265</td><td>3.482478</td><td>30.523422</td><td>0.16957456</td><td>[120.0, 120.0, 60.0]</td><td>[119.87154, 120.0, 59.9918]</td></tr>
+<tr><td>box_split2</td><td>union</td><td>2</td><td>0.0</td><td>0.0</td><td>0.0</td><td>1e-06</td><td>1e-06</td><td>1e-06</td><td>1e-06</td><td>1e-08</td><td>[60.0, 40.0, 100.0]</td><td>[60.0, 40.0, 100.0]</td></tr>
+<tr><td>box_split8</td><td>union</td><td>8</td><td>0.0</td><td>0.0</td><td>0.0</td><td>1e-06</td><td>1e-06</td><td>1e-06</td><td>1e-06</td><td>1e-08</td><td>[60.0, 40.0, 100.0]</td><td>[60.0, 40.0, 100.0]</td></tr>
+</tbody></table>
+<h3>旧方法 c2v p95 对照</h3>
+<table class=''><thead><tr><th>样本</th><th>旧 c2v p95</th><th>错误</th></tr></thead><tbody>
+<tr><td>box_split2</td><td>10.623942160620235</td><td>None</td></tr>
+<tr><td>box_split8</td><td>19.96167179508285</td><td>None</td></tr>
+<tr><td>003_cracker_box</td><td>22.691913047501224</td><td>None</td></tr>
+</tbody></table>
+<h3>绿色碰撞体叠加图</h3>
+<h4>003_cracker_box</h4><a href='overlays/003_cracker_box.png'><img width='600' src='overlays/003_cracker_box.png'></a>
+<h4>024_bowl</h4><a href='overlays/024_bowl.png'><img width='600' src='overlays/024_bowl.png'></a>
+<h4>037_scissors</h4><a href='overlays/037_scissors.png'><img width='600' src='overlays/037_scissors.png'></a>
+<h4>025_mug</h4><a href='overlays/025_mug.png'><img width='600' src='overlays/025_mug.png'></a>
+<h4>akita_promoted</h4><a href='overlays/akita_promoted.png'><img width='600' src='overlays/akita_promoted.png'></a>
+<h4>akita_libero_original</h4><a href='overlays/akita_libero_original.png'><img width='600' src='overlays/akita_libero_original.png'></a>
+<h2>8 选项</h2><div class='q'><p>(a) 只用自适应步长；(b) 只用双向距离并重标阈值；(c) 两者都作门禁；(d) 双向距离作门禁、自适应步长只报告。</p><p>负责人裁决：____________________</p></div>
+<h2>9 已知局限</h2><p>R2 不成立；003 仍高；037 z 包围盒差异 11.9%；并集阈值尚未在 LIBERO 全体标定。</p>
+<h2>10 复现命令</h2><pre>cd $HOME/cwmj-horizontal
+PY=&quot;env -u PYTHONPATH $HOME/venvs/cwmj-assets/bin/python&quot;
+$PY &lt;R&gt;/run_h1c2.py --work $W --out $RRUN/out
+MUJOCO_GL=egl $PY pipeline/assets/render_coacd_asset_compare.py --original-mjcf &lt;MJCF&gt; --candidate-mjcf &lt;MJCF&gt; --output-dir &lt;out&gt; --width 640 --height 480</pre>
+<footer><p>证据目录：<code><relay>/horizontal_runs/h1c2-20260916T133438Z</code></p></footer></body></html>

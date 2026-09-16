@@ -2,6 +2,15 @@
 
 ## 2026-09-16
 
+### H1c-2 — relay data migration and corrected bilateral surface distance
+
+- Migrated `<relay>/embodied-data` (195M, 886 files) to the new ext4 disk: `SHA_IDENTICAL` + `LINKS_IDENTICAL`, `~/embodied-data` is now a symlink to `/mnt/relaydata/embodied-data`, and the post-move smoke run reports `ingested 1 / 1; failures: 0` with all seven gates PASS.
+- Rebuilt surfaces from the compiled MJCF using `MjData.geom_xmat`/`geom_xpos`, so the LIBERO `akita_black_bowl` scale and per-geom offsets are applied instead of read raw; the promoted bowl reads v2c p50 0.823504 mm.
+- Removed seam faces by taking the convex union of collision parts (`manifold3d` `batch_boolean … OpType.Add`); on the known-answer samples `box_split2`/`box_split8` the new c2v p95 is 7.45e-7 mm versus 10.6239/19.9617 mm with the old method. All 11 samples use `union`, zero failed parts.
+- Predicted R1–R5 up front: R1, R3, R4 and R5 hold; R2 fails. `003_cracker_box` c2v p95 falls only 22.6919 -> 18.9027 mm, still far above the 5 mm goal, with a c2v max of 31.3893 mm pointing at a few far outliers rather than general seaming.
+- Flagged one bbox discrepancy: `037_scissors` z axis reads 15.671 (visual) vs 17.542 mm (collision), 11.94% over the 10% threshold.
+- Review page: `horizontal_review/h1c2-20260916T133438Z/index.html`; evidence: `results/horizontal/h1c2-20260916T133438Z-6154469-distance-metric-fix/`.
+
 ### H1c-1 — thin-wall metrics: adaptive containment vs bilateral surface distance
 
 - Corrected thickness measurement (epsilon, >2ε first hit, ±normal fallback): synthetic 1 mm/3 mm shells read 0.9978/2.9969 mm, errors 0.22%/0.10%.

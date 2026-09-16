@@ -1,0 +1,5 @@
+R1: box_split2/box_split8 旧方法 c2v p95 >=10 mm，新方法 <=0.05 mm
+R2: 003_cracker_box 新方法 c2v p95 <=5.0 mm（旧 22.7 mm）
+R3: akita_promoted v2c p50 <=2.0 mm
+R4: 024_bowl 双向 p95 <=1.5 * akita_promoted 双向 p95
+R5: 新方法下 filled/good 与 missing/good 双向 p95 比值都 >=3
