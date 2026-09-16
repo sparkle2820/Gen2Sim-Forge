@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset='utf-8'><title>H1c-0 review</title>
+<style>body{font-family:sans-serif;max-width:1300px;margin:2rem auto;line-height:1.5}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #bbb;padding:4px 8px}
+img{margin:4px;border:1px solid #ddd}.q{background:#fff7e6;border:1px solid #f0c36d;padding:1rem;margin:1rem 0}
+</style></head><body>
+<h1>H1c-0 薄壁 containment 判别复核页</h1>
+<p>提交：<code>3ee142a</code>；结论：YCB 024_bowl 的失败与薄壁/步长关系一致，P1/P3/P4/P5 成立，P2 不成立。</p>
+<h2>存疑项</h2>
+<div class='q'><h3>Q1 P2 不成立</h3><p>最高带 inward 判对率 0.4006，而第 0–8 带为 0.0；不是“最顶上包边所在带最低”。</p><p>选项：(a) 接受“薄壁机制成立但分带简化为不成立”；(b) 其他。</p><p>负责人裁决：____________________</p></div>
+<div class='q'><h3>Q2 H1c 新度量设计</h3><p>当前 containment 一致率在 024_bowl 上 0.532，0.005 时 0.569，0.002 时 1.000。LIBERO akita 0.01 下 0.999，plate 0.866，white_bowl 1.000。</p><p>选项：(a) 按局部壁厚自适应步长；(b) 改用不依赖内外判别的双向距离；(c) 两者都做对照；(d) 其他。</p><p>负责人裁决：____________________</p></div>
+<h3>颜色对比：before / after</h3>
+<p><a href='color/before_grid.png'><img width='650' src='color/before_grid.png'></a><a href='color/after_grid.png'><img width='650' src='color/after_grid.png'></a></p>
+<h3>预测对照</h3>
+<table><thead><tr><th>编号</th><th>预测</th><th>实测</th><th>判定</th></tr></thead><tbody>
+<tr><td>P1</td><td>024_bowl inward 判错点中，壁厚 &lt; 步长比例 ≥ 80%</td><td>wall_below_step_frac=1.0</td><td>成立</td></tr>
+<tr><td>P2</td><td>024_bowl 最顶上包边所在带 inward 判对率最低</td><td>band 9 rate=0.4006；band 0–8 为 0.0</td><td>不成立</td></tr>
+<tr><td>P3</td><td>0.01→0.001 agreement 单调上升并到达 ≥0.9</td><td>0.532→0.569→1.000→1.000</td><td>成立</td></tr>
+<tr><td>P4</td><td>LIBERO 开口碗 0.01 下高于 YCB 024_bowl</td><td>akita 0.999 vs 024_bowl 0.532</td><td>成立</td></tr>
+<tr><td>P5</td><td>003_cracker_box 四档 agreement 都 ≥0.9</td><td>四档均为 1.000</td><td>成立</td></tr>
+</tbody></table>
+<h3>拓扑表</h3>
+<table><thead><tr><th>样本</th><th>watertight</th><th>边界边</th><th>非流形边</th><th>连通块</th><th>对角线 mm</th><th>壁厚&lt;步长比例</th></tr></thead><tbody>
+<tr><td>003_cracker_box</td><td>False</td><td>486</td><td>0</td><td>1</td><td>278.601</td><td>0.0</td></tr>
+<tr><td>024_bowl</td><td>False</td><td>632</td><td>0</td><td>13</td><td>234.67</td><td>1.0</td></tr>
+<tr><td>025_mug</td><td>False</td><td>4794</td><td>0</td><td>148</td><td>170.202</td><td>1.0</td></tr>
+<tr><td>037_scissors</td><td>False</td><td>832</td><td>0</td><td>5</td><td>223.805</td><td>1.0</td></tr>
+<tr><td>akita_black_bowl</td><td>False</td><td>2014</td><td>0</td><td>41</td><td>237.526</td><td>1.0</td></tr>
+<tr><td>white_bowl</td><td>False</td><td>410</td><td>0</td><td>2</td><td>247.961</td><td>0.0</td></tr>
+<tr><td>plate</td><td>False</td><td>676</td><td>0</td><td>34</td><td>389.251</td><td>1.0</td></tr>
+</tbody></table>
+<h3>步长扫描表</h3>
+<table><thead><tr><th>样本</th><th>offset_frac</th><th>step mm</th><th>outward</th><th>inward</th><th>agreement</th></tr></thead><tbody>
+<tr><td>003_cracker_box</td><td>0.01</td><td>2.786007937264358</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>003_cracker_box</td><td>0.005</td><td>1.393003968632179</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>003_cracker_box</td><td>0.002</td><td>0.5572015874528715</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>003_cracker_box</td><td>0.001</td><td>0.27860079372643576</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>024_bowl</td><td>0.01</td><td>2.3467024810571964</td><td>1.0</td><td>0.0635</td><td>0.53175</td></tr>
+<tr><td>024_bowl</td><td>0.005</td><td>1.1733512405285982</td><td>1.0</td><td>0.137</td><td>0.5685</td></tr>
+<tr><td>024_bowl</td><td>0.002</td><td>0.46934049621143925</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>024_bowl</td><td>0.001</td><td>0.23467024810571963</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>025_mug</td><td>0.01</td><td>1.7020228325730535</td><td>0.999</td><td>0.4765</td><td>0.73775</td></tr>
+<tr><td>025_mug</td><td>0.005</td><td>0.8510114162865268</td><td>0.9995</td><td>0.997</td><td>0.99825</td></tr>
+<tr><td>025_mug</td><td>0.002</td><td>0.3404045665146107</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>025_mug</td><td>0.001</td><td>0.17020228325730535</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>037_scissors</td><td>0.01</td><td>2.238054271392899</td><td>0.998</td><td>0.997</td><td>0.9975</td></tr>
+<tr><td>037_scissors</td><td>0.005</td><td>1.1190271356964494</td><td>0.9995</td><td>1.0</td><td>0.99975</td></tr>
+<tr><td>037_scissors</td><td>0.002</td><td>0.4476108542785798</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>037_scissors</td><td>0.001</td><td>0.2238054271392899</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>akita_black_bowl</td><td>0.01</td><td>2.3752617441873647</td><td>1.0</td><td>0.997</td><td>0.9985</td></tr>
+<tr><td>akita_black_bowl</td><td>0.005</td><td>1.1876308720936823</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>akita_black_bowl</td><td>0.002</td><td>0.47505234883747294</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>akita_black_bowl</td><td>0.001</td><td>0.23752617441873647</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>white_bowl</td><td>0.01</td><td>2.4796105928552574</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>white_bowl</td><td>0.005</td><td>1.2398052964276287</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>white_bowl</td><td>0.002</td><td>0.4959221185710515</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>white_bowl</td><td>0.001</td><td>0.24796105928552575</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>plate</td><td>0.01</td><td>3.8925103409496553</td><td>0.9985</td><td>0.7325</td><td>0.8655</td></tr>
+<tr><td>plate</td><td>0.005</td><td>1.9462551704748277</td><td>0.999</td><td>0.98</td><td>0.9895</td></tr>
+<tr><td>plate</td><td>0.002</td><td>0.7785020681899311</td><td>0.999</td><td>0.9995</td><td>0.99925</td></tr>
+<tr><td>plate</td><td>0.001</td><td>0.38925103409496553</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+</tbody></table>
+<h3>024_bowl 分带表</h3>
+<table><thead><tr><th>带</th><th>点数</th><th>inward 判对率</th><th>壁厚中位数 mm</th><th>p10 mm</th></tr></thead><tbody>
+<tr><td>0</td><td>465</td><td>0.0</td><td>0.0009999999999999699</td><td>0.0009999999999990592</td></tr>
+<tr><td>1</td><td>160</td><td>0.0</td><td>0.28984892538554086</td><td>0.0009999999999951356</td></tr>
+<tr><td>2</td><td>171</td><td>0.0</td><td>0.7240344202790244</td><td>0.0009999999999958078</td></tr>
+<tr><td>3</td><td>139</td><td>0.0</td><td>0.0009999999999995878</td><td>0.0009999999999947323</td></tr>
+<tr><td>4</td><td>145</td><td>0.0</td><td>0.7657394822678091</td><td>0.0009999999999958267</td></tr>
+<tr><td>5</td><td>155</td><td>0.0</td><td>0.0009999999999995872</td><td>0.0009999999999945987</td></tr>
+<tr><td>6</td><td>137</td><td>0.0</td><td>0.0009999999999998294</td><td>0.0009999999999940551</td></tr>
+<tr><td>7</td><td>154</td><td>0.0</td><td>0.830841263496167</td><td>0.0009999999999968725</td></tr>
+<tr><td>8</td><td>157</td><td>0.0</td><td>0.6917741031139034</td><td>0.000999999999994826</td></tr>
+<tr><td>9</td><td>317</td><td>0.40063091482649843</td><td>0.000999999999999694</td><td>0.0009999999999947809</td></tr>
+</tbody></table>
+<footer><p>证据目录：<code><relay>/horizontal_runs/h1c0-20260916T092158Z</code></p></footer></body></html>

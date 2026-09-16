@@ -1,0 +1,5 @@
+P1: 024_bowl inward 判错点中，局部壁厚 < 探针步长的比例 >= 80%
+P2: 024_bowl 10 个高度带中，最顶上包边所在带 inward 判对率最低
+P3: offset_frac 0.01 -> 0.001，024_bowl agreement 单调上升，并在某一档 >= 0.9
+P4: LIBERO 开口碗在 offset_frac=0.01 下 agreement 高于 YCB 024_bowl
+P5: 003_cracker_box 在四档步长下 agreement 都 >= 0.9

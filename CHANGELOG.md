@@ -2,6 +2,14 @@
 
 ## 2026-09-16
 
+### H1c-0 — thin-wall containment diagnosis and green collision overlays
+
+- Corrected the earlier over-broad "open containers" statement in a new team_log note; LIBERO's open `akita_black_bowl` passes CoACD, while YCB `024_bowl` fails on thin-wall containment probes.
+- Collision overlays now use green-screen bright green by default, with `--collision-rgba`; visual-mode images are bit-identical before/after (max abs diff 0.0 on all three views).
+- P1/P3/P4/P5 hold, P2 fails: `024_bowl` wall-below-step fraction is 1.0; agreement rises 0.532→0.569→1.000→1.000 as offset falls; akita 0.999 vs YCB bowl 0.532; `003_cracker_box` is 1.000 at all offsets. The top height band has inward rate 0.4006, not the lowest.
+- `plate` also falls below the 0.9 floor at 0.01 (0.866), so thin-wall sensitivity is not unique to YCB.
+- Review page: `horizontal_review/h1c0-20260916T092158Z/index.html`; evidence: `results/horizontal/h1c0-20260916T092158Z-104ed7e-thin-wall-diagnosis/`.
+
 ### H1b-1b — open-container NameError fix and review page
 
 - Fixed `ingest_one` referencing `CSM` after the ladder refactor moved the import into `_run_one_coacd`; the open-container branch raised NameError and failed whole assets (`024_bowl: ingested 0/1`).
