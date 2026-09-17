@@ -1,0 +1,218 @@
+<!doctype html><html><head><meta charset='utf-8'><title>H1b-2 问题资产分类</title><style>body{font-family:sans-serif;max-width:1700px;margin:2rem auto;line-height:1.55}table{border-collapse:collapse;margin:1rem 0;width:100%}th,td{border:1px solid #bbb;padding:4px 8px;font-size:13px;vertical-align:top}th{background:#f2f2f2}pre{background:#f7f7f7;padding:10px;overflow:auto}.q{background:#fff7e6;border:1px solid #f0c36d;padding:1rem;margin:1rem 0}.red{color:#b00;font-weight:bold}.small{color:#666;font-size:12px}img{border:1px solid #ddd;margin:4px}nav a{margin-right:1rem}</style></head><body>
+<nav><a href='index.html'>首页</a><a href='problems.html'>问题资产分类</a><a href='audit.html'>标准入库抽样审核</a></nav>
+<h1>H1b-2 YCB 全量 85 件 —— 问题资产分类页</h1>
+<p>提交：<code>PENDING</code>。分诊原则：全集先整体走标准入库流程、批次不因单件停下；每件按固定规则打问题签名；有签名者进问题资产池，其余为标准入库（暂存层 staging）。</p>
+<h2>1 摘要</h2>
+<table class=''><thead><tr><th>项</th><th>值</th></tr></thead><tbody>
+<tr><td>总件数</td><td>85</td></tr>
+<tr><td>ADMITTED_STANDARD</td><td>22</td></tr>
+<tr><td>QUARANTINE（问题资产池）</td><td>63</td></tr>
+<tr><td>主签名种类数</td><td>11</td></tr>
+<tr><td>并行度 P</td><td>7</td></tr>
+<tr><td>分诊墙钟</td><td>825.1 s</td></tr>
+<tr><td>单件耗时 p50 / p90 / max</td><td>116.0 / 811.4 / 1485.0 s</td></tr>
+<tr><td>rc 分布</td><td>{&quot;0&quot;: 85}</td></tr>
+</tbody></table>
+<h2>2 方法说明</h2><pre>triage_batch.py：
+  描述量：视觉网格（textured.obj, process=True）包围盒/对角线/watertight/边界边/连通块；
+          壁厚中位数与 p10（thin_wall_metrics.local_thickness，表面采样 2000 点 seed=0）；
+          阶梯 chosen 档位与尝试次数；双向距离（mjcf_surfaces.surfaces_from_mjcf +
+          surface_distance_v2，n=20000 seed=0，仅报告不参与门禁）；
+          c2v &gt; 5 mm 的离群点落在视觉包围盒内的比例；碰撞/视觉包围盒各轴绝对差。
+  签名：按卡内固定规则表逐一判定（不新增、不修改）。
+  通道：主签名 PASS_CLEAN → ADMITTED_STANDARD，其余 → QUARANTINE。</pre>
+<h2>3 分组 / 分带</h2><p>本卡的分组即「主签名类别」（下表）。距离单位 mm，面积/数量为计数，双向距离越小越好。无其它分带。</p>
+<h2>4 分类总表</h2>
+<table class=''><thead><tr><th>主签名</th><th>规则原文</th><th>成员数</th><th>占比</th><th>成员（前 8）</th></tr></thead><tbody>
+<tr><td>SANITY:c2v_interior</td><td>碰撞→视觉 p95 &gt; 5 mm 且离群点在视觉包围盒内 ≥ 50%。H1c-2/H1c-3 查明：CoACD 部件之间只接触不重叠时，并集会把接缝墙留在物体内部</td><td>22</td><td>25.9%</td><td>002_master_chef_can, 003_cracker_box, 004_sugar_box, 006_mustard_bottle, 007_tuna_fish_can, 010_potted_meat_can, 011_banana, 012_strawberry …</td></tr>
+<tr><td>PASS_CLEAN</td><td>七门全过、无任何 sanity 触发</td><td>22</td><td>25.9%</td><td>008_pudding_box, 009_gelatin_box, 014_lemon, 016_pear, 017_orange, 026_sponge, 030_fork, 036_wood_block …</td></tr>
+<tr><td>SANITY:part_cap_hit</td><td>所选档位部件数正好等于门禁上限 max_part_count = 42，疑似撞顶</td><td>10</td><td>11.8%</td><td>005_tomato_soup_can, 050_medium_clamp, 059_chain, 065-b_cups, 065-g_cups, 065-h_cups, 065-j_cups, 070-a_colored_wood_blocks …</td></tr>
+<tr><td>COACD_FAIL:ladder_exhausted</td><td>阶梯 0.05 / 0.03 / 0.02 各档均 FAIL（有裁决结论的真实不达标）</td><td>9</td><td>10.6%</td><td>051_large_clamp, 063-a_marbles, 065-e_cups, 065-f_cups, 072-c_toy_airplane, 073-a_lego_duplo, 073-b_lego_duplo, 073-c_lego_duplo …</td></tr>
+<tr><td>COACD_NA:thin_wall</td><td>已由 H1c-0/1/2 查明机制：薄壁 / 开口源网格使 containment 探针不可裁决，不是资产坏。H1c-1 实测 024_bowl 壁厚中位数 0.935 mm</td><td>7</td><td>8.2%</td><td>024_bowl, 025_mug, 027-a_skillet, 027_skillet, 029_plate, 033_spatula, 073-g_lego_duplo</td></tr>
+<tr><td>ERROR:gate_failures</td><td>导入器层面的错误（进程退出码异常 / notes.failures 非空 / manifest 缺失）。只有这一类是管线 bug，本卡不修</td><td>6</td><td>7.1%</td><td>065-a_cups, 065-d_cups, 065-i_cups, 072-e_toy_airplane, 073-f_lego_duplo, 076_timer</td></tr>
+<tr><td>COACD_NA:other</td><td>coacd 不可裁决，但壁厚中位数 / 对角线未低于 0.01，成因未研究（本卡不研究单件）</td><td>4</td><td>4.7%</td><td>031_spoon, 032_knife, 042_adjustable_wrench, 052_extra_large_clamp</td></tr>
+<tr><td>GATE_FAIL:watertight</td><td>—</td><td>2</td><td>2.4%</td><td>065-c_cups, 073-d_lego_duplo</td></tr>
+<tr><td>GATE_FAIL:mass</td><td>—</td><td>1</td><td>1.2%</td><td>028_skillet_lid</td></tr>
+<tr><td>SANITY:bbox_inflation_abs</td><td>碰撞与视觉包围盒某一轴绝对差 &gt; 3.0 mm</td><td>1</td><td>1.2%</td><td>048_hammer</td></tr>
+<tr><td>GATE_FAIL:scale</td><td>—</td><td>1</td><td>1.2%</td><td>062_dice</td></tr>
+</tbody></table>
+<h2>5 每类明细</h2>
+<h3><code>SANITY:c2v_interior</code>（22 件）</h3>
+<p><b>规则原文：</b>SANITY:c2v_interior。<b>已知信息：</b>碰撞→视觉 p95 &gt; 5 mm 且离群点在视觉包围盒内 ≥ 50%。H1c-2/H1c-3 查明：CoACD 部件之间只接触不重叠时，并集会把接缝墙留在物体内部</p>
+<table class=''><thead><tr><th>id</th><th>对角线 mm</th><th>chosen 阈值</th><th>部件数</th><th>c2v p95</th><th>双向 p95 mm</th><th>壁厚中位 mm</th><th>bbox 最大差 mm</th><th>ingested 原文</th></tr></thead><tbody>
+<tr><td>002_master_chef_can</td><td>201.6</td><td>0.050</td><td>8</td><td>7.801</td><td>7.801</td><td>99.873</td><td>1.402</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>003_cracker_box</td><td>278.6</td><td>0.050</td><td>3</td><td>18.340</td><td>18.340</td><td>68.964</td><td>2.261</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>004_sugar_box</td><td>205.7</td><td>0.050</td><td>2</td><td>8.942</td><td>8.942</td><td>43.946</td><td>1.912</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>006_mustard_bottle</td><td>224.7</td><td>0.050</td><td>5</td><td>13.132</td><td>13.132</td><td>54.342</td><td>1.923</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>007_tuna_fish_can</td><td>125.5</td><td>0.050</td><td>41</td><td>10.705</td><td>10.705</td><td>28.967</td><td>0.768</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>010_potted_meat_can</td><td>145.0</td><td>0.050</td><td>30</td><td>15.138</td><td>15.138</td><td>51.921</td><td>1.042</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>011_banana</td><td>212.3</td><td>0.050</td><td>4</td><td>7.632</td><td>7.632</td><td>35.003</td><td>1.778</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>012_strawberry</td><td>78.6</td><td>0.050</td><td>14</td><td>13.224</td><td>13.224</td><td>42.504</td><td>0.461</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>013_apple</td><td>128.3</td><td>0.050</td><td>14</td><td>22.219</td><td>22.219</td><td>75.466</td><td>0.784</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>015_peach</td><td>105.9</td><td>0.050</td><td>8</td><td>15.129</td><td>15.129</td><td>61.008</td><td>0.674</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>018_plum</td><td>95.4</td><td>0.050</td><td>11</td><td>16.725</td><td>16.725</td><td>54.993</td><td>0.581</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>019_pitcher_base</td><td>319.3</td><td>0.050</td><td>39</td><td>23.038</td><td>23.038</td><td>115.263</td><td>2.273</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>021_bleach_cleanser</td><td>279.0</td><td>0.050</td><td>3</td><td>7.512</td><td>7.512</td><td>63.172</td><td>2.626</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>022_windex_bottle</td><td>297.9</td><td>0.030</td><td>22</td><td>17.166</td><td>17.166</td><td>60.985</td><td>2.776</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>035_power_drill</td><td>269.0</td><td>0.050</td><td>14</td><td>12.114</td><td>12.114</td><td>43.437</td><td>1.768</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>038_padlock</td><td>99.8</td><td>0.050</td><td>28</td><td>8.685</td><td>8.685</td><td>25.426</td><td>0.564</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>043_phillips_screwdriver</td><td>225.1</td><td>0.050</td><td>5</td><td>5.072</td><td>5.072</td><td>32.363</td><td>1.921</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>061_foam_brick</td><td>107.0</td><td>0.050</td><td>26</td><td>13.246</td><td>13.246</td><td>50.327</td><td>0.756</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>070-b_colored_wood_blocks</td><td>55.8</td><td>0.050</td><td>4</td><td>5.164</td><td>5.164</td><td>25.444</td><td>0.321</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>071-b_nine_hole_peg_test</td><td>241.6</td><td>0.050</td><td>6</td><td>13.900</td><td>13.900</td><td>40.313</td><td>1.849</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>071_nine_hole_peg_test</td><td>257.4</td><td>0.050</td><td>13</td><td>12.646</td><td>12.646</td><td>40.277</td><td>2.089</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>072-b_toy_airplane</td><td>225.8</td><td>0.050</td><td>8</td><td>10.635</td><td>10.635</td><td>53.027</td><td>1.831</td><td>ingested 1 / 1;  failures: 0</td></tr>
+</tbody></table>
+<p><b>代表图：</b><a href='overlays/002_master_chef_can.png'><img src='overlays/002_master_chef_can.png' width='220'></a><a href='overlays/003_cracker_box.png'><img src='overlays/003_cracker_box.png' width='220'></a><a href='overlays/004_sugar_box.png'><img src='overlays/004_sugar_box.png' width='220'></a></p>
+<div class='q'><p><b>选项：</b></p><ul><li>(1) 修管线 —— 在生成阶段消除该缺陷后重跑：问题资产不入库；代价＝需要改生产流程并重跑该批，收益＝治本、后续资产不再复现</li><li>(2) 带标记放行 —— 照常进入 release，但在 manifest 上打标记：入库不受影响；代价＝下游需自行处理已知偏差，缺陷仍在</li><li>(3) 拒收 —— 该件永久排除在可发布资产之外：净收益＝数据干净；代价＝可用资产变少，需确认替代品</li><li>(4) 继续观察 —— 先不动，累计更多证据后再裁决：代价＝问题资产池继续占位，需要后续卡跟进</li></ul><p>负责人裁决：____________________</p></div>
+<h3><code>PASS_CLEAN</code>（22 件）</h3>
+<p><b>规则原文：</b>PASS_CLEAN。<b>已知信息：</b>七门全过、无任何 sanity 触发</p>
+<table class=''><thead><tr><th>id</th><th>对角线 mm</th><th>chosen 阈值</th><th>部件数</th><th>c2v p95</th><th>双向 p95 mm</th><th>壁厚中位 mm</th><th>bbox 最大差 mm</th><th>ingested 原文</th></tr></thead><tbody>
+<tr><td>008_pudding_box</td><td>192.7</td><td>0.050</td><td>2</td><td>1.635</td><td>1.635</td><td>37.561</td><td>1.282</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>009_gelatin_box</td><td>138.3</td><td>0.050</td><td>2</td><td>1.424</td><td>1.424</td><td>28.517</td><td>1.015</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>014_lemon</td><td>100.0</td><td>0.050</td><td>2</td><td>0.921</td><td>0.921</td><td>53.968</td><td>0.633</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>016_pear</td><td>137.2</td><td>0.050</td><td>2</td><td>4.701</td><td>4.701</td><td>66.171</td><td>1.074</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>017_orange</td><td>125.6</td><td>0.050</td><td>4</td><td>4.328</td><td>4.328</td><td>72.807</td><td>0.773</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>026_sponge</td><td>138.5</td><td>0.050</td><td>4</td><td>2.806</td><td>2.806</td><td>16.940</td><td>0.869</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>030_fork</td><td>200.0</td><td>0.030</td><td>7</td><td>2.100</td><td>2.206</td><td>11.757</td><td>1.472</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>036_wood_block</td><td>252.9</td><td>0.050</td><td>1</td><td>1.607</td><td>1.618</td><td>88.517</td><td>1.885</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>037-a_scissors</td><td>223.8</td><td>0.030</td><td>19</td><td>2.790</td><td>2.790</td><td>10.233</td><td>1.871</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>037-b_scissors</td><td>268.2</td><td>0.050</td><td>19</td><td>3.746</td><td>3.746</td><td>8.750</td><td>1.974</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>037_scissors</td><td>223.8</td><td>0.030</td><td>19</td><td>2.732</td><td>2.732</td><td>10.233</td><td>1.871</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>040_large_marker</td><td>124.2</td><td>0.050</td><td>9</td><td>3.449</td><td>3.449</td><td>17.444</td><td>1.164</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>044_flat_screwdriver</td><td>228.1</td><td>0.050</td><td>3</td><td>2.307</td><td>2.476</td><td>28.550</td><td>1.507</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>053_mini_soccer_ball</td><td>220.3</td><td>0.050</td><td>1</td><td>1.124</td><td>1.251</td><td>124.442</td><td>1.188</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>054_softball</td><td>165.2</td><td>0.050</td><td>1</td><td>0.904</td><td>0.956</td><td>95.378</td><td>1.033</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>055_baseball</td><td>126.6</td><td>0.050</td><td>1</td><td>0.656</td><td>0.698</td><td>72.500</td><td>0.780</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>056_tennis_ball</td><td>115.7</td><td>0.050</td><td>1</td><td>0.677</td><td>0.684</td><td>66.683</td><td>0.710</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>057_racquetball</td><td>96.7</td><td>0.050</td><td>1</td><td>0.314</td><td>0.343</td><td>55.791</td><td>0.599</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>058_golf_ball</td><td>73.8</td><td>0.050</td><td>1</td><td>0.304</td><td>0.304</td><td>42.408</td><td>0.442</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>063-b_marbles</td><td>60.4</td><td>0.050</td><td>1</td><td>0.310</td><td>0.310</td><td>34.488</td><td>0.355</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>071-c_nine_hole_peg_test</td><td>40.5</td><td>0.050</td><td>1</td><td>0.458</td><td>0.458</td><td>6.382</td><td>0.375</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>072-d_toy_airplane</td><td>79.3</td><td>0.050</td><td>30</td><td>3.999</td><td>3.999</td><td>10.460</td><td>0.698</td><td>ingested 1 / 1;  failures: 0</td></tr>
+</tbody></table>
+<p><b>代表图：</b><a href='overlays/008_pudding_box.png'><img src='overlays/008_pudding_box.png' width='220'></a><a href='overlays/009_gelatin_box.png'><img src='overlays/009_gelatin_box.png' width='220'></a><a href='overlays/014_lemon.png'><img src='overlays/014_lemon.png' width='220'></a></p>
+<div class='q'><p><b>选项：</b></p><ul><li>(1) 修管线 —— 在生成阶段消除该缺陷后重跑：问题资产不入库；代价＝需要改生产流程并重跑该批，收益＝治本、后续资产不再复现</li><li>(2) 带标记放行 —— 照常进入 release，但在 manifest 上打标记：入库不受影响；代价＝下游需自行处理已知偏差，缺陷仍在</li><li>(3) 拒收 —— 该件永久排除在可发布资产之外：净收益＝数据干净；代价＝可用资产变少，需确认替代品</li><li>(4) 继续观察 —— 先不动，累计更多证据后再裁决：代价＝问题资产池继续占位，需要后续卡跟进</li></ul><p>负责人裁决：____________________</p></div>
+<h3><code>SANITY:part_cap_hit</code>（10 件）</h3>
+<p><b>规则原文：</b>SANITY:part_cap_hit。<b>已知信息：</b>所选档位部件数正好等于门禁上限 max_part_count = 42，疑似撞顶</p>
+<table class='detail'><thead><tr><th>id</th><th>对角线 mm</th><th>chosen 阈值</th><th>部件数</th><th>c2v p95</th><th>双向 p95 mm</th><th>壁厚中位 mm</th><th>bbox 最大差 mm</th><th>ingested 原文</th></tr></thead><tbody>
+<tr><td>005_tomato_soup_can</td><td>139.9</td><td>0.050</td><td>42</td><td>21.171</td><td>21.171</td><td>66.017</td><td>0.928</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>050_medium_clamp</td><td>120.3</td><td>0.050</td><td>42</td><td>2.922</td><td>2.922</td><td>6.172</td><td>0.869</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>059_chain</td><td>437.3</td><td>0.050</td><td>42</td><td>5.857</td><td>6.354</td><td>5.934</td><td>3.176</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>065-b_cups</td><td>107.3</td><td>0.050</td><td>42</td><td>1.530</td><td>1.573</td><td>1.782</td><td>0.588</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>065-g_cups</td><td>143.9</td><td>0.030</td><td>42</td><td>2.215</td><td>2.215</td><td>1.942</td><td>0.848</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>065-h_cups</td><td>149.7</td><td>0.050</td><td>42</td><td>2.457</td><td>2.457</td><td>1.969</td><td>0.826</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>065-j_cups</td><td>163.7</td><td>0.050</td><td>42</td><td>2.965</td><td>2.965</td><td>1.937</td><td>1.070</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>070-a_colored_wood_blocks</td><td>259.8</td><td>0.050</td><td>42</td><td>28.136</td><td>28.136</td><td>102.969</td><td>1.346</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>072-a_toy_airplane</td><td>409.8</td><td>0.050</td><td>42</td><td>10.774</td><td>10.774</td><td>14.306</td><td>2.556</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>077_rubiks_cube</td><td>122.0</td><td>0.050</td><td>42</td><td>14.797</td><td>14.797</td><td>57.027</td><td>0.798</td><td>ingested 1 / 1;  failures: 0</td></tr>
+</tbody></table>
+<p><b>代表图：</b><a href='overlays/005_tomato_soup_can.png'><img src='overlays/005_tomato_soup_can.png' width='220'></a><a href='overlays/050_medium_clamp.png'><img src='overlays/050_medium_clamp.png' width='220'></a><a href='overlays/059_chain.png'><img src='overlays/059_chain.png' width='220'></a></p>
+<div class='q'><p><b>选项：</b></p><ul><li>(1) 修管线 —— 在生成阶段消除该缺陷后重跑：问题资产不入库；代价＝需要改生产流程并重跑该批，收益＝治本、后续资产不再复现</li><li>(2) 带标记放行 —— 照常进入 release，但在 manifest 上打标记：入库不受影响；代价＝下游需自行处理已知偏差，缺陷仍在</li><li>(3) 拒收 —— 该件永久排除在可发布资产之外：净收益＝数据干净；代价＝可用资产变少，需确认替代品</li><li>(4) 继续观察 —— 先不动，累计更多证据后再裁决：代价＝问题资产池继续占位，需要后续卡跟进</li></ul><p>负责人裁决：____________________</p></div>
+<h3><code>COACD_FAIL:ladder_exhausted</code>（9 件）</h3>
+<p><b>规则原文：</b>COACD_FAIL:ladder_exhausted。<b>已知信息：</b>阶梯 0.05 / 0.03 / 0.02 各档均 FAIL（有裁决结论的真实不达标）</p>
+<table class='detail'><thead><tr><th>id</th><th>对角线 mm</th><th>chosen 阈值</th><th>部件数</th><th>c2v p95</th><th>双向 p95 mm</th><th>壁厚中位 mm</th><th>bbox 最大差 mm</th><th>ingested 原文</th></tr></thead><tbody>
+<tr><td>051_large_clamp</td><td>212.6</td><td>0.020</td><td>42</td><td>4.044</td><td>4.044</td><td>4.569</td><td>1.627</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>063-a_marbles</td><td>136.5</td><td>0.020</td><td>42</td><td>8.353</td><td>8.353</td><td>24.601</td><td>0.782</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>065-e_cups</td><td>128.0</td><td>0.020</td><td>42</td><td>2.589</td><td>2.589</td><td>1.936</td><td>0.745</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>065-f_cups</td><td>135.2</td><td>0.020</td><td>42</td><td>3.250</td><td>3.250</td><td>1.922</td><td>0.739</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>072-c_toy_airplane</td><td>79.6</td><td>0.020</td><td>42</td><td>3.215</td><td>3.215</td><td>5.857</td><td>0.663</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>073-a_lego_duplo</td><td>75.8</td><td>0.020</td><td>42</td><td>2.423</td><td>2.423</td><td>2.056</td><td>0.649</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>073-b_lego_duplo</td><td>67.7</td><td>0.020</td><td>42</td><td>7.348</td><td>7.348</td><td>5.377</td><td>0.411</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>073-c_lego_duplo</td><td>76.9</td><td>0.020</td><td>42</td><td>2.159</td><td>2.159</td><td>2.855</td><td>0.651</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>073-e_lego_duplo</td><td>128.8</td><td>0.020</td><td>42</td><td>3.489</td><td>3.489</td><td>3.714</td><td>0.977</td><td>ingested 1 / 1;  failures: 0</td></tr>
+</tbody></table>
+<p><b>代表图：</b><a href='overlays/051_large_clamp.png'><img src='overlays/051_large_clamp.png' width='220'></a><a href='overlays/063-a_marbles.png'><img src='overlays/063-a_marbles.png' width='220'></a><a href='overlays/065-e_cups.png'><img src='overlays/065-e_cups.png' width='220'></a></p>
+<div class='q'><p><b>选项：</b></p><ul><li>(1) 修管线 —— 在生成阶段消除该缺陷后重跑：问题资产不入库；代价＝需要改生产流程并重跑该批，收益＝治本、后续资产不再复现</li><li>(2) 带标记放行 —— 照常进入 release，但在 manifest 上打标记：入库不受影响；代价＝下游需自行处理已知偏差，缺陷仍在</li><li>(3) 拒收 —— 该件永久排除在可发布资产之外：净收益＝数据干净；代价＝可用资产变少，需确认替代品</li><li>(4) 继续观察 —— 先不动，累计更多证据后再裁决：代价＝问题资产池继续占位，需要后续卡跟进</li></ul><p>负责人裁决：____________________</p></div>
+<h3><code>COACD_NA:thin_wall</code>（7 件）</h3>
+<p><b>规则原文：</b>COACD_NA:thin_wall。<b>已知信息：</b>已由 H1c-0/1/2 查明机制：薄壁 / 开口源网格使 containment 探针不可裁决，不是资产坏。H1c-1 实测 024_bowl 壁厚中位数 0.935 mm</p>
+<table class='detail'><thead><tr><th>id</th><th>对角线 mm</th><th>chosen 阈值</th><th>部件数</th><th>c2v p95</th><th>双向 p95 mm</th><th>壁厚中位 mm</th><th>bbox 最大差 mm</th><th>ingested 原文</th></tr></thead><tbody>
+<tr><td>024_bowl</td><td>234.7</td><td>0.050</td><td>42</td><td>4.198</td><td>4.198</td><td>0.935</td><td>1.464</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>025_mug</td><td>170.2</td><td>0.050</td><td>42</td><td>4.210</td><td>4.210</td><td>1.564</td><td>1.119</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>027-a_skillet</td><td>550.0</td><td>0.050</td><td>39</td><td>12.238</td><td>12.238</td><td>3.169</td><td>4.727</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>027_skillet</td><td>534.4</td><td>0.050</td><td>39</td><td>8.599</td><td>8.599</td><td>3.980</td><td>4.232</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>029_plate</td><td>369.5</td><td>0.050</td><td>24</td><td>5.342</td><td>5.342</td><td>0.914</td><td>2.457</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>033_spatula</td><td>331.6</td><td>0.050</td><td>4</td><td>3.440</td><td>3.712</td><td>3.174</td><td>2.418</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>073-g_lego_duplo</td><td>337.5</td><td>0.050</td><td>42</td><td>6.111</td><td>6.111</td><td>2.784</td><td>2.948</td><td>ingested 1 / 1;  failures: 0</td></tr>
+</tbody></table>
+<p><b>代表图：</b><a href='overlays/024_bowl.png'><img src='overlays/024_bowl.png' width='220'></a><a href='overlays/025_mug.png'><img src='overlays/025_mug.png' width='220'></a><a href='overlays/027-a_skillet.png'><img src='overlays/027-a_skillet.png' width='220'></a></p>
+<div class='q'><p><b>选项：</b></p><ul><li>(1) 修管线 —— 在生成阶段消除该缺陷后重跑：问题资产不入库；代价＝需要改生产流程并重跑该批，收益＝治本、后续资产不再复现</li><li>(2) 带标记放行 —— 照常进入 release，但在 manifest 上打标记：入库不受影响；代价＝下游需自行处理已知偏差，缺陷仍在</li><li>(3) 拒收 —— 该件永久排除在可发布资产之外：净收益＝数据干净；代价＝可用资产变少，需确认替代品</li><li>(4) 继续观察 —— 先不动，累计更多证据后再裁决：代价＝问题资产池继续占位，需要后续卡跟进</li></ul><p>负责人裁决：____________________</p></div>
+<h3><code>ERROR:gate_failures</code>（6 件）</h3>
+<p><b>规则原文：</b>ERROR:gate_failures。<b>已知信息：</b>导入器层面的错误（进程退出码异常 / notes.failures 非空 / manifest 缺失）。只有这一类是管线 bug，本卡不修</p>
+<table class='detail'><thead><tr><th>id</th><th>对角线 mm</th><th>chosen 阈值</th><th>部件数</th><th>c2v p95</th><th>双向 p95 mm</th><th>壁厚中位 mm</th><th>bbox 最大差 mm</th><th>ingested 原文</th></tr></thead><tbody>
+<tr><td>065-a_cups</td><td>101.7</td><td></td><td></td><td></td><td></td><td>1.833</td><td></td><td>ingested 0 / 1;  failures: 1</td></tr>
+<tr><td>065-d_cups</td><td>121.4</td><td></td><td></td><td></td><td></td><td>1.845</td><td></td><td>ingested 0 / 1;  failures: 1</td></tr>
+<tr><td>065-i_cups</td><td>157.9</td><td></td><td></td><td></td><td></td><td>1.981</td><td></td><td>ingested 0 / 1;  failures: 1</td></tr>
+<tr><td>072-e_toy_airplane</td><td>79.2</td><td>0.050</td><td>31</td><td></td><td></td><td>10.044</td><td></td><td>ingested 0 / 1;  failures: 1</td></tr>
+<tr><td>073-f_lego_duplo</td><td>67.6</td><td></td><td></td><td></td><td></td><td>6.721</td><td></td><td>ingested 0 / 1;  failures: 1</td></tr>
+<tr><td>076_timer</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>ingested 0 / 1;  failures: 1</td></tr>
+</tbody></table>
+<p><b>代表图：</b><span class='small'>（无图）</span><span class='small'>（无图）</span><span class='small'>（无图）</span></p>
+<div class='q'><p><b>选项：</b></p><ul><li>(1) 修管线 —— 在生成阶段消除该缺陷后重跑：问题资产不入库；代价＝需要改生产流程并重跑该批，收益＝治本、后续资产不再复现</li><li>(2) 带标记放行 —— 照常进入 release，但在 manifest 上打标记：入库不受影响；代价＝下游需自行处理已知偏差，缺陷仍在</li><li>(3) 拒收 —— 该件永久排除在可发布资产之外：净收益＝数据干净；代价＝可用资产变少，需确认替代品</li><li>(4) 继续观察 —— 先不动，累计更多证据后再裁决：代价＝问题资产池继续占位，需要后续卡跟进</li></ul><p>负责人裁决：____________________</p></div>
+<h3><code>COACD_NA:other</code>（4 件）</h3>
+<p><b>规则原文：</b>COACD_NA:other。<b>已知信息：</b>coacd 不可裁决，但壁厚中位数 / 对角线未低于 0.01，成因未研究（本卡不研究单件）</p>
+<table class='detail'><thead><tr><th>id</th><th>对角线 mm</th><th>chosen 阈值</th><th>部件数</th><th>c2v p95</th><th>双向 p95 mm</th><th>壁厚中位 mm</th><th>bbox 最大差 mm</th><th>ingested 原文</th></tr></thead><tbody>
+<tr><td>031_spoon</td><td>204.7</td><td>0.050</td><td>4</td><td>2.888</td><td>3.127</td><td>11.531</td><td>1.751</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>032_knife</td><td>217.0</td><td>0.050</td><td>2</td><td>3.378</td><td>3.522</td><td>11.811</td><td>1.930</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>042_adjustable_wrench</td><td>220.4</td><td>0.050</td><td>11</td><td>2.652</td><td>2.853</td><td>3.937</td><td>1.450</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>052_extra_large_clamp</td><td>269.1</td><td>0.050</td><td>41</td><td>3.952</td><td>3.952</td><td>3.695</td><td>2.017</td><td>ingested 1 / 1;  failures: 0</td></tr>
+</tbody></table>
+<p><b>代表图：</b><a href='overlays/031_spoon.png'><img src='overlays/031_spoon.png' width='220'></a><a href='overlays/032_knife.png'><img src='overlays/032_knife.png' width='220'></a><a href='overlays/042_adjustable_wrench.png'><img src='overlays/042_adjustable_wrench.png' width='220'></a></p>
+<div class='q'><p><b>选项：</b></p><ul><li>(1) 修管线 —— 在生成阶段消除该缺陷后重跑：问题资产不入库；代价＝需要改生产流程并重跑该批，收益＝治本、后续资产不再复现</li><li>(2) 带标记放行 —— 照常进入 release，但在 manifest 上打标记：入库不受影响；代价＝下游需自行处理已知偏差，缺陷仍在</li><li>(3) 拒收 —— 该件永久排除在可发布资产之外：净收益＝数据干净；代价＝可用资产变少，需确认替代品</li><li>(4) 继续观察 —— 先不动，累计更多证据后再裁决：代价＝问题资产池继续占位，需要后续卡跟进</li></ul><p>负责人裁决：____________________</p></div>
+<h3><code>GATE_FAIL:watertight</code>（2 件）</h3>
+<p><b>规则原文：</b>GATE_FAIL:watertight。<b>已知信息：</b>—</p>
+<table class='detail'><thead><tr><th>id</th><th>对角线 mm</th><th>chosen 阈值</th><th>部件数</th><th>c2v p95</th><th>双向 p95 mm</th><th>壁厚中位 mm</th><th>bbox 最大差 mm</th><th>ingested 原文</th></tr></thead><tbody>
+<tr><td>065-c_cups</td><td>113.5</td><td>0.020</td><td>42</td><td>2.188</td><td>2.188</td><td>1.799</td><td>0.615</td><td>ingested 1 / 1;  failures: 0</td></tr>
+<tr><td>073-d_lego_duplo</td><td>89.4</td><td>0.020</td><td>42</td><td>6.824</td><td>6.824</td><td>3.380</td><td>0.573</td><td>ingested 1 / 1;  failures: 0</td></tr>
+</tbody></table>
+<p><b>代表图：</b><a href='overlays/065-c_cups.png'><img src='overlays/065-c_cups.png' width='220'></a><a href='overlays/073-d_lego_duplo.png'><img src='overlays/073-d_lego_duplo.png' width='220'></a></p>
+<div class='q'><p><b>选项：</b></p><ul><li>(1) 修管线 —— 在生成阶段消除该缺陷后重跑：问题资产不入库；代价＝需要改生产流程并重跑该批，收益＝治本、后续资产不再复现</li><li>(2) 带标记放行 —— 照常进入 release，但在 manifest 上打标记：入库不受影响；代价＝下游需自行处理已知偏差，缺陷仍在</li><li>(3) 拒收 —— 该件永久排除在可发布资产之外：净收益＝数据干净；代价＝可用资产变少，需确认替代品</li><li>(4) 继续观察 —— 先不动，累计更多证据后再裁决：代价＝问题资产池继续占位，需要后续卡跟进</li></ul><p>负责人裁决：____________________</p></div>
+<h3><code>GATE_FAIL:mass</code>（1 件）</h3>
+<p><b>规则原文：</b>GATE_FAIL:mass。<b>已知信息：</b>—</p>
+<table class='detail'><thead><tr><th>id</th><th>对角线 mm</th><th>chosen 阈值</th><th>部件数</th><th>c2v p95</th><th>双向 p95 mm</th><th>壁厚中位 mm</th><th>bbox 最大差 mm</th><th>ingested 原文</th></tr></thead><tbody>
+<tr><td>028_skillet_lid</td><td>387.5</td><td>0.050</td><td>17</td><td>5.346</td><td>5.346</td><td>7.049</td><td>2.480</td><td>ingested 1 / 1;  failures: 0</td></tr>
+</tbody></table>
+<p><b>代表图：</b><a href='overlays/028_skillet_lid.png'><img src='overlays/028_skillet_lid.png' width='220'></a></p>
+<div class='q'><p><b>选项：</b></p><ul><li>(1) 修管线 —— 在生成阶段消除该缺陷后重跑：问题资产不入库；代价＝需要改生产流程并重跑该批，收益＝治本、后续资产不再复现</li><li>(2) 带标记放行 —— 照常进入 release，但在 manifest 上打标记：入库不受影响；代价＝下游需自行处理已知偏差，缺陷仍在</li><li>(3) 拒收 —— 该件永久排除在可发布资产之外：净收益＝数据干净；代价＝可用资产变少，需确认替代品</li><li>(4) 继续观察 —— 先不动，累计更多证据后再裁决：代价＝问题资产池继续占位，需要后续卡跟进</li></ul><p>负责人裁决：____________________</p></div>
+<h3><code>SANITY:bbox_inflation_abs</code>（1 件）</h3>
+<p><b>规则原文：</b>SANITY:bbox_inflation_abs。<b>已知信息：</b>碰撞与视觉包围盒某一轴绝对差 &gt; 3.0 mm</p>
+<table class='detail'><thead><tr><th>id</th><th>对角线 mm</th><th>chosen 阈值</th><th>部件数</th><th>c2v p95</th><th>双向 p95 mm</th><th>壁厚中位 mm</th><th>bbox 最大差 mm</th><th>ingested 原文</th></tr></thead><tbody>
+<tr><td>048_hammer</td><td>380.8</td><td>0.050</td><td>6</td><td>4.489</td><td>4.489</td><td>26.644</td><td>3.170</td><td>ingested 1 / 1;  failures: 0</td></tr>
+</tbody></table>
+<p><b>代表图：</b><a href='overlays/048_hammer.png'><img src='overlays/048_hammer.png' width='220'></a></p>
+<div class='q'><p><b>选项：</b></p><ul><li>(1) 修管线 —— 在生成阶段消除该缺陷后重跑：问题资产不入库；代价＝需要改生产流程并重跑该批，收益＝治本、后续资产不再复现</li><li>(2) 带标记放行 —— 照常进入 release，但在 manifest 上打标记：入库不受影响；代价＝下游需自行处理已知偏差，缺陷仍在</li><li>(3) 拒收 —— 该件永久排除在可发布资产之外：净收益＝数据干净；代价＝可用资产变少，需确认替代品</li><li>(4) 继续观察 —— 先不动，累计更多证据后再裁决：代价＝问题资产池继续占位，需要后续卡跟进</li></ul><p>负责人裁决：____________________</p></div>
+<h3><code>GATE_FAIL:scale</code>（1 件）</h3>
+<p><b>规则原文：</b>GATE_FAIL:scale。<b>已知信息：</b>—</p>
+<table class='detail'><thead><tr><th>id</th><th>对角线 mm</th><th>chosen 阈值</th><th>部件数</th><th>c2v p95</th><th>双向 p95 mm</th><th>壁厚中位 mm</th><th>bbox 最大差 mm</th><th>ingested 原文</th></tr></thead><tbody>
+<tr><td>062_dice</td><td>29.9</td><td>0.050</td><td>5</td><td>4.711</td><td>4.711</td><td>16.797</td><td>0.178</td><td>ingested 1 / 1;  failures: 0</td></tr>
+</tbody></table>
+<p><b>代表图：</b><a href='overlays/062_dice.png'><img src='overlays/062_dice.png' width='220'></a></p>
+<div class='q'><p><b>选项：</b></p><ul><li>(1) 修管线 —— 在生成阶段消除该缺陷后重跑：问题资产不入库；代价＝需要改生产流程并重跑该批，收益＝治本、后续资产不再复现</li><li>(2) 带标记放行 —— 照常进入 release，但在 manifest 上打标记：入库不受影响；代价＝下游需自行处理已知偏差，缺陷仍在</li><li>(3) 拒收 —— 该件永久排除在可发布资产之外：净收益＝数据干净；代价＝可用资产变少，需确认替代品</li><li>(4) 继续观察 —— 先不动，累计更多证据后再裁决：代价＝问题资产池继续占位，需要后续卡跟进</li></ul><p>负责人裁决：____________________</p></div>
+<h2>6 K1–K4 对照</h2>
+<table class=''><thead><tr><th>编号</th><th>实测</th><th>判定</th></tr></thead><tbody>
+<tr><td>K1</td><td>024_bowl 与 025_mug 的主签名都是 COACD_NA:thin_wall；实测 024_bowl=&#x27;COACD_NA:thin_wall&#x27;，025_mug=&#x27;COACD_NA:thin_wall&#x27;</td><td>成立</td></tr>
+<tr><td>K2</td><td>065-a…j 十件杯中 &gt;=5 件主签名是 COACD_NA:thin_wall；实测 0/10（无）</td><td>不成立</td></tr>
+<tr><td>K3</td><td>003_cracker_box 带 SANITY:c2v_interior；实测 signatures=&#x27;[&quot;SANITY:c2v_interior&quot;]&#x27;</td><td>成立</td></tr>
+<tr><td>K4</td><td>037_scissors 的通道是 ADMITTED_STANDARD；实测 &#x27;ADMITTED_STANDARD&#x27;</td><td>成立</td></tr>
+</tbody></table>
+<p class='small'>预测原文（C5-predictions.txt，分诊开跑前抄录）：<br>K1: 024_bowl、025_mug 的主签名是 COACD_NA:thin_wall<br>K2: 065-a_cups 到 065-j_cups 10 件中，&gt;= 5 件的主签名是 COACD_NA:thin_wall<br>K3: 003_cracker_box 带 SANITY:c2v_interior（H1c-2 实测 c2v p95 18.9 mm）<br>K4: 037_scissors 的通道是 ADMITTED_STANDARD（H1b-1b 中阶梯在 0.03 通过）<br></p>
+<h2>7 数值合理性自检（含参照样本相符性）</h2>
+<table class=''><thead><tr><th>项</th><th>检查</th><th>结论</th></tr></thead><tbody>
+<tr><td>参照样本：003_cracker_box</td><td>主签名 &#x27;SANITY:c2v_interior&#x27;；c2v p95=18.340 mm（H1c-2 实测 18.9027 mm、H1c-3 查明为接缝墙）</td><td>与已知一致</td></tr>
+<tr><td>参照样本：024_bowl / 025_mug</td><td>&#x27;COACD_NA:thin_wall&#x27; / &#x27;COACD_NA:thin_wall&#x27;；壁厚中位 0.935 / 1.564 mm</td><td>与已知一致</td></tr>
+<tr><td>参照样本：037_scissors</td><td>通道 &#x27;ADMITTED_STANDARD&#x27;；chosen 阈值 0.030</td><td>与已知一致</td></tr>
+<tr><td>NaN / inf</td><td>双向 p95 非有限值的件数=6</td><td>见明细</td></tr>
+</tbody></table>
+<h2>8 选项汇总</h2><div class='q'><ul><li>(1) 修管线 —— 在生成阶段消除该缺陷后重跑：问题资产不入库；代价＝需要改生产流程并重跑该批，收益＝治本、后续资产不再复现</li><li>(2) 带标记放行 —— 照常进入 release，但在 manifest 上打标记：入库不受影响；代价＝下游需自行处理已知偏差，缺陷仍在</li><li>(3) 拒收 —— 该件永久排除在可发布资产之外：净收益＝数据干净；代价＝可用资产变少，需确认替代品</li><li>(4) 继续观察 —— 先不动，累计更多证据后再裁决：代价＝问题资产池继续占位，需要后续卡跟进</li></ul></div>
+<h2>9 已知局限</h2><ul><li>每件的 registry 与身份账本各自独立，<b>本卡不合并</b>（合并留给后续卡）。</li><li>双向距离阈值尚未标定，只作报告、不参与门禁。</li><li>问题资产每类只出 3 张代表图，其余件只给数字。</li><li><code>GATE_FAIL</code> 与 <code>ERROR</code> 的边界按卡内定义：notes.failures 非空即记 ERROR，因此「门禁未放行」也会落到 ERROR 上。</li></ul>
+<h2>10 复现命令</h2><pre># 中继机
+RRUN=$HOME/horizontal_runs/h1b2-&lt;TS&gt;
+PY=&quot;env -u PYTHONPATH $HOME/venvs/cwmj-assets/bin/python&quot;
+$PY &lt;R&gt;/make_review_pages_h1b2.py --triage-dir $RRUN/out --render-dir $RRUN/render \
+    --out $HOME/horizontal_review/h1b2-&lt;TS&gt; --commit PENDING
+xdg-open $HOME/horizontal_review/h1b2-&lt;TS&gt;/index.html
+
+# LXC 分诊
+$PY &lt;R&gt;/triage_batch.py --work $WORK --registry $REG --status $RUN/logs/B-status.tsv \
+    --out $RUN/out --jobs 8 --parallelism 7</pre>
+</body></html>

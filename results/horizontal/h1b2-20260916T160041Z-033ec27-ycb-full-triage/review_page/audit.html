@@ -1,0 +1,351 @@
+<!doctype html><html><head><meta charset='utf-8'><title>H1b-2 标准入库抽样审核</title><style>body{font-family:sans-serif;max-width:1700px;margin:2rem auto;line-height:1.55}table{border-collapse:collapse;margin:1rem 0;width:100%}th,td{border:1px solid #bbb;padding:4px 8px;font-size:13px;vertical-align:top}th{background:#f2f2f2}pre{background:#f7f7f7;padding:10px;overflow:auto}.q{background:#fff7e6;border:1px solid #f0c36d;padding:1rem;margin:1rem 0}.red{color:#b00;font-weight:bold}.small{color:#666;font-size:12px}img{border:1px solid #ddd;margin:4px}nav a{margin-right:1rem}</style></head><body>
+<nav><a href='index.html'>首页</a><a href='problems.html'>问题资产分类</a><a href='audit.html'>标准入库抽样审核</a></nav>
+<h1>H1b-2 YCB 全量 85 件 —— 标准入库抽样审核页</h1>
+<p>提交：<code>PENDING</code>。标准入库集合 S 共 <b>22</b> 件。</p>
+<h2>1 抽样规则</h2><pre>在 ADMITTED_STANDARD 集合 S 上：
+1) 分层随机：按对角线三分位分小/中/大三层，总数 n = 15（负责人选定的中档）；
+   若 |S| &lt;= 19 则 S 全部入样；按层大小比例分配，每层至少 1 件；
+   numpy.random.default_rng(20260916)，各层内对 id 排序后无放回抽取。
+2) 风险样本（各 1 件，已抽中的顺延到下一名）：
+   risk:slowest_low_threshold / risk:max_bbox_absdiff /
+   risk:max_bilateral_p95 / risk:min_thickness_over_diag
+3) 输出 audit_sample.csv：id、入选原因、关键描述量。</pre>
+<table class=''><thead><tr><th>项</th><th>值</th></tr></thead><tbody>
+<tr><td>随机种子</td><td>20260916</td></tr>
+<tr><td>|S|</td><td>22</td></tr>
+<tr><td>模式</td><td>stratified</td></tr>
+<tr><td>各层边界（对角线 mm）</td><td>q1=124.2 q2=192.7</td></tr>
+<tr><td>各层件数</td><td>{&quot;small&quot;: 8, &quot;medium&quot;: 7, &quot;large&quot;: 7}</td></tr>
+<tr><td>各层分配名额</td><td>{&quot;small&quot;: 5, &quot;medium&quot;: 5, &quot;large&quot;: 5}</td></tr>
+<tr><td>对角线范围 mm</td><td>40.5 – 268.2</td></tr>
+<tr><td>实际样本数</td><td>19</td></tr>
+</tbody></table>
+<h2>2 抽中名单</h2>
+<table class=''><thead><tr><th>id</th><th>入选原因</th><th>对角线 mm</th><th>chosen 阈值</th><th>部件数</th><th>双向 p95 mm</th><th>壁厚中位 mm</th><th>bbox 最大差 mm</th></tr></thead><tbody>
+<tr><td>030_fork</td><td>random:large</td><td>200.0</td><td>0.030</td><td>7</td><td>2.206</td><td>11.757</td><td>1.472</td></tr>
+<tr><td>036_wood_block</td><td>random:large</td><td>252.9</td><td>0.050</td><td>1</td><td>1.618</td><td>88.517</td><td>1.885</td></tr>
+<tr><td>037-a_scissors</td><td>random:large</td><td>223.8</td><td>0.030</td><td>19</td><td>2.790</td><td>10.233</td><td>1.871</td></tr>
+<tr><td>037_scissors</td><td>random:large</td><td>223.8</td><td>0.030</td><td>19</td><td>2.732</td><td>10.233</td><td>1.871</td></tr>
+<tr><td>053_mini_soccer_ball</td><td>random:large</td><td>220.3</td><td>0.050</td><td>1</td><td>1.251</td><td>124.442</td><td>1.188</td></tr>
+<tr><td>008_pudding_box</td><td>random:medium</td><td>192.7</td><td>0.050</td><td>2</td><td>1.635</td><td>37.561</td><td>1.282</td></tr>
+<tr><td>009_gelatin_box</td><td>random:medium</td><td>138.3</td><td>0.050</td><td>2</td><td>1.424</td><td>28.517</td><td>1.015</td></tr>
+<tr><td>017_orange</td><td>random:medium</td><td>125.6</td><td>0.050</td><td>4</td><td>4.328</td><td>72.807</td><td>0.773</td></tr>
+<tr><td>054_softball</td><td>random:medium</td><td>165.2</td><td>0.050</td><td>1</td><td>0.956</td><td>95.378</td><td>1.033</td></tr>
+<tr><td>055_baseball</td><td>random:medium</td><td>126.6</td><td>0.050</td><td>1</td><td>0.698</td><td>72.500</td><td>0.780</td></tr>
+<tr><td>014_lemon</td><td>random:small</td><td>100.0</td><td>0.050</td><td>2</td><td>0.921</td><td>53.968</td><td>0.633</td></tr>
+<tr><td>056_tennis_ball</td><td>random:small</td><td>115.7</td><td>0.050</td><td>1</td><td>0.684</td><td>66.683</td><td>0.710</td></tr>
+<tr><td>058_golf_ball</td><td>random:small</td><td>73.8</td><td>0.050</td><td>1</td><td>0.304</td><td>42.408</td><td>0.442</td></tr>
+<tr><td>071-c_nine_hole_peg_test</td><td>random:small</td><td>40.5</td><td>0.050</td><td>1</td><td>0.458</td><td>6.382</td><td>0.375</td></tr>
+<tr><td>072-d_toy_airplane</td><td>random:small</td><td>79.3</td><td>0.050</td><td>30</td><td>3.999</td><td>10.460</td><td>0.698</td></tr>
+<tr><td>037-b_scissors</td><td>risk:max_bbox_absdiff</td><td>268.2</td><td>0.050</td><td>19</td><td>3.746</td><td>8.750</td><td>1.974</td></tr>
+<tr><td>040_large_marker</td><td>risk:max_bilateral_p95</td><td>124.2</td><td>0.050</td><td>9</td><td>3.449</td><td>17.444</td><td>1.164</td></tr>
+<tr><td>026_sponge</td><td>risk:min_thickness_over_diag</td><td>138.5</td><td>0.050</td><td>4</td><td>2.806</td><td>16.940</td><td>0.869</td></tr>
+<tr><td>016_pear</td><td>risk:slowest_low_threshold</td><td>137.2</td><td>0.050</td><td>2</td><td>4.701</td><td>66.171</td><td>1.074</td></tr>
+</tbody></table>
+<h2>3 逐件审核</h2>
+<h3>030_fork <span class='small'>（random:large）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[197.55599229135476, 27.109998731135747, 15.883999400990119]</td></tr>
+<tr><td>对角线 mm</td><td>200.04</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 2648 / 198</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.030 / 7 / 2</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>1.138 / 2.206</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>1.135 / 2.100</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>2.206（0.01103）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>11.757 / 1.477</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[1.0978845033490359, 1.460472700915556, 1.471780470915844]</td></tr>
+</tbody></table>
+<p><a href='overlays/030_fork.png'><img src='overlays/030_fork.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>036_wood_block <span class='small'>（random:large）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[103.91699443276879, 103.46399965351762, 206.00299833015015]</td></tr>
+<tr><td>对角线 mm</td><td>252.87</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 540 / 1</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.050 / 1 / 1</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>1.274 / 1.618</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>1.267 / 1.607</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>1.618（0.00640）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>88.517 / 86.796</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[1.8602558714845685, 1.8312826225156584, 1.884590262213436]</td></tr>
+</tbody></table>
+<p><a href='overlays/036_wood_block.png'><img src='overlays/036_wood_block.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>037-a_scissors <span class='small'>（random:large）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[96.07999468586209, 201.52399909099472, 15.671000209827493]</td></tr>
+<tr><td>对角线 mm</td><td>223.81</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 832 / 5</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.030 / 19 / 2</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>1.105 / 2.394</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>1.112 / 2.790</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>2.790（0.01247）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>10.233 / 4.538</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[1.67588421789209, 1.4202286727908984, 1.8712188030384134]</td></tr>
+</tbody></table>
+<p><a href='overlays/037-a_scissors.png'><img src='overlays/037-a_scissors.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>037_scissors <span class='small'>（random:large）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[96.07999468586209, 201.52399909099472, 15.671000209827493]</td></tr>
+<tr><td>对角线 mm</td><td>223.81</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 832 / 5</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.030 / 19 / 2</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>1.105 / 2.394</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>1.109 / 2.732</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>2.732（0.01221）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>10.233 / 4.538</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[1.67588421789209, 1.4202286727908984, 1.8712188030384134]</td></tr>
+</tbody></table>
+<p><a href='overlays/037_scissors.png'><img src='overlays/037_scissors.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>053_mini_soccer_ball <span class='small'>（random:large）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[128.0570015015146, 127.83699884976497, 125.58699973270049]</td></tr>
+<tr><td>对角线 mm</td><td>220.26</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 454 / 7</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.050 / 1 / 1</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>0.702 / 1.251</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>0.698 / 1.124</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>1.251（0.00568）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>124.442 / 117.181</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[1.1876601864492216, 1.1838160495772172, 1.1862047914241458]</td></tr>
+</tbody></table>
+<p><a href='overlays/053_mini_soccer_ball.png'><img src='overlays/053_mini_soccer_ball.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>008_pudding_box <span class='small'>（random:medium）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[137.9380023700429, 128.75600323795652, 38.88900117382107]</td></tr>
+<tr><td>对角线 mm</td><td>192.66</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 514 / 4</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.050 / 2 / 1</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>0.834 / 1.515</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>0.830 / 1.635</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>1.635（0.00849）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>37.561 / 33.466</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[0.9180868762558987, 1.0166884010982074, 1.2824806309933052]</td></tr>
+</tbody></table>
+<p><a href='overlays/008_pudding_box.png'><img src='overlays/008_pudding_box.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>009_gelatin_box <span class='small'>（random:medium）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[89.40400370004934, 101.10800110815865, 30.074000091810717]</td></tr>
+<tr><td>对角线 mm</td><td>138.28</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 446 / 4</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.050 / 2 / 1</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>0.626 / 1.171</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>0.629 / 1.424</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>1.424（0.01030）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>28.517 / 27.281</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[0.739798141507336, 0.8858100934068176, 1.0146009115727495]</td></tr>
+</tbody></table>
+<p><a href='overlays/009_gelatin_box.png'><img src='overlays/009_gelatin_box.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>017_orange <span class='small'>（random:medium）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[72.15800212826929, 73.98600182118182, 71.35199682033613]</td></tr>
+<tr><td>对角线 mm</td><td>125.59</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 366 / 1</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.050 / 4 / 1</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>0.404 / 0.445</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>0.401 / 4.328</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>4.328（0.03446）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>72.807 / 70.845</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[0.7731058651856557, 0.772246180214367, 0.7627745840960358]</td></tr>
+</tbody></table>
+<p><a href='overlays/017_orange.png'><img src='overlays/017_orange.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>054_softball <span class='small'>（random:medium）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[95.36999935777648, 96.1740026266171, 94.59100209884025]</td></tr>
+<tr><td>对角线 mm</td><td>165.20</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 334 / 2</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.050 / 1 / 1</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>0.526 / 0.956</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>0.522 / 0.904</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>0.956（0.00579）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>95.378 / 91.601</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[1.033250288738671, 0.9474377761432322, 1.0315921325953497]</td></tr>
+</tbody></table>
+<p><a href='overlays/054_softball.png'><img src='overlays/054_softball.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>055_baseball <span class='small'>（random:medium）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[73.07800036755911, 73.71199978262632, 72.56299780066387]</td></tr>
+<tr><td>对角线 mm</td><td>126.65</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 340 / 1</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.050 / 1 / 1</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>0.406 / 0.698</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>0.399 / 0.656</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>0.698（0.00551）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>72.500 / 70.419</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[0.7178478121624892, 0.6970644057683444, 0.7796359924536347]</td></tr>
+</tbody></table>
+<p><a href='overlays/055_baseball.png'><img src='overlays/055_baseball.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>014_lemon <span class='small'>（random:small）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[60.58799846724888, 59.29899977523588, 53.0169989526527]</td></tr>
+<tr><td>对角线 mm</td><td>99.99</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 360 / 1</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.050 / 2 / 1</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>0.340 / 0.582</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>0.334 / 0.921</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>0.921（0.00921）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>53.968 / 52.602</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[0.6132701538664236, 0.5690202078689381, 0.6328312510823011]</td></tr>
+</tbody></table>
+<p><a href='overlays/014_lemon.png'><img src='overlays/014_lemon.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>056_tennis_ball <span class='small'>（random:small）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[66.97499966529385, 67.03000367886, 66.45699660379455]</td></tr>
+<tr><td>对角线 mm</td><td>115.74</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 384 / 2</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.050 / 1 / 1</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>0.373 / 0.684</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>0.368 / 0.677</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>0.684（0.00591）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>66.683 / 65.601</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[0.7034707990467695, 0.6870956031761324, 0.7100656361454583]</td></tr>
+</tbody></table>
+<p><a href='overlays/056_tennis_ball.png'><img src='overlays/056_tennis_ball.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>058_golf_ball <span class='small'>（random:small）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[42.6790012584403, 42.720999214762664, 42.37499872907138]</td></tr>
+<tr><td>对角线 mm</td><td>73.77</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 358 / 1</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.050 / 1 / 1</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>0.244 / 0.295</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>0.244 / 0.304</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>0.304（0.00412）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>42.408 / 42.145</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[0.43797062003094567, 0.43094053223737916, 0.4424117812844912]</td></tr>
+</tbody></table>
+<p><a href='overlays/058_golf_ball.png'><img src='overlays/058_golf_ball.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>071-c_nine_hole_peg_test <span class='small'>（random:small）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[37.89499910506144, 12.514000635400222, 6.66600023396315]</td></tr>
+<tr><td>对角线 mm</td><td>40.46</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 326 / 4</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.050 / 1 / 1</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>0.263 / 0.443</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>0.269 / 0.458</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>0.458（0.01131）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>6.382 / 6.109</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[0.34869185269755576, 0.3750604140901661, 0.3542397171258953]</td></tr>
+</tbody></table>
+<p><a href='overlays/071-c_nine_hole_peg_test.png'><img src='overlays/071-c_nine_hole_peg_test.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>072-d_toy_airplane <span class='small'>（random:small）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[30.671999126913853, 30.71599888907703, 66.4120013478593]</td></tr>
+<tr><td>对角线 mm</td><td>79.34</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 674 / 8</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.050 / 30 / 1</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>0.376 / 0.975</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>0.512 / 3.999</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>3.999（0.05040）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>10.460 / 3.380</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[0.6827316530604044, 0.6975908451428658, 0.6731380987684759]</td></tr>
+</tbody></table>
+<p><a href='overlays/072-d_toy_airplane.png'><img src='overlays/072-d_toy_airplane.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>037-b_scissors <span class='small'>（risk:max_bbox_absdiff）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[184.66600001913486, 193.93699875638364, 15.381000013367945]</td></tr>
+<tr><td>对角线 mm</td><td>268.23</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 956 / 3</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.050 / 19 / 1</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>1.084 / 3.495</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>1.088 / 3.746</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>3.746（0.01396）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>8.750 / 2.123</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[1.775294827376655, 1.3241206650257027, 1.973751199262228]</td></tr>
+</tbody></table>
+<p><a href='overlays/037-b_scissors.png'><img src='overlays/037-b_scissors.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>040_large_marker <span class='small'>（risk:max_bilateral_p95）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[21.02200078464883, 120.96899967924419, 18.89499936625853]</td></tr>
+<tr><td>对角线 mm</td><td>124.23</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 688 / 20</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.050 / 9 / 1</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>0.703 / 1.221</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>0.713 / 3.449</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>3.449（0.02776）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>17.444 / 6.576</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[1.1643384542124977, 1.0772437629768774, 1.074720072927839]</td></tr>
+</tbody></table>
+<p><a href='overlays/040_large_marker.png'><img src='overlays/040_large_marker.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>026_sponge <span class='small'>（risk:min_thickness_over_diag）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[79.14699601910239, 112.11300401533111, 19.00699968076197]</td></tr>
+<tr><td>对角线 mm</td><td>138.55</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 504 / 11</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.050 / 4 / 1</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>0.826 / 1.317</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>0.816 / 2.806</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>2.806（0.02025）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>16.940 / 14.732</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[0.8692844860347009, 0.8260673426652545, 0.7957204693616546]</td></tr>
+</tbody></table>
+<p><a href='overlays/026_sponge.png'><img src='overlays/026_sponge.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h3>016_pear <span class='small'>（risk:slowest_low_threshold）</span></h3>
+<table class=''><thead><tr><th>量</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[66.54599840093812, 100.45500120171289, 65.66300223739552]</td></tr>
+<tr><td>对角线 mm</td><td>137.23</td></tr>
+<tr><td>watertight / 边界边 / 连通块</td><td>False / 1868 / 17</td></tr>
+<tr><td>chosen 阈值 / 部件数 / 阶梯次数</td><td>0.050 / 2 / 1</td></tr>
+<tr><td>v2c p50 / p95 mm</td><td>0.545 / 1.028</td></tr>
+<tr><td>c2v p50 / p95 mm</td><td>0.543 / 4.701</td></tr>
+<tr><td>双向 p95 mm（归一化）</td><td>4.701（0.03426）</td></tr>
+<tr><td>壁厚 中位 / p10 mm</td><td>66.171 / 37.311</td></tr>
+<tr><td>碰撞-视觉 bbox 各轴绝对差 mm</td><td>[1.0241268719563692, 0.9307053287367921, 1.0742900936711095]</td></tr>
+</tbody></table>
+<p><a href='overlays/016_pear.png'><img src='overlays/016_pear.png' width='220'></a></p>
+<p><b>审核要点：</b></p><ul><li>碰撞体是否**包住**视觉网格（有没有视觉表面露在碰撞体之外）</li><li>有无明显**外扩**（碰撞体比视觉大一圈）</li><li>有无**缺块**（视觉上应该有的部位没有碰撞体）</li><li>有无**多出的块**（视觉上不存在的位置出现碰撞体）</li><li>尺寸是否合理（数量级、单位、比例与视觉一致）</li><li>朝向是否 **z 轴朝上**（与 LIBERO 约定一致）</li></ul>
+<div class='q'><p>通过 ☐　不通过 ☐　备注：____________________</p></div>
+<h2>4 抽样强度说明</h2><p>随机 15 件在「门禁盲区缺陷占标准入库资产 15%」时约有 <b>90%</b> 的把握至少抽中 1 件（占 10% 时约 <b>79%</b>，占 25% 时约 <b>99%</b>），外加 4 件风险样本。</p>
+<h2>5 判定规则</h2><div class='q'><p>全部通过 → 本批从 <code>staging</code> 整批升级为 <code>release</code>；有不通过 → 该件转入问题资产，所在层改为逐件审核，并评估能否写成新的自动检查。</p></div>
+<h2>6 数值合理性自检（含参照样本相符性）</h2>
+<table class=''><thead><tr><th>项</th><th>检查</th><th>结论</th></tr></thead><tbody>
+<tr><td>参照样本：003_cracker_box</td><td>主签名 &#x27;SANITY:c2v_interior&#x27;；c2v p95=18.340 mm（H1c-2 实测 18.9027 mm、H1c-3 查明为接缝墙）</td><td>与已知一致</td></tr>
+<tr><td>参照样本：024_bowl / 025_mug</td><td>&#x27;COACD_NA:thin_wall&#x27; / &#x27;COACD_NA:thin_wall&#x27;；壁厚中位 0.935 / 1.564 mm</td><td>与已知一致</td></tr>
+<tr><td>参照样本：037_scissors</td><td>通道 &#x27;ADMITTED_STANDARD&#x27;；chosen 阈值 0.030</td><td>与已知一致</td></tr>
+<tr><td>NaN / inf</td><td>双向 p95 非有限值的件数=6</td><td>见明细</td></tr>
+</tbody></table>
+<h2>7 已知局限</h2><ul><li>账本未合并（每件独立 registry / ledger）。</li><li>双向距离阈值未标定，仅报告。</li><li>问题资产每类只出 3 张图。</li></ul>
+<h2>8 复现命令</h2><pre># 中继机
+RRUN=$HOME/horizontal_runs/h1b2-&lt;TS&gt;
+PY=&quot;env -u PYTHONPATH $HOME/venvs/cwmj-assets/bin/python&quot;
+$PY &lt;R&gt;/make_review_pages_h1b2.py --triage-dir $RRUN/out --render-dir $RRUN/render \
+    --out $HOME/horizontal_review/h1b2-&lt;TS&gt; --commit PENDING
+xdg-open $HOME/horizontal_review/h1b2-&lt;TS&gt;/index.html
+
+# LXC 分诊
+$PY &lt;R&gt;/triage_batch.py --work $WORK --registry $REG --status $RUN/logs/B-status.tsv \
+    --out $RUN/out --jobs 8 --parallelism 7</pre>
+</body></html>
