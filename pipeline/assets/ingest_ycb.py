@@ -43,6 +43,7 @@ import glob
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -111,6 +112,46 @@ COACD_ARGS = ["--threshold", "0.05", "--max-convex-hull", "42",
 COACD_THRESHOLD_LADDER = (0.05, 0.03, 0.02)
 
 
+class AssetRejected(Exception):
+    """A fail-closed refusal with a stable reason code (not a pipeline crash)."""
+
+    def __init__(self, reason_code: str, detail: str):
+        super().__init__(f"{reason_code}: {detail}")
+        self.reason_code = reason_code
+        self.detail = detail
+
+
+def coacd_repair_refused(threshold: float, exc: RuntimeError) -> dict:
+    """Turn a refused convexity repair into an attempt, not an exception.
+
+    `coacd_asset_pipeline` refuses to publish a part whose convex repair is out
+    of tolerance.  That is a producer verdict about THIS asset, so it must not
+    abort the batch: the ladder records it and `ingest_one` turns it into a
+    structured rejection.
+    """
+    message = str(exc)
+    marker = "numerical convexity repair exceeds limits:"
+    payload = message.split(marker, 1)[-1].strip() if marker in message else message
+    try:
+        parsed = json.loads(payload)
+        detail = json.dumps({"reason_code": "COACD_REPAIR_REFUSED",
+                             "violations": parsed.get("violations"),
+                             "measured": {k: v for k, v in parsed.items()
+                                          if k != "violations"}},
+                            ensure_ascii=False)
+    except json.JSONDecodeError:
+        detail = f"COACD_REPAIR_REFUSED: {payload}"
+    return {
+        "threshold": threshold, "status": "REPAIR_REFUSED", "gate": None,
+        "coacd_root": None, "part_count": 0, "parts": [], "rec": None,
+        "solid": None, "haus": None, "nh": None, "nh_old": None,
+        "normalized_hausdorff": None, "under": None, "over": None,
+        "params_sha": hashlib.sha256(
+            json.dumps(coacd_args_for(threshold), sort_keys=True).encode()).hexdigest(),
+        "detail": detail,
+    }
+
+
 def coacd_args_for(threshold: float) -> list[str]:
     """COACD_ARGS with only the `--threshold` value replaced."""
     out = list(COACD_ARGS)
@@ -122,7 +163,13 @@ def coacd_args_for(threshold: float) -> list[str]:
 
 
 def run_coacd_ladder(thresholds, attempt_fn):
-    """Try declared producer thresholds until PASS or NOT_ADJUDICABLE."""
+    """Try declared producer thresholds until PASS or NOT_ADJUDICABLE.
+
+    ``REPAIR_REFUSED`` behaves like ``FAIL`` for the purpose of trying the next
+    rung -- a smaller threshold sometimes gets past the convexity repair -- but
+    when no rung succeeds a real ``FAIL`` outranks it, so the published verdict
+    stays the measurable one whenever one exists.
+    """
     attempts = []
     chosen = None
     for threshold in thresholds:
@@ -132,7 +179,8 @@ def run_coacd_ladder(thresholds, attempt_fn):
             chosen = attempt
             break
     if chosen is None:
-        chosen = attempts[-1]
+        fails = [a for a in attempts if a["status"] == "FAIL"]
+        chosen = fails[-1] if fails else attempts[-1]
     return chosen, attempts
 
 
@@ -308,9 +356,19 @@ def _run_one_coacd(threshold: float, obj: Path, work: Path, ycb_id: str) -> dict
     from coacd_surface_metrics import measure_surface_hausdorff
 
     root = work / "coacd" / ycb_id / f"t{threshold:g}"
-    if not root.exists():
-        _run([sys.executable, os.path.join(HERE, "coacd_asset_pipeline.py"),
-              "--input", str(obj), "--output-root", str(root)] + coacd_args_for(threshold))
+    if not (root / "index.json").is_file():
+        if root.exists():
+            # A directory left behind by an interrupted run carries no index.json;
+            # reusing it would publish a partial decomposition as a finished one.
+            shutil.rmtree(root)
+        try:
+            _run([sys.executable, os.path.join(HERE, "coacd_asset_pipeline.py"),
+                  "--input", str(obj), "--output-root", str(root)]
+                 + coacd_args_for(threshold))
+        except RuntimeError as exc:
+            if "numerical convexity repair exceeds limits" in str(exc):
+                return coacd_repair_refused(threshold, exc)
+            raise
     index = json.loads((root / "index.json").read_text())
     rec = index["assets"][0]
     parts = sorted((root / "assets" / rec["asset"]).glob("part_*.obj"))
@@ -358,7 +416,6 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
                archive_sha: str) -> IngestedAsset:
     import mujoco
     import trimesh
-    import coacd_solid_metrics as CSM
     sys.path.insert(0, os.path.dirname(HERE))
     from _modpath import setup as _modpath_setup; _modpath_setup()
     from coacd_surface_metrics import measure_surface_hausdorff
@@ -367,7 +424,12 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
     name = f"ycb_{ycb_id}"
     print(f"\n=== {name} ===", flush=True)
 
-    obj = extract(tgz, work / "extracted" / ycb_id)
+    try:
+        obj = extract(tgz, work / "extracted" / ycb_id)
+    except ValueError as exc:
+        if "expected one textured.obj" in str(exc):
+            raise AssetRejected("SOURCE_DEFECT", str(exc))
+        raise
     facts = mesh_facts(obj)
     tex = obj.parent / "texture_map.png"
     tex = tex if tex.is_file() else None
@@ -410,6 +472,9 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
         }
         for a in ladder_attempts
     ], ensure_ascii=False))
+    if chosen["status"] == "REPAIR_REFUSED":
+        # ladder.json above is the evidence; the asset itself is a rejection.
+        raise AssetRejected("COACD_REPAIR_REFUSED", chosen["detail"])
     print(f"  coacd: {len(parts)} parts, OLD surface-Hausdorff {nh_old:.5f}; "
           f"SOLID " + (f"under {solid['under_coverage_normalized']:.5f} over "
                        f"{solid['over_coverage_normalized']:.5f} sym {nh:.5f}"
@@ -425,7 +490,12 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
     mjcf = build_mjcf(name, work / "mjcf" / ycb_id, obj, parts, facts, tex)
     world = world_wrap(mjcf, work / "mjcf" / ycb_id / f"{name}_world.xml",
                        z0=float(-facts["bounds"][0][2]) + 0.02)
-    model = mujoco.MjModel.from_xml_path(str(world))
+    try:
+        model = mujoco.MjModel.from_xml_path(str(world))
+    except ValueError as exc:
+        if "mesh volume is too small" in str(exc):
+            raise AssetRejected("MJCF_DEGENERATE_PART", str(exc))
+        raise
     bid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, name)
     mass = float(model.body_mass[bid])
     inertia = [float(x) for x in model.body_inertia[bid]]
@@ -556,11 +626,16 @@ def main():
         tgzs = tgzs[:a.limit]
     man = SourceIngestManifest(source="ycb")
     failures = []
+    rejections = []
     for t in tgzs:
         sha = sha256_file(str(t))
         try:
             asset = ingest_one(t, work, reg, identity_ledger, sha)
             man.assets[asset.name] = asset
+        except AssetRejected as exc:
+            print(f"  !! {t.name}: {exc.reason_code}: {exc.detail}", flush=True)
+            rejections.append({"archive": t.name, "reason_code": exc.reason_code,
+                               "detail": exc.detail})
         except Exception as exc:                                   # noqa: BLE001
             print(f"  !! {t.name}: {type(exc).__name__}: {exc}", flush=True)
             failures.append((t.name, f"{type(exc).__name__}: {exc}"))
@@ -572,10 +647,11 @@ def main():
         ladder_file = work / "coacd" / ycb_id / "ladder.json"
         if ladder_file.exists():
             ladder_notes[f"ycb_{ycb_id}"] = json.loads(ladder_file.read_text())
-    man.notes = json.dumps({"failures": failures, "coacd_ladder": ladder_notes},
+    man.notes = json.dumps({"failures": failures, "rejections": rejections,
+                            "coacd_ladder": ladder_notes},
                            ensure_ascii=False)
     man.to_json(a.out)
-    print(f"\ningested {len(man.assets)} / {len(tgzs)};  failures: {len(failures)}")
+    print(f"\ningested {len(man.assets)} / {len(tgzs)};  failures: {len(failures)};  rejected: {len(rejections)}")
     for n, a2 in man.assets.items():
         bad = ([f"MISSING:{g}" for g in REQUIRED_CPU_GATES if g not in a2.gates]
                + [g for g, r in a2.gates.items() if not r.passed])

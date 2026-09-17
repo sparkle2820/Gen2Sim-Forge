@@ -98,3 +98,35 @@ def test_attempt_exception_propagates():
         raise RuntimeError("boom")
     with pytest.raises(RuntimeError, match="boom"):
         IY.run_coacd_ladder(IY.COACD_THRESHOLD_LADDER, attempt)
+
+
+def test_repair_refused_then_pass_selects_the_pass():
+    """A smaller threshold can get past a refused convexity repair."""
+    calls = []
+    def attempt(threshold):
+        calls.append(threshold)
+        return _attempt("REPAIR_REFUSED" if threshold == 0.05 else "PASS", threshold)
+    chosen, attempts = IY.run_coacd_ladder(IY.COACD_THRESHOLD_LADDER, attempt)
+    assert calls == [0.05, 0.03]
+    assert chosen["status"] == "PASS"
+    assert chosen["threshold"] == 0.03
+    assert len(attempts) == 2
+
+
+def test_a_real_fail_outranks_repair_refused():
+    """With nothing passing, the measurable FAIL is the published verdict."""
+    def attempt(threshold):
+        return _attempt("FAIL" if threshold == 0.05 else "REPAIR_REFUSED", threshold)
+    chosen, attempts = IY.run_coacd_ladder(IY.COACD_THRESHOLD_LADDER, attempt)
+    assert len(attempts) == 3
+    assert chosen["status"] == "FAIL"
+    assert chosen["threshold"] == 0.05
+
+
+def test_all_repair_refused_selects_the_last_attempt():
+    def attempt(threshold):
+        return _attempt("REPAIR_REFUSED", threshold)
+    chosen, attempts = IY.run_coacd_ladder(IY.COACD_THRESHOLD_LADDER, attempt)
+    assert len(attempts) == 3
+    assert chosen["status"] == "REPAIR_REFUSED"
+    assert chosen["threshold"] == IY.COACD_THRESHOLD_LADDER[-1]
