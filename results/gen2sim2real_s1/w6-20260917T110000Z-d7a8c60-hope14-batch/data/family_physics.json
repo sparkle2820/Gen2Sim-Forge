@@ -1,0 +1,408 @@
+{
+  "mujoco": "3.13.0",
+  "packages": "/root/w6_run/packages",
+  "assets": [
+    {
+      "asset": "A01",
+      "hulls": 1,
+      "mass_kg": 0.006193808164454399,
+      "com_m": [
+        0.00018927364566530646,
+        0.0001398169577468991,
+        -0.00010174898713644858
+      ],
+      "inertia_frame": "principal moments of fullinertia; orientation dropped",
+      "cavity": {
+        "verdict": "NOT_APPLICABLE",
+        "cavity_depth_m": 0.00037172000000000073,
+        "probe_radius_m": 0.008,
+        "reason": "cavity is 0.4 mm deep; the 16.0 mm probe cannot enter"
+      },
+      "poses_passed": 0,
+      "poses_total": 18,
+      "verdict": "FAIL",
+      "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    d    d    s    d    d\n     h=0.5:  s    d    d    s    d    d\n     h=0.7:  s    d    .    s    .    d\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+      "negatives": {
+        "no_hulls": "FAIL",
+        "frictionless": "FAIL",
+        "wide_gap": "FAIL"
+      },
+      "non_discriminating": [],
+      "seconds": 1.8
+    },
+    {
+      "asset": "A08",
+      "hulls": 1,
+      "mass_kg": 0.026632782592000012,
+      "com_m": [
+        -7.688125512370238e-05,
+        -0.0006563514710472836,
+        -0.0020235317910793056
+      ],
+      "inertia_frame": "principal moments of fullinertia; orientation dropped",
+      "cavity": {
+        "verdict": "NOT_APPLICABLE",
+        "cavity_depth_m": 0.0,
+        "probe_radius_m": 0.008,
+        "reason": "cavity is 0.0 mm deep; the 16.0 mm probe cannot enter"
+      },
+      "poses_passed": 0,
+      "poses_total": 18,
+      "verdict": "FAIL",
+      "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    d    s    s    s    d\n     h=0.5:  s    d    s    s    s    d\n     h=0.7:  s    d    s    s    s    d\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+      "negatives": {
+        "no_hulls": "FAIL",
+        "frictionless": "FAIL",
+        "wide_gap": "FAIL"
+      },
+      "non_discriminating": [],
+      "seconds": 3.8
+    },
+    {
+      "asset": "A09",
+      "hulls": 1,
+      "mass_kg": 0.025851445888000014,
+      "com_m": [
+        -5.611066756460828e-05,
+        -0.001293279433525848,
+        -0.003003033050243916
+      ],
+      "inertia_frame": "principal moments of fullinertia; orientation dropped",
+      "cavity": {
+        "verdict": "NOT_APPLICABLE",
+        "cavity_depth_m": 0.00010575606329113474,
+        "probe_radius_m": 0.008,
+        "reason": "cavity is 0.1 mm deep; the 16.0 mm probe cannot enter"
+      },
+      "poses_passed": 1,
+      "poses_total": 18,
+      "verdict": "FAIL",
+      "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    d    s    s    P    d\n     h=0.5:  s    d    s    s    s    d\n     h=0.7:  s    d    s    s    s    d\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+      "negatives": {
+        "no_hulls": "FAIL",
+        "frictionless": "PASS",
+        "wide_gap": "FAIL"
+      },
+      "non_discriminating": [
+        "frictionless"
+      ],
+      "seconds": 3.4
+    },
+    {
+      "asset": "A10",
+      "hulls": 1,
+      "mass_kg": 0.012180310340799999,
+      "com_m": [
+        3.440723555252275e-05,
+        1.884113483669667e-05,
+        -0.00867033832300382
+      ],
+      "inertia_frame": "principal moments of fullinertia; orientation dropped",
+      "cavity": {
+        "verdict": "NOT_APPLICABLE",
+        "cavity_depth_m": 0.0005039300000000066,
+        "probe_radius_m": 0.008,
+        "reason": "cavity is 0.5 mm deep; the 16.0 mm probe cannot enter"
+      },
+      "poses_passed": 4,
+      "poses_total": 18,
+      "verdict": "FAIL",
+      "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    s    s    s    s    s\n     h=0.5:  s    P    s    s    s    P\n     h=0.7:  s    P    s    s    s    P\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+      "negatives": {
+        "no_hulls": "FAIL",
+        "frictionless": "PASS",
+        "wide_gap": "FAIL"
+      },
+      "non_discriminating": [
+        "frictionless"
+      ],
+      "seconds": 1.7
+    },
+    {
+      "asset": "A11",
+      "hulls": 1,
+      "mass_kg": 0.005247177842399999,
+      "com_m": [
+        0.00013066190941664866,
+        0.0002714756962519741,
+        -1.588795599523344e-05
+      ],
+      "inertia_frame": "principal moments of fullinertia; orientation dropped",
+      "cavity": {
+        "verdict": "NOT_APPLICABLE",
+        "cavity_depth_m": 0.00034706999999999967,
+        "probe_radius_m": 0.008,
+        "reason": "cavity is 0.3 mm deep; the 16.0 mm probe cannot enter"
+      },
+      "poses_passed": 0,
+      "poses_total": 18,
+      "verdict": "FAIL",
+      "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    d    d    s    d    d\n     h=0.5:  s    d    d    s    d    d\n     h=0.7:  s    d    d    s    d    d\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+      "negatives": {
+        "no_hulls": "FAIL",
+        "frictionless": "FAIL",
+        "wide_gap": "FAIL"
+      },
+      "non_discriminating": [],
+      "seconds": 1.6
+    },
+    {
+      "asset": "A12",
+      "hulls": 1,
+      "mass_kg": 0.010186157088,
+      "com_m": [
+        -0.0002858178156069428,
+        -0.00019878870881284553,
+        4.552084379630099e-05
+      ],
+      "inertia_frame": "principal moments of fullinertia; orientation dropped",
+      "cavity": {
+        "verdict": "NOT_APPLICABLE",
+        "cavity_depth_m": 0.000396719999999998,
+        "probe_radius_m": 0.008,
+        "reason": "cavity is 0.4 mm deep; the 16.0 mm probe cannot enter"
+      },
+      "poses_passed": 0,
+      "poses_total": 18,
+      "verdict": "FAIL",
+      "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    s    d    s    d    d\n     h=0.5:  s    s    d    s    d    d\n     h=0.7:  s    s    .    s    d    d\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+      "negatives": {
+        "no_hulls": "FAIL",
+        "frictionless": "FAIL",
+        "wide_gap": "FAIL"
+      },
+      "non_discriminating": [],
+      "seconds": 6.8
+    },
+    {
+      "asset": "A13",
+      "hulls": 1,
+      "mass_kg": 0.009642613248,
+      "com_m": [
+        -0.00012235760230139595,
+        0.0004091337684229606,
+        0.00025653852201647036
+      ],
+      "inertia_frame": "principal moments of fullinertia; orientation dropped",
+      "cavity": {
+        "verdict": "NOT_APPLICABLE",
+        "cavity_depth_m": 0.0,
+        "probe_radius_m": 0.008,
+        "reason": "cavity is 0.0 mm deep; the 16.0 mm probe cannot enter"
+      },
+      "poses_passed": 3,
+      "poses_total": 18,
+      "verdict": "FAIL",
+      "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    d    s    s    P    d\n     h=0.5:  s    d    s    s    P    d\n     h=0.7:  s    d    s    s    P    d\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+      "negatives": {
+        "no_hulls": "FAIL",
+        "frictionless": "PASS",
+        "wide_gap": "FAIL"
+      },
+      "non_discriminating": [
+        "frictionless"
+      ],
+      "seconds": 6.7
+    },
+    {
+      "asset": "A14",
+      "hulls": 1,
+      "mass_kg": 0.023216825221600002,
+      "com_m": [
+        3.064754094022114e-05,
+        -0.010983314674159245,
+        0.00020190991421376291
+      ],
+      "inertia_frame": "principal moments of fullinertia; orientation dropped",
+      "cavity": {
+        "verdict": "NOT_APPLICABLE",
+        "cavity_depth_m": 0.0006551199999999986,
+        "probe_radius_m": 0.008,
+        "reason": "cavity is 0.7 mm deep; the 16.0 mm probe cannot enter"
+      },
+      "poses_passed": 0,
+      "poses_total": 18,
+      "verdict": "FAIL",
+      "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    d    d    s    d    d\n     h=0.5:  s    .    d    s    d    .\n     h=0.7:  s    .    d    s    d    .\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+      "negatives": {
+        "no_hulls": "FAIL",
+        "frictionless": "FAIL",
+        "wide_gap": "FAIL"
+      },
+      "non_discriminating": [],
+      "seconds": 5.1
+    },
+    {
+      "asset": "A15",
+      "hulls": 1,
+      "mass_kg": 0.0249620220864,
+      "com_m": [
+        -0.00037779170562592183,
+        0.00032194876129052743,
+        -0.00014102524046389036
+      ],
+      "inertia_frame": "principal moments of fullinertia; orientation dropped",
+      "cavity": {
+        "verdict": "NOT_APPLICABLE",
+        "cavity_depth_m": 0.0005768799999999984,
+        "probe_radius_m": 0.008,
+        "reason": "cavity is 0.6 mm deep; the 16.0 mm probe cannot enter"
+      },
+      "poses_passed": 0,
+      "poses_total": 18,
+      "verdict": "FAIL",
+      "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    d    s    s    s    d\n     h=0.5:  s    d    s    s    s    d\n     h=0.7:  s    d    s    s    s    d\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+      "negatives": {
+        "no_hulls": "FAIL",
+        "frictionless": "FAIL",
+        "wide_gap": "FAIL"
+      },
+      "non_discriminating": [],
+      "seconds": 6.6
+    },
+    {
+      "asset": "A16",
+      "hulls": 1,
+      "mass_kg": 0.0316659104568,
+      "com_m": [
+        -0.0004561934542005234,
+        -0.010550053399655372,
+        0.0002109679351706413
+      ],
+      "inertia_frame": "principal moments of fullinertia; orientation dropped",
+      "cavity": {
+        "verdict": "NOT_APPLICABLE",
+        "cavity_depth_m": 0.0006338599999999965,
+        "probe_radius_m": 0.008,
+        "reason": "cavity is 0.6 mm deep; the 16.0 mm probe cannot enter"
+      },
+      "poses_passed": 3,
+      "poses_total": 18,
+      "verdict": "FAIL",
+      "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    d    s    P    s    d\n     h=0.5:  P    .    s    s    d    .\n     h=0.7:  P    .    d    s    d    d\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+      "negatives": {
+        "no_hulls": "FAIL",
+        "frictionless": "PASS",
+        "wide_gap": "FAIL"
+      },
+      "non_discriminating": [
+        "frictionless"
+      ],
+      "seconds": 6.4
+    },
+    {
+      "asset": "A17",
+      "hulls": 1,
+      "mass_kg": 0.0217845334248,
+      "com_m": [
+        -0.0006455002544953797,
+        -0.011524741560388563,
+        -0.00021949209882885713
+      ],
+      "inertia_frame": "principal moments of fullinertia; orientation dropped",
+      "cavity": {
+        "verdict": "NOT_APPLICABLE",
+        "cavity_depth_m": 0.0006507099999999988,
+        "probe_radius_m": 0.008,
+        "reason": "cavity is 0.7 mm deep; the 16.0 mm probe cannot enter"
+      },
+      "poses_passed": 0,
+      "poses_total": 18,
+      "verdict": "FAIL",
+      "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    d    d    s    d    d\n     h=0.5:  s    d    d    s    d    d\n     h=0.7:  s    d    d    s    d    d\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+      "negatives": {
+        "no_hulls": "FAIL",
+        "frictionless": "FAIL",
+        "wide_gap": "FAIL"
+      },
+      "non_discriminating": [],
+      "seconds": 5.1
+    },
+    {
+      "asset": "A18",
+      "hulls": 1,
+      "mass_kg": 0.0316659104568,
+      "com_m": [
+        -0.00010594319489458272,
+        -0.010167929043563444,
+        4.5904973302281076e-05
+      ],
+      "inertia_frame": "principal moments of fullinertia; orientation dropped",
+      "cavity": {
+        "verdict": "NOT_APPLICABLE",
+        "cavity_depth_m": 0.0006383200000000047,
+        "probe_radius_m": 0.008,
+        "reason": "cavity is 0.6 mm deep; the 16.0 mm probe cannot enter"
+      },
+      "poses_passed": 1,
+      "poses_total": 18,
+      "verdict": "FAIL",
+      "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    d    s    P    s    d\n     h=0.5:  s    d    d    s    d    d\n     h=0.7:  s    d    d    s    d    .\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+      "negatives": {
+        "no_hulls": "FAIL",
+        "frictionless": "PASS",
+        "wide_gap": "FAIL"
+      },
+      "non_discriminating": [
+        "frictionless"
+      ],
+      "seconds": 5.8
+    },
+    {
+      "asset": "A19",
+      "hulls": 1,
+      "mass_kg": 0.005208,
+      "com_m": [
+        -1.1038258263189782e-05,
+        7.287317063646781e-05,
+        -2.9142772114874275e-05
+      ],
+      "inertia_frame": "principal moments of fullinertia; orientation dropped",
+      "cavity": {
+        "verdict": "NOT_APPLICABLE",
+        "cavity_depth_m": 0.0003068599999999991,
+        "probe_radius_m": 0.008,
+        "reason": "cavity is 0.3 mm deep; the 16.0 mm probe cannot enter"
+      },
+      "poses_passed": 0,
+      "poses_total": 18,
+      "verdict": "FAIL",
+      "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    s    d    s    d    s\n     h=0.5:  s    s    d    s    d    s\n     h=0.7:  s    s    d    s    d    s\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+      "negatives": {
+        "no_hulls": "FAIL",
+        "frictionless": "FAIL",
+        "wide_gap": "FAIL"
+      },
+      "non_discriminating": [],
+      "seconds": 5.8
+    },
+    {
+      "asset": "A20",
+      "hulls": 1,
+      "mass_kg": 0.0217845334248,
+      "com_m": [
+        -0.0006455002544953797,
+        -0.011524741560388563,
+        -0.00021949209882885713
+      ],
+      "inertia_frame": "principal moments of fullinertia; orientation dropped",
+      "cavity": {
+        "verdict": "NOT_APPLICABLE",
+        "cavity_depth_m": 0.0006507099999999988,
+        "probe_radius_m": 0.008,
+        "reason": "cavity is 0.7 mm deep; the 16.0 mm probe cannot enter"
+      },
+      "poses_passed": 0,
+      "poses_total": 18,
+      "verdict": "FAIL",
+      "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    d    d    s    d    d\n     h=0.5:  s    d    d    s    d    d\n     h=0.7:  s    d    d    s    d    d\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+      "negatives": {
+        "no_hulls": "FAIL",
+        "frictionless": "FAIL",
+        "wide_gap": "FAIL"
+      },
+      "non_discriminating": [],
+      "seconds": 5.0
+    }
+  ]
+}

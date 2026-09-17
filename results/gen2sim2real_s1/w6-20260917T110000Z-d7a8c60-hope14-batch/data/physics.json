@@ -1,0 +1,206 @@
+{
+  "schema": "gen2sim2real_batch_stage_v1",
+  "stage": "physics",
+  "pipeline_root": "/root/a07_testrepo/pipeline",
+  "written_at": "2026-09-17T09:56:26Z",
+  "ok": 14,
+  "failed": 0,
+  "assets": [
+    {
+      "asset_id": "A01",
+      "ok": true,
+      "seconds": 8.2,
+      "solid": "/root/w6_run/physics/A01/canonical_solid.obj",
+      "hulls": [
+        "/root/w6_run/physics/A01/coacd/assets/canonical_solid-06f0d03b88/part_000.obj"
+      ],
+      "hull_count": 1,
+      "mass_kg": 0.006193808164454399,
+      "volume_cm3": 64.1357195562343,
+      "components": 13,
+      "report": "/root/w6_run/physics/A01/physics.json"
+    },
+    {
+      "asset_id": "A08",
+      "ok": true,
+      "seconds": 13.0,
+      "solid": "/root/w6_run/physics/A08/canonical_solid.obj",
+      "hulls": [
+        "/root/w6_run/physics/A08/coacd/assets/canonical_solid-de662e998f/part_000.obj"
+      ],
+      "hull_count": 1,
+      "mass_kg": 0.026632782592000012,
+      "volume_cm3": 245.66027914771442,
+      "components": 15,
+      "report": "/root/w6_run/physics/A08/physics.json"
+    },
+    {
+      "asset_id": "A09",
+      "ok": true,
+      "seconds": 14.3,
+      "solid": "/root/w6_run/physics/A09/canonical_solid.obj",
+      "hulls": [
+        "/root/w6_run/physics/A09/coacd/assets/canonical_solid-70e27f8c96/part_000.obj"
+      ],
+      "hull_count": 1,
+      "mass_kg": 0.025851445888000014,
+      "volume_cm3": 249.04859023898842,
+      "components": 13,
+      "report": "/root/w6_run/physics/A09/physics.json"
+    },
+    {
+      "asset_id": "A10",
+      "ok": true,
+      "seconds": 7.3,
+      "solid": "/root/w6_run/physics/A10/canonical_solid.obj",
+      "hulls": [
+        "/root/w6_run/physics/A10/coacd/assets/canonical_solid-b4db6b8dab/part_000.obj"
+      ],
+      "hull_count": 1,
+      "mass_kg": 0.012180310340799999,
+      "volume_cm3": 122.92462630617177,
+      "components": 17,
+      "report": "/root/w6_run/physics/A10/physics.json"
+    },
+    {
+      "asset_id": "A11",
+      "ok": true,
+      "seconds": 7.7,
+      "solid": "/root/w6_run/physics/A11/canonical_solid.obj",
+      "hulls": [
+        "/root/w6_run/physics/A11/coacd/assets/canonical_solid-44bb5b88e9/part_000.obj"
+      ],
+      "hull_count": 1,
+      "mass_kg": 0.005247177842399999,
+      "volume_cm3": 52.293521936965384,
+      "components": 13,
+      "report": "/root/w6_run/physics/A11/physics.json"
+    },
+    {
+      "asset_id": "A12",
+      "ok": true,
+      "seconds": 12.1,
+      "solid": "/root/w6_run/physics/A12/canonical_solid.obj",
+      "hulls": [
+        "/root/w6_run/physics/A12/coacd/assets/canonical_solid-e0b3ba8a56/part_000.obj"
+      ],
+      "hull_count": 1,
+      "mass_kg": 0.010186157088,
+      "volume_cm3": 117.0809600427843,
+      "components": 32,
+      "report": "/root/w6_run/physics/A12/physics.json"
+    },
+    {
+      "asset_id": "A13",
+      "ok": true,
+      "seconds": 10.9,
+      "solid": "/root/w6_run/physics/A13/canonical_solid.obj",
+      "hulls": [
+        "/root/w6_run/physics/A13/coacd/assets/canonical_solid-6bfe8ded35/part_000.obj"
+      ],
+      "hull_count": 1,
+      "mass_kg": 0.009642613248,
+      "volume_cm3": 97.41483043322397,
+      "components": 14,
+      "report": "/root/w6_run/physics/A13/physics.json"
+    },
+    {
+      "asset_id": "A14",
+      "ok": true,
+      "seconds": 7.0,
+      "solid": "/root/w6_run/physics/A14/canonical_solid.obj",
+      "hulls": [
+        "/root/w6_run/physics/A14/coacd/assets/canonical_solid-264d58e831/part_000.obj"
+      ],
+      "hull_count": 1,
+      "mass_kg": 0.023216825221600002,
+      "volume_cm3": 269.06633120746494,
+      "components": 13,
+      "report": "/root/w6_run/physics/A14/physics.json"
+    },
+    {
+      "asset_id": "A15",
+      "ok": true,
+      "seconds": 9.1,
+      "solid": "/root/w6_run/physics/A15/canonical_solid.obj",
+      "hulls": [
+        "/root/w6_run/physics/A15/coacd/assets/canonical_solid-1af371dfc8/part_000.obj"
+      ],
+      "hull_count": 1,
+      "mass_kg": 0.0249620220864,
+      "volume_cm3": 268.47870742200956,
+      "components": 6,
+      "report": "/root/w6_run/physics/A15/physics.json"
+    },
+    {
+      "asset_id": "A16",
+      "ok": true,
+      "seconds": 9.9,
+      "solid": "/root/w6_run/physics/A16/canonical_solid.obj",
+      "hulls": [
+        "/root/w6_run/physics/A16/coacd/assets/canonical_solid-4e0974d56b/part_000.obj"
+      ],
+      "hull_count": 1,
+      "mass_kg": 0.0316659104568,
+      "volume_cm3": 348.16100861096726,
+      "components": 12,
+      "report": "/root/w6_run/physics/A16/physics.json"
+    },
+    {
+      "asset_id": "A17",
+      "ok": true,
+      "seconds": 6.7,
+      "solid": "/root/w6_run/physics/A17/canonical_solid.obj",
+      "hulls": [
+        "/root/w6_run/physics/A17/coacd/assets/canonical_solid-718a17a682/part_000.obj"
+      ],
+      "hull_count": 1,
+      "mass_kg": 0.0217845334248,
+      "volume_cm3": 238.4507052429067,
+      "components": 6,
+      "report": "/root/w6_run/physics/A17/physics.json"
+    },
+    {
+      "asset_id": "A18",
+      "ok": true,
+      "seconds": 8.3,
+      "solid": "/root/w6_run/physics/A18/canonical_solid.obj",
+      "hulls": [
+        "/root/w6_run/physics/A18/coacd/assets/canonical_solid-04840b17f4/part_000.obj"
+      ],
+      "hull_count": 1,
+      "mass_kg": 0.0316659104568,
+      "volume_cm3": 355.0595007381222,
+      "components": 14,
+      "report": "/root/w6_run/physics/A18/physics.json"
+    },
+    {
+      "asset_id": "A19",
+      "ok": true,
+      "seconds": 9.3,
+      "solid": "/root/w6_run/physics/A19/canonical_solid.obj",
+      "hulls": [
+        "/root/w6_run/physics/A19/coacd/assets/canonical_solid-4d08202a06/part_000.obj"
+      ],
+      "hull_count": 1,
+      "mass_kg": 0.005208,
+      "volume_cm3": 49.362712308728234,
+      "components": 14,
+      "report": "/root/w6_run/physics/A19/physics.json"
+    },
+    {
+      "asset_id": "A20",
+      "ok": true,
+      "seconds": 7.3,
+      "solid": "/root/w6_run/physics/A20/canonical_solid.obj",
+      "hulls": [
+        "/root/w6_run/physics/A20/coacd/assets/canonical_solid-718a17a682/part_000.obj"
+      ],
+      "hull_count": 1,
+      "mass_kg": 0.0217845334248,
+      "volume_cm3": 238.4507052429067,
+      "components": 6,
+      "report": "/root/w6_run/physics/A20/physics.json"
+    }
+  ]
+}

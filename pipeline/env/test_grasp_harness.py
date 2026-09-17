@@ -256,3 +256,39 @@ def test_cavity_probe_is_dropped_on_the_cavity_axis_not_the_mesh_origin(tmp_path
     # as "never entered"; dropped on the axis it stays within the rim
     assert abs(rx - 0.08) < 0.05 and abs(ry) < 0.05, got
     assert "never entered" not in got.get("reason", ""), got
+
+
+def test_inertial_from_mjcf_reads_a_full_inertia_tensor(tmp_path):
+    """MJCF allows `fullinertia` and the W6 batch writes it, because a body whose
+    principal axes are not the body axes cannot be stated as a diagonal alone.
+    The harness used to read only `diaginertia` and returned ERROR for those
+    packages -- a fourteen-asset batch that no physics check could load."""
+    xml = tmp_path / "pkg.xml"
+    xml.write_text("""<mujoco model="p">
+      <worldbody><body name="o">
+        <inertial pos="0 0 0.01" mass="0.25"
+                  fullinertia="2e-4 3e-4 4e-4 0 0 0"/>
+        <geom type="box" size="0.01 0.01 0.01"/>
+      </body></worldbody>
+    </mujoco>
+    """, encoding="utf-8")
+    out = inertial_from_mjcf(xml)
+    assert out["verdict"] == "PASS"
+    assert out["mass_kg"] == 0.25
+    assert out["com"] == [0.0, 0.0, 0.01]
+    assert out["inertia_diag"] == pytest.approx([2e-4, 3e-4, 4e-4])
+    assert "fullinertia" in out["inertia_frame"]
+
+
+def test_inertial_from_mjcf_needs_one_of_the_two_spellings(tmp_path):
+    xml = tmp_path / "pkg.xml"
+    xml.write_text("""<mujoco model="p">
+      <worldbody><body name="o">
+        <inertial pos="0 0 0" mass="0.25"/>
+        <geom type="box" size="0.01 0.01 0.01"/>
+      </body></worldbody>
+    </mujoco>
+    """, encoding="utf-8")
+    out = inertial_from_mjcf(xml)
+    assert out["verdict"] != "PASS"
+    assert "diaginertia" in out["reason"] and "fullinertia" in out["reason"]

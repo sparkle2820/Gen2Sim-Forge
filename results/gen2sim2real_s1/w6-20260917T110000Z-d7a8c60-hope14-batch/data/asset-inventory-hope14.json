@@ -1,0 +1,484 @@
+{
+  "schema": "asset_inventory_v1_addendum",
+  "family": "stable_hope_objects",
+  "catalog": "LIBERO libero/libero/assets/stable_hope_objects, the complete HOPE (Household Objects for Pose Estimation) grocery family LIBERO ships: 14 directories, every one a rigid packaged product with a printed label and a photographed texture.",
+  "note": "14 assets of the stable_hope_objects family, 13 distinct geometries; built by make_libero_inventory.py",
+  "measured_duplicate_geometry_hashes": {
+    "9747ce261850d6a0": [
+      "A17",
+      "A20"
+    ]
+  },
+  "resolution_notes": [
+    "A13 cookies: ships no source OBJ, so the import's identity bridge will read SOURCE_OBJ_ABSENT"
+  ],
+  "assets": [
+    {
+      "id": "A01",
+      "candidate_id": "cream_cheese",
+      "mesh_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.obj",
+      "mjcf_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.xml",
+      "texture_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/texture_map.png",
+      "source_family": "LIBERO/stable_hope_objects",
+      "mjcf_mesh_scale": [
+        0.008,
+        0.008,
+        0.008
+      ],
+      "candidate_geometry_hash": "610d457ec558669d",
+      "source_asset_license": "UNDECLARED (LIBERO)",
+      "cpu_xml_compile": "NOT_RUN",
+      "task_references": {
+        "libero_10": 3,
+        "libero_90": 14,
+        "libero_spatial": 0,
+        "libero_object": 6,
+        "libero_goal": 10
+      },
+      "simulated_mass_kg": 0.006193808164454399,
+      "standalone_mass_kg": 0.012395263265207783
+    },
+    {
+      "id": "A08",
+      "candidate_id": "tomato_sauce",
+      "mesh_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/textured.obj",
+      "mjcf_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/tomato_sauce.xml",
+      "texture_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/texture_map.png",
+      "source_family": "LIBERO/stable_hope_objects",
+      "mjcf_mesh_scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "candidate_geometry_hash": "386990872e353c1c",
+      "source_asset_license": "UNDECLARED (LIBERO)",
+      "cpu_xml_compile": "NOT_RUN",
+      "task_references": {
+        "libero_10": 3,
+        "libero_90": 14,
+        "libero_spatial": 0,
+        "libero_object": 6,
+        "libero_goal": 0
+      },
+      "simulated_mass_kg": 0.026632782592000012,
+      "standalone_mass_kg": 0.054483133074879515
+    },
+    {
+      "id": "A09",
+      "candidate_id": "alphabet_soup",
+      "mesh_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/alphabet_soup/textured.obj",
+      "mjcf_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/alphabet_soup/alphabet_soup.xml",
+      "texture_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/alphabet_soup/texture_map.png",
+      "source_family": "LIBERO/stable_hope_objects",
+      "mjcf_mesh_scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "candidate_geometry_hash": "2ded08c87a82d934",
+      "source_asset_license": "UNDECLARED (LIBERO)",
+      "cpu_xml_compile": "NOT_RUN",
+      "task_references": {
+        "libero_10": 3,
+        "libero_90": 14,
+        "libero_spatial": 0,
+        "libero_object": 6,
+        "libero_goal": 0
+      },
+      "simulated_mass_kg": 0.025851445888000014,
+      "standalone_mass_kg": 0.05372320409298664,
+      "semantic_constraints": {
+        "identity": "cylindrical soup can with a wrapped paper label",
+        "task_relevance": "a grasp target in libero_10 t0 and t7 and in 14 libero_90 tasks; the object the task language names",
+        "must_preserve": [
+          "cylindrical silhouette",
+          "label layout and colours",
+          "lid rim profile"
+        ],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "id": "A10",
+      "candidate_id": "bbq_sauce",
+      "mesh_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/bbq_sauce/bbq_sauce.obj",
+      "mjcf_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/bbq_sauce/bbq_sauce.xml",
+      "texture_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/bbq_sauce/texture_map.png",
+      "source_family": "LIBERO/stable_hope_objects",
+      "mjcf_mesh_scale": [
+        0.0077,
+        0.0077,
+        0.0077
+      ],
+      "candidate_geometry_hash": "328d94d79d7db4fe",
+      "source_asset_license": "UNDECLARED (LIBERO)",
+      "cpu_xml_compile": "NOT_RUN",
+      "task_references": {
+        "libero_10": 0,
+        "libero_90": 0,
+        "libero_spatial": 0,
+        "libero_object": 6,
+        "libero_goal": 0
+      },
+      "simulated_mass_kg": 0.012180310340799999,
+      "standalone_mass_kg": 0.024082296020621827,
+      "semantic_constraints": {
+        "identity": "squat sauce bottle with a shoulder taper and a screw cap",
+        "task_relevance": "not referenced by any libero_10 or libero_90 BDDL; appears in the spatial/object/goal suites only",
+        "must_preserve": [
+          "shoulder taper",
+          "cap diameter",
+          "label layout and colours"
+        ],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "id": "A11",
+      "candidate_id": "butter",
+      "mesh_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/butter/butter.obj",
+      "mjcf_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/butter/butter.xml",
+      "texture_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/butter/texture_map.png",
+      "source_family": "LIBERO/stable_hope_objects",
+      "mjcf_mesh_scale": [
+        0.0075,
+        0.0075,
+        0.0075
+      ],
+      "candidate_geometry_hash": "648ae042ea46a3ba",
+      "source_asset_license": "UNDECLARED (LIBERO)",
+      "cpu_xml_compile": "NOT_RUN",
+      "task_references": {
+        "libero_10": 2,
+        "libero_90": 16,
+        "libero_spatial": 0,
+        "libero_object": 6,
+        "libero_goal": 0
+      },
+      "simulated_mass_kg": 0.005247177842399999,
+      "standalone_mass_kg": 0.010310277342361202,
+      "semantic_constraints": {
+        "identity": "small rectangular butter carton, the flattest object in the family",
+        "task_relevance": "a grasp target in libero_10 t1 and in 16 libero_90 tasks",
+        "must_preserve": [
+          "box proportions",
+          "printed face layout",
+          "edge radii"
+        ],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "id": "A12",
+      "candidate_id": "chocolate_pudding",
+      "mesh_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/chocolate_pudding/textured.obj",
+      "mjcf_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/chocolate_pudding/chocolate_pudding.xml",
+      "texture_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/chocolate_pudding/texture_map.png",
+      "source_family": "LIBERO/stable_hope_objects",
+      "mjcf_mesh_scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "candidate_geometry_hash": "ea7843f3668783aa",
+      "source_asset_license": "UNDECLARED (LIBERO)",
+      "cpu_xml_compile": "NOT_RUN",
+      "task_references": {
+        "libero_10": 1,
+        "libero_90": 15,
+        "libero_spatial": 0,
+        "libero_object": 6,
+        "libero_goal": 0
+      },
+      "simulated_mass_kg": 0.010186157088,
+      "standalone_mass_kg": 0.021602724971348568,
+      "semantic_constraints": {
+        "identity": "wide shallow pudding pack, wider than it is tall",
+        "task_relevance": "placed object in libero_10 t6 and in 15 libero_90 tasks",
+        "must_preserve": [
+          "flat top face",
+          "box proportions",
+          "label layout and colours"
+        ],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "id": "A13",
+      "candidate_id": "cookies",
+      "mesh_path": null,
+      "mjcf_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cookies/cookies.xml",
+      "texture_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cookies/texture_map.png",
+      "source_family": "LIBERO/stable_hope_objects",
+      "mjcf_mesh_scale": [
+        0.005,
+        0.005,
+        0.005
+      ],
+      "candidate_geometry_hash": null,
+      "source_asset_license": "UNDECLARED (LIBERO)",
+      "cpu_xml_compile": "NOT_RUN",
+      "task_references": {
+        "libero_10": 0,
+        "libero_90": 0,
+        "libero_spatial": 10,
+        "libero_object": 0,
+        "libero_goal": 0
+      },
+      "simulated_mass_kg": 0.009642613248,
+      "standalone_mass_kg": 0.019057359526716208,
+      "semantic_constraints": {
+        "identity": "tall thin cookie box",
+        "task_relevance": "not referenced by any libero_10 or libero_90 BDDL; appears in the spatial/object/goal suites only",
+        "must_preserve": [
+          "box proportions",
+          "printed face layout"
+        ],
+        "source": "W6 batch import, 2026-09-17; the only member shipping no source OBJ, so its identity bridge is SOURCE_OBJ_ABSENT"
+      }
+    },
+    {
+      "id": "A14",
+      "candidate_id": "ketchup",
+      "mesh_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/ketchup/textured.obj",
+      "mjcf_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/ketchup/ketchup.xml",
+      "texture_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/ketchup/texture_map.png",
+      "source_family": "LIBERO/stable_hope_objects",
+      "mjcf_mesh_scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "candidate_geometry_hash": "0a436203e9802c75",
+      "source_asset_license": "UNDECLARED (LIBERO)",
+      "cpu_xml_compile": "NOT_RUN",
+      "task_references": {
+        "libero_10": 3,
+        "libero_90": 19,
+        "libero_spatial": 0,
+        "libero_object": 6,
+        "libero_goal": 0
+      },
+      "simulated_mass_kg": 0.023216825221600002,
+      "standalone_mass_kg": 0.0493297714553163,
+      "semantic_constraints": {
+        "identity": "tall ketchup bottle with a tapered neck and a flip cap",
+        "task_relevance": "a grasp target in libero_10 t0/t1/t7 and in 19 libero_90 tasks, the widest use in the family",
+        "must_preserve": [
+          "neck taper",
+          "cap profile",
+          "label layout and colours"
+        ],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "id": "A15",
+      "candidate_id": "macaroni_and_cheese",
+      "mesh_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/macaroni_and_cheese/textured.obj",
+      "mjcf_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/macaroni_and_cheese/macaroni_and_cheese.xml",
+      "texture_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/macaroni_and_cheese/texture_map.png",
+      "source_family": "LIBERO/stable_hope_objects",
+      "mjcf_mesh_scale": [
+        0.007,
+        0.007,
+        0.007
+      ],
+      "candidate_geometry_hash": "b5f1253de8ad1036",
+      "source_asset_license": "UNDECLARED (LIBERO)",
+      "cpu_xml_compile": "NOT_RUN",
+      "task_references": {
+        "libero_10": 0,
+        "libero_90": 0,
+        "libero_spatial": 0,
+        "libero_object": 0,
+        "libero_goal": 0
+      },
+      "simulated_mass_kg": 0.0249620220864,
+      "standalone_mass_kg": 0.0508928080320408,
+      "semantic_constraints": {
+        "identity": "flat wide pasta carton",
+        "task_relevance": "referenced by no LIBERO BDDL in any suite; imported so the family is complete rather than filtered by use",
+        "must_preserve": [
+          "box proportions",
+          "printed face layout"
+        ],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "id": "A16",
+      "candidate_id": "milk",
+      "mesh_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/milk/textured.obj",
+      "mjcf_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/milk/milk.xml",
+      "texture_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/milk/texture_map.png",
+      "source_family": "LIBERO/stable_hope_objects",
+      "mjcf_mesh_scale": [
+        0.0075,
+        0.0075,
+        0.0075
+      ],
+      "candidate_geometry_hash": "73354dd6ebe99cea",
+      "source_asset_license": "UNDECLARED (LIBERO)",
+      "cpu_xml_compile": "NOT_RUN",
+      "task_references": {
+        "libero_10": 2,
+        "libero_90": 5,
+        "libero_spatial": 0,
+        "libero_object": 6,
+        "libero_goal": 0
+      },
+      "simulated_mass_kg": 0.0316659104568,
+      "standalone_mass_kg": 0.06850437075585257,
+      "semantic_constraints": {
+        "identity": "gable-top milk carton",
+        "task_relevance": "a grasp target in libero_10 t0 and in 5 libero_90 tasks",
+        "must_preserve": [
+          "gable top profile",
+          "carton proportions",
+          "label layout and colours"
+        ],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "id": "A17",
+      "candidate_id": "new_salad_dressing",
+      "mesh_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/new_salad_dressing/textured.obj",
+      "mjcf_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/new_salad_dressing/new_salad_dressing.xml",
+      "texture_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/new_salad_dressing/texture_map.png",
+      "source_family": "LIBERO/stable_hope_objects",
+      "mjcf_mesh_scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "candidate_geometry_hash": "9747ce261850d6a0",
+      "source_asset_license": "UNDECLARED (LIBERO)",
+      "cpu_xml_compile": "NOT_RUN",
+      "task_references": {
+        "libero_10": 0,
+        "libero_90": 5,
+        "libero_spatial": 0,
+        "libero_object": 0,
+        "libero_goal": 0
+      },
+      "simulated_mass_kg": 0.0217845334248,
+      "standalone_mass_kg": 0.0449331076130501,
+      "semantic_constraints": {
+        "identity": "tall dressing bottle; byte-identical to salad_dressing (A20) in mesh and texture",
+        "task_relevance": "referenced by 5 libero_90 tasks under this name",
+        "must_preserve": [
+          "neck taper",
+          "cap profile",
+          "label layout and colours"
+        ],
+        "source": "W6 batch import, 2026-09-17; see known_duplicate above"
+      }
+    },
+    {
+      "id": "A18",
+      "candidate_id": "orange_juice",
+      "mesh_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/orange_juice/textured.obj",
+      "mjcf_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/orange_juice/orange_juice.xml",
+      "texture_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/orange_juice/texture_map.png",
+      "source_family": "LIBERO/stable_hope_objects",
+      "mjcf_mesh_scale": [
+        0.0075,
+        0.0075,
+        0.0075
+      ],
+      "candidate_geometry_hash": "909bb6522a5493fd",
+      "source_asset_license": "UNDECLARED (LIBERO)",
+      "cpu_xml_compile": "NOT_RUN",
+      "task_references": {
+        "libero_10": 2,
+        "libero_90": 5,
+        "libero_spatial": 0,
+        "libero_object": 6,
+        "libero_goal": 0
+      },
+      "simulated_mass_kg": 0.0316659104568,
+      "standalone_mass_kg": 0.06764708565569194,
+      "semantic_constraints": {
+        "identity": "gable-top juice carton, the same shape family as milk with a different label",
+        "task_relevance": "a grasp target in libero_10 t0 and in 5 libero_90 tasks",
+        "must_preserve": [
+          "gable top profile",
+          "carton proportions",
+          "label layout and colours"
+        ],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "id": "A19",
+      "candidate_id": "popcorn",
+      "mesh_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/popcorn/popcorn.obj",
+      "mjcf_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/popcorn/popcorn.xml",
+      "texture_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/popcorn/texture_map.png",
+      "source_family": "LIBERO/stable_hope_objects",
+      "mjcf_mesh_scale": [
+        0.005,
+        0.005,
+        0.005
+      ],
+      "candidate_geometry_hash": "724aeb0555493b97",
+      "source_asset_license": "UNDECLARED (LIBERO)",
+      "cpu_xml_compile": "NOT_RUN",
+      "task_references": {
+        "libero_10": 0,
+        "libero_90": 0,
+        "libero_spatial": 0,
+        "libero_object": 0,
+        "libero_goal": 0
+      },
+      "simulated_mass_kg": 0.005208,
+      "standalone_mass_kg": 0.0100025046074755,
+      "semantic_constraints": {
+        "identity": "flat microwave popcorn sleeve, the lightest object in the family",
+        "task_relevance": "referenced by no LIBERO BDDL in any suite; imported so the family is complete rather than filtered by use",
+        "must_preserve": [
+          "sleeve proportions",
+          "printed face layout"
+        ],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "id": "A20",
+      "candidate_id": "salad_dressing",
+      "mesh_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/salad_dressing/textured.obj",
+      "mjcf_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/salad_dressing/salad_dressing.xml",
+      "texture_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/salad_dressing/texture_map.png",
+      "source_family": "LIBERO/stable_hope_objects",
+      "mjcf_mesh_scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "candidate_geometry_hash": "9747ce261850d6a0",
+      "source_asset_license": "UNDECLARED (LIBERO)",
+      "cpu_xml_compile": "NOT_RUN",
+      "task_references": {
+        "libero_10": 0,
+        "libero_90": 0,
+        "libero_spatial": 0,
+        "libero_object": 6,
+        "libero_goal": 0
+      },
+      "simulated_mass_kg": 0.0217845334248,
+      "standalone_mass_kg": 0.0449331076130501,
+      "semantic_constraints": {
+        "identity": "tall dressing bottle; byte-identical to new_salad_dressing (A17) in mesh and texture",
+        "task_relevance": "not referenced by any libero_10 or libero_90 BDDL; appears in the spatial/object/goal suites only",
+        "must_preserve": [
+          "neck taper",
+          "cap profile",
+          "label layout and colours"
+        ],
+        "source": "W6 batch import, 2026-09-17; see known_duplicate above"
+      }
+    }
+  ]
+}

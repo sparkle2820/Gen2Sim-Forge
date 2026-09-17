@@ -531,3 +531,23 @@ made it into `docs/`.
   aliyun alike) while a fresh curl gets 2–4 MB/s; a torch install takes over an
   hour. Clone an env that already has the torch you need
   (`conda create --clone appearance`, 35 s) and pip only the small packages.
+- **A LIBERO asset MJCF compiled on its own does NOT have the mass the scene
+  simulates.** The visual mesh geom carries `density="100"` and robosuite gives
+  visual copies no mass, so the standalone compile counts it once more: 2.00x
+  for a box, 7.33x for a mug, 8.21x for a thin bowl -- the ratio is the visual
+  mesh's volume against the collision primitives', not a constant. Use
+  `assets/libero_asset_mass.simulated_mass_kg`, which reproduces the scene mass
+  for 20/20 assets. Three shipped packages recorded the wrong one and the grasp
+  harness reads mass straight out of the package MJCF.
+- **The grasp sweep's n/18 is not comparable across MuJoCo versions.** The same
+  package and harness give A01/A04/A07 = 0/1/12 under 3.9 and 0/4/7 under 3.13,
+  five cells out of eighteen. Always quote the MuJoCo version with an n/18.
+- **Two processes writing one batch stage file clobber each other.** Each held
+  its own view of the file and rewrote it whole, so the half that finished
+  second erased the other's rows -- fourteen fits on disk, seven in the ledger.
+  Merge on every save so the unit of overwrite is one asset. When artifacts are
+  on disk and only the ledger is missing, rebuild the ledger from the artifacts
+  instead of re-running the GPU.
+- **Read an MJCF with an XML parser, not a regex.** `bbq_sauce.xml` shows two
+  `<mesh>` elements with the same name and different scales to `grep`; the first
+  is inside an XML comment, and MuJoCo compiles the second.

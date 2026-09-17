@@ -1,0 +1,282 @@
+{
+  "schema": "gen2sim2real_artifact_size_v1",
+  "note": "each candidate re-scored on the frozen 32-view test split, the same one the released fit reports",
+  "assets": {
+    "A01": {
+      "full_float32": {
+        "points": 149976,
+        "mb": 8.01,
+        "psnr_mean": 37.773091780390565,
+        "psnr_min": 30.50635886166832,
+        "ssim_mean": 0.9672641158103943,
+        "floater_frac_max": 0.07825424466695691,
+        "d_psnr": 0.0
+      },
+      "full_float16": {
+        "points": 149976,
+        "mb": 4.01,
+        "psnr_mean": 37.77014926887901,
+        "psnr_min": 30.505113465081116,
+        "ssim_mean": 0.9672617316246033,
+        "floater_frac_max": 0.07832112022056156,
+        "d_psnr": -0.003
+      },
+      "opacity>=0.01": {
+        "points": 142243,
+        "mb": 7.6,
+        "psnr_mean": 37.73692524699634,
+        "psnr_min": 30.511079272836117,
+        "ssim_mean": 0.9675178527832031,
+        "floater_frac_max": 0.07620986801439843,
+        "d_psnr": -0.036
+      },
+      "opacity>=0.01+f16": {
+        "points": 142243,
+        "mb": 3.8,
+        "psnr_mean": 37.73399138545096,
+        "psnr_min": 30.509816318085193,
+        "ssim_mean": 0.9675151705741882,
+        "floater_frac_max": 0.07627704053808398,
+        "d_psnr": -0.039
+      },
+      "opacity>=0.05": {
+        "points": 121508,
+        "mb": 6.49,
+        "psnr_mean": 36.52844643720337,
+        "psnr_min": 30.5209906558764,
+        "ssim_mean": 0.967972457408905,
+        "floater_frac_max": 0.06923837784371908,
+        "d_psnr": -1.245
+      },
+      "opacity>=0.05+f16": {
+        "points": 121508,
+        "mb": 3.25,
+        "psnr_mean": 36.52556901454428,
+        "psnr_min": 30.51934217292191,
+        "ssim_mean": 0.9679703712463379,
+        "floater_frac_max": 0.06923837784371908,
+        "d_psnr": -1.248
+      },
+      "opacity>=0.10": {
+        "points": 106591,
+        "mb": 5.69,
+        "psnr_mean": 34.330632105601985,
+        "psnr_min": 30.220195993720765,
+        "ssim_mean": 0.9670313596725464,
+        "floater_frac_max": 0.07045477161906658,
+        "d_psnr": -3.442
+      },
+      "opacity>=0.10+f16": {
+        "points": 106591,
+        "mb": 2.85,
+        "psnr_mean": 34.3284810750268,
+        "psnr_min": 30.21766630921713,
+        "ssim_mean": 0.967029869556427,
+        "floater_frac_max": 0.0706397373395682,
+        "d_psnr": -3.445
+      },
+      "opacity>=0.20": {
+        "points": 87757,
+        "mb": 4.69,
+        "psnr_mean": 33.79106157285439,
+        "psnr_min": 29.62472012113019,
+        "ssim_mean": 0.9668906927108765,
+        "floater_frac_max": 0.07203895071542131,
+        "d_psnr": -3.982
+      },
+      "opacity>=0.20+f16": {
+        "points": 87757,
+        "mb": 2.34,
+        "psnr_mean": 33.78944679082509,
+        "psnr_min": 29.622027140764583,
+        "ssim_mean": 0.9668918251991272,
+        "floater_frac_max": 0.07203895071542131,
+        "d_psnr": -3.984
+      }
+    },
+    "A14": {
+      "full_float32": {
+        "points": 149976,
+        "mb": 8.01,
+        "psnr_mean": 40.76308989850227,
+        "psnr_min": 33.94717114940904,
+        "ssim_mean": 0.9789241552352905,
+        "floater_frac_max": 0.06950827205882353,
+        "d_psnr": 0.0
+      },
+      "full_float16": {
+        "points": 149976,
+        "mb": 4.01,
+        "psnr_mean": 40.7633396412076,
+        "psnr_min": 33.94630554914679,
+        "ssim_mean": 0.9789239168167114,
+        "floater_frac_max": 0.06961516369902356,
+        "d_psnr": 0.0
+      },
+      "opacity>=0.01": {
+        "points": 147779,
+        "mb": 7.89,
+        "psnr_mean": 40.753641242158174,
+        "psnr_min": 33.94859411949538,
+        "ssim_mean": 0.9789389371871948,
+        "floater_frac_max": 0.06918744971842317,
+        "d_psnr": -0.009
+      },
+      "opacity>=0.01+f16": {
+        "points": 147779,
+        "mb": 3.95,
+        "psnr_mean": 40.753921418622134,
+        "psnr_min": 33.947736077976664,
+        "ssim_mean": 0.9789386987686157,
+        "floater_frac_max": 0.0692944150769938,
+        "d_psnr": -0.009
+      },
+      "opacity>=0.05": {
+        "points": 127570,
+        "mb": 6.81,
+        "psnr_mean": 39.75276490518046,
+        "psnr_min": 34.03986756683359,
+        "ssim_mean": 0.9784886837005615,
+        "floater_frac_max": 0.063915857605178,
+        "d_psnr": -1.01
+      },
+      "opacity>=0.05+f16": {
+        "points": 127570,
+        "mb": 3.41,
+        "psnr_mean": 39.75312752225965,
+        "psnr_min": 34.038636683093756,
+        "ssim_mean": 0.9784878492355347,
+        "floater_frac_max": 0.06380765229453242,
+        "d_psnr": -1.01
+      },
+      "opacity>=0.10": {
+        "points": 102309,
+        "mb": 5.47,
+        "psnr_mean": 36.113707894632924,
+        "psnr_min": 32.307447056655334,
+        "ssim_mean": 0.9747042059898376,
+        "floater_frac_max": 0.06261574074074074,
+        "d_psnr": -4.649
+      },
+      "opacity>=0.10+f16": {
+        "points": 102309,
+        "mb": 2.73,
+        "psnr_mean": 36.11371547438299,
+        "psnr_min": 32.30759843348195,
+        "ssim_mean": 0.9747020602226257,
+        "floater_frac_max": 0.06261574074074074,
+        "d_psnr": -4.649
+      },
+      "opacity>=0.20": {
+        "points": 68394,
+        "mb": 3.65,
+        "psnr_mean": 33.88120002104847,
+        "psnr_min": 29.280583899270823,
+        "ssim_mean": 0.971449077129364,
+        "floater_frac_max": 0.048407942662436844,
+        "d_psnr": -6.882
+      },
+      "opacity>=0.20+f16": {
+        "points": 68394,
+        "mb": 1.83,
+        "psnr_mean": 33.88127384458605,
+        "psnr_min": 29.28203600091182,
+        "ssim_mean": 0.9714468717575073,
+        "floater_frac_max": 0.04818427547302856,
+        "d_psnr": -6.882
+      }
+    },
+    "A19": {
+      "full_float32": {
+        "points": 149976,
+        "mb": 8.01,
+        "psnr_mean": 36.7752632158127,
+        "psnr_min": 30.00492293918513,
+        "ssim_mean": 0.9638161063194275,
+        "floater_frac_max": 0.07790419595622872,
+        "d_psnr": 0.0
+      },
+      "full_float16": {
+        "points": 149976,
+        "mb": 4.01,
+        "psnr_mean": 36.77412900855877,
+        "psnr_min": 30.00377714693633,
+        "ssim_mean": 0.9638195633888245,
+        "floater_frac_max": 0.07823819182845553,
+        "d_psnr": -0.001
+      },
+      "opacity>=0.01": {
+        "points": 141914,
+        "mb": 7.58,
+        "psnr_mean": 36.70386102797994,
+        "psnr_min": 29.996918333635474,
+        "ssim_mean": 0.9639971852302551,
+        "floater_frac_max": 0.07549226186151275,
+        "d_psnr": -0.071
+      },
+      "opacity>=0.01+f16": {
+        "points": 141914,
+        "mb": 3.79,
+        "psnr_mean": 36.702720122044845,
+        "psnr_min": 29.99574182004231,
+        "ssim_mean": 0.9640004634857178,
+        "floater_frac_max": 0.07555943039814007,
+        "d_psnr": -0.073
+      },
+      "opacity>=0.05": {
+        "points": 118179,
+        "mb": 6.31,
+        "psnr_mean": 35.26599944067214,
+        "psnr_min": 29.777939956486534,
+        "ssim_mean": 0.9640179872512817,
+        "floater_frac_max": 0.05818343326671108,
+        "d_psnr": -1.509
+      },
+      "opacity>=0.05+f16": {
+        "points": 118179,
+        "mb": 3.16,
+        "psnr_mean": 35.26459519829116,
+        "psnr_min": 29.77660565498529,
+        "ssim_mean": 0.9640187621116638,
+        "floater_frac_max": 0.05818343326671108,
+        "d_psnr": -1.511
+      },
+      "opacity>=0.10": {
+        "points": 99436,
+        "mb": 5.31,
+        "psnr_mean": 32.799240370081364,
+        "psnr_min": 28.157611526273026,
+        "ssim_mean": 0.9604106545448303,
+        "floater_frac_max": 0.0604135893648449,
+        "d_psnr": -3.976
+      },
+      "opacity>=0.10+f16": {
+        "points": 99436,
+        "mb": 2.66,
+        "psnr_mean": 32.798347839856504,
+        "psnr_min": 28.157305554022386,
+        "ssim_mean": 0.9604109525680542,
+        "floater_frac_max": 0.060482977623513776,
+        "d_psnr": -3.977
+      },
+      "opacity>=0.20": {
+        "points": 75891,
+        "mb": 4.05,
+        "psnr_mean": 32.04011033807363,
+        "psnr_min": 26.736025987940664,
+        "ssim_mean": 0.9579095244407654,
+        "floater_frac_max": 0.05827039834147786,
+        "d_psnr": -4.735
+      },
+      "opacity>=0.20+f16": {
+        "points": 75891,
+        "mb": 2.03,
+        "psnr_mean": 32.039195764238315,
+        "psnr_min": 26.735621118968172,
+        "ssim_mean": 0.9579112529754639,
+        "floater_frac_max": 0.058200666419844505,
+        "d_psnr": -4.736
+      }
+    }
+  }
+}

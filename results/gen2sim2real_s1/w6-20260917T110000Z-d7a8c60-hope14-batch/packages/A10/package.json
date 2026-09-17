@@ -1,0 +1,94 @@
+{
+  "appearance": {
+    "T_object_splat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "artifact": {
+      "bytes": 8400276,
+      "path": "A10_gs_dense300.npz",
+      "sha256": "4dce720d16cf5400c1b3f1b0e2d579f0c5c22666949c6b71bd6d1f474ea15846"
+    },
+    "color_encoding": "direct_linear_rgb"
+  },
+  "asset_id": "A10",
+  "physics": {
+    "canonical_mesh": {
+      "bytes": 6752493,
+      "path": "/root/w6_run/physics/A10/canonical_solid.obj",
+      "sha256": "b4db6b8dab0f57cac7c9e5fd08d7cf85d82a66ab0d58a5d9e24eb8c44cc94aad"
+    },
+    "collision_hulls": [
+      {
+        "bytes": 70223,
+        "path": "/root/w6_run/physics/A10/coacd/assets/canonical_solid-b4db6b8dab/part_000.obj",
+        "sha256": "5e96ba1990cacb6ff441312fba42ad8173b94e1af8304cad105c3f8bea852460"
+      }
+    ],
+    "hull_count": 1,
+    "mjcf": {
+      "bytes": 1156,
+      "path": "A10.xml",
+      "sha256": "ee42b17dfeabb2d0ef93546482e0470fa016f0562836762bd62c64c69a79ab8a"
+    },
+    "properties": {
+      "canonical_volume_m3": 0.00012292462630617178,
+      "inertia_diag_kg_m2": [
+        2.4288725390146606e-06,
+        1.2178245039147613e-05,
+        1.2958264381787974e-05
+      ],
+      "inertia_full_object_frame": [
+        1.2178247189065282e-05,
+        1.2958246825150015e-05,
+        2.4288879457349526e-06,
+        3.008113955624297e-09,
+        9.62946416511777e-09,
+        7.881926638352294e-09
+      ],
+      "inertia_source": "repaired watertight mesh, rescaled to the simulated mass",
+      "mass_kg": 0.012180310340799999,
+      "source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/bbq_sauce/bbq_sauce.xml",
+      "standalone_mass_kg": 0.024082296020621827
+    }
+  },
+  "provenance": {
+    "appearance_artifact_sha256": "4dce720d16cf5400c1b3f1b0e2d579f0c5c22666949c6b71bd6d1f474ea15846",
+    "appearance_release_reason": "300-view fit @8333 on this asset's own renders (49.750 dB); geometry gate not scored for this population",
+    "appearance_release_status": "candidate",
+    "batch": "W6 stable_hope_objects family, batch_asset_pipeline.py",
+    "candidate_id": "bbq_sauce",
+    "canonical_geometry_hash": "9f434dbb1bbb82ac",
+    "coacd_directory": "canonical_solid-b4db6b8dab",
+    "qa_report": {
+      "bytes": 1514,
+      "path": "A10_qa.json",
+      "sha256": "9f28b9cf35359ff876b2cc5e3ae75ee49722221bdc19e681512ad378dc40325f"
+    },
+    "run_dir": "/root/w6_run",
+    "source_family": "LIBERO/stable_hope_objects"
+  },
+  "schema": "gen2sim2real_asset_package_v1"
+}

@@ -1,0 +1,94 @@
+{
+  "appearance": {
+    "T_object_splat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "artifact": {
+      "bytes": 8400276,
+      "path": "A16_gs_dense300.npz",
+      "sha256": "64144440773b4f33cab835ed328c56ba568d211f4d6b4eeb8fea45da7cfc41b9"
+    },
+    "color_encoding": "direct_linear_rgb"
+  },
+  "asset_id": "A16",
+  "physics": {
+    "canonical_mesh": {
+      "bytes": 8095964,
+      "path": "/root/w6_run/physics/A16/canonical_solid.obj",
+      "sha256": "4e0974d56b3a7422b87f5812b5704e47e5adfd813f0379973a534736ceb3339f"
+    },
+    "collision_hulls": [
+      {
+        "bytes": 16409,
+        "path": "/root/w6_run/physics/A16/coacd/assets/canonical_solid-4e0974d56b/part_000.obj",
+        "sha256": "05ccd9075e2c9e42d9e18903ef71f416b0b1f1dc79c5f8334adb01272aad56a1"
+      }
+    ],
+    "hull_count": 1,
+    "mjcf": {
+      "bytes": 1154,
+      "path": "A16.xml",
+      "sha256": "a63405ad979800a150e8e946aa3e1980d50d389497e3e63e2fec72a0e5698246"
+    },
+    "properties": {
+      "canonical_volume_m3": 0.00034816100861096723,
+      "inertia_diag_kg_m2": [
+        1.4718098579909037e-05,
+        4.676462098417706e-05,
+        4.695632854927409e-05
+      ],
+      "inertia_full_object_frame": [
+        4.694354692507589e-05,
+        1.4720365988648453e-05,
+        4.677513519963585e-05,
+        -2.69281414552189e-07,
+        4.348323977166125e-08,
+        -2.3876699161931133e-08
+      ],
+      "inertia_source": "repaired watertight mesh, rescaled to the simulated mass",
+      "mass_kg": 0.0316659104568,
+      "source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/milk/milk.xml",
+      "standalone_mass_kg": 0.06850437075585257
+    }
+  },
+  "provenance": {
+    "appearance_artifact_sha256": "64144440773b4f33cab835ed328c56ba568d211f4d6b4eeb8fea45da7cfc41b9",
+    "appearance_release_reason": "300-view fit @8333 on this asset's own renders (38.748 dB); geometry gate not scored for this population",
+    "appearance_release_status": "candidate",
+    "batch": "W6 stable_hope_objects family, batch_asset_pipeline.py",
+    "candidate_id": "milk",
+    "canonical_geometry_hash": "78e69479ca4573d3",
+    "coacd_directory": "canonical_solid-4e0974d56b",
+    "qa_report": {
+      "bytes": 1513,
+      "path": "A16_qa.json",
+      "sha256": "bfa3563ceb2bd98b5aef8653138d479b6bdce17e9515f469d02407299e30b726"
+    },
+    "run_dir": "/root/w6_run",
+    "source_family": "LIBERO/stable_hope_objects"
+  },
+  "schema": "gen2sim2real_asset_package_v1"
+}

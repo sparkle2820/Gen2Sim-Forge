@@ -1,0 +1,59 @@
+{
+  "source": "/root/w6_run/canonical_asset/A10/canonical.obj",
+  "raw": {
+    "faces": 16090,
+    "watertight": false,
+    "euler": 13
+  },
+  "extents_mm": [
+    49.766747,
+    33.479016,
+    114.213299
+  ],
+  "repaired": {
+    "faces": 178400,
+    "watertight": true,
+    "euler": -182,
+    "volume_cm3": 122.92462630617177,
+    "pitch_m": 0.0005039251947709622,
+    "surface_voxels": 72548,
+    "filled_voxels": 959268,
+    "volume_fraction_of_bbox": 0.6454673955788511,
+    "components": 17,
+    "kept_volume_fraction": 0.9992272927415841
+  },
+  "coacd": {
+    "seconds": 1.3,
+    "hulls": 1,
+    "args": [
+      "--threshold",
+      "0.02",
+      "--real-metric",
+      "--no-merge"
+    ]
+  },
+  "inertial": {
+    "mass_kg": 0.012180310340799999,
+    "mass_source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/bbq_sauce/bbq_sauce.xml",
+    "mass_standalone_kg": 0.024082296020621827,
+    "com_m": [
+      3.440723555252275e-05,
+      1.884113483669667e-05,
+      -0.00867033832300382
+    ],
+    "inertia_full": [
+      1.2178247189065282e-05,
+      1.2958246825150015e-05,
+      2.4288879457349526e-06,
+      3.008113955624297e-09,
+      9.62946416511777e-09,
+      7.881926638352294e-09
+    ],
+    "inertia_diag_kg_m2": [
+      2.4288725390146606e-06,
+      1.2178245039147613e-05,
+      1.2958264381787974e-05
+    ],
+    "inertia_source": "repaired watertight mesh, rescaled to the simulated mass"
+  }
+}

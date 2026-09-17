@@ -1,0 +1,55 @@
+{
+  "appearance_fit": {
+    "train_views": 300,
+    "iters": 8333,
+    "points": 149976,
+    "psnr_mean": 42.24813800610137,
+    "psnr_min": 35.44689029214926,
+    "ssim_mean": 0.9875531792640686,
+    "floater_frac_mean": 0.00972153341017766,
+    "floater_frac_max": 0.01567871216567452
+  },
+  "geometry_gate": {
+    "status": "NOT_SCORED",
+    "note": "gate v4 thresholds were calibrated on A01/A04/A07 only (audit F06); scoring this population is a separate step"
+  },
+  "physics": {
+    "repaired": {
+      "faces": 408758,
+      "watertight": true,
+      "euler": -138,
+      "volume_cm3": 245.66027914771442,
+      "pitch_m": 0.0004973317350431552,
+      "surface_voxels": 125934,
+      "filled_voxels": 1996425,
+      "volume_fraction_of_bbox": 0.6354315057937256,
+      "components": 15,
+      "kept_volume_fraction": 0.999906601722772
+    },
+    "coacd": {
+      "seconds": 2.5,
+      "hulls": 1,
+      "args": [
+        "--threshold",
+        "0.02",
+        "--real-metric",
+        "--no-merge"
+      ]
+    },
+    "extents_mm": [
+      66.469797,
+      82.846707,
+      70.198208
+    ]
+  },
+  "mass": {
+    "simulated_kg": 0.026632782592000012,
+    "standalone_kg": 0.054483133074879515,
+    "source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/tomato_sauce.xml",
+    "compiled_from_package_mjcf_kg": 0.026632782592000012
+  },
+  "identity": {
+    "canonical_geometry_hash": "14a35f6bedc07a7c",
+    "inventory_bridge_ok": false
+  }
+}

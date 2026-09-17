@@ -1,0 +1,94 @@
+{
+  "appearance": {
+    "T_object_splat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "artifact": {
+      "bytes": 8400276,
+      "path": "A17_gs_dense300.npz",
+      "sha256": "5e0ac63a3c01864e6d4adad87a8f3015c41d2d1a5f22809e8129b92fd0c386eb"
+    },
+    "color_encoding": "direct_linear_rgb"
+  },
+  "asset_id": "A17",
+  "physics": {
+    "canonical_mesh": {
+      "bytes": 5994492,
+      "path": "/root/w6_run/physics/A17/canonical_solid.obj",
+      "sha256": "718a17a6825fbedd80d53a8b97f9edb1d6097413eef978c52a76cb297fcb471f"
+    },
+    "collision_hulls": [
+      {
+        "bytes": 73226,
+        "path": "/root/w6_run/physics/A17/coacd/assets/canonical_solid-718a17a682/part_000.obj",
+        "sha256": "98282c9cda56ad4c46876517abf80b910c2d40a9de0ed755aef7d78e4affd14b"
+      }
+    ],
+    "hull_count": 1,
+    "mjcf": {
+      "bytes": 1156,
+      "path": "A17.xml",
+      "sha256": "8047d314f807a3dca1dd3861707eaa97a957576e263887feacd5428628b96ed3"
+    },
+    "properties": {
+      "canonical_volume_m3": 0.00023845070524290668,
+      "inertia_diag_kg_m2": [
+        6.483641485812781e-06,
+        3.706462515440996e-05,
+        3.865153806522525e-05
+      ],
+      "inertia_full_object_frame": [
+        3.706262892941076e-05,
+        6.485842683139821e-06,
+        3.865133309289741e-05,
+        -2.5915710494088767e-07,
+        1.7925144966716052e-08,
+        1.232480347790597e-08
+      ],
+      "inertia_source": "repaired watertight mesh, rescaled to the simulated mass",
+      "mass_kg": 0.0217845334248,
+      "source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/new_salad_dressing/new_salad_dressing.xml",
+      "standalone_mass_kg": 0.0449331076130501
+    }
+  },
+  "provenance": {
+    "appearance_artifact_sha256": "5e0ac63a3c01864e6d4adad87a8f3015c41d2d1a5f22809e8129b92fd0c386eb",
+    "appearance_release_reason": "300-view fit @8333 on this asset's own renders (48.825 dB); geometry gate not scored for this population",
+    "appearance_release_status": "candidate",
+    "batch": "W6 stable_hope_objects family, batch_asset_pipeline.py",
+    "candidate_id": "new_salad_dressing",
+    "canonical_geometry_hash": "5ead0930f302c726",
+    "coacd_directory": "canonical_solid-718a17a682",
+    "qa_report": {
+      "bytes": 1536,
+      "path": "A17_qa.json",
+      "sha256": "6983236ae7461daca9dbd58a051093bddb5acdf5abbd0cd358ee88ea6ea9f179"
+    },
+    "run_dir": "/root/w6_run",
+    "source_family": "LIBERO/stable_hope_objects"
+  },
+  "schema": "gen2sim2real_asset_package_v1"
+}

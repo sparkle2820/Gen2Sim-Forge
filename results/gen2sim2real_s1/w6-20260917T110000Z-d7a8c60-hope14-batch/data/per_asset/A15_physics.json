@@ -1,0 +1,59 @@
+{
+  "source": "/root/w6_run/canonical_asset/A15/canonical.obj",
+  "raw": {
+    "faces": 20178,
+    "watertight": false,
+    "euler": 11
+  },
+  "extents_mm": [
+    86.45635899999999,
+    116.37939,
+    28.126593999999997
+  ],
+  "repaired": {
+    "faces": 213224,
+    "watertight": true,
+    "euler": -38,
+    "volume_cm3": 268.47870742200956,
+    "pitch_m": 0.0005768827674595701,
+    "surface_voxels": 93719,
+    "filled_voxels": 1398318,
+    "volume_fraction_of_bbox": 0.9486055314240275,
+    "components": 6,
+    "kept_volume_fraction": 0.9999216456113824
+  },
+  "coacd": {
+    "seconds": 1.5,
+    "hulls": 1,
+    "args": [
+      "--threshold",
+      "0.02",
+      "--real-metric",
+      "--no-merge"
+    ]
+  },
+  "inertial": {
+    "mass_kg": 0.0249620220864,
+    "mass_source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/macaroni_and_cheese/macaroni_and_cheese.xml",
+    "mass_standalone_kg": 0.0508928080320408,
+    "com_m": [
+      -0.00037779170562592183,
+      0.00032194876129052743,
+      -0.00014102524046389036
+    ],
+    "inertia_full": [
+      2.887853327687725e-05,
+      1.6615808622206323e-05,
+      4.243054544458384e-05,
+      -1.415600419961516e-09,
+      -4.3521641769716824e-08,
+      1.7735298462296685e-08
+    ],
+    "inertia_diag_kg_m2": [
+      1.6615796281081294e-05,
+      2.8878393661169072e-05,
+      4.243069740141704e-05
+    ],
+    "inertia_source": "repaired watertight mesh, rescaled to the simulated mass"
+  }
+}

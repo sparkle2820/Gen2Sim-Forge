@@ -1,0 +1,94 @@
+{
+  "appearance": {
+    "T_object_splat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "artifact": {
+      "bytes": 8400276,
+      "path": "A14_gs_dense300.npz",
+      "sha256": "39f4a4d5ab54dd1ea13f236725f5f41e416b4d4fe15cc831d78d2dcac8417a52"
+    },
+    "color_encoding": "direct_linear_rgb"
+  },
+  "asset_id": "A14",
+  "physics": {
+    "canonical_mesh": {
+      "bytes": 6398625,
+      "path": "/root/w6_run/physics/A14/canonical_solid.obj",
+      "sha256": "264d58e831b735989040fb6386f11801fe2fa1e10eb39035d7f3e7fbf21adc84"
+    },
+    "collision_hulls": [
+      {
+        "bytes": 69391,
+        "path": "/root/w6_run/physics/A14/coacd/assets/canonical_solid-264d58e831/part_000.obj",
+        "sha256": "474668864ba620cf6c8534ca67c04a106231050810a4d512d917095d9f82471a"
+      }
+    ],
+    "hull_count": 1,
+    "mjcf": {
+      "bytes": 1159,
+      "path": "A14.xml",
+      "sha256": "908c607fe65162aaaeeeb7aad22e2fe048c1ec1d9490ea065e2c2736714b8899"
+    },
+    "properties": {
+      "canonical_volume_m3": 0.0002690663312074649,
+      "inertia_diag_kg_m2": [
+        7.800352797371452e-06,
+        3.906399388076562e-05,
+        4.153965907277315e-05
+      ],
+      "inertia_full_object_frame": [
+        3.906391913655993e-05,
+        7.801201168037637e-06,
+        4.153888544631266e-05,
+        -5.217231549018651e-08,
+        5.255855062165636e-09,
+        -1.6027526224695407e-07
+      ],
+      "inertia_source": "repaired watertight mesh, rescaled to the simulated mass",
+      "mass_kg": 0.023216825221600002,
+      "source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/ketchup/ketchup.xml",
+      "standalone_mass_kg": 0.0493297714553163
+    }
+  },
+  "provenance": {
+    "appearance_artifact_sha256": "39f4a4d5ab54dd1ea13f236725f5f41e416b4d4fe15cc831d78d2dcac8417a52",
+    "appearance_release_reason": "300-view fit @8333 on this asset's own renders (42.727 dB); geometry gate not scored for this population",
+    "appearance_release_status": "candidate",
+    "batch": "W6 stable_hope_objects family, batch_asset_pipeline.py",
+    "candidate_id": "ketchup",
+    "canonical_geometry_hash": "a4a16d11921fd741",
+    "coacd_directory": "canonical_solid-264d58e831",
+    "qa_report": {
+      "bytes": 1507,
+      "path": "A14_qa.json",
+      "sha256": "48f836cc754d623e712500ffa02d01863083fb484ee6bfa837fd945c3338ddec"
+    },
+    "run_dir": "/root/w6_run",
+    "source_family": "LIBERO/stable_hope_objects"
+  },
+  "schema": "gen2sim2real_asset_package_v1"
+}

@@ -1,0 +1,144 @@
+{
+  "schema": "gen2sim2real_asset_family_v1",
+  "family": "stable_hope_objects",
+  "source": "LIBERO libero/libero/assets/stable_hope_objects, the complete HOPE (Household Objects for Pose Estimation) grocery family LIBERO ships: 14 directories, every one a rigid packaged product with a printed label and a photographed texture.",
+  "why_this_family": "W6 needs a batch whose membership is decided by something other than taste. This family is complete rather than sampled, it already contains both W5 pilots (cream_cheese A01, tomato_sauce A08) so the batch can be checked against work that is already recorded, and every member has the same two faces to build: one textured visual mesh plus box collision primitives.",
+  "id_assignment": "A01 and A08 are the ids these two assets already carry; the remaining twelve take A09-A20 in alphabetical order. Ids are not reused and are never renumbered, so an id in a record always means the same object.",
+  "known_duplicate": {
+    "members": ["salad_dressing", "new_salad_dressing"],
+    "evidence": "identical source OBJ sha256, identical texture sha256, identical asset_registry.geometry_hash 9747ce261850d6a0, identical simulated mass 0.021785 kg (measured 2026-09-17)",
+    "handling": "both are imported, because LIBERO's BDDL files reference them under both names; the pair is recorded here so a reader is not told that the population holds 14 distinct shapes when it holds 13."
+  },
+  "assets": [
+    {
+      "name": "cream_cheese",
+      "id": "A01",
+      "constraints_are_frozen_in_the_import_module": true
+    },
+    {
+      "name": "tomato_sauce",
+      "id": "A08",
+      "constraints_are_frozen_in_the_import_module": true
+    },
+    {
+      "name": "alphabet_soup",
+      "id": "A09",
+      "semantic_constraints": {
+        "identity": "cylindrical soup can with a wrapped paper label",
+        "task_relevance": "a grasp target in libero_10 t0 and t7 and in 14 libero_90 tasks; the object the task language names",
+        "must_preserve": ["cylindrical silhouette", "label layout and colours", "lid rim profile"],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "name": "bbq_sauce",
+      "id": "A10",
+      "semantic_constraints": {
+        "identity": "squat sauce bottle with a shoulder taper and a screw cap",
+        "task_relevance": "not referenced by any libero_10 or libero_90 BDDL; appears in the spatial/object/goal suites only",
+        "must_preserve": ["shoulder taper", "cap diameter", "label layout and colours"],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "name": "butter",
+      "id": "A11",
+      "semantic_constraints": {
+        "identity": "small rectangular butter carton, the flattest object in the family",
+        "task_relevance": "a grasp target in libero_10 t1 and in 16 libero_90 tasks",
+        "must_preserve": ["box proportions", "printed face layout", "edge radii"],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "name": "chocolate_pudding",
+      "id": "A12",
+      "semantic_constraints": {
+        "identity": "wide shallow pudding pack, wider than it is tall",
+        "task_relevance": "placed object in libero_10 t6 and in 15 libero_90 tasks",
+        "must_preserve": ["flat top face", "box proportions", "label layout and colours"],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "name": "cookies",
+      "id": "A13",
+      "semantic_constraints": {
+        "identity": "tall thin cookie box",
+        "task_relevance": "not referenced by any libero_10 or libero_90 BDDL; appears in the spatial/object/goal suites only",
+        "must_preserve": ["box proportions", "printed face layout"],
+        "source": "W6 batch import, 2026-09-17; the only member shipping no source OBJ, so its identity bridge is SOURCE_OBJ_ABSENT"
+      }
+    },
+    {
+      "name": "ketchup",
+      "id": "A14",
+      "semantic_constraints": {
+        "identity": "tall ketchup bottle with a tapered neck and a flip cap",
+        "task_relevance": "a grasp target in libero_10 t0/t1/t7 and in 19 libero_90 tasks, the widest use in the family",
+        "must_preserve": ["neck taper", "cap profile", "label layout and colours"],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "name": "macaroni_and_cheese",
+      "id": "A15",
+      "semantic_constraints": {
+        "identity": "flat wide pasta carton",
+        "task_relevance": "referenced by no LIBERO BDDL in any suite; imported so the family is complete rather than filtered by use",
+        "must_preserve": ["box proportions", "printed face layout"],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "name": "milk",
+      "id": "A16",
+      "semantic_constraints": {
+        "identity": "gable-top milk carton",
+        "task_relevance": "a grasp target in libero_10 t0 and in 5 libero_90 tasks",
+        "must_preserve": ["gable top profile", "carton proportions", "label layout and colours"],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "name": "new_salad_dressing",
+      "id": "A17",
+      "semantic_constraints": {
+        "identity": "tall dressing bottle; byte-identical to salad_dressing (A20) in mesh and texture",
+        "task_relevance": "referenced by 5 libero_90 tasks under this name",
+        "must_preserve": ["neck taper", "cap profile", "label layout and colours"],
+        "source": "W6 batch import, 2026-09-17; see known_duplicate above"
+      }
+    },
+    {
+      "name": "orange_juice",
+      "id": "A18",
+      "semantic_constraints": {
+        "identity": "gable-top juice carton, the same shape family as milk with a different label",
+        "task_relevance": "a grasp target in libero_10 t0 and in 5 libero_90 tasks",
+        "must_preserve": ["gable top profile", "carton proportions", "label layout and colours"],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "name": "popcorn",
+      "id": "A19",
+      "semantic_constraints": {
+        "identity": "flat microwave popcorn sleeve, the lightest object in the family",
+        "task_relevance": "referenced by no LIBERO BDDL in any suite; imported so the family is complete rather than filtered by use",
+        "must_preserve": ["sleeve proportions", "printed face layout"],
+        "source": "W6 batch import, 2026-09-17"
+      }
+    },
+    {
+      "name": "salad_dressing",
+      "id": "A20",
+      "semantic_constraints": {
+        "identity": "tall dressing bottle; byte-identical to new_salad_dressing (A17) in mesh and texture",
+        "task_relevance": "not referenced by any libero_10 or libero_90 BDDL; appears in the spatial/object/goal suites only",
+        "must_preserve": ["neck taper", "cap profile", "label layout and colours"],
+        "source": "W6 batch import, 2026-09-17; see known_duplicate above"
+      }
+    }
+  ]
+}

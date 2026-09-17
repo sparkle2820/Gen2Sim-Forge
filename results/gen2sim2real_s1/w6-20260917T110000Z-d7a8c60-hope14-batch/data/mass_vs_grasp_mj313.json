@@ -1,0 +1,106 @@
+[
+ {
+  "asset": "A01",
+  "package_mass_kg": 0.012395263265,
+  "simulated_mass_kg": 0.006193808164454399,
+  "overweight_factor": 2.0012346097728835,
+  "arms": {
+   "as_shipped": {
+    "poses_passed": 0,
+    "poses_total": 18,
+    "verdict": "FAIL",
+    "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    d    d    s    d    d\n     h=0.5:  s    d    d    s    d    d\n     h=0.7:  d    d    d    s    d    d\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+    "negatives": {
+     "no_hulls": "FAIL",
+     "frictionless": "FAIL",
+     "wide_gap": "FAIL"
+    },
+    "non_discriminating": []
+   },
+   "corrected_mass": {
+    "poses_passed": 0,
+    "poses_total": 18,
+    "verdict": "FAIL",
+    "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    d    d    s    d    d\n     h=0.5:  s    d    d    s    d    d\n     h=0.7:  d    d    .    s    .    d\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+    "negatives": {
+     "no_hulls": "FAIL",
+     "frictionless": "FAIL",
+     "wide_gap": "FAIL"
+    },
+    "non_discriminating": []
+   }
+  }
+ },
+ {
+  "asset": "A04",
+  "package_mass_kg": 0.120605078417,
+  "simulated_mass_kg": 0.0164630040816,
+  "overweight_factor": 7.325824486175956,
+  "arms": {
+   "as_shipped": {
+    "poses_passed": 4,
+    "poses_total": 18,
+    "verdict": "FAIL",
+    "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    s    s    s    s    s\n     h=0.5:  P    s    s    P    s    s\n     h=0.7:  P    d    s    P    s    d\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+    "negatives": {
+     "no_hulls": "FAIL",
+     "frictionless": "PASS",
+     "wide_gap": "FAIL"
+    },
+    "non_discriminating": [
+     "frictionless"
+    ]
+   },
+   "corrected_mass": {
+    "poses_passed": 2,
+    "poses_total": 18,
+    "verdict": "FAIL",
+    "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  s    s    s    s    s    s\n     h=0.5:  s    s    s    P    s    s\n     h=0.7:  s    s    s    P    s    s\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+    "negatives": {
+     "no_hulls": "FAIL",
+     "frictionless": "PASS",
+     "wide_gap": "FAIL"
+    },
+    "non_discriminating": [
+     "frictionless"
+    ]
+   }
+  }
+ },
+ {
+  "asset": "A07",
+  "package_mass_kg": 0.045899781662,
+  "simulated_mass_kg": 0.005591296580799999,
+  "overweight_factor": 8.20914809270101,
+  "arms": {
+   "as_shipped": {
+    "poses_passed": 7,
+    "poses_total": 18,
+    "verdict": "FAIL",
+    "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  P    P    P    P    s    P\n     h=0.5:  s    s    s    s    s    s\n     h=0.7:  P    s    s    P    s    s\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+    "negatives": {
+     "no_hulls": "FAIL",
+     "frictionless": "PASS",
+     "wide_gap": "FAIL"
+    },
+    "non_discriminating": [
+     "frictionless"
+    ]
+   },
+   "corrected_mass": {
+    "poses_passed": 11,
+    "poses_total": 18,
+    "verdict": "FAIL",
+    "grid": "        az:    0   30   60   90  120  150\n     h=0.3:  P    P    P    P    s    P\n     h=0.5:  P    P    P    P    P    P\n     h=0.7:  s    s    s    s    s    s\n     P=held  s=slipped/penetrated  d=gripped then dropped  .=no grip",
+    "negatives": {
+     "no_hulls": "FAIL",
+     "frictionless": "PASS",
+     "wide_gap": "FAIL"
+    },
+    "non_discriminating": [
+     "frictionless"
+    ]
+   }
+  }
+ }
+]

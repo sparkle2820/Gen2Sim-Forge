@@ -1,0 +1,661 @@
+{
+  "schema": "gen2sim2real_geometry_gate_family_v1",
+  "rule": "v4 (f06_v4.fit_thresholds_v4), FLOOR=0.05",
+  "negative": "rigid offset 2.0 mm along [1,1,1]/sqrt(3)",
+  "fit_split": "test",
+  "judge_split": "test",
+  "discipline": "thresholds fitted on the fit split, verdicts taken on the disjoint judge split",
+  "assets": {
+    "A01": {
+      "thresholds": {
+        "silhouette_iou_min": 0.5571,
+        "silhouette_edge_p95_px_max": 58.3455,
+        "occlusion_order_agreement_min": null,
+        "depth_edge_p95_px_max": null,
+        "depth_edge_views_min": 8,
+        "silhouette_iou_mean_min": 0.8957,
+        "occlusion_order_agreement_mean_min": 0.9542,
+        "hole_alpha_p95_max": null
+      },
+      "fit": {
+        "positive": {
+          "silhouette_iou_min": 0.778539767500209,
+          "silhouette_iou_mean": 0.9060740328433243,
+          "occlusion_order_agreement_mean": 0.9790601835314714
+        },
+        "negative": {
+          "silhouette_iou_min": 0.7687494854696633,
+          "silhouette_iou_mean": 0.8853386651440585,
+          "occlusion_order_agreement_mean": 0.9293229184793034
+        }
+      },
+      "judge": {
+        "positive_verdict": "PASS",
+        "positive_failures": [],
+        "negative_verdict": "FAIL",
+        "negative_failures": [
+          "silhouette_iou_mean=0.885339 < 0.8957",
+          "occlusion_order_agreement_mean=0.929323 < 0.9542"
+        ],
+        "positive_metrics": {
+          "silhouette_iou_min": 0.778539767500209,
+          "silhouette_iou_mean": 0.9060740328433243,
+          "occlusion_order_agreement_mean": 0.9790601835314714
+        },
+        "negative_metrics": {
+          "silhouette_iou_min": 0.7687494854696633,
+          "silhouette_iou_mean": 0.8853386651440585,
+          "occlusion_order_agreement_mean": 0.9293229184793034
+        }
+      },
+      "separates": true,
+      "seconds": 10.5
+    },
+    "A08": {
+      "thresholds": {
+        "silhouette_iou_min": 0.6753,
+        "silhouette_edge_p95_px_max": 86.0116,
+        "occlusion_order_agreement_min": null,
+        "depth_edge_p95_px_max": null,
+        "depth_edge_views_min": 8,
+        "silhouette_iou_mean_min": 0.8712,
+        "occlusion_order_agreement_mean_min": 0.9803,
+        "hole_alpha_p95_max": null
+      },
+      "fit": {
+        "positive": {
+          "silhouette_iou_min": 0.8376726002329064,
+          "silhouette_iou_mean": 0.8782696692413745,
+          "occlusion_order_agreement_mean": 0.9947332271065854
+        },
+        "negative": {
+          "silhouette_iou_min": 0.8312079567496182,
+          "silhouette_iou_mean": 0.8640598725372215,
+          "occlusion_order_agreement_mean": 0.965843320943534
+        }
+      },
+      "judge": {
+        "positive_verdict": "PASS",
+        "positive_failures": [],
+        "negative_verdict": "FAIL",
+        "negative_failures": [
+          "silhouette_iou_mean=0.86406 < 0.8712",
+          "occlusion_order_agreement_mean=0.965843 < 0.9803"
+        ],
+        "positive_metrics": {
+          "silhouette_iou_min": 0.8376726002329064,
+          "silhouette_iou_mean": 0.8782696692413745,
+          "occlusion_order_agreement_mean": 0.9947332271065854
+        },
+        "negative_metrics": {
+          "silhouette_iou_min": 0.8312079567496182,
+          "silhouette_iou_mean": 0.8640598725372215,
+          "occlusion_order_agreement_mean": 0.965843320943534
+        }
+      },
+      "separates": true,
+      "seconds": 10.4
+    },
+    "A09": {
+      "thresholds": {
+        "silhouette_iou_min": 0.7174,
+        "silhouette_edge_p95_px_max": 55.7853,
+        "occlusion_order_agreement_min": null,
+        "depth_edge_p95_px_max": null,
+        "depth_edge_views_min": 8,
+        "silhouette_iou_mean_min": 0.8991,
+        "occlusion_order_agreement_mean_min": 0.9777,
+        "hole_alpha_p95_max": null
+      },
+      "fit": {
+        "positive": {
+          "silhouette_iou_min": 0.8586781534177436,
+          "silhouette_iou_mean": 0.9072696492262216,
+          "occlusion_order_agreement_mean": 0.9935628635171736
+        },
+        "negative": {
+          "silhouette_iou_min": 0.8471408887357905,
+          "silhouette_iou_mean": 0.8908471698935653,
+          "occlusion_order_agreement_mean": 0.9617655098104547
+        }
+      },
+      "judge": {
+        "positive_verdict": "PASS",
+        "positive_failures": [],
+        "negative_verdict": "FAIL",
+        "negative_failures": [
+          "silhouette_iou_mean=0.890847 < 0.8991",
+          "occlusion_order_agreement_mean=0.961766 < 0.9777"
+        ],
+        "positive_metrics": {
+          "silhouette_iou_min": 0.8586781534177436,
+          "silhouette_iou_mean": 0.9072696492262216,
+          "occlusion_order_agreement_mean": 0.9935628635171736
+        },
+        "negative_metrics": {
+          "silhouette_iou_min": 0.8471408887357905,
+          "silhouette_iou_mean": 0.8908471698935653,
+          "occlusion_order_agreement_mean": 0.9617655098104547
+        }
+      },
+      "separates": true,
+      "seconds": 10.3
+    },
+    "A10": {
+      "thresholds": {
+        "silhouette_iou_min": 0.3415,
+        "silhouette_edge_p95_px_max": 93.9149,
+        "occlusion_order_agreement_min": null,
+        "depth_edge_p95_px_max": null,
+        "depth_edge_views_min": 8,
+        "silhouette_iou_mean_min": 0.7301,
+        "occlusion_order_agreement_mean_min": 0.9908,
+        "hole_alpha_p95_max": null
+      },
+      "fit": {
+        "positive": {
+          "silhouette_iou_min": 0.6707419898819561,
+          "silhouette_iou_mean": 0.7338704019993618,
+          "occlusion_order_agreement_mean": 0.9990660674988046
+        },
+        "negative": {
+          "silhouette_iou_min": 0.6625382688561091,
+          "silhouette_iou_mean": 0.726372578987933,
+          "occlusion_order_agreement_mean": 0.9825087986503194
+        }
+      },
+      "judge": {
+        "positive_verdict": "PASS",
+        "positive_failures": [],
+        "negative_verdict": "FAIL",
+        "negative_failures": [
+          "silhouette_iou_mean=0.726373 < 0.7301",
+          "occlusion_order_agreement_mean=0.982509 < 0.9908"
+        ],
+        "positive_metrics": {
+          "silhouette_iou_min": 0.6707419898819561,
+          "silhouette_iou_mean": 0.7338704019993618,
+          "occlusion_order_agreement_mean": 0.9990660674988046
+        },
+        "negative_metrics": {
+          "silhouette_iou_min": 0.6625382688561091,
+          "silhouette_iou_mean": 0.726372578987933,
+          "occlusion_order_agreement_mean": 0.9825087986503194
+        }
+      },
+      "separates": true,
+      "seconds": 9.7
+    },
+    "A11": {
+      "thresholds": {
+        "silhouette_iou_min": 0.5901,
+        "silhouette_edge_p95_px_max": 56.0,
+        "occlusion_order_agreement_min": null,
+        "depth_edge_p95_px_max": null,
+        "depth_edge_views_min": 8,
+        "silhouette_iou_mean_min": 0.9049,
+        "occlusion_order_agreement_mean_min": 0.9719,
+        "hole_alpha_p95_max": null
+      },
+      "fit": {
+        "positive": {
+          "silhouette_iou_min": 0.795053910662331,
+          "silhouette_iou_mean": 0.9172220500343825,
+          "occlusion_order_agreement_mean": 0.9952379529754696
+        },
+        "negative": {
+          "silhouette_iou_min": 0.7576083360899768,
+          "silhouette_iou_mean": 0.8926447704203944,
+          "occlusion_order_agreement_mean": 0.9485929595548905
+        }
+      },
+      "judge": {
+        "positive_verdict": "PASS",
+        "positive_failures": [],
+        "negative_verdict": "FAIL",
+        "negative_failures": [
+          "silhouette_iou_mean=0.892645 < 0.9049",
+          "occlusion_order_agreement_mean=0.948593 < 0.9719"
+        ],
+        "positive_metrics": {
+          "silhouette_iou_min": 0.795053910662331,
+          "silhouette_iou_mean": 0.9172220500343825,
+          "occlusion_order_agreement_mean": 0.9952379529754696
+        },
+        "negative_metrics": {
+          "silhouette_iou_min": 0.7576083360899768,
+          "silhouette_iou_mean": 0.8926447704203944,
+          "occlusion_order_agreement_mean": 0.9485929595548905
+        }
+      },
+      "separates": true,
+      "seconds": 9.7
+    },
+    "A12": {
+      "thresholds": {
+        "silhouette_iou_min": 0.6045,
+        "silhouette_edge_p95_px_max": 64.1249,
+        "occlusion_order_agreement_min": null,
+        "depth_edge_p95_px_max": null,
+        "depth_edge_views_min": 8,
+        "silhouette_iou_mean_min": 0.8987,
+        "occlusion_order_agreement_mean_min": 0.9459,
+        "hole_alpha_p95_max": null
+      },
+      "fit": {
+        "positive": {
+          "silhouette_iou_min": 0.8022267448820783,
+          "silhouette_iou_mean": 0.9094558748278952,
+          "occlusion_order_agreement_mean": 0.9843069445563458
+        },
+        "negative": {
+          "silhouette_iou_min": 0.7822206564500029,
+          "silhouette_iou_mean": 0.88790686322554,
+          "occlusion_order_agreement_mean": 0.9074378998801241
+        }
+      },
+      "judge": {
+        "positive_verdict": "PASS",
+        "positive_failures": [],
+        "negative_verdict": "FAIL",
+        "negative_failures": [
+          "silhouette_iou_mean=0.887907 < 0.8987",
+          "occlusion_order_agreement_mean=0.907438 < 0.9459"
+        ],
+        "positive_metrics": {
+          "silhouette_iou_min": 0.8022267448820783,
+          "silhouette_iou_mean": 0.9094558748278952,
+          "occlusion_order_agreement_mean": 0.9843069445563458
+        },
+        "negative_metrics": {
+          "silhouette_iou_min": 0.7822206564500029,
+          "silhouette_iou_mean": 0.88790686322554,
+          "occlusion_order_agreement_mean": 0.9074378998801241
+        }
+      },
+      "separates": true,
+      "seconds": 9.9
+    },
+    "A13": {
+      "thresholds": {
+        "silhouette_iou_min": 0.757,
+        "silhouette_edge_p95_px_max": 34.2257,
+        "occlusion_order_agreement_min": null,
+        "depth_edge_p95_px_max": null,
+        "depth_edge_views_min": 8,
+        "silhouette_iou_mean_min": 0.9286,
+        "occlusion_order_agreement_mean_min": 0.9688,
+        "hole_alpha_p95_max": null
+      },
+      "fit": {
+        "positive": {
+          "silhouette_iou_min": 0.8785153205012892,
+          "silhouette_iou_mean": 0.9423778593401626,
+          "occlusion_order_agreement_mean": 0.9932815790189828
+        },
+        "negative": {
+          "silhouette_iou_min": 0.845525589047535,
+          "silhouette_iou_mean": 0.9147988751970955,
+          "occlusion_order_agreement_mean": 0.9443736148049546
+        }
+      },
+      "judge": {
+        "positive_verdict": "PASS",
+        "positive_failures": [],
+        "negative_verdict": "FAIL",
+        "negative_failures": [
+          "silhouette_iou_mean=0.914799 < 0.9286",
+          "occlusion_order_agreement_mean=0.944374 < 0.9688"
+        ],
+        "positive_metrics": {
+          "silhouette_iou_min": 0.8785153205012892,
+          "silhouette_iou_mean": 0.9423778593401626,
+          "occlusion_order_agreement_mean": 0.9932815790189828
+        },
+        "negative_metrics": {
+          "silhouette_iou_min": 0.845525589047535,
+          "silhouette_iou_mean": 0.9147988751970955,
+          "occlusion_order_agreement_mean": 0.9443736148049546
+        }
+      },
+      "separates": true,
+      "seconds": 9.1
+    },
+    "A14": {
+      "thresholds": {
+        "silhouette_iou_min": 0.6658,
+        "silhouette_edge_p95_px_max": 46.0,
+        "occlusion_order_agreement_min": null,
+        "depth_edge_p95_px_max": null,
+        "depth_edge_views_min": 8,
+        "silhouette_iou_mean_min": 0.9055,
+        "occlusion_order_agreement_mean_min": 0.9831,
+        "hole_alpha_p95_max": null
+      },
+      "fit": {
+        "positive": {
+          "silhouette_iou_min": 0.8328877005347594,
+          "silhouette_iou_mean": 0.913708001164661,
+          "occlusion_order_agreement_mean": 0.9953094903328175
+        },
+        "negative": {
+          "silhouette_iou_min": 0.8287909836065573,
+          "silhouette_iou_mean": 0.8972086968767115,
+          "occlusion_order_agreement_mean": 0.9708054301589859
+        }
+      },
+      "judge": {
+        "positive_verdict": "PASS",
+        "positive_failures": [],
+        "negative_verdict": "FAIL",
+        "negative_failures": [
+          "silhouette_iou_mean=0.897209 < 0.9055",
+          "occlusion_order_agreement_mean=0.970805 < 0.9831"
+        ],
+        "positive_metrics": {
+          "silhouette_iou_min": 0.8328877005347594,
+          "silhouette_iou_mean": 0.913708001164661,
+          "occlusion_order_agreement_mean": 0.9953094903328175
+        },
+        "negative_metrics": {
+          "silhouette_iou_min": 0.8287909836065573,
+          "silhouette_iou_mean": 0.8972086968767115,
+          "occlusion_order_agreement_mean": 0.9708054301589859
+        }
+      },
+      "separates": true,
+      "seconds": 10.4
+    },
+    "A15": {
+      "thresholds": {
+        "silhouette_iou_min": 0.8217,
+        "silhouette_edge_p95_px_max": 26.0,
+        "occlusion_order_agreement_min": null,
+        "depth_edge_p95_px_max": null,
+        "depth_edge_views_min": 8,
+        "silhouette_iou_mean_min": 0.951,
+        "occlusion_order_agreement_mean_min": 0.9855,
+        "hole_alpha_p95_max": null
+      },
+      "fit": {
+        "positive": {
+          "silhouette_iou_min": 0.9108712743906797,
+          "silhouette_iou_mean": 0.9588330574171713,
+          "occlusion_order_agreement_mean": 0.9941189749964772
+        },
+        "negative": {
+          "silhouette_iou_min": 0.892309855194714,
+          "silhouette_iou_mean": 0.9432108554448007,
+          "occlusion_order_agreement_mean": 0.976801632030345
+        }
+      },
+      "judge": {
+        "positive_verdict": "PASS",
+        "positive_failures": [],
+        "negative_verdict": "FAIL",
+        "negative_failures": [
+          "silhouette_iou_mean=0.943211 < 0.951",
+          "occlusion_order_agreement_mean=0.976802 < 0.9855"
+        ],
+        "positive_metrics": {
+          "silhouette_iou_min": 0.9108712743906797,
+          "silhouette_iou_mean": 0.9588330574171713,
+          "occlusion_order_agreement_mean": 0.9941189749964772
+        },
+        "negative_metrics": {
+          "silhouette_iou_min": 0.892309855194714,
+          "silhouette_iou_mean": 0.9432108554448007,
+          "occlusion_order_agreement_mean": 0.976801632030345
+        }
+      },
+      "separates": true,
+      "seconds": 9.5
+    },
+    "A16": {
+      "thresholds": {
+        "silhouette_iou_min": 0.7465,
+        "silhouette_edge_p95_px_max": 53.077,
+        "occlusion_order_agreement_min": null,
+        "depth_edge_p95_px_max": null,
+        "depth_edge_views_min": 8,
+        "silhouette_iou_mean_min": 0.9366,
+        "occlusion_order_agreement_mean_min": 0.9656,
+        "hole_alpha_p95_max": null
+      },
+      "fit": {
+        "positive": {
+          "silhouette_iou_min": 0.8732579542466474,
+          "silhouette_iou_mean": 0.9428068434356732,
+          "occlusion_order_agreement_mean": 0.9848191748470372
+        },
+        "negative": {
+          "silhouette_iou_min": 0.8580934695140823,
+          "silhouette_iou_mean": 0.9304362989521032,
+          "occlusion_order_agreement_mean": 0.9464770239635932
+        }
+      },
+      "judge": {
+        "positive_verdict": "PASS",
+        "positive_failures": [],
+        "negative_verdict": "FAIL",
+        "negative_failures": [
+          "silhouette_iou_mean=0.930436 < 0.9366",
+          "occlusion_order_agreement_mean=0.946477 < 0.9656"
+        ],
+        "positive_metrics": {
+          "silhouette_iou_min": 0.8732579542466474,
+          "silhouette_iou_mean": 0.9428068434356732,
+          "occlusion_order_agreement_mean": 0.9848191748470372
+        },
+        "negative_metrics": {
+          "silhouette_iou_min": 0.8580934695140823,
+          "silhouette_iou_mean": 0.9304362989521032,
+          "occlusion_order_agreement_mean": 0.9464770239635932
+        }
+      },
+      "separates": true,
+      "seconds": 10.0
+    },
+    "A17": {
+      "thresholds": {
+        "silhouette_iou_min": 0.6488,
+        "silhouette_edge_p95_px_max": 43.1138,
+        "occlusion_order_agreement_min": null,
+        "depth_edge_p95_px_max": null,
+        "depth_edge_views_min": 8,
+        "silhouette_iou_mean_min": 0.8851,
+        "occlusion_order_agreement_mean_min": 0.9852,
+        "hole_alpha_p95_max": null
+      },
+      "fit": {
+        "positive": {
+          "silhouette_iou_min": 0.8243912722673131,
+          "silhouette_iou_mean": 0.8929721911122122,
+          "occlusion_order_agreement_mean": 0.9981523638442757
+        },
+        "negative": {
+          "silhouette_iou_min": 0.8141870684243565,
+          "silhouette_iou_mean": 0.8772724359586141,
+          "occlusion_order_agreement_mean": 0.9721553390651578
+        }
+      },
+      "judge": {
+        "positive_verdict": "PASS",
+        "positive_failures": [],
+        "negative_verdict": "FAIL",
+        "negative_failures": [
+          "silhouette_iou_mean=0.877272 < 0.8851",
+          "occlusion_order_agreement_mean=0.972155 < 0.9852"
+        ],
+        "positive_metrics": {
+          "silhouette_iou_min": 0.8243912722673131,
+          "silhouette_iou_mean": 0.8929721911122122,
+          "occlusion_order_agreement_mean": 0.9981523638442757
+        },
+        "negative_metrics": {
+          "silhouette_iou_min": 0.8141870684243565,
+          "silhouette_iou_mean": 0.8772724359586141,
+          "occlusion_order_agreement_mean": 0.9721553390651578
+        }
+      },
+      "separates": true,
+      "seconds": 10.2
+    },
+    "A18": {
+      "thresholds": {
+        "silhouette_iou_min": 0.7791,
+        "silhouette_edge_p95_px_max": 50.636,
+        "occlusion_order_agreement_min": null,
+        "depth_edge_p95_px_max": null,
+        "depth_edge_views_min": 8,
+        "silhouette_iou_mean_min": 0.9183,
+        "occlusion_order_agreement_mean_min": 0.9585,
+        "hole_alpha_p95_max": null
+      },
+      "fit": {
+        "positive": {
+          "silhouette_iou_min": 0.8895298301066772,
+          "silhouette_iou_mean": 0.9248972276010216,
+          "occlusion_order_agreement_mean": 0.9918202594879684
+        },
+        "negative": {
+          "silhouette_iou_min": 0.8672572613522549,
+          "silhouette_iou_mean": 0.9117951681135429,
+          "occlusion_order_agreement_mean": 0.9251840870245636
+        }
+      },
+      "judge": {
+        "positive_verdict": "PASS",
+        "positive_failures": [],
+        "negative_verdict": "FAIL",
+        "negative_failures": [
+          "silhouette_iou_mean=0.911795 < 0.9183",
+          "occlusion_order_agreement_mean=0.925184 < 0.9585"
+        ],
+        "positive_metrics": {
+          "silhouette_iou_min": 0.8895298301066772,
+          "silhouette_iou_mean": 0.9248972276010216,
+          "occlusion_order_agreement_mean": 0.9918202594879684
+        },
+        "negative_metrics": {
+          "silhouette_iou_min": 0.8672572613522549,
+          "silhouette_iou_mean": 0.9117951681135429,
+          "occlusion_order_agreement_mean": 0.9251840870245636
+        }
+      },
+      "separates": true,
+      "seconds": 9.9
+    },
+    "A19": {
+      "thresholds": {
+        "silhouette_iou_min": 0.5716,
+        "silhouette_edge_p95_px_max": 182.6034,
+        "occlusion_order_agreement_min": null,
+        "depth_edge_p95_px_max": null,
+        "depth_edge_views_min": 8,
+        "silhouette_iou_mean_min": 0.8564,
+        "occlusion_order_agreement_mean_min": 0.9673,
+        "hole_alpha_p95_max": null
+      },
+      "fit": {
+        "positive": {
+          "silhouette_iou_min": 0.7857981583338484,
+          "silhouette_iou_mean": 0.871008484304141,
+          "occlusion_order_agreement_mean": 0.9890600452398138
+        },
+        "negative": {
+          "silhouette_iou_min": 0.754244915101698,
+          "silhouette_iou_mean": 0.8418468163684534,
+          "occlusion_order_agreement_mean": 0.9454913850354985
+        }
+      },
+      "judge": {
+        "positive_verdict": "PASS",
+        "positive_failures": [],
+        "negative_verdict": "FAIL",
+        "negative_failures": [
+          "silhouette_iou_mean=0.841847 < 0.8564",
+          "occlusion_order_agreement_mean=0.945491 < 0.9673"
+        ],
+        "positive_metrics": {
+          "silhouette_iou_min": 0.7857981583338484,
+          "silhouette_iou_mean": 0.871008484304141,
+          "occlusion_order_agreement_mean": 0.9890600452398138
+        },
+        "negative_metrics": {
+          "silhouette_iou_min": 0.754244915101698,
+          "silhouette_iou_mean": 0.8418468163684534,
+          "occlusion_order_agreement_mean": 0.9454913850354985
+        }
+      },
+      "separates": true,
+      "seconds": 10.2
+    },
+    "A20": {
+      "thresholds": {
+        "silhouette_iou_min": 0.6542,
+        "silhouette_edge_p95_px_max": 42.3792,
+        "occlusion_order_agreement_min": null,
+        "depth_edge_p95_px_max": null,
+        "depth_edge_views_min": 8,
+        "silhouette_iou_mean_min": 0.8875,
+        "occlusion_order_agreement_mean_min": 0.9836,
+        "hole_alpha_p95_max": null
+      },
+      "fit": {
+        "positive": {
+          "silhouette_iou_min": 0.8270939086294417,
+          "silhouette_iou_mean": 0.895958519137279,
+          "occlusion_order_agreement_mean": 0.998888240023259
+        },
+        "negative": {
+          "silhouette_iou_min": 0.8168348045397226,
+          "silhouette_iou_mean": 0.8791208557023955,
+          "occlusion_order_agreement_mean": 0.9683976596149475
+        }
+      },
+      "judge": {
+        "positive_verdict": "PASS",
+        "positive_failures": [],
+        "negative_verdict": "FAIL",
+        "negative_failures": [
+          "silhouette_iou_mean=0.879121 < 0.8875",
+          "occlusion_order_agreement_mean=0.968398 < 0.9836"
+        ],
+        "positive_metrics": {
+          "silhouette_iou_min": 0.8270939086294417,
+          "silhouette_iou_mean": 0.895958519137279,
+          "occlusion_order_agreement_mean": 0.998888240023259
+        },
+        "negative_metrics": {
+          "silhouette_iou_min": 0.8168348045397226,
+          "silhouette_iou_mean": 0.8791208557023955,
+          "occlusion_order_agreement_mean": 0.9683976596149475
+        }
+      },
+      "separates": true,
+      "seconds": 10.2
+    }
+  },
+  "summary": {
+    "separates": [
+      "A01",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14",
+      "A15",
+      "A16",
+      "A17",
+      "A18",
+      "A19",
+      "A20"
+    ],
+    "does_not_separate": [],
+    "n_separating": 14,
+    "n_total": 14
+  }
+}

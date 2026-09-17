@@ -129,13 +129,32 @@ def inertial_from_mjcf(mjcf_path) -> dict:
     try:
         pos = [float(v) for v in node.get("pos", "0 0 0").split()]
         mass = float(node.get("mass"))
-        diag = [float(v) for v in node.get("diaginertia").split()]
+        frame = "diaginertia"
+        if node.get("diaginertia") is not None:
+            diag = [float(v) for v in node.get("diaginertia").split()]
+        elif node.get("fullinertia") is not None:
+            # MJCF allows either spelling and the W6 batch writes the full
+            # tensor, which is exact -- a body whose principal axes are not the
+            # body axes cannot be stated as a diagonal without also stating a
+            # quaternion.  The harness's own scene writes `diaginertia`, so what
+            # it can use is the principal moments; the orientation is dropped
+            # here and `inertia_frame` says so rather than leaving a reader to
+            # assume the tensor survived.
+            ixx, iyy, izz, ixy, ixz, iyz = (
+                float(v) for v in node.get("fullinertia").split())
+            m = np.array([[ixx, ixy, ixz], [ixy, iyy, iyz], [ixz, iyz, izz]])
+            diag = [float(v) for v in np.linalg.eigvalsh(m)]
+            frame = "principal moments of fullinertia; orientation dropped"
+        else:
+            return {"verdict": ERROR,
+                    "reason": "<inertial> has neither diaginertia nor fullinertia"}
     except (TypeError, ValueError) as exc:
         return {"verdict": ERROR, "reason": "malformed <inertial>: %s" % exc}
     if len(pos) != 3 or len(diag) != 3:
         return {"verdict": ERROR, "reason": "<inertial> needs 3-vectors"}
     return {"verdict": "PASS", "com": pos, "mass_kg": mass,
-            "inertia_diag": diag, "source": str(mjcf_path), "reason": ""}
+            "inertia_diag": diag, "inertia_frame": frame,
+            "source": str(mjcf_path), "reason": ""}
 
 
 def width_along(mesh, azimuth_deg: float, z_world: float, lift_to_floor: float,

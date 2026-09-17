@@ -1,0 +1,94 @@
+{
+  "appearance": {
+    "T_object_splat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "artifact": {
+      "bytes": 8400276,
+      "path": "A12_gs_dense300.npz",
+      "sha256": "78a97120f72b08ad1abea4a95143db4918876fd60eae8937f46fea1c46baecd2"
+    },
+    "color_encoding": "direct_linear_rgb"
+  },
+  "asset_id": "A12",
+  "physics": {
+    "canonical_mesh": {
+      "bytes": 8005836,
+      "path": "/root/w6_run/physics/A12/canonical_solid.obj",
+      "sha256": "e0b3ba8a56805a906303c98968af58a25cc1e1ff835cb9c489615917ae988f03"
+    },
+    "collision_hulls": [
+      {
+        "bytes": 23883,
+        "path": "/root/w6_run/physics/A12/coacd/assets/canonical_solid-e0b3ba8a56/part_000.obj",
+        "sha256": "e1cadaef0a5cd7adfe721826c718edf083a406ac71ed9b1647f4c4be62806f5e"
+      }
+    ],
+    "hull_count": 1,
+    "mjcf": {
+      "bytes": 1156,
+      "path": "A12.xml",
+      "sha256": "9ce62100c7b0400668ea8420b223b3da16755c4fdd227d83ffe9c3d39cd22a5d"
+    },
+    "properties": {
+      "canonical_volume_m3": 0.0001170809600427843,
+      "inertia_diag_kg_m2": [
+        2.7077060462307983e-06,
+        6.425643956645678e-06,
+        7.702895715377004e-06
+      ],
+      "inertia_full_object_frame": [
+        2.7078071957539124e-06,
+        6.426746082769253e-06,
+        7.701692439730311e-06,
+        -1.815282578935179e-08,
+        -7.724261143738633e-09,
+        -3.901830205781483e-08
+      ],
+      "inertia_source": "repaired watertight mesh, rescaled to the simulated mass",
+      "mass_kg": 0.010186157088,
+      "source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/chocolate_pudding/chocolate_pudding.xml",
+      "standalone_mass_kg": 0.021602724971348568
+    }
+  },
+  "provenance": {
+    "appearance_artifact_sha256": "78a97120f72b08ad1abea4a95143db4918876fd60eae8937f46fea1c46baecd2",
+    "appearance_release_reason": "300-view fit @8333 on this asset's own renders (39.882 dB); geometry gate not scored for this population",
+    "appearance_release_status": "candidate",
+    "batch": "W6 stable_hope_objects family, batch_asset_pipeline.py",
+    "candidate_id": "chocolate_pudding",
+    "canonical_geometry_hash": "4a06d066579c0a73",
+    "coacd_directory": "canonical_solid-e0b3ba8a56",
+    "qa_report": {
+      "bytes": 1525,
+      "path": "A12_qa.json",
+      "sha256": "a54b02bf191a0674b222fc8b2c3a3d75bc6b4f394747d66e697f3ae0c254fdae"
+    },
+    "run_dir": "/root/w6_run",
+    "source_family": "LIBERO/stable_hope_objects"
+  },
+  "schema": "gen2sim2real_asset_package_v1"
+}

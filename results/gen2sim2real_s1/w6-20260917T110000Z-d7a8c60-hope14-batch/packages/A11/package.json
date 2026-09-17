@@ -1,0 +1,94 @@
+{
+  "appearance": {
+    "T_object_splat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "artifact": {
+      "bytes": 8400276,
+      "path": "A11_gs_dense300.npz",
+      "sha256": "bfeb559f58608083bcfa7b9d7435a505688a84fc84f8e37ad9aedf5072762c9d"
+    },
+    "color_encoding": "direct_linear_rgb"
+  },
+  "asset_id": "A11",
+  "physics": {
+    "canonical_mesh": {
+      "bytes": 6611949,
+      "path": "/root/w6_run/physics/A11/canonical_solid.obj",
+      "sha256": "44bb5b88e91bce93514d05ca08f09bee60507e59e75a02f112a525cc675b1ab8"
+    },
+    "collision_hulls": [
+      {
+        "bytes": 18205,
+        "path": "/root/w6_run/physics/A11/coacd/assets/canonical_solid-44bb5b88e9/part_000.obj",
+        "sha256": "ab57b817b4c75b17677127f5393819b3d453983eb3758b2f65d1aef8f3df155d"
+      }
+    ],
+    "hull_count": 1,
+    "mjcf": {
+      "bytes": 1162,
+      "path": "A11.xml",
+      "sha256": "b894c358edbaa8d4ec658ac80fd6c009d3b55a8fffaf30c48310fc2e24d90fce"
+    },
+    "properties": {
+      "canonical_volume_m3": 5.2293521936965384e-05,
+      "inertia_diag_kg_m2": [
+        7.881072490883782e-07,
+        2.684058689645052e-06,
+        3.2025154257535334e-06
+      ],
+      "inertia_full_object_frame": [
+        7.881169850488001e-07,
+        2.6840644229002285e-06,
+        3.2024999565379363e-06,
+        -7.378629242368451e-10,
+        4.776993057959934e-09,
+        -1.7648624217029842e-09
+      ],
+      "inertia_source": "repaired watertight mesh, rescaled to the simulated mass",
+      "mass_kg": 0.005247177842399999,
+      "source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/butter/butter.xml",
+      "standalone_mass_kg": 0.010310277342361202
+    }
+  },
+  "provenance": {
+    "appearance_artifact_sha256": "bfeb559f58608083bcfa7b9d7435a505688a84fc84f8e37ad9aedf5072762c9d",
+    "appearance_release_reason": "300-view fit @8333 on this asset's own renders (39.539 dB); geometry gate not scored for this population",
+    "appearance_release_status": "candidate",
+    "batch": "W6 stable_hope_objects family, batch_asset_pipeline.py",
+    "candidate_id": "butter",
+    "canonical_geometry_hash": "c0f4784fe4979a76",
+    "coacd_directory": "canonical_solid-44bb5b88e9",
+    "qa_report": {
+      "bytes": 1522,
+      "path": "A11_qa.json",
+      "sha256": "8a01cc64b091d32b73c58dfe82544420e9785a18c4a0da2a4853f3b5e146c367"
+    },
+    "run_dir": "/root/w6_run",
+    "source_family": "LIBERO/stable_hope_objects"
+  },
+  "schema": "gen2sim2real_asset_package_v1"
+}

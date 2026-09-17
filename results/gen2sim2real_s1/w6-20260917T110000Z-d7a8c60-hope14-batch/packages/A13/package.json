@@ -1,0 +1,94 @@
+{
+  "appearance": {
+    "T_object_splat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "artifact": {
+      "bytes": 8400276,
+      "path": "A13_gs_dense300.npz",
+      "sha256": "bdebd7dc9ba2c9715ed53f05f43ee9bde1de8aa543d917d72742bf7b1af35358"
+    },
+    "color_encoding": "direct_linear_rgb"
+  },
+  "asset_id": "A13",
+  "physics": {
+    "canonical_mesh": {
+      "bytes": 8280364,
+      "path": "/root/w6_run/physics/A13/canonical_solid.obj",
+      "sha256": "6bfe8ded35972df7562423351c310bb2c37c090177329c152ff2489897d6ffb4"
+    },
+    "collision_hulls": [
+      {
+        "bytes": 15039,
+        "path": "/root/w6_run/physics/A13/coacd/assets/canonical_solid-6bfe8ded35/part_000.obj",
+        "sha256": "a74354e7a53b84324b345a5bb991df1161a80bcd82fd44a07e2793a856a92979"
+      }
+    ],
+    "hull_count": 1,
+    "mjcf": {
+      "bytes": 1155,
+      "path": "A13.xml",
+      "sha256": "29e8e30c8c61c59883f8ab69b15fbaf66958bbe347465f4043010b3042743987"
+    },
+    "properties": {
+      "canonical_volume_m3": 9.741483043322396e-05,
+      "inertia_diag_kg_m2": [
+        3.288826718806784e-06,
+        5.7130260871653735e-06,
+        8.403595267938498e-06
+      ],
+      "inertia_full_object_frame": [
+        5.712934257743275e-06,
+        3.289174345186124e-06,
+        8.403339470981255e-06,
+        -1.5145786845763268e-08,
+        2.9750265922635724e-09,
+        3.595291451471154e-08
+      ],
+      "inertia_source": "repaired watertight mesh, rescaled to the simulated mass",
+      "mass_kg": 0.009642613248,
+      "source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cookies/cookies.xml",
+      "standalone_mass_kg": 0.019057359526716208
+    }
+  },
+  "provenance": {
+    "appearance_artifact_sha256": "bdebd7dc9ba2c9715ed53f05f43ee9bde1de8aa543d917d72742bf7b1af35358",
+    "appearance_release_reason": "300-view fit @8333 on this asset's own renders (38.188 dB); geometry gate not scored for this population",
+    "appearance_release_status": "candidate",
+    "batch": "W6 stable_hope_objects family, batch_asset_pipeline.py",
+    "candidate_id": "cookies",
+    "canonical_geometry_hash": "3170001c0f4bcceb",
+    "coacd_directory": "canonical_solid-6bfe8ded35",
+    "qa_report": {
+      "bytes": 1504,
+      "path": "A13_qa.json",
+      "sha256": "f9f5e4010165e798c0a61ddafca4aadd437e8930c7d377b340581f4dad18b34b"
+    },
+    "run_dir": "/root/w6_run",
+    "source_family": "LIBERO/stable_hope_objects"
+  },
+  "schema": "gen2sim2real_asset_package_v1"
+}

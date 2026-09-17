@@ -1,0 +1,55 @@
+{
+  "appearance_fit": {
+    "train_views": 300,
+    "iters": 8333,
+    "points": 149976,
+    "psnr_mean": 38.34209048008468,
+    "psnr_min": 29.39033701249957,
+    "ssim_mean": 0.9723988175392151,
+    "floater_frac_mean": 0.007512296722219882,
+    "floater_frac_max": 0.019086623908507842
+  },
+  "geometry_gate": {
+    "status": "NOT_SCORED",
+    "note": "gate v4 thresholds were calibrated on A01/A04/A07 only (audit F06); scoring this population is a separate step"
+  },
+  "physics": {
+    "repaired": {
+      "faces": 213224,
+      "watertight": true,
+      "euler": -38,
+      "volume_cm3": 268.47870742200956,
+      "pitch_m": 0.0005768827674595701,
+      "surface_voxels": 93719,
+      "filled_voxels": 1398318,
+      "volume_fraction_of_bbox": 0.9486055314240275,
+      "components": 6,
+      "kept_volume_fraction": 0.9999216456113824
+    },
+    "coacd": {
+      "seconds": 1.5,
+      "hulls": 1,
+      "args": [
+        "--threshold",
+        "0.02",
+        "--real-metric",
+        "--no-merge"
+      ]
+    },
+    "extents_mm": [
+      86.45635899999999,
+      116.37939,
+      28.126593999999997
+    ]
+  },
+  "mass": {
+    "simulated_kg": 0.0249620220864,
+    "standalone_kg": 0.0508928080320408,
+    "source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/macaroni_and_cheese/macaroni_and_cheese.xml",
+    "compiled_from_package_mjcf_kg": 0.0249620220864
+  },
+  "identity": {
+    "canonical_geometry_hash": "00c1b3c4339de792",
+    "inventory_bridge_ok": false
+  }
+}

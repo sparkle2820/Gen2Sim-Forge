@@ -1,0 +1,94 @@
+{
+  "appearance": {
+    "T_object_splat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "artifact": {
+      "bytes": 8400276,
+      "path": "A08_gs_dense300.npz",
+      "sha256": "30497869d479423aeb351883d6da9cfa090981e0411f268f94e9f14ca75869b4"
+    },
+    "color_encoding": "direct_linear_rgb"
+  },
+  "asset_id": "A08",
+  "physics": {
+    "canonical_mesh": {
+      "bytes": 16193079,
+      "path": "/root/w6_run/physics/A08/canonical_solid.obj",
+      "sha256": "de662e998ff8cd421d54d7d4310ddd0c74cac87d91541c81d1c80a1f04d90af6"
+    },
+    "collision_hulls": [
+      {
+        "bytes": 44798,
+        "path": "/root/w6_run/physics/A08/coacd/assets/canonical_solid-de662e998f/part_000.obj",
+        "sha256": "f7da1571f9f36169d6084f2c22470f3a22de221eacdc26c2a403d57c8a32a214"
+      }
+    ],
+    "hull_count": 1,
+    "mjcf": {
+      "bytes": 1163,
+      "path": "A08.xml",
+      "sha256": "8055c588e7b6758e030728e160128b42e9a7a4a2419adc27f62c79820ed12ef1"
+    },
+    "properties": {
+      "canonical_volume_m3": 0.0002456602791477144,
+      "inertia_diag_kg_m2": [
+        1.4724595131078546e-05,
+        1.9555103475747968e-05,
+        1.9590435515709817e-05
+      ],
+      "inertia_full_object_frame": [
+        1.9588873268364972e-05,
+        1.4724862744361405e-05,
+        1.955639810980996e-05,
+        3.4191422760150436e-08,
+        6.785649529741304e-09,
+        -1.1432978447323008e-08
+      ],
+      "inertia_source": "repaired watertight mesh, rescaled to the simulated mass",
+      "mass_kg": 0.026632782592000012,
+      "source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/tomato_sauce.xml",
+      "standalone_mass_kg": 0.054483133074879515
+    }
+  },
+  "provenance": {
+    "appearance_artifact_sha256": "30497869d479423aeb351883d6da9cfa090981e0411f268f94e9f14ca75869b4",
+    "appearance_release_reason": "300-view fit @8333 on this asset's own renders (42.248 dB); geometry gate not scored for this population",
+    "appearance_release_status": "candidate",
+    "batch": "W6 stable_hope_objects family, batch_asset_pipeline.py",
+    "candidate_id": "tomato_sauce",
+    "canonical_geometry_hash": "14a35f6bedc07a7c",
+    "coacd_directory": "canonical_solid-de662e998f",
+    "qa_report": {
+      "bytes": 1519,
+      "path": "A08_qa.json",
+      "sha256": "fce3fd6e95580cddc674921486a81cb60a1297234e266e9ba06fbbc018cfb51d"
+    },
+    "run_dir": "/root/w6_run",
+    "source_family": "LIBERO/stable_hope_objects"
+  },
+  "schema": "gen2sim2real_asset_package_v1"
+}

@@ -1,0 +1,378 @@
+{
+ "scene_check": {
+  "akita_black_bowl": {
+   "scene": 0.005591296580799999,
+   "mass_kg": 0.005591296580799999,
+   "standalone_mass_kg": 0.045899781661916564,
+   "ratio_standalone_over_simulated": 8.209148092686089
+  },
+  "alphabet_soup": {
+   "scene": 0.025851445888000014,
+   "mass_kg": 0.025851445888000014,
+   "standalone_mass_kg": 0.05372320409298664,
+   "ratio_standalone_over_simulated": 2.07815084408584
+  },
+  "basket": {
+   "scene": 0.13610692620800002,
+   "mass_kg": 0.13610692620800002,
+   "standalone_mass_kg": 0.5531700694523898,
+   "ratio_standalone_over_simulated": 4.0642315924983095
+  },
+  "black_book": {
+   "scene": 0.04254698649600001,
+   "mass_kg": 0.04254698649600001,
+   "standalone_mass_kg": 0.15588659191391102,
+   "ratio_standalone_over_simulated": 3.6638691656474065
+  },
+  "butter": {
+   "scene": 0.005247177842399999,
+   "mass_kg": 0.005247177842399999,
+   "standalone_mass_kg": 0.010310277342361202,
+   "ratio_standalone_over_simulated": 1.9649186004424426
+  },
+  "chefmate_8_frypan": {
+   "scene": 0.05024708664640001,
+   "mass_kg": 0.05024708664640001,
+   "standalone_mass_kg": 0.2031955889125433,
+   "ratio_standalone_over_simulated": 4.043927767245017
+  },
+  "chocolate_pudding": {
+   "scene": 0.010186157088,
+   "mass_kg": 0.010186157088,
+   "standalone_mass_kg": 0.021602724971348568,
+   "ratio_standalone_over_simulated": 2.120792442598208
+  },
+  "cream_cheese": {
+   "scene": 0.006193808164454399,
+   "mass_kg": 0.006193808164454399,
+   "standalone_mass_kg": 0.012395263265207783,
+   "ratio_standalone_over_simulated": 2.0012346098064304
+  },
+  "desk_caddy": {
+   "scene": 0.277963370932,
+   "mass_kg": 0.277963370932,
+   "standalone_mass_kg": 1.6423763134933085,
+   "ratio_standalone_over_simulated": 5.9086069793530225
+  },
+  "ketchup": {
+   "scene": 0.023216825221600002,
+   "mass_kg": 0.023216825221600002,
+   "standalone_mass_kg": 0.0493297714553163,
+   "ratio_standalone_over_simulated": 2.12474233597718
+  },
+  "milk": {
+   "scene": 0.0316659104568,
+   "mass_kg": 0.0316659104568,
+   "standalone_mass_kg": 0.06850437075585257,
+   "ratio_standalone_over_simulated": 2.163347580020135
+  },
+  "moka_pot": {
+   "scene": 0.0682428110568,
+   "mass_kg": 0.0682428110568,
+   "standalone_mass_kg": 0.1311160232665597,
+   "ratio_standalone_over_simulated": 1.92131627106376
+  },
+  "orange_juice": {
+   "scene": 0.0316659104568,
+   "mass_kg": 0.0316659104568,
+   "standalone_mass_kg": 0.06764708565569194,
+   "ratio_standalone_over_simulated": 2.136274772455351
+  },
+  "plate": {
+   "scene": 0.011522081577600004,
+   "mass_kg": 0.011522081577600004,
+   "standalone_mass_kg": 0.030483259872438436,
+   "ratio_standalone_over_simulated": 2.6456382613798466
+  },
+  "porcelain_mug": {
+   "scene": 0.0164630040816,
+   "mass_kg": 0.0164630040816,
+   "standalone_mass_kg": 0.12060507841733388,
+   "ratio_standalone_over_simulated": 7.325824486196237
+  },
+  "red_coffee_mug": {
+   "scene": 0.029353212985599998,
+   "mass_kg": 0.029353212985599998,
+   "standalone_mass_kg": 0.12397824077738827,
+   "ratio_standalone_over_simulated": 4.223668490335593
+  },
+  "tomato_sauce": {
+   "scene": 0.026632782592000012,
+   "mass_kg": 0.026632782592000012,
+   "standalone_mass_kg": 0.054483133074879515,
+   "ratio_standalone_over_simulated": 2.045716886197435
+  },
+  "white_yellow_mug": {
+   "scene": 0.030911785163199982,
+   "mass_kg": 0.030911785163199982,
+   "standalone_mass_kg": 0.12086439238481707,
+   "ratio_standalone_over_simulated": 3.909977755949997
+  },
+  "wine_bottle": {
+   "scene": 0.015394148066399988,
+   "mass_kg": 0.015394148066399988,
+   "standalone_mass_kg": 0.05091629364805363,
+   "ratio_standalone_over_simulated": 3.3075096737042564
+  },
+  "wine_rack": {
+   "scene": 0.15274812868319998,
+   "mass_kg": 0.15274812868319998,
+   "standalone_mass_kg": 0.616398179052023,
+   "ratio_standalone_over_simulated": 4.035389397996714
+  }
+ },
+ "hope": {
+  "alphabet_soup": {
+   "mass_kg": 0.025851445888000014,
+   "standalone_mass_kg": 0.05372320409298664,
+   "ratio_standalone_over_simulated": 2.07815084408584,
+   "com": [
+    2.8425292393455808e-05,
+    -0.0007999216617960636,
+    -0.002674203775005498
+   ],
+   "inertia_diag": [
+    1.8681309426509866e-05,
+    1.819685111834618e-05,
+    1.3358794712024762e-05
+   ],
+   "visual_geoms_stripped": [
+    "<geom #0 type=mesh>"
+   ]
+  },
+  "bbq_sauce": {
+   "mass_kg": 0.012180310340799999,
+   "standalone_mass_kg": 0.024082296020621827,
+   "ratio_standalone_over_simulated": 1.977149624829683,
+   "com": [
+    0.0,
+    0.0,
+    -0.007598456330072227
+   ],
+   "inertia_diag": [
+    1.211133403258089e-05,
+    1.1158797364315776e-05,
+    2.6031643981164032e-06
+   ],
+   "visual_geoms_stripped": [
+    "<geom #0 type=mesh>"
+   ]
+  },
+  "butter": {
+   "mass_kg": 0.005247177842399999,
+   "standalone_mass_kg": 0.010310277342361202,
+   "ratio_standalone_over_simulated": 1.9649186004424426,
+   "com": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "inertia_diag": [
+    3.22124422650864e-06,
+    2.6703101425205846e-06,
+    8.163157003571335e-07
+   ],
+   "visual_geoms_stripped": [
+    "<geom #0 type=mesh>"
+   ]
+  },
+  "chocolate_pudding": {
+   "mass_kg": 0.010186157088,
+   "standalone_mass_kg": 0.021602724971348568,
+   "ratio_standalone_over_simulated": 2.120792442598208,
+   "com": [
+    -0.0005,
+    0.0,
+    0.00063
+   ],
+   "inertia_diag": [
+    7.281050146805336e-06,
+    6.098024769526472e-06,
+    2.4594466102818913e-06
+   ],
+   "visual_geoms_stripped": [
+    "<geom #0 type=mesh>"
+   ]
+  },
+  "cookies": {
+   "mass_kg": 0.009642613248,
+   "standalone_mass_kg": 0.019057359526716208,
+   "ratio_standalone_over_simulated": 1.9763687536331445,
+   "com": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "inertia_diag": [
+    8.581918398049844e-06,
+    5.769098686792858e-06,
+    3.380833915652506e-06
+   ],
+   "visual_geoms_stripped": [
+    "<geom #0 type=mesh>"
+   ]
+  },
+  "cream_cheese": {
+   "mass_kg": 0.006193808164454399,
+   "standalone_mass_kg": 0.012395263265207783,
+   "ratio_standalone_over_simulated": 2.0012346098064304,
+   "com": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "inertia_diag": [
+    4.34440839921837e-06,
+    3.569412694767001e-06,
+    1.1047214138871006e-06
+   ],
+   "visual_geoms_stripped": [
+    "<geom #0 type=mesh>"
+   ]
+  },
+  "ketchup": {
+   "mass_kg": 0.023216825221600002,
+   "standalone_mass_kg": 0.0493297714553163,
+   "ratio_standalone_over_simulated": 2.12474233597718,
+   "com": [
+    0.0004188661465820266,
+    -0.008980689503065095,
+    0.0007801318085246709
+   ],
+   "inertia_diag": [
+    4.032883440736384e-05,
+    3.7933957820713826e-05,
+    6.991375506432087e-06
+   ],
+   "visual_geoms_stripped": [
+    "<geom #0 type=mesh>"
+   ]
+  },
+  "macaroni_and_cheese": {
+   "mass_kg": 0.0249620220864,
+   "standalone_mass_kg": 0.0508928080320408,
+   "ratio_standalone_over_simulated": 2.038809510539157,
+   "com": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "inertia_diag": [
+    4.295180027162446e-05,
+    2.9501343336991962e-05,
+    1.614300042419529e-05
+   ],
+   "visual_geoms_stripped": [
+    "<geom #0 type=mesh>"
+   ]
+  },
+  "milk": {
+   "mass_kg": 0.0316659104568,
+   "standalone_mass_kg": 0.06850437075585257,
+   "ratio_standalone_over_simulated": 2.163347580020135,
+   "com": [
+    0.0003549935991316505,
+    -0.011979920782136378,
+    1.9445299182540096e-06
+   ],
+   "inertia_diag": [
+    4.3360095285431094e-05,
+    4.3294134999261284e-05,
+    1.4485375989273195e-05
+   ],
+   "visual_geoms_stripped": [
+    "<geom #0 type=mesh>"
+   ]
+  },
+  "new_salad_dressing": {
+   "mass_kg": 0.0217845334248,
+   "standalone_mass_kg": 0.0449331076130501,
+   "ratio_standalone_over_simulated": 2.0626151011293747,
+   "com": [
+    -0.0004573497382271097,
+    -0.005628000972798143,
+    0.00021219135040283465
+   ],
+   "inertia_diag": [
+    3.518858815537441e-05,
+    3.397277858782418e-05,
+    5.1878159166281506e-06
+   ],
+   "visual_geoms_stripped": [
+    "<geom #0 type=mesh>"
+   ]
+  },
+  "orange_juice": {
+   "mass_kg": 0.0316659104568,
+   "standalone_mass_kg": 0.06764708565569194,
+   "ratio_standalone_over_simulated": 2.136274772455351,
+   "com": [
+    -0.0003549935991316505,
+    -0.011979920782136378,
+    -1.9445299182540096e-06
+   ],
+   "inertia_diag": [
+    4.3360095285431094e-05,
+    4.3294134999261284e-05,
+    1.4485375989273195e-05
+   ],
+   "visual_geoms_stripped": [
+    "<geom #0 type=mesh>"
+   ]
+  },
+  "popcorn": {
+   "mass_kg": 0.005208,
+   "standalone_mass_kg": 0.0100025046074755,
+   "ratio_standalone_over_simulated": 1.9206038032787058,
+   "com": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "inertia_diag": [
+    2.433872e-06,
+    1.8418959999999998e-06,
+    9.39176e-07
+   ],
+   "visual_geoms_stripped": [
+    "<geom #0 type=mesh>"
+   ]
+  },
+  "salad_dressing": {
+   "mass_kg": 0.0217845334248,
+   "standalone_mass_kg": 0.0449331076130501,
+   "ratio_standalone_over_simulated": 2.0626151011293747,
+   "com": [
+    -0.0004573497382271097,
+    -0.005628000972798143,
+    0.00021219135040283465
+   ],
+   "inertia_diag": [
+    3.518858815537441e-05,
+    3.397277858782418e-05,
+    5.1878159166281506e-06
+   ],
+   "visual_geoms_stripped": [
+    "<geom #0 type=mesh>"
+   ]
+  },
+  "tomato_sauce": {
+   "mass_kg": 0.026632782592000012,
+   "standalone_mass_kg": 0.054483133074879515,
+   "ratio_standalone_over_simulated": 2.045716886197435,
+   "com": [
+    0.0005742618670012384,
+    -0.0007904998399710579,
+    -0.0023472687685851526
+   ],
+   "inertia_diag": [
+    1.9390130574457614e-05,
+    1.878877700043791e-05,
+    1.3924950900796984e-05
+   ],
+   "visual_geoms_stripped": [
+    "<geom #0 type=mesh>"
+   ]
+  }
+ }
+}

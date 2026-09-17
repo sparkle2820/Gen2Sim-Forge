@@ -1,0 +1,94 @@
+{
+  "appearance": {
+    "T_object_splat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "artifact": {
+      "bytes": 8400276,
+      "path": "A01_gs_dense300.npz",
+      "sha256": "446a9ace67ba3b9bb696c2de85d445f3162d80763c630db16b7f7577689a9adf"
+    },
+    "color_encoding": "direct_linear_rgb"
+  },
+  "asset_id": "A01",
+  "physics": {
+    "canonical_mesh": {
+      "bytes": 6570397,
+      "path": "/root/w6_run/physics/A01/canonical_solid.obj",
+      "sha256": "06f0d03b8836a84c6e5e560d2bb5215f172ce6afa8f1aeddeae7d705d4c2b868"
+    },
+    "collision_hulls": [
+      {
+        "bytes": 19826,
+        "path": "/root/w6_run/physics/A01/coacd/assets/canonical_solid-06f0d03b88/part_000.obj",
+        "sha256": "5dec215d02d074f4c4bcf496de8d782821f48c3b369f5ce381b2554a1705fbd4"
+      }
+    ],
+    "hull_count": 1,
+    "mjcf": {
+      "bytes": 1164,
+      "path": "A01.xml",
+      "sha256": "294377e6a1e65df868c2dcdb8ce67e57760960a6ef933e5ac2b78d1c241401f4"
+    },
+    "properties": {
+      "canonical_volume_m3": 6.413571955623431e-05,
+      "inertia_diag_kg_m2": [
+        1.0743516931901248e-06,
+        3.6405590878293696e-06,
+        4.355358821985399e-06
+      ],
+      "inertia_full_object_frame": [
+        1.0744348580531582e-06,
+        3.640762936705212e-06,
+        4.3550718082465216e-06,
+        -1.3320841142415669e-08,
+        6.855123388489105e-09,
+        -1.3930997146794148e-08
+      ],
+      "inertia_source": "repaired watertight mesh, rescaled to the simulated mass",
+      "mass_kg": 0.006193808164454399,
+      "source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.xml",
+      "standalone_mass_kg": 0.012395263265207783
+    }
+  },
+  "provenance": {
+    "appearance_artifact_sha256": "446a9ace67ba3b9bb696c2de85d445f3162d80763c630db16b7f7577689a9adf",
+    "appearance_release_reason": "300-view fit @8333 on this asset's own renders (38.552 dB); geometry gate not scored for this population",
+    "appearance_release_status": "candidate",
+    "batch": "W6 stable_hope_objects family, batch_asset_pipeline.py",
+    "candidate_id": "cream_cheese",
+    "canonical_geometry_hash": "e9a09cdfee8db8ef",
+    "coacd_directory": "canonical_solid-06f0d03b88",
+    "qa_report": {
+      "bytes": 1518,
+      "path": "A01_qa.json",
+      "sha256": "385d1ef9a73d83cd96939ed671ad921b3a060e5a9c3db1bb2e112e371db82212"
+    },
+    "run_dir": "/root/w6_run",
+    "source_family": "LIBERO/stable_hope_objects"
+  },
+  "schema": "gen2sim2real_asset_package_v1"
+}

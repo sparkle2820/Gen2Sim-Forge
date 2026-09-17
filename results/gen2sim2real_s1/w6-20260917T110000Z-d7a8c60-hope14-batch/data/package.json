@@ -1,0 +1,164 @@
+{
+  "schema": "gen2sim2real_batch_stage_v1",
+  "stage": "package",
+  "pipeline_root": "/root/a07_testrepo/pipeline",
+  "written_at": "2026-09-17T10:05:19Z",
+  "ok": 14,
+  "failed": 0,
+  "assets": [
+    {
+      "asset_id": "A01",
+      "ok": true,
+      "seconds": 0.3,
+      "package": "/root/w6_run/packages/A01/package.json",
+      "hulls": 1,
+      "mass_kg": 0.006193808164454399,
+      "artifact_mb": 8.01,
+      "psnr_mean": 38.55159437247126,
+      "verified": true
+    },
+    {
+      "asset_id": "A08",
+      "ok": true,
+      "seconds": 0.7,
+      "package": "/root/w6_run/packages/A08/package.json",
+      "hulls": 1,
+      "mass_kg": 0.026632782592000012,
+      "artifact_mb": 8.01,
+      "psnr_mean": 42.24813800610137,
+      "verified": true
+    },
+    {
+      "asset_id": "A09",
+      "ok": true,
+      "seconds": 0.6,
+      "package": "/root/w6_run/packages/A09/package.json",
+      "hulls": 1,
+      "mass_kg": 0.025851445888000014,
+      "artifact_mb": 8.01,
+      "psnr_mean": 41.69425976545139,
+      "verified": true
+    },
+    {
+      "asset_id": "A10",
+      "ok": true,
+      "seconds": 0.3,
+      "package": "/root/w6_run/packages/A10/package.json",
+      "hulls": 1,
+      "mass_kg": 0.012180310340799999,
+      "artifact_mb": 8.01,
+      "psnr_mean": 49.74955352868665,
+      "verified": true
+    },
+    {
+      "asset_id": "A11",
+      "ok": true,
+      "seconds": 0.3,
+      "package": "/root/w6_run/packages/A11/package.json",
+      "hulls": 1,
+      "mass_kg": 0.005247177842399999,
+      "artifact_mb": 8.01,
+      "psnr_mean": 39.53885157145791,
+      "verified": true
+    },
+    {
+      "asset_id": "A12",
+      "ok": true,
+      "seconds": 0.4,
+      "package": "/root/w6_run/packages/A12/package.json",
+      "hulls": 1,
+      "mass_kg": 0.010186157088,
+      "artifact_mb": 8.01,
+      "psnr_mean": 39.88204103011735,
+      "verified": true
+    },
+    {
+      "asset_id": "A13",
+      "ok": true,
+      "seconds": 0.3,
+      "package": "/root/w6_run/packages/A13/package.json",
+      "hulls": 1,
+      "mass_kg": 0.009642613248,
+      "artifact_mb": 8.01,
+      "psnr_mean": 38.1876403961006,
+      "verified": true
+    },
+    {
+      "asset_id": "A14",
+      "ok": true,
+      "seconds": 0.3,
+      "package": "/root/w6_run/packages/A14/package.json",
+      "hulls": 1,
+      "mass_kg": 0.023216825221600002,
+      "artifact_mb": 8.01,
+      "psnr_mean": 42.72650490496267,
+      "verified": true
+    },
+    {
+      "asset_id": "A15",
+      "ok": true,
+      "seconds": 0.3,
+      "package": "/root/w6_run/packages/A15/package.json",
+      "hulls": 1,
+      "mass_kg": 0.0249620220864,
+      "artifact_mb": 8.01,
+      "psnr_mean": 38.34209048008468,
+      "verified": true
+    },
+    {
+      "asset_id": "A16",
+      "ok": true,
+      "seconds": 0.3,
+      "package": "/root/w6_run/packages/A16/package.json",
+      "hulls": 1,
+      "mass_kg": 0.0316659104568,
+      "artifact_mb": 8.01,
+      "psnr_mean": 38.74812865797226,
+      "verified": true
+    },
+    {
+      "asset_id": "A17",
+      "ok": true,
+      "seconds": 0.2,
+      "package": "/root/w6_run/packages/A17/package.json",
+      "hulls": 1,
+      "mass_kg": 0.0217845334248,
+      "artifact_mb": 8.01,
+      "psnr_mean": 48.824650522692735,
+      "verified": true
+    },
+    {
+      "asset_id": "A18",
+      "ok": true,
+      "seconds": 0.3,
+      "package": "/root/w6_run/packages/A18/package.json",
+      "hulls": 1,
+      "mass_kg": 0.0316659104568,
+      "artifact_mb": 8.01,
+      "psnr_mean": 39.37335810727967,
+      "verified": true
+    },
+    {
+      "asset_id": "A19",
+      "ok": true,
+      "seconds": 0.3,
+      "package": "/root/w6_run/packages/A19/package.json",
+      "hulls": 1,
+      "mass_kg": 0.005208,
+      "artifact_mb": 8.01,
+      "psnr_mean": 37.80646044134247,
+      "verified": true
+    },
+    {
+      "asset_id": "A20",
+      "ok": true,
+      "seconds": 0.3,
+      "package": "/root/w6_run/packages/A20/package.json",
+      "hulls": 1,
+      "mass_kg": 0.0217845334248,
+      "artifact_mb": 8.01,
+      "psnr_mean": 48.73338262594696,
+      "verified": true
+    }
+  ]
+}

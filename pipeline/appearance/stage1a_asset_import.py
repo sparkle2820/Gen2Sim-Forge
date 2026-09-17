@@ -69,6 +69,15 @@ KNOWN_IDS = ("A01", "A04", "A06", "A07", "G01", "A08")
 ACTIVE_IDS = ("A01", "A04", "A07")
 PILOT_IDS = ACTIVE_IDS  # kept as the historical name used by callers
 
+#: Keys an inventory entry's ``semantic_constraints`` must carry for an asset
+#: this module does not know by heart.  W6 turned a six-asset module into one
+#: that can import a whole family: the pilots keep their frozen constraints in
+#: ``SEMANTIC_CONSTRAINTS`` below, and anything else declares its own in the
+#: inventory it arrives with.  A batch cannot run without stating, per asset,
+#: what the import must preserve -- that is the one thing no generator can
+#: infer and a reviewer has to be able to see.
+REQUIRED_CONSTRAINT_KEYS = ("identity", "task_relevance", "must_preserve", "source")
+
 # Kitchen.xml facts for the toaster wrapper, verified against
 # /home/sparkle1128/sim/mujoco_warp/benchmarks/kitchen/kitchen.xml on 2026-09-05
 # (body line ~3312, mesh line ~121, materials lines ~71-72).
@@ -554,6 +563,60 @@ def diagnose_identity_bridge(
     }
 
 
+def _mass_fields(mjcf_path: Path) -> dict:
+    """Mass, centre of mass and inertia as a task scene would simulate them.
+
+    ``physics_snapshot``'s ``total_mass_kg`` is the STANDALONE compile, which
+    counts the visual mesh's own density -- LIBERO writes ``density="100"`` on
+    it -- while a task scene does not, because robosuite gives visual copies no
+    mass.  The three W1 packages recorded the standalone number and came out
+    2.00x (A01), 7.33x (A04) and 8.21x (A07) heavier than the benchmark
+    simulates.  Both numbers are recorded: consumers must take the simulated
+    one, and the other is what lets a rebuilt package be checked against the one
+    it replaces.
+    """
+    try:
+        from libero_asset_mass import simulated_mass_kg
+        m = simulated_mass_kg(mjcf_path)
+    except Exception as exc:  # a wrapper MJCF, or a family this rule has not met
+        return {"simulated_mass_kg": None,
+                "simulated_mass_unavailable": f"{type(exc).__name__}: {exc}"}
+    return {
+        "simulated_mass_kg": m["mass_kg"],
+        "standalone_mass_kg": m["standalone_mass_kg"],
+        "mass_ratio_standalone_over_simulated": m["ratio_standalone_over_simulated"],
+        "simulated_com_m": m["com"],
+        "simulated_inertia_diag_kg_m2": m["inertia_diag"],
+        "visual_geoms_stripped": m["visual_geoms_stripped"],
+    }
+
+
+def resolve_semantic_constraints(asset_id: str, entry: dict) -> dict:
+    """The frozen constraints for a pilot, the inventory's for anyone else.
+
+    A pilot id is refused an inventory override on purpose: the frozen Stage1 A
+    run and the gates hashed from it must stay reproducible, and an inventory is
+    an input any caller can rewrite.
+    """
+    declared = entry.get("semantic_constraints")
+    if asset_id in SEMANTIC_CONSTRAINTS:
+        if declared is not None:
+            raise SystemExit(
+                f"{asset_id}: semantic constraints for this id are frozen in "
+                "stage1a_asset_import; an inventory may not override them")
+        return dict(SEMANTIC_CONSTRAINTS[asset_id])
+    if not isinstance(declared, dict):
+        raise SystemExit(
+            f"{asset_id}: not one of the ids this module knows "
+            f"({sorted(SEMANTIC_CONSTRAINTS)}), so its inventory entry must "
+            f"carry semantic_constraints with {list(REQUIRED_CONSTRAINT_KEYS)}")
+    missing = [k for k in REQUIRED_CONSTRAINT_KEYS if not declared.get(k)]
+    if missing:
+        raise SystemExit(
+            f"{asset_id}: inventory semantic_constraints is missing {missing}")
+    return dict(declared)
+
+
 def process_asset(asset_id: str, inventory: dict, run_dir: Path) -> dict:
     entry = next(a for a in inventory["assets"] if a["id"] == asset_id)
     out_dir = run_dir / "canonical_asset" / asset_id
@@ -607,7 +670,12 @@ def process_asset(asset_id: str, inventory: dict, run_dir: Path) -> dict:
     # canonical (compiled-MSH-derived) mesh can be compared against the
     # inventory's candidate hash computed on the source OBJ.
     canonical_ghash = geometry_hash(verts)
-    obj_ghash = geometry_hash(entry["mesh_path"])
+    # Some LIBERO assets ship only the compiled `.msh` their MJCF references
+    # -- `cookies` is the one in the hope family -- so there is no source OBJ
+    # to bridge against.  Record that, rather than hashing an MSH through a
+    # loader that cannot read it, or reporting a bridge that was never made.
+    source_obj = entry.get("mesh_path") or None
+    obj_ghash = geometry_hash(source_obj) if source_obj else None
 
     provenance = dict(canon["provenance"])
     provenance.update(
@@ -618,32 +686,34 @@ def process_asset(asset_id: str, inventory: dict, run_dir: Path) -> dict:
             "mjcf_used": str(mjcf_path),
             "mjcf_is_wrapper": asset_id == "A06",
             "source_mjcf": str(source_mjcf),
-            "source_obj": entry["mesh_path"],
+            "source_obj": source_obj,
             "xml_mesh_scale": entry["mjcf_mesh_scale"],
             "xml_view": xml_view,
             "canonical_obj": str(obj_path),
             "canonical_geometry_hash": canonical_ghash,
             "source_obj_geometry_hash": obj_ghash,
-            "inventory_candidate_geometry_hash": entry["candidate_geometry_hash"],
+            "inventory_candidate_geometry_hash": entry.get("candidate_geometry_hash"),
             "identity_bridge": (
-                "MATCH_SOURCE_OBJ"
-                if canonical_ghash == obj_ghash == entry["candidate_geometry_hash"]
+                "SOURCE_OBJ_ABSENT" if source_obj is None
+                else "MATCH_SOURCE_OBJ"
+                if canonical_ghash == obj_ghash == entry.get("candidate_geometry_hash")
                 else "CHECK_MISMATCH_BELOW"
             ),
-            "canonical_matches_candidate_hash": canonical_ghash == entry["candidate_geometry_hash"],
+            "canonical_matches_candidate_hash":
+                canonical_ghash == entry.get("candidate_geometry_hash"),
             "canonical_matches_source_obj_hash": canonical_ghash == obj_ghash,
             "source_files_sha256": {
                 "mjcf_used": sha256_file(mjcf_path),
-                "source_obj": sha256_file(entry["mesh_path"]),
+                **({"source_obj": sha256_file(source_obj)} if source_obj else {}),
             },
         }
     )
-    if canonical_ghash != obj_ghash:
+    if source_obj is not None and canonical_ghash != obj_ghash:
         provenance["identity_bridge_diagnosis"] = diagnose_identity_bridge(
-            entry["mesh_path"], verts, entry["mjcf_mesh_scale"]
+            source_obj, verts, entry["mjcf_mesh_scale"]
         )
 
-    constraints = dict(SEMANTIC_CONSTRAINTS[asset_id])
+    constraints = resolve_semantic_constraints(asset_id, entry)
     constraints["asset_id"] = asset_id
     constraints["license"] = entry.get("source_asset_license", "UNKNOWN")
     if asset_id == "A06":
@@ -687,6 +757,7 @@ def process_asset(asset_id: str, inventory: dict, run_dir: Path) -> dict:
             ),
         },
         "total_mass_kg": snapshot["total_mass_kg"],
+        **_mass_fields(mjcf_path),
     }
 
 
@@ -702,9 +773,16 @@ def main() -> int:
     run_dir.mkdir(parents=True, exist_ok=True)
 
     ids = [a.strip() for a in args.assets.split(",") if a.strip()]
-    unknown = [a for a in ids if a not in KNOWN_IDS]
-    if unknown:
-        raise SystemExit(f"stage1a handles only {KNOWN_IDS}, got {unknown}")
+    # An id this module does not know by heart is allowed when its inventory
+    # entry declares what the import must preserve; `resolve_semantic_constraints`
+    # is that gate and it runs per asset below.  What is checked here is only
+    # that the inventory has an entry at all, because the failure otherwise is a
+    # StopIteration several frames deep.
+    listed = {a["id"] for a in inventory["assets"]}
+    absent = [a for a in ids if a not in listed]
+    if absent:
+        raise SystemExit(
+            f"{args.inventory} has no entry for {absent}; it lists {sorted(listed)}")
 
     results = [process_asset(a, inventory, run_dir) for a in ids]
 

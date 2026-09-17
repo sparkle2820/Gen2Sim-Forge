@@ -1,0 +1,164 @@
+{
+  "schema": "gen2sim2real_batch_stage_v1",
+  "stage": "import",
+  "pipeline_root": "/root/a07_testrepo/pipeline",
+  "written_at": "2026-09-17T09:53:50Z",
+  "ok": 14,
+  "failed": 0,
+  "assets": [
+    {
+      "asset_id": "A01",
+      "ok": true,
+      "seconds": 0.7,
+      "canonical_obj": "/root/w6_run/canonical_asset/A01/canonical.obj",
+      "faces": 16237,
+      "bbox_diag_m": 0.09515950935974718,
+      "simulated_mass_kg": 0.006193808164454399,
+      "identity_bridge": false,
+      "canonical_geometry_hash": "e9a09cdfee8db8ef"
+    },
+    {
+      "asset_id": "A08",
+      "ok": true,
+      "seconds": 0.7,
+      "canonical_obj": "/root/w6_run/canonical_asset/A08/canonical.obj",
+      "faces": 28588,
+      "bbox_diag_m": 0.12731692411907097,
+      "simulated_mass_kg": 0.026632782592000012,
+      "identity_bridge": false,
+      "canonical_geometry_hash": "14a35f6bedc07a7c"
+    },
+    {
+      "asset_id": "A09",
+      "ok": true,
+      "seconds": 0.4,
+      "canonical_obj": "/root/w6_run/canonical_asset/A09/canonical.obj",
+      "faces": 13859,
+      "bbox_diag_m": 0.12807366021143496,
+      "simulated_mass_kg": 0.025851445888000014,
+      "identity_bridge": false,
+      "canonical_geometry_hash": "0c0c1934a4fa0875"
+    },
+    {
+      "asset_id": "A10",
+      "ok": true,
+      "seconds": 0.5,
+      "canonical_obj": "/root/w6_run/canonical_asset/A10/canonical.obj",
+      "faces": 16090,
+      "bbox_diag_m": 0.12900484970040346,
+      "simulated_mass_kg": 0.012180310340799999,
+      "identity_bridge": false,
+      "canonical_geometry_hash": "9f434dbb1bbb82ac"
+    },
+    {
+      "asset_id": "A11",
+      "ok": true,
+      "seconds": 0.4,
+      "canonical_obj": "/root/w6_run/canonical_asset/A11/canonical.obj",
+      "faces": 14395,
+      "bbox_diag_m": 0.08885124264632985,
+      "simulated_mass_kg": 0.005247177842399999,
+      "identity_bridge": false,
+      "canonical_geometry_hash": "c0f4784fe4979a76"
+    },
+    {
+      "asset_id": "A12",
+      "ok": true,
+      "seconds": 0.5,
+      "canonical_obj": "/root/w6_run/canonical_asset/A12/canonical.obj",
+      "faces": 18054,
+      "bbox_diag_m": 0.10156135059933091,
+      "simulated_mass_kg": 0.010186157088,
+      "identity_bridge": false,
+      "canonical_geometry_hash": "4a06d066579c0a73"
+    },
+    {
+      "asset_id": "A13",
+      "ok": true,
+      "seconds": 0.3,
+      "canonical_obj": "/root/w6_run/canonical_asset/A13/canonical.obj",
+      "faces": 17854,
+      "bbox_diag_m": 0.10565134152391598,
+      "simulated_mass_kg": 0.009642613248,
+      "identity_bridge": false,
+      "canonical_geometry_hash": "3170001c0f4bcceb"
+    },
+    {
+      "asset_id": "A14",
+      "ok": true,
+      "seconds": 0.5,
+      "canonical_obj": "/root/w6_run/canonical_asset/A14/canonical.obj",
+      "faces": 15535,
+      "bbox_diag_m": 0.16771134148313202,
+      "simulated_mass_kg": 0.023216825221600002,
+      "identity_bridge": false,
+      "canonical_geometry_hash": "a4a16d11921fd741"
+    },
+    {
+      "asset_id": "A15",
+      "ok": true,
+      "seconds": 0.5,
+      "canonical_obj": "/root/w6_run/canonical_asset/A15/canonical.obj",
+      "faces": 20178,
+      "bbox_diag_m": 0.14768198820199616,
+      "simulated_mass_kg": 0.0249620220864,
+      "identity_bridge": false,
+      "canonical_geometry_hash": "00c1b3c4339de792"
+    },
+    {
+      "asset_id": "A16",
+      "ok": true,
+      "seconds": 0.4,
+      "canonical_obj": "/root/w6_run/canonical_asset/A16/canonical.obj",
+      "faces": 14614,
+      "bbox_diag_m": 0.16226664803114763,
+      "simulated_mass_kg": 0.0316659104568,
+      "identity_bridge": false,
+      "canonical_geometry_hash": "78e69479ca4573d3"
+    },
+    {
+      "asset_id": "A17",
+      "ok": true,
+      "seconds": 0.6,
+      "canonical_obj": "/root/w6_run/canonical_asset/A17/canonical.obj",
+      "faces": 19610,
+      "bbox_diag_m": 0.1665804472461996,
+      "simulated_mass_kg": 0.0217845334248,
+      "identity_bridge": false,
+      "canonical_geometry_hash": "5ead0930f302c726"
+    },
+    {
+      "asset_id": "A18",
+      "ok": true,
+      "seconds": 0.5,
+      "canonical_obj": "/root/w6_run/canonical_asset/A18/canonical.obj",
+      "faces": 19932,
+      "bbox_diag_m": 0.1634087834311751,
+      "simulated_mass_kg": 0.0316659104568,
+      "identity_bridge": false,
+      "canonical_geometry_hash": "bb951232ad74510b"
+    },
+    {
+      "asset_id": "A19",
+      "ok": true,
+      "seconds": 0.4,
+      "canonical_obj": "/root/w6_run/canonical_asset/A19/canonical.obj",
+      "faces": 17982,
+      "bbox_diag_m": 0.07855660331261391,
+      "simulated_mass_kg": 0.005208,
+      "identity_bridge": false,
+      "canonical_geometry_hash": "dc5c3e2dd5f63f73"
+    },
+    {
+      "asset_id": "A20",
+      "ok": true,
+      "seconds": 0.6,
+      "canonical_obj": "/root/w6_run/canonical_asset/A20/canonical.obj",
+      "faces": 19610,
+      "bbox_diag_m": 0.1665804472461996,
+      "simulated_mass_kg": 0.0217845334248,
+      "identity_bridge": false,
+      "canonical_geometry_hash": "5ead0930f302c726"
+    }
+  ]
+}

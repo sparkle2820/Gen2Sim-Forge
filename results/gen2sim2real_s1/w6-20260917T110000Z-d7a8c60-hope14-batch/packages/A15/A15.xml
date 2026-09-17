@@ -1,0 +1,20 @@
+<mujoco model="A15_package">
+  <compiler angle="radian" meshdir=""/>
+  <asset>
+    <mesh name="A15_visual" file="/root/w6_run/physics/A15/canonical_solid.obj"/>
+    <mesh name="A15_hull0" file="/root/w6_run/physics/A15/coacd/assets/canonical_solid-1af371dfc8/part_000.obj"/>
+  </asset>
+  <worldbody>
+    <body name="A15" pos="0 0 0">
+      <freejoint name="A15_free"/>
+      <!-- mass is what a LIBERO task scene simulates for this asset, not the
+           standalone compile of its MJCF: that counts the visual mesh's own
+           density and comes out 2.04x heavier here.  Inertia is the
+           repaired watertight solid's, rescaled to that mass. -->
+      <inertial pos="-0.00037779170562592183 0.00032194876129052743 -0.00014102524046389036" mass="0.0249620220864" fullinertia="2.887853327687725e-05 1.6615808622206323e-05 4.243054544458384e-05 -1.415600419961516e-09 -4.3521641769716824e-08 1.7735298462296685e-08"/>
+      <geom name="A15_visual" type="mesh" mesh="A15_visual" group="2"
+            contype="0" conaffinity="0" density="0"/>
+      <geom name="A15_hull0" type="mesh" mesh="A15_hull0" group="3"/>
+    </body>
+  </worldbody>
+</mujoco>

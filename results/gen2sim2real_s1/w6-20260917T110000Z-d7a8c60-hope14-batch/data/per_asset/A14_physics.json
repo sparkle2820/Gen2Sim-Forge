@@ -1,0 +1,59 @@
+{
+  "source": "/root/w6_run/canonical_asset/A14/canonical.obj",
+  "raw": {
+    "faces": 15535,
+    "watertight": false,
+    "euler": 16
+  },
+  "extents_mm": [
+    64.51376,
+    148.607769,
+    43.368191
+  ],
+  "repaired": {
+    "faces": 168992,
+    "watertight": true,
+    "euler": -30,
+    "volume_cm3": 269.06633120746494,
+    "pitch_m": 0.0006551224295904499,
+    "surface_voxels": 72339,
+    "filled_voxels": 956647,
+    "volume_fraction_of_bbox": 0.6469266774767579,
+    "components": 13,
+    "kept_volume_fraction": 0.9996798161284486
+  },
+  "coacd": {
+    "seconds": 1.3,
+    "hulls": 1,
+    "args": [
+      "--threshold",
+      "0.02",
+      "--real-metric",
+      "--no-merge"
+    ]
+  },
+  "inertial": {
+    "mass_kg": 0.023216825221600002,
+    "mass_source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/ketchup/ketchup.xml",
+    "mass_standalone_kg": 0.0493297714553163,
+    "com_m": [
+      3.064754094022114e-05,
+      -0.010983314674159245,
+      0.00020190991421376291
+    ],
+    "inertia_full": [
+      3.906391913655993e-05,
+      7.801201168037637e-06,
+      4.153888544631266e-05,
+      -5.217231549018651e-08,
+      5.255855062165636e-09,
+      -1.6027526224695407e-07
+    ],
+    "inertia_diag_kg_m2": [
+      7.800352797371452e-06,
+      3.906399388076562e-05,
+      4.153965907277315e-05
+    ],
+    "inertia_source": "repaired watertight mesh, rescaled to the simulated mass"
+  }
+}

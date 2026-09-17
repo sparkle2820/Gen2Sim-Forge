@@ -1,0 +1,525 @@
+{
+  "schema": "stage1a_asset_import_v1",
+  "inventory": "/root/w6_run/asset-inventory-hope14.json",
+  "code_baseline": null,
+  "assets": [
+    {
+      "asset_id": "A01",
+      "candidate_id": "cream_cheese",
+      "mjcf_used": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.xml",
+      "canonical_obj": "/root/w6_run/canonical_asset/A01/canonical.obj",
+      "vertex_count": 48711,
+      "face_count": 16237,
+      "has_texcoords": true,
+      "bbox_diag_m": 0.09515950935974718,
+      "canonical_geometry_hash": "e9a09cdfee8db8ef",
+      "source_obj_geometry_hash": "610d457ec558669d",
+      "canonical_matches_candidate_hash": false,
+      "physics_snapshot_sha256": "ead0d28588f083ed5b096549c04f2cc95c7b46d39bd93a4b74f6bba7a8e62bd4",
+      "joint_count": 0,
+      "site_count": 3,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 1
+      },
+      "total_mass_kg": 0.012395263265,
+      "simulated_mass_kg": 0.006193808164454399,
+      "standalone_mass_kg": 0.012395263265207783,
+      "mass_ratio_standalone_over_simulated": 2.0012346098064304,
+      "simulated_com_m": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "simulated_inertia_diag_kg_m2": [
+        4.34440839921837e-06,
+        3.569412694767001e-06,
+        1.1047214138871006e-06
+      ],
+      "visual_geoms_stripped": [
+        "<geom #0 type=mesh>"
+      ]
+    },
+    {
+      "asset_id": "A08",
+      "candidate_id": "tomato_sauce",
+      "mjcf_used": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/tomato_sauce.xml",
+      "canonical_obj": "/root/w6_run/canonical_asset/A08/canonical.obj",
+      "vertex_count": 85764,
+      "face_count": 28588,
+      "has_texcoords": true,
+      "bbox_diag_m": 0.12731692411907097,
+      "canonical_geometry_hash": "14a35f6bedc07a7c",
+      "source_obj_geometry_hash": "386990872e353c1c",
+      "canonical_matches_candidate_hash": false,
+      "physics_snapshot_sha256": "7b22a769075f81bb91fa5f9d7b72954c8b8ffd13c6571d6148729af245514b2e",
+      "joint_count": 0,
+      "site_count": 3,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 24
+      },
+      "total_mass_kg": 0.054483133075,
+      "simulated_mass_kg": 0.026632782592000012,
+      "standalone_mass_kg": 0.054483133074879515,
+      "mass_ratio_standalone_over_simulated": 2.045716886197435,
+      "simulated_com_m": [
+        0.0005742618670012384,
+        -0.0007904998399710579,
+        -0.0023472687685851526
+      ],
+      "simulated_inertia_diag_kg_m2": [
+        1.9390130574457614e-05,
+        1.878877700043791e-05,
+        1.3924950900796984e-05
+      ],
+      "visual_geoms_stripped": [
+        "<geom #0 type=mesh>"
+      ]
+    },
+    {
+      "asset_id": "A09",
+      "candidate_id": "alphabet_soup",
+      "mjcf_used": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/alphabet_soup/alphabet_soup.xml",
+      "canonical_obj": "/root/w6_run/canonical_asset/A09/canonical.obj",
+      "vertex_count": 41577,
+      "face_count": 13859,
+      "has_texcoords": true,
+      "bbox_diag_m": 0.12807366021143496,
+      "canonical_geometry_hash": "0c0c1934a4fa0875",
+      "source_obj_geometry_hash": "2ded08c87a82d934",
+      "canonical_matches_candidate_hash": false,
+      "physics_snapshot_sha256": "c6c9e5286ee33814c0ddf7049b5a4c110cbb55fd32ac823221e33d96dbe853af",
+      "joint_count": 0,
+      "site_count": 3,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 21
+      },
+      "total_mass_kg": 0.053723204093,
+      "simulated_mass_kg": 0.025851445888000014,
+      "standalone_mass_kg": 0.05372320409298664,
+      "mass_ratio_standalone_over_simulated": 2.07815084408584,
+      "simulated_com_m": [
+        2.8425292393455808e-05,
+        -0.0007999216617960636,
+        -0.002674203775005498
+      ],
+      "simulated_inertia_diag_kg_m2": [
+        1.8681309426509866e-05,
+        1.819685111834618e-05,
+        1.3358794712024762e-05
+      ],
+      "visual_geoms_stripped": [
+        "<geom #0 type=mesh>"
+      ]
+    },
+    {
+      "asset_id": "A10",
+      "candidate_id": "bbq_sauce",
+      "mjcf_used": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/bbq_sauce/bbq_sauce.xml",
+      "canonical_obj": "/root/w6_run/canonical_asset/A10/canonical.obj",
+      "vertex_count": 48270,
+      "face_count": 16090,
+      "has_texcoords": true,
+      "bbox_diag_m": 0.12900484970040346,
+      "canonical_geometry_hash": "9f434dbb1bbb82ac",
+      "source_obj_geometry_hash": "328d94d79d7db4fe",
+      "canonical_matches_candidate_hash": false,
+      "physics_snapshot_sha256": "f9160bf9eea9b0afc3ec924dbb61be26660c2d8dc3a52720e8e03471bc98c03e",
+      "joint_count": 0,
+      "site_count": 3,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 3
+      },
+      "total_mass_kg": 0.024082296021,
+      "simulated_mass_kg": 0.012180310340799999,
+      "standalone_mass_kg": 0.024082296020621827,
+      "mass_ratio_standalone_over_simulated": 1.977149624829683,
+      "simulated_com_m": [
+        0.0,
+        0.0,
+        -0.007598456330072227
+      ],
+      "simulated_inertia_diag_kg_m2": [
+        1.211133403258089e-05,
+        1.1158797364315776e-05,
+        2.6031643981164032e-06
+      ],
+      "visual_geoms_stripped": [
+        "<geom #0 type=mesh>"
+      ]
+    },
+    {
+      "asset_id": "A11",
+      "candidate_id": "butter",
+      "mjcf_used": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/butter/butter.xml",
+      "canonical_obj": "/root/w6_run/canonical_asset/A11/canonical.obj",
+      "vertex_count": 43185,
+      "face_count": 14395,
+      "has_texcoords": true,
+      "bbox_diag_m": 0.08885124264632985,
+      "canonical_geometry_hash": "c0f4784fe4979a76",
+      "source_obj_geometry_hash": "648ae042ea46a3ba",
+      "canonical_matches_candidate_hash": false,
+      "physics_snapshot_sha256": "f952e5efaa2dac7a1fe22e34028b3454ca25233327f6edd9e17d9ebdc2bb275f",
+      "joint_count": 0,
+      "site_count": 3,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 1
+      },
+      "total_mass_kg": 0.010310277342,
+      "simulated_mass_kg": 0.005247177842399999,
+      "standalone_mass_kg": 0.010310277342361202,
+      "mass_ratio_standalone_over_simulated": 1.9649186004424426,
+      "simulated_com_m": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "simulated_inertia_diag_kg_m2": [
+        3.22124422650864e-06,
+        2.6703101425205846e-06,
+        8.163157003571335e-07
+      ],
+      "visual_geoms_stripped": [
+        "<geom #0 type=mesh>"
+      ]
+    },
+    {
+      "asset_id": "A12",
+      "candidate_id": "chocolate_pudding",
+      "mjcf_used": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/chocolate_pudding/chocolate_pudding.xml",
+      "canonical_obj": "/root/w6_run/canonical_asset/A12/canonical.obj",
+      "vertex_count": 54162,
+      "face_count": 18054,
+      "has_texcoords": true,
+      "bbox_diag_m": 0.10156135059933091,
+      "canonical_geometry_hash": "4a06d066579c0a73",
+      "source_obj_geometry_hash": "ea7843f3668783aa",
+      "canonical_matches_candidate_hash": false,
+      "physics_snapshot_sha256": "6c87ec3fab03dcf039f8e676027d3b9b8e15194af051484b4a2e224c9b87466e",
+      "joint_count": 0,
+      "site_count": 3,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 1
+      },
+      "total_mass_kg": 0.021602724971,
+      "simulated_mass_kg": 0.010186157088,
+      "standalone_mass_kg": 0.021602724971348568,
+      "mass_ratio_standalone_over_simulated": 2.120792442598208,
+      "simulated_com_m": [
+        -0.0005,
+        0.0,
+        0.00063
+      ],
+      "simulated_inertia_diag_kg_m2": [
+        7.281050146805336e-06,
+        6.098024769526472e-06,
+        2.4594466102818913e-06
+      ],
+      "visual_geoms_stripped": [
+        "<geom #0 type=mesh>"
+      ]
+    },
+    {
+      "asset_id": "A13",
+      "candidate_id": "cookies",
+      "mjcf_used": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cookies/cookies.xml",
+      "canonical_obj": "/root/w6_run/canonical_asset/A13/canonical.obj",
+      "vertex_count": 53562,
+      "face_count": 17854,
+      "has_texcoords": true,
+      "bbox_diag_m": 0.10565134152391598,
+      "canonical_geometry_hash": "3170001c0f4bcceb",
+      "source_obj_geometry_hash": null,
+      "canonical_matches_candidate_hash": false,
+      "physics_snapshot_sha256": "b221aec04a0a504fb0a958308269707e1c21c00aa3e3c25f78a45d5657f7ce1f",
+      "joint_count": 0,
+      "site_count": 3,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 1
+      },
+      "total_mass_kg": 0.019057359527,
+      "simulated_mass_kg": 0.009642613248,
+      "standalone_mass_kg": 0.019057359526716208,
+      "mass_ratio_standalone_over_simulated": 1.9763687536331445,
+      "simulated_com_m": [
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "simulated_inertia_diag_kg_m2": [
+        8.581918398049844e-06,
+        5.769098686792858e-06,
+        3.380833915652506e-06
+      ],
+      "visual_geoms_stripped": [
+        "<geom #0 type=mesh>"
+      ]
+    },
+    {
+      "asset_id": "A14",
+      "candidate_id": "ketchup",
+      "mjcf_used": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/ketchup/ketchup.xml",
+      "canonical_obj": "/root/w6_run/canonical_asset/A14/canonical.obj",
+      "vertex_count": 46605,
+      "face_count": 15535,
+      "has_texcoords": true,
+      "bbox_diag_m": 0.16771134148313202,
+      "canonical_geometry_hash": "a4a16d11921fd741",
+      "source_obj_geometry_hash": "0a436203e9802c75",
+      "canonical_matches_candidate_hash": false,
+      "physics_snapshot_sha256": "1f4c6d3a98a9ae7e6144ab57d46611931477ae2104f35cb677f10ed8ceda49d5",
+      "joint_count": 0,
+      "site_count": 3,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 12
+      },
+      "total_mass_kg": 0.049329771455,
+      "simulated_mass_kg": 0.023216825221600002,
+      "standalone_mass_kg": 0.0493297714553163,
+      "mass_ratio_standalone_over_simulated": 2.12474233597718,
+      "simulated_com_m": [
+        0.0004188661465820266,
+        -0.008980689503065095,
+        0.0007801318085246709
+      ],
+      "simulated_inertia_diag_kg_m2": [
+        4.032883440736384e-05,
+        3.7933957820713826e-05,
+        6.991375506432087e-06
+      ],
+      "visual_geoms_stripped": [
+        "<geom #0 type=mesh>"
+      ]
+    },
+    {
+      "asset_id": "A15",
+      "candidate_id": "macaroni_and_cheese",
+      "mjcf_used": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/macaroni_and_cheese/macaroni_and_cheese.xml",
+      "canonical_obj": "/root/w6_run/canonical_asset/A15/canonical.obj",
+      "vertex_count": 60534,
+      "face_count": 20178,
+      "has_texcoords": true,
+      "bbox_diag_m": 0.14768198820199616,
+      "canonical_geometry_hash": "00c1b3c4339de792",
+      "source_obj_geometry_hash": "b5f1253de8ad1036",
+      "canonical_matches_candidate_hash": false,
+      "physics_snapshot_sha256": "3123cfeef1be364668b03c9cd6d5a20e893c2a61ad51945a24d05a086d576973",
+      "joint_count": 0,
+      "site_count": 3,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 1
+      },
+      "total_mass_kg": 0.050892808032,
+      "simulated_mass_kg": 0.0249620220864,
+      "standalone_mass_kg": 0.0508928080320408,
+      "mass_ratio_standalone_over_simulated": 2.038809510539157,
+      "simulated_com_m": [
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "simulated_inertia_diag_kg_m2": [
+        4.295180027162446e-05,
+        2.9501343336991962e-05,
+        1.614300042419529e-05
+      ],
+      "visual_geoms_stripped": [
+        "<geom #0 type=mesh>"
+      ]
+    },
+    {
+      "asset_id": "A16",
+      "candidate_id": "milk",
+      "mjcf_used": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/milk/milk.xml",
+      "canonical_obj": "/root/w6_run/canonical_asset/A16/canonical.obj",
+      "vertex_count": 43842,
+      "face_count": 14614,
+      "has_texcoords": true,
+      "bbox_diag_m": 0.16226664803114763,
+      "canonical_geometry_hash": "78e69479ca4573d3",
+      "source_obj_geometry_hash": "73354dd6ebe99cea",
+      "canonical_matches_candidate_hash": false,
+      "physics_snapshot_sha256": "534616aa7126cd58a94507f40c7de37c6b3b71afaa51cca915824a1626f4158a",
+      "joint_count": 0,
+      "site_count": 3,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 4
+      },
+      "total_mass_kg": 0.068504370756,
+      "simulated_mass_kg": 0.0316659104568,
+      "standalone_mass_kg": 0.06850437075585257,
+      "mass_ratio_standalone_over_simulated": 2.163347580020135,
+      "simulated_com_m": [
+        0.0003549935991316505,
+        -0.011979920782136378,
+        1.9445299182540096e-06
+      ],
+      "simulated_inertia_diag_kg_m2": [
+        4.3360095285431094e-05,
+        4.3294134999261284e-05,
+        1.4485375989273195e-05
+      ],
+      "visual_geoms_stripped": [
+        "<geom #0 type=mesh>"
+      ]
+    },
+    {
+      "asset_id": "A17",
+      "candidate_id": "new_salad_dressing",
+      "mjcf_used": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/new_salad_dressing/new_salad_dressing.xml",
+      "canonical_obj": "/root/w6_run/canonical_asset/A17/canonical.obj",
+      "vertex_count": 58830,
+      "face_count": 19610,
+      "has_texcoords": true,
+      "bbox_diag_m": 0.1665804472461996,
+      "canonical_geometry_hash": "5ead0930f302c726",
+      "source_obj_geometry_hash": "9747ce261850d6a0",
+      "canonical_matches_candidate_hash": false,
+      "physics_snapshot_sha256": "b4ad077f8333039b7dd02210d9869b357dadc65230c17824a5e9095710a29eee",
+      "joint_count": 0,
+      "site_count": 3,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 15
+      },
+      "total_mass_kg": 0.044933107613,
+      "simulated_mass_kg": 0.0217845334248,
+      "standalone_mass_kg": 0.0449331076130501,
+      "mass_ratio_standalone_over_simulated": 2.0626151011293747,
+      "simulated_com_m": [
+        -0.0004573497382271097,
+        -0.005628000972798143,
+        0.00021219135040283465
+      ],
+      "simulated_inertia_diag_kg_m2": [
+        3.518858815537441e-05,
+        3.397277858782418e-05,
+        5.1878159166281506e-06
+      ],
+      "visual_geoms_stripped": [
+        "<geom #0 type=mesh>"
+      ]
+    },
+    {
+      "asset_id": "A18",
+      "candidate_id": "orange_juice",
+      "mjcf_used": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/orange_juice/orange_juice.xml",
+      "canonical_obj": "/root/w6_run/canonical_asset/A18/canonical.obj",
+      "vertex_count": 59796,
+      "face_count": 19932,
+      "has_texcoords": true,
+      "bbox_diag_m": 0.1634087834311751,
+      "canonical_geometry_hash": "bb951232ad74510b",
+      "source_obj_geometry_hash": "909bb6522a5493fd",
+      "canonical_matches_candidate_hash": false,
+      "physics_snapshot_sha256": "b0a1a36ac9eba7f471f557feb738d5bafb68c2f6058c28f932ed294d16969a1c",
+      "joint_count": 0,
+      "site_count": 3,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 4
+      },
+      "total_mass_kg": 0.067647085656,
+      "simulated_mass_kg": 0.0316659104568,
+      "standalone_mass_kg": 0.06764708565569194,
+      "mass_ratio_standalone_over_simulated": 2.136274772455351,
+      "simulated_com_m": [
+        -0.0003549935991316505,
+        -0.011979920782136378,
+        -1.9445299182540096e-06
+      ],
+      "simulated_inertia_diag_kg_m2": [
+        4.3360095285431094e-05,
+        4.3294134999261284e-05,
+        1.4485375989273195e-05
+      ],
+      "visual_geoms_stripped": [
+        "<geom #0 type=mesh>"
+      ]
+    },
+    {
+      "asset_id": "A19",
+      "candidate_id": "popcorn",
+      "mjcf_used": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/popcorn/popcorn.xml",
+      "canonical_obj": "/root/w6_run/canonical_asset/A19/canonical.obj",
+      "vertex_count": 53946,
+      "face_count": 17982,
+      "has_texcoords": true,
+      "bbox_diag_m": 0.07855660331261391,
+      "canonical_geometry_hash": "dc5c3e2dd5f63f73",
+      "source_obj_geometry_hash": "724aeb0555493b97",
+      "canonical_matches_candidate_hash": false,
+      "physics_snapshot_sha256": "6643c5802eb2edec9d131fc0151212a20195578472ac7fabf720254f310578e6",
+      "joint_count": 0,
+      "site_count": 3,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 1
+      },
+      "total_mass_kg": 0.010002504607,
+      "simulated_mass_kg": 0.005208,
+      "standalone_mass_kg": 0.0100025046074755,
+      "mass_ratio_standalone_over_simulated": 1.9206038032787058,
+      "simulated_com_m": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "simulated_inertia_diag_kg_m2": [
+        2.433872e-06,
+        1.8418959999999998e-06,
+        9.39176e-07
+      ],
+      "visual_geoms_stripped": [
+        "<geom #0 type=mesh>"
+      ]
+    },
+    {
+      "asset_id": "A20",
+      "candidate_id": "salad_dressing",
+      "mjcf_used": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/salad_dressing/salad_dressing.xml",
+      "canonical_obj": "/root/w6_run/canonical_asset/A20/canonical.obj",
+      "vertex_count": 58830,
+      "face_count": 19610,
+      "has_texcoords": true,
+      "bbox_diag_m": 0.1665804472461996,
+      "canonical_geometry_hash": "5ead0930f302c726",
+      "source_obj_geometry_hash": "9747ce261850d6a0",
+      "canonical_matches_candidate_hash": false,
+      "physics_snapshot_sha256": "28795ae9f514f949b8d0f2c9724ba772e78f3c3d70a24a0901ec3ed1242d7c91",
+      "joint_count": 0,
+      "site_count": 3,
+      "geom_counts": {
+        "visual_mesh": 1,
+        "collision": 15
+      },
+      "total_mass_kg": 0.044933107613,
+      "simulated_mass_kg": 0.0217845334248,
+      "standalone_mass_kg": 0.0449331076130501,
+      "mass_ratio_standalone_over_simulated": 2.0626151011293747,
+      "simulated_com_m": [
+        -0.0004573497382271097,
+        -0.005628000972798143,
+        0.00021219135040283465
+      ],
+      "simulated_inertia_diag_kg_m2": [
+        3.518858815537441e-05,
+        3.397277858782418e-05,
+        5.1878159166281506e-06
+      ],
+      "visual_geoms_stripped": [
+        "<geom #0 type=mesh>"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "source": "/root/w6_run/canonical_asset/A20/canonical.obj",
+  "raw": {
+    "faces": 19610,
+    "watertight": false,
+    "euler": 19
+  },
+  "extents_mm": [
+    64.03902000000001,
+    147.44063899999998,
+    43.695621
+  ],
+  "repaired": {
+    "faces": 158408,
+    "watertight": true,
+    "euler": -16,
+    "volume_cm3": 238.4507052429067,
+    "pitch_m": 0.0006507048720686045,
+    "surface_voxels": 68477,
+    "filled_voxels": 865474,
+    "volume_fraction_of_bbox": 0.5779487953913968,
+    "components": 6,
+    "kept_volume_fraction": 0.9999782393779157
+  },
+  "coacd": {
+    "seconds": 1.4,
+    "hulls": 1,
+    "args": [
+      "--threshold",
+      "0.02",
+      "--real-metric",
+      "--no-merge"
+    ]
+  },
+  "inertial": {
+    "mass_kg": 0.0217845334248,
+    "mass_source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/salad_dressing/salad_dressing.xml",
+    "mass_standalone_kg": 0.0449331076130501,
+    "com_m": [
+      -0.0006455002544953797,
+      -0.011524741560388563,
+      -0.00021949209882885713
+    ],
+    "inertia_full": [
+      3.706262892941076e-05,
+      6.485842683139821e-06,
+      3.865133309289741e-05,
+      -2.5915710494088767e-07,
+      1.7925144966716052e-08,
+      1.232480347790597e-08
+    ],
+    "inertia_diag_kg_m2": [
+      6.483641485812781e-06,
+      3.706462515440996e-05,
+      3.865153806522525e-05
+    ],
+    "inertia_source": "repaired watertight mesh, rescaled to the simulated mass"
+  }
+}

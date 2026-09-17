@@ -1,0 +1,94 @@
+{
+  "appearance": {
+    "T_object_splat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "artifact": {
+      "bytes": 8400276,
+      "path": "A15_gs_dense300.npz",
+      "sha256": "ecb5464260504e76bd06acbc2cac07de117147467f19d3fc678f3c871fee161b"
+    },
+    "color_encoding": "direct_linear_rgb"
+  },
+  "asset_id": "A15",
+  "physics": {
+    "canonical_mesh": {
+      "bytes": 8129861,
+      "path": "/root/w6_run/physics/A15/canonical_solid.obj",
+      "sha256": "1af371dfc87c07aabe557311b9487bd759450fe6e567dfe36debdb5778ea26d0"
+    },
+    "collision_hulls": [
+      {
+        "bytes": 20825,
+        "path": "/root/w6_run/physics/A15/coacd/assets/canonical_solid-1af371dfc8/part_000.obj",
+        "sha256": "7f62c0d32370e4c665d6b57687776d81fbf57df66699ad3c797ed87ce7f0e116"
+      }
+    ],
+    "hull_count": 1,
+    "mjcf": {
+      "bytes": 1160,
+      "path": "A15.xml",
+      "sha256": "250d17b88d785bb6f4062872a8cd7def5e541302c035ce11f46753b5aca70a18"
+    },
+    "properties": {
+      "canonical_volume_m3": 0.00026847870742200953,
+      "inertia_diag_kg_m2": [
+        1.6615796281081294e-05,
+        2.8878393661169072e-05,
+        4.243069740141704e-05
+      ],
+      "inertia_full_object_frame": [
+        2.887853327687725e-05,
+        1.6615808622206323e-05,
+        4.243054544458384e-05,
+        -1.415600419961516e-09,
+        -4.3521641769716824e-08,
+        1.7735298462296685e-08
+      ],
+      "inertia_source": "repaired watertight mesh, rescaled to the simulated mass",
+      "mass_kg": 0.0249620220864,
+      "source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/macaroni_and_cheese/macaroni_and_cheese.xml",
+      "standalone_mass_kg": 0.0508928080320408
+    }
+  },
+  "provenance": {
+    "appearance_artifact_sha256": "ecb5464260504e76bd06acbc2cac07de117147467f19d3fc678f3c871fee161b",
+    "appearance_release_reason": "300-view fit @8333 on this asset's own renders (38.342 dB); geometry gate not scored for this population",
+    "appearance_release_status": "candidate",
+    "batch": "W6 stable_hope_objects family, batch_asset_pipeline.py",
+    "candidate_id": "macaroni_and_cheese",
+    "canonical_geometry_hash": "00c1b3c4339de792",
+    "coacd_directory": "canonical_solid-1af371dfc8",
+    "qa_report": {
+      "bytes": 1538,
+      "path": "A15_qa.json",
+      "sha256": "23c47176fe95b825d303749749148dae5e7defb74a4d0a81044f70009d27946d"
+    },
+    "run_dir": "/root/w6_run",
+    "source_family": "LIBERO/stable_hope_objects"
+  },
+  "schema": "gen2sim2real_asset_package_v1"
+}

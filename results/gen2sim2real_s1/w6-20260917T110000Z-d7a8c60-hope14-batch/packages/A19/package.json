@@ -1,0 +1,94 @@
+{
+  "appearance": {
+    "T_object_splat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "artifact": {
+      "bytes": 8400276,
+      "path": "A19_gs_dense300.npz",
+      "sha256": "5fc375216dbcc7dbff38bab712588b3817f51acd44cd449e4648014889ec891d"
+    },
+    "color_encoding": "direct_linear_rgb"
+  },
+  "asset_id": "A19",
+  "physics": {
+    "canonical_mesh": {
+      "bytes": 7664855,
+      "path": "/root/w6_run/physics/A19/canonical_solid.obj",
+      "sha256": "4d08202a060ef6b2bd8a108e5db17455407304c5694a27a397067cbdfa75dbe0"
+    },
+    "collision_hulls": [
+      {
+        "bytes": 20596,
+        "path": "/root/w6_run/physics/A19/coacd/assets/canonical_solid-4d08202a06/part_000.obj",
+        "sha256": "270f818e7ae8c11fc0e5de1128cc3349a09e4aa9aae51434f02cc1e9675a6a3a"
+      }
+    ],
+    "hull_count": 1,
+    "mjcf": {
+      "bytes": 1149,
+      "path": "A19.xml",
+      "sha256": "d8ec39a0003a7bba5566d1a815f8a473d116527f03cdf12467c681a4d6602269"
+    },
+    "properties": {
+      "canonical_volume_m3": 4.936271230872823e-05,
+      "inertia_diag_kg_m2": [
+        9.204651903804491e-07,
+        1.8462095703862707e-06,
+        2.468112765863805e-06
+      ],
+      "inertia_full_object_frame": [
+        9.205035207525994e-07,
+        1.8462852166701383e-06,
+        2.467998789207787e-06,
+        5.800964458978185e-09,
+        1.8039317635164022e-09,
+        8.333734072993675e-09
+      ],
+      "inertia_source": "repaired watertight mesh, rescaled to the simulated mass",
+      "mass_kg": 0.005208,
+      "source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/popcorn/popcorn.xml",
+      "standalone_mass_kg": 0.0100025046074755
+    }
+  },
+  "provenance": {
+    "appearance_artifact_sha256": "5fc375216dbcc7dbff38bab712588b3817f51acd44cd449e4648014889ec891d",
+    "appearance_release_reason": "300-view fit @8333 on this asset's own renders (37.806 dB); geometry gate not scored for this population",
+    "appearance_release_status": "candidate",
+    "batch": "W6 stable_hope_objects family, batch_asset_pipeline.py",
+    "candidate_id": "popcorn",
+    "canonical_geometry_hash": "dc5c3e2dd5f63f73",
+    "coacd_directory": "canonical_solid-4d08202a06",
+    "qa_report": {
+      "bytes": 1501,
+      "path": "A19_qa.json",
+      "sha256": "23fa33fa4ab1bb98bbf7edb5710d80b555c1155f9f1924d786a254dba5f4df0d"
+    },
+    "run_dir": "/root/w6_run",
+    "source_family": "LIBERO/stable_hope_objects"
+  },
+  "schema": "gen2sim2real_asset_package_v1"
+}

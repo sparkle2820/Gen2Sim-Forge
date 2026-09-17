@@ -1,0 +1,59 @@
+{
+  "source": "/root/w6_run/canonical_asset/A01/canonical.obj",
+  "raw": {
+    "faces": 16237,
+    "watertight": false,
+    "euler": 11
+  },
+  "extents_mm": [
+    82.872247,
+    42.564631,
+    19.384919
+  ],
+  "repaired": {
+    "faces": 173576,
+    "watertight": true,
+    "euler": -14,
+    "volume_cm3": 64.1357195562343,
+    "pitch_m": 0.00037171683339636436,
+    "surface_voxels": 83782,
+    "filled_voxels": 1248447,
+    "volume_fraction_of_bbox": 0.9377014105880699,
+    "components": 13,
+    "kept_volume_fraction": 0.9997389330340547
+  },
+  "coacd": {
+    "seconds": 1.2,
+    "hulls": 1,
+    "args": [
+      "--threshold",
+      "0.02",
+      "--real-metric",
+      "--no-merge"
+    ]
+  },
+  "inertial": {
+    "mass_kg": 0.006193808164454399,
+    "mass_source": "libero_asset_mass.simulated_mass_kg of /root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.xml",
+    "mass_standalone_kg": 0.012395263265207783,
+    "com_m": [
+      0.00018927364566530646,
+      0.0001398169577468991,
+      -0.00010174898713644858
+    ],
+    "inertia_full": [
+      1.0744348580531582e-06,
+      3.640762936705212e-06,
+      4.3550718082465216e-06,
+      -1.3320841142415669e-08,
+      6.855123388489105e-09,
+      -1.3930997146794148e-08
+    ],
+    "inertia_diag_kg_m2": [
+      1.0743516931901248e-06,
+      3.6405590878293696e-06,
+      4.355358821985399e-06
+    ],
+    "inertia_source": "repaired watertight mesh, rescaled to the simulated mass"
+  }
+}
