@@ -4,6 +4,32 @@
 P0 intentionally records one synchronous main/wrist frame per expected world.
 Each worker owns a separate bundle.  A hidden sibling staging directory is
 published as a whole only after every indexed file and digest is verified.
+
+SCHEMA 2 -- several appearance layers per camera.
+Schema 1 carried exactly one ``RenderedAppearance`` and one
+``manifest_sha256`` per camera, so a scene where two assets both have rendering
+faces did not fit: W2g recorded the grasp target's layer and left the composite
+out, because writing a composite beside one asset's manifest digest would have
+made that field claim something untrue
+(``w2g-20260914T020000Z-ba35294-real-scene/decision.md`` section 5).
+
+Schema 2 records both halves of that, separately:
+
+  ``appearance_layers``  one entry per asset whose rendering face contributes,
+                         each with the KEY that names the asset and its own
+                         ``manifest_sha256``.  Order is the caller's
+                         compositing order, which is information, so it is kept
+                         rather than sorted.
+  ``composite_rgb``      the frame the policy actually consumed.
+
+Both cameras of a record must carry the same layer keys with the same digest
+per key: a scene's assets do not differ between its cameras, and a capture
+where they appear to is a bug worth refusing rather than averaging.
+
+Schema 1 bundles stay readable.  They come back with a single layer named
+``schema_v1_single_layer`` and ``composite_rgb=None`` -- because schema 1 did
+not record one, and inventing it from the layer would fabricate the one thing
+the policy saw.
 """
 from __future__ import annotations
 
@@ -31,18 +57,29 @@ from appearance_renderer import (
 )
 
 
-RECORDER_SCHEMA_VERSION = 1
+RECORDER_SCHEMA_VERSION = 2
+#: Versions this module can READ.  It only ever WRITES the current one; the
+#: older entry exists so archived captures do not become unreadable the day the
+#: schema moves, which is the usual way evidence quietly stops being evidence.
+READABLE_SCHEMA_VERSIONS = (1, 2)
 RECORDER_STATUSES = frozenset({"COMPLETE", "ERROR", "INCOMPLETE"})
 _CAMERA_ROLES = ("main", "wrist")
-_NPZ_KEYS = frozenset({
-    "metadata_json_utf8",
-    "qpos",
-    "qvel",
-    "native_rgb_main",
-    "native_rgb_wrist",
-    "appearance_rgb_main",
-    "appearance_rgb_wrist",
-})
+#: The layer key a schema-1 capture comes back under.  Schema 1 recorded a
+#: manifest digest but no asset key, so this names what is actually known:
+#: which schema it came from, not which asset it was.
+V1_LAYER_KEY = "schema_v1_single_layer"
+_NPZ_FIXED_KEYS = ("metadata_json_utf8", "qpos", "qvel",
+                   "native_rgb_main", "native_rgb_wrist")
+_NPZ_KEYS_V1 = frozenset(_NPZ_FIXED_KEYS) | {
+    "appearance_rgb_main", "appearance_rgb_wrist"}
+
+
+def _layer_array_key(role: str, index: int) -> str:
+    return f"appearance_rgb_{role}_l{index}"
+
+
+def _composite_array_key(role: str) -> str:
+    return f"composite_rgb_{role}"
 
 
 def _is_sha256(value: Any) -> bool:
@@ -181,30 +218,89 @@ def _advance_timeline(record: "PairedFrameRecord", proposed: dict[int, tuple]) -
 
 
 @dataclass(frozen=True, eq=False)
+class AppearanceLayer:
+    """One asset's rendering face for one camera, with the key that names it.
+
+    ``RenderedAppearance`` carries a manifest digest, which says WHICH artifact
+    produced the pixels but not which asset the artifact belongs to.  With one
+    layer per camera that distinction did not matter; with several it is the
+    only way to say that this layer is the mug and that one is the bowl.  The
+    key lives here rather than on ``RenderedAppearance`` because it is a fact
+    about the scene the recorder is describing, not about the render.
+    """
+
+    key: str
+    appearance: RenderedAppearance
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "key", _nonempty("layer key", self.key))
+        if not isinstance(self.appearance, RenderedAppearance):
+            raise TypeError("appearance must be a RenderedAppearance")
+
+
+@dataclass(frozen=True, eq=False)
 class PairedCameraRecord:
-    """One native/appearance camera pair bound to the same calibrated sample."""
+    """One native camera plus every appearance layer bound to the same sample."""
 
     camera: CameraSpec
     native_rgb: np.ndarray
-    appearance: RenderedAppearance
+    appearance_layers: Tuple[AppearanceLayer, ...]
+    composite_rgb: Any = None
 
     def __post_init__(self) -> None:
         if not isinstance(self.camera, CameraSpec):
             raise TypeError("camera must be a CameraSpec")
-        if not isinstance(self.appearance, RenderedAppearance):
-            raise TypeError("appearance must be a RenderedAppearance")
+        layers = tuple(self.appearance_layers)
+        if not layers:
+            raise ValueError("a camera record needs at least one appearance layer")
+        if any(not isinstance(layer, AppearanceLayer) for layer in layers):
+            raise TypeError("appearance_layers must contain only AppearanceLayer values")
+        keys = [layer.key for layer in layers]
+        if len(set(keys)) != len(keys):
+            raise ValueError(
+                f"appearance layer keys must be distinct; got {keys}")
         if self.camera.sample_age_s != 0.0:
             raise ValueError("P0 recorder requires synchronous camera sample_age_s == 0")
-        if self.appearance.frame != self.camera.frame:
-            raise ValueError("native camera and appearance frame stamps disagree")
-        if self.appearance.camera != self.camera:
-            raise ValueError("appearance camera calibration disagrees with native camera")
+        for layer in layers:
+            if layer.appearance.frame != self.camera.frame:
+                raise ValueError(
+                    f"layer {layer.key!r} and the native camera frame stamps disagree")
+            if layer.appearance.camera != self.camera:
+                raise ValueError(
+                    f"layer {layer.key!r} camera calibration disagrees with the native camera")
         expected_shape = (self.camera.height, self.camera.width, 3)
+        object.__setattr__(self, "appearance_layers", layers)
         object.__setattr__(
             self,
             "native_rgb",
             _readonly_rgb("native_rgb", self.native_rgb, expected_shape),
         )
+        if self.composite_rgb is not None:
+            object.__setattr__(
+                self,
+                "composite_rgb",
+                _readonly_rgb("composite_rgb", self.composite_rgb, expected_shape),
+            )
+
+    @property
+    def layer_keys(self) -> Tuple[str, ...]:
+        return tuple(layer.key for layer in self.appearance_layers)
+
+    @property
+    def appearance(self) -> RenderedAppearance:
+        """The single layer, when there is exactly one.
+
+        Refuses instead of picking one when there are several: every caller of
+        this property was written when a camera had one appearance, and silently
+        handing back the first layer would let that code keep running while
+        describing the wrong asset.
+        """
+        if len(self.appearance_layers) != 1:
+            raise ValueError(
+                "this camera carries %d appearance layers (%s); use "
+                "appearance_layers and say which one you mean"
+                % (len(self.appearance_layers), ", ".join(self.layer_keys)))
+        return self.appearance_layers[0].appearance
 
 
 @dataclass(frozen=True)
@@ -228,12 +324,26 @@ class PairedFrameRecord:
         for camera in cameras:
             if camera.camera.frame != self.snapshot.frame:
                 raise ValueError("snapshot and every camera must carry the exact same FrameStamp")
-        backends = {camera.appearance.renderer_backend for camera in cameras}
+        backends = {layer.appearance.renderer_backend
+                    for camera in cameras for layer in camera.appearance_layers}
         if len(backends) != 1:
-            raise ValueError("main and wrist appearance renderer_backend values disagree")
-        manifest_digests = {camera.appearance.manifest_sha256 for camera in cameras}
-        if len(manifest_digests) != 1:
-            raise ValueError("main and wrist appearance manifest digests disagree")
+            raise ValueError("appearance renderer_backend values disagree across layers")
+        # A scene's assets do not differ between its cameras, so the layer keys
+        # and the digest behind each key must match.  Comparing the ORDERED keys
+        # also pins the compositing order, which decides what occludes what.
+        key_orders = {camera.layer_keys for camera in cameras}
+        if len(key_orders) != 1:
+            raise ValueError(
+                "cameras carry different appearance layers: %s"
+                % sorted(key_orders))
+        per_key: dict = {}
+        for camera in cameras:
+            for layer in camera.appearance_layers:
+                seen = per_key.setdefault(layer.key, layer.appearance.manifest_sha256)
+                if seen != layer.appearance.manifest_sha256:
+                    raise ValueError(
+                        f"layer {layer.key!r} has different manifest digests on "
+                        "different cameras")
         object.__setattr__(
             self,
             "cameras",
@@ -247,11 +357,33 @@ class PairedFrameRecord:
 
     @property
     def renderer_backend(self) -> str:
-        return self.cameras[0].appearance.renderer_backend
+        return self.cameras[0].appearance_layers[0].appearance.renderer_backend
+
+    @property
+    def layer_keys(self) -> Tuple[str, ...]:
+        return self.cameras[0].layer_keys
+
+    @property
+    def appearance_manifest_digests(self) -> dict:
+        """Manifest digest per layer key -- the identity of everything rendered."""
+        return {layer.key: layer.appearance.manifest_sha256
+                for layer in self.cameras[0].appearance_layers}
 
     @property
     def appearance_manifest_digest(self) -> str:
-        return self.cameras[0].appearance.manifest_sha256
+        """The single digest, when the record has exactly one layer.
+
+        Raises otherwise.  A capture of a two-asset scene has no single
+        appearance digest, and returning one would be the same untruth schema 1
+        forced W2g to avoid by leaving the composite out.
+        """
+        digests = self.appearance_manifest_digests
+        if len(digests) != 1:
+            raise ValueError(
+                "this record carries %d appearance layers (%s); use "
+                "appearance_manifest_digests"
+                % (len(digests), ", ".join(sorted(digests))))
+        return next(iter(digests.values()))
 
 
 @dataclass(frozen=True)
@@ -293,7 +425,7 @@ class RecorderManifest:
 
     def __post_init__(self) -> None:
         if type(self.schema_version) is not int \
-                or self.schema_version != RECORDER_SCHEMA_VERSION:
+                or self.schema_version not in READABLE_SCHEMA_VERSIONS:
             raise ValueError(
                 f"recorder schema_version must be {RECORDER_SCHEMA_VERSION}; "
                 f"got {self.schema_version!r}"
@@ -380,6 +512,9 @@ class RecorderManifest:
 
 def _record_metadata(record: PairedFrameRecord) -> dict:
     return {
+        # The frame carries its own schema version: a reader handed one npz
+        # should not have to find the bundle manifest to know how to read it.
+        "schema_version": RECORDER_SCHEMA_VERSION,
         "snapshot": {
             "frame": asdict(record.snapshot.frame),
             "instance_poses": [asdict(pose) for pose in record.snapshot.instance_poses],
@@ -390,10 +525,15 @@ def _record_metadata(record: PairedFrameRecord) -> dict:
         "cameras": [
             {
                 "camera": asdict(camera.camera),
-                "appearance": {
-                    "renderer_backend": camera.appearance.renderer_backend,
-                    "manifest_sha256": camera.appearance.manifest_sha256,
-                },
+                "appearance_layers": [
+                    {
+                        "key": layer.key,
+                        "renderer_backend": layer.appearance.renderer_backend,
+                        "manifest_sha256": layer.appearance.manifest_sha256,
+                    }
+                    for layer in camera.appearance_layers
+                ],
+                "has_composite": camera.composite_rgb is not None,
             }
             for camera in record.cameras
         ],
@@ -413,29 +553,74 @@ def _camera_from_dict(payload: Mapping[str, Any]) -> CameraSpec:
         raise ValueError(f"invalid camera metadata: {exc}") from exc
 
 
+def _peek_metadata(archive) -> dict:
+    """The metadata blob, read before the array keys are judged.
+
+    Schema 1 had a fixed key set, so the keys could be checked first.  With a
+    variable number of layers the expected keys ARE the metadata, so it has to
+    be parsed first -- and then the keys are still checked exactly, so a file
+    with an extra array or a missing layer is refused rather than partly read.
+    """
+    if "metadata_json_utf8" not in archive.files:
+        raise ValueError("paired frame archive has no metadata_json_utf8")
+    # The array checks live here, not after the key comparison: computing the
+    # expected keys now READS this blob, so a malformed one has to be reported
+    # as a malformed metadata array rather than as whatever json.loads happens
+    # to say about the bytes it was handed.
+    array = np.asarray(archive["metadata_json_utf8"])
+    if array.dtype != np.uint8:
+        raise ValueError(
+            f"metadata_json_utf8 must have dtype uint8; got {array.dtype}")
+    if array.ndim != 1:
+        raise ValueError(
+            f"metadata_json_utf8 must be one-dimensional; got shape={array.shape}")
+    payload = json.loads(array.tobytes().decode("utf-8"))
+    if not isinstance(payload, Mapping):
+        raise ValueError("paired frame metadata must be a mapping")
+    return dict(payload)
+
+
+def _expected_npz_keys(archive) -> frozenset:
+    metadata = _peek_metadata(archive)
+    version = metadata.get("schema_version", 1)
+    if version not in READABLE_SCHEMA_VERSIONS:
+        raise ValueError(
+            f"paired frame schema_version {version!r} is not one of "
+            f"{list(READABLE_SCHEMA_VERSIONS)}")
+    if version == 1:
+        return _NPZ_KEYS_V1
+    cameras = metadata.get("cameras")
+    if not isinstance(cameras, (list, tuple)) or not cameras:
+        raise ValueError("schema 2 metadata must carry a non-empty camera list")
+    keys = set(_NPZ_FIXED_KEYS)
+    for camera in cameras:
+        if not isinstance(camera, Mapping):
+            raise ValueError("camera metadata must be a mapping")
+        role = (camera.get("camera") or {}).get("camera_role")
+        layers = camera.get("appearance_layers")
+        if role not in _CAMERA_ROLES or not isinstance(layers, (list, tuple)) or not layers:
+            raise ValueError(f"camera metadata for role {role!r} is malformed")
+        keys.add(f"native_rgb_{role}")
+        for index in range(len(layers)):
+            keys.add(_layer_array_key(role, index))
+        if camera.get("has_composite"):
+            keys.add(_composite_array_key(role))
+    return frozenset(keys)
+
+
 def _record_from_npz(path: Path) -> PairedFrameRecord:
     try:
         with np.load(path, allow_pickle=False) as archive:
             keys = frozenset(archive.files)
-            if keys != _NPZ_KEYS:
+            expected = _expected_npz_keys(archive)
+            if keys != expected:
                 raise ValueError(
-                    f"paired frame keys mismatch: missing={sorted(_NPZ_KEYS - keys)}, "
-                    f"unknown={sorted(keys - _NPZ_KEYS)}"
+                    f"paired frame keys mismatch: missing={sorted(expected - keys)}, "
+                    f"unknown={sorted(keys - expected)}"
                 )
-            metadata_array = np.asarray(archive["metadata_json_utf8"])
-            if metadata_array.dtype != np.uint8:
-                raise ValueError(
-                    "metadata_json_utf8 must have dtype uint8; "
-                    f"got {metadata_array.dtype}"
-                )
-            if metadata_array.ndim != 1:
-                raise ValueError(
-                    "metadata_json_utf8 must be one-dimensional; "
-                    f"got shape={metadata_array.shape}"
-                )
-            metadata_bytes = metadata_array.tobytes()
-            metadata = json.loads(metadata_bytes.decode("utf-8"))
-            arrays = {name: np.asarray(archive[name]).copy() for name in _NPZ_KEYS
+            # already validated and parsed by `_expected_npz_keys`
+            metadata = _peek_metadata(archive)
+            arrays = {name: np.asarray(archive[name]).copy() for name in expected
                       if name != "metadata_json_utf8"}
             for vector_name in ("qpos", "qvel"):
                 vector = arrays[vector_name]
@@ -452,12 +637,14 @@ def _record_from_npz(path: Path) -> PairedFrameRecord:
     if not isinstance(metadata, Mapping):
         raise ValueError(f"paired frame metadata in {path} must be a mapping")
     try:
+        version = metadata.get("schema_version", 1)
         metadata = _require_exact_mapping(
             "paired frame metadata",
             metadata,
-            {
-                "snapshot", "cameras", "physics_release_digest", "policy_digest",
-            },
+            ({"snapshot", "cameras", "physics_release_digest", "policy_digest"}
+             if version == 1 else
+             {"schema_version", "snapshot", "cameras",
+              "physics_release_digest", "policy_digest"}),
         )
         snapshot_payload = _require_exact_mapping(
             "snapshot metadata",
@@ -483,27 +670,54 @@ def _record_from_npz(path: Path) -> PairedFrameRecord:
         if not isinstance(metadata["cameras"], (list, tuple)):
             raise ValueError("camera metadata must be a list")
         for camera_metadata in metadata["cameras"]:
-            camera_metadata = _require_exact_mapping(
-                "camera pair metadata", camera_metadata, {"camera", "appearance"}
-            )
-            camera = _camera_from_dict(camera_metadata["camera"])
-            role = camera.camera_role
-            appearance_metadata = _require_exact_mapping(
-                "appearance metadata",
-                camera_metadata["appearance"],
-                {"renderer_backend", "manifest_sha256"},
-            )
-            appearance = RenderedAppearance(
-                frame=camera.frame,
-                camera=camera,
-                renderer_backend=appearance_metadata["renderer_backend"],
-                manifest_sha256=appearance_metadata["manifest_sha256"],
-                rgb=arrays[f"appearance_rgb_{role}"],
-            )
+            if version == 1:
+                camera_metadata = _require_exact_mapping(
+                    "camera pair metadata", camera_metadata, {"camera", "appearance"}
+                )
+                camera = _camera_from_dict(camera_metadata["camera"])
+                role = camera.camera_role
+                appearance_metadata = _require_exact_mapping(
+                    "appearance metadata",
+                    camera_metadata["appearance"],
+                    {"renderer_backend", "manifest_sha256"},
+                )
+                layers = (AppearanceLayer(
+                    key=V1_LAYER_KEY,
+                    appearance=RenderedAppearance(
+                        frame=camera.frame, camera=camera,
+                        renderer_backend=appearance_metadata["renderer_backend"],
+                        manifest_sha256=appearance_metadata["manifest_sha256"],
+                        rgb=arrays[f"appearance_rgb_{role}"])),)
+                composite = None       # schema 1 did not record it; see the header
+            else:
+                camera_metadata = _require_exact_mapping(
+                    "camera pair metadata", camera_metadata,
+                    {"camera", "appearance_layers", "has_composite"},
+                )
+                camera = _camera_from_dict(camera_metadata["camera"])
+                role = camera.camera_role
+                layer_payloads = camera_metadata["appearance_layers"]
+                if not isinstance(layer_payloads, (list, tuple)) or not layer_payloads:
+                    raise ValueError("appearance_layers must be a non-empty list")
+                layers = tuple(
+                    AppearanceLayer(
+                        key=_require_exact_mapping(
+                            "appearance layer metadata", layer_payload,
+                            {"key", "renderer_backend", "manifest_sha256"})["key"],
+                        appearance=RenderedAppearance(
+                            frame=camera.frame, camera=camera,
+                            renderer_backend=layer_payload["renderer_backend"],
+                            manifest_sha256=layer_payload["manifest_sha256"],
+                            rgb=arrays[_layer_array_key(role, index)]))
+                    for index, layer_payload in enumerate(layer_payloads)
+                )
+                composite = (arrays[_composite_array_key(role)]
+                             if camera_metadata["has_composite"] else None)
             cameras.append(PairedCameraRecord(
                 camera=camera,
                 native_rgb=arrays[f"native_rgb_{role}"],
-                appearance=appearance,
+                appearance_layers=layers,
+                composite_rgb=composite,
             ))
         return PairedFrameRecord(
             snapshot=snapshot,
@@ -660,17 +874,27 @@ class PairedRolloutRecorder:
                     _canonical_json_bytes(_record_metadata(record)), dtype=np.uint8
                 )
                 cameras = {camera.camera.camera_role: camera for camera in record.cameras}
+                arrays = {
+                    "metadata_json_utf8": metadata,
+                    "qpos": np.asarray(record.snapshot.qpos, dtype=np.float64),
+                    "qvel": np.asarray(record.snapshot.qvel, dtype=np.float64),
+                }
+                for role, camera in cameras.items():
+                    arrays[f"native_rgb_{role}"] = camera.native_rgb
+                    for index, layer in enumerate(camera.appearance_layers):
+                        arrays[_layer_array_key(role, index)] = layer.appearance.rgb
+                    # The composite is what the policy consumed, so a write
+                    # without one records the inputs of a frame and not the
+                    # frame.  Refused here rather than defaulted, because the
+                    # only safe default would be to invent it.
+                    if camera.composite_rgb is None:
+                        raise ValueError(
+                            "camera %r has no composite_rgb; schema %d records the "
+                            "frame the policy consumed, not only the layers that "
+                            "went into it" % (role, RECORDER_SCHEMA_VERSION))
+                    arrays[_composite_array_key(role)] = camera.composite_rgb
                 with temporary_path.open("wb") as stream:
-                    np.savez_compressed(
-                        stream,
-                        metadata_json_utf8=metadata,
-                        qpos=np.asarray(record.snapshot.qpos, dtype=np.float64),
-                        qvel=np.asarray(record.snapshot.qvel, dtype=np.float64),
-                        native_rgb_main=cameras["main"].native_rgb,
-                        native_rgb_wrist=cameras["wrist"].native_rgb,
-                        appearance_rgb_main=cameras["main"].appearance.rgb,
-                        appearance_rgb_wrist=cameras["wrist"].appearance.rgb,
-                    )
+                    np.savez_compressed(stream, **arrays)
             for temporary_path, final_path in zip(temporary_paths, final_paths):
                 os.replace(temporary_path, final_path)
 

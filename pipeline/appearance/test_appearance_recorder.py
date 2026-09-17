@@ -26,6 +26,7 @@ from appearance_manifest import (  # noqa: E402
     AppearanceAssetManifest,
 )
 from appearance_recorder import (  # noqa: E402
+    AppearanceLayer,
     PairedCameraRecord,
     PairedFrameRecord,
     PairedRolloutRecorder,
@@ -131,10 +132,17 @@ def _paired_record(world_index, manifest, renderer, *, frame=None):
             dtype=np.uint8,
         )
         native_inputs.append(native)
+        appearance = renderer.render(snapshot, camera, manifest)
+        # One layer, so every test below still measures what it was written to
+        # measure; the composite is the layer over the native frame, which is
+        # what a single-asset capture's composite actually is.
+        composite = np.maximum(native, appearance.rgb)
         camera_records.append(PairedCameraRecord(
             camera=camera,
             native_rgb=native,
-            appearance=renderer.render(snapshot, camera, manifest),
+            appearance_layers=(AppearanceLayer(key=manifest.base_key,
+                                               appearance=appearance),),
+            composite_rgb=composite,
         ))
     return (
         PairedFrameRecord(
@@ -304,7 +312,8 @@ def test_camera_pair_rejects_cross_world_or_cross_time_appearance():
         PairedCameraRecord(
             camera=native_camera,
             native_rgb=np.zeros((4, 5, 3), dtype=np.uint8),
-            appearance=wrong_appearance,
+            appearance_layers=(AppearanceLayer(key="A01", appearance=wrong_appearance),),
+            composite_rgb=np.zeros((4, 5, 3), dtype=np.uint8),
         )
 
 
