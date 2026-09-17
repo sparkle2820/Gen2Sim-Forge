@@ -102,8 +102,14 @@ def main() -> int:
     # trimesh writes the .mtl and rewrites the texture next to the obj; the copy
     # above is the one the MJCF and the inventory point at, so both exist and
     # neither depends on trimesh's naming
+    # include_texture=True writes the `vt` lines and `v/vt` faces.  The first
+    # version passed False: the OBJ had no texcoords, MuJoCo painted the 4096²
+    # texture along one axis, and the whole S3 chain -- 416 conditioning renders
+    # and the 3DGS fit scored against them -- ran on a streaked can.  The fit
+    # numbers from that run (38.5 / 40.4 dB) are a fit to streaks and are
+    # withdrawn; see the corrected appearance record.
     obj.write_text(trimesh.exchange.obj.export_obj(
-        m, include_texture=False, include_normals=False))
+        m, include_texture=True, include_normals=False, write_texture=False))
     print("wrote %s (%.1f MB) and %s (%.1f MB)"
           % (obj.name, obj.stat().st_size / 2**20,
              png.name, png.stat().st_size / 2**20), flush=True)
