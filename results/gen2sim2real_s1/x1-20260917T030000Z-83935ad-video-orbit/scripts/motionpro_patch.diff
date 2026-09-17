@@ -1,0 +1,18 @@
+ sgm/modules/diffusionmodules/video_model_flow.py | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+diff --git a/sgm/modules/diffusionmodules/video_model_flow.py b/sgm/modules/diffusionmodules/video_model_flow.py
+index 2841bf1..2f8ea3c 100644
+--- a/sgm/modules/diffusionmodules/video_model_flow.py
++++ b/sgm/modules/diffusionmodules/video_model_flow.py
+@@ -6,7 +6,10 @@ from torch.utils.checkpoint import checkpoint # gradient checkpointing from pyto
+ # from torch.utils.checkpoint import checkpoint as pt_checkpoint # gradient checkpointing from pytorch
+ from functools import partial
+ from typing import List, Optional, Union
+-import deepspeed
++try:
++    import deepspeed  # upstream forgot it in requirements.txt; every use below is commented out
++except ImportError:
++    deepspeed = None
+ # from deepspeed.runtime.activation_checkpointing.checkpointing import checkpoint as ds_checkpoint    # gradient checkpointing from deepspeed
+ 
+ from einops import rearrange

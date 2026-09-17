@@ -523,3 +523,11 @@ made it into `docs/`.
 - `cluster.component_placement: all` lets Ray claim every GPU;
   `CUDA_VISIBLE_DEVICES` does not constrain it. Use an explicit resource rank
   (e.g. `"0"`) to pin a single rank.
+- **The box's non-login shells have no `conda` on PATH** (`/root/miniconda3/bin`).
+  A `nohup bash script.sh` that says `conda activate` fails silently and the
+  `pip install` after it lands in the system Python. Scripts must
+  `source /root/miniconda3/etc/profile.d/conda.sh` first.
+- **Long pip connections from the box are throttled to ~0.55 MB/s** (tuna and
+  aliyun alike) while a fresh curl gets 2–4 MB/s; a torch install takes over an
+  hour. Clone an env that already has the torch you need
+  (`conda create --clone appearance`, 35 s) and pip only the small packages.
