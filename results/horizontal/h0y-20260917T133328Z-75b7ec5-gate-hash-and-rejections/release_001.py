@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = Path("/root/cwmj-horizontal")
+REPO = Path("<lxc>/cwmj-horizontal")
 sys.path.insert(0, str(REPO / "pipeline" / "assets"))
 sys.path.insert(0, str(REPO / "pipeline"))
 

@@ -1,22 +1,22 @@
-  /root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_shape_stage2.py::test_mixing_volume_sources_is_refused returned <class 'str'>.
+  <lxc>/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_shape_stage2.py::test_mixing_volume_sources_is_refused returned <class 'str'>.
   Did you mean to use `assert` instead of `return`?
   See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
     warnings.warn(
 
 pipeline/assets/test_shape_stage2.py::test_invariant_to_rotation_translation_and_uniform_scale
-  /root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_shape_stage2.py::test_invariant_to_rotation_translation_and_uniform_scale returned <class 'dict'>.
+  <lxc>/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_shape_stage2.py::test_invariant_to_rotation_translation_and_uniform_scale returned <class 'dict'>.
   Did you mean to use `assert` instead of `return`?
   See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
     warnings.warn(
 
 pipeline/assets/test_shape_stage2.py::test_discriminates_shapes_a_radial_histogram_confuses
-  /root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_shape_stage2.py::test_discriminates_shapes_a_radial_histogram_confuses returned <class 'dict'>.
+  <lxc>/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_shape_stage2.py::test_discriminates_shapes_a_radial_histogram_confuses returned <class 'dict'>.
   Did you mean to use `assert` instead of `return`?
   See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
     warnings.warn(
 
 pipeline/assets/test_shape_stage2.py::test_sphericity_is_highest_for_a_sphere
-  /root/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_shape_stage2.py::test_sphericity_is_highest_for_a_sphere returned <class 'dict'>.
+  <lxc>/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_shape_stage2.py::test_sphericity_is_highest_for_a_sphere returned <class 'dict'>.
   Did you mean to use `assert` instead of `return`?
   See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
     warnings.warn(

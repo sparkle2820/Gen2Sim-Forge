@@ -1,0 +1,26 @@
+=== control: pristine script rendered twice, 003_cracker_box ===
+  "problems": [
+    "object pixels moved: max abs diff 1"
+  ],
+  "stats": {
+    "object_pixels": 89158,
+    "background_pixels": 2675642,
+    "object_max_abs_diff": 1,
+    "background_max_dev_from_requested": 0
+  },
+  "background_rgb": null,
+  "before_background_field": null
+}
+=== control: pristine script rendered twice, 024_bowl ===
+  "problems": [
+    "object pixels moved: max abs diff 1"
+  ],
+  "stats": {
+    "object_pixels": 113542,
+    "background_pixels": 2651258,
+    "object_max_abs_diff": 1,
+    "background_max_dev_from_requested": 0
+  },
+  "background_rgb": null,
+  "before_background_field": null
+}

@@ -1,12 +1,12 @@
 
 pipeline/assets/test_shape_stage2.py::test_discriminates_shapes_a_radial_histogram_confuses
-  /root/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_shape_stage2.py::test_discriminates_shapes_a_radial_histogram_confuses returned <class 'dict'>.
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_shape_stage2.py::test_discriminates_shapes_a_radial_histogram_confuses returned <class 'dict'>.
   Did you mean to use `assert` instead of `return`?
   See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
     warnings.warn(
 
 pipeline/assets/test_shape_stage2.py::test_sphericity_is_highest_for_a_sphere
-  /root/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_shape_stage2.py::test_sphericity_is_highest_for_a_sphere returned <class 'dict'>.
+  <lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but pipeline/assets/test_shape_stage2.py::test_sphericity_is_highest_for_a_sphere returned <class 'dict'>.
   Did you mean to use `assert` instead of `return`?
   See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
     warnings.warn(

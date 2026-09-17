@@ -1,0 +1,34 @@
+=== V1 ACCEPTANCE 003_cracker_box (before -> after) ===
+  "problems": [
+    "object pixels moved: max abs diff 1"
+  ],
+  "stats": {
+    "object_pixels": 89158,
+    "background_pixels": 2675642,
+    "object_max_abs_diff": 1,
+    "background_max_dev_from_requested": 0
+  },
+  "background_rgb": [
+    0.95,
+    0.95,
+    0.95
+  ],
+  "before_background_field": null
+}
+=== V1 ACCEPTANCE 024_bowl (before -> after) ===
+  "problems": [
+    "object pixels moved: max abs diff 1"
+  ],
+  "stats": {
+    "object_pixels": 113542,
+    "background_pixels": 2651258,
+    "object_max_abs_diff": 1,
+    "background_max_dev_from_requested": 0
+  },
+  "background_rgb": [
+    0.95,
+    0.95,
+    0.95
+  ],
+  "before_background_field": null
+}

@@ -2,6 +2,15 @@
 
 ## 2026-09-16
 
+### H0y — interpreter-independent gate hash, structured import rejections, review kit, release-001
+
+- Reverted `5ad4a27` and replaced the `ast.dump`-based gate-suite hash with a canonical AST form (`pipeline/assets/gate_suite_hash.py`, scheme `canonical-ast-v1`); the frozen v3 value `78867a96…` is identical on Python 3.10.20 and 3.13.13, and `b1a490d..HEAD` plus the pre-patch worktree all canonicalise to `a28ecd2c035cae45…`.
+- Gate semantics are untouched — the only `asset_gates.py` changes are the two mandated imports plus `compute_gate_suite_semantic_sha256` and `assert_gate_suite_frozen`. The new `GATE_SUITE_EQUIVALENT_STAMPS` keeps the v1/v2 stamps valid, so all 273 stamp checks across the 39 released assets pass.
+- Import failures are now structured rejections (`SOURCE_DEFECT`, `COACD_REPAIR_REFUSED`, `MJCF_DEGENERATE_PART`), the CoACD cache keys on `index.json`, and the dead `CSM` import is gone. Re-running the six H1b-2 failures gives `failures: 0` on all six: `072-e_toy_airplane` and `076_timer` are rejected, the other four ingest.
+- `release_001.py` writes `ycb-release-001`: 39 released, 5 held, 4 quarantine tags. `037_scissors` and `037-a_scissors` share one registry key with identical visual and collision hashes — only their MJCF differs.
+- `render_coacd_asset_compare.py` takes `--background-rgb` (default light grey) applied through a segmentation pass that never touches the pixels used for metrics; a new static `results/horizontal/_review_kit/` turns review pages into radio + note forms with JSON export/import.
+- `pipeline/assets` is 277 passed on 3.13 and 277 on 3.10 (from 248), including a cross-interpreter hash test that actually runs instead of skipping.
+
 ### H1b-2 — YCB full set: 85 objects ingested on the LXC and triaged into release-candidate vs quarantine
 
 - Fetched all 85 `google_16k` archives (602.6 MB): GOT 76 / SKIP 9 / FAIL 0, zero byte-size mismatches, `SHA256SUMS` with 85 lines. Serial curl was capped at 30-45 KB/s, so the fetch ran 8-way and finished in about 25 minutes.

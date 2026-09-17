@@ -1,0 +1,237 @@
+{
+  "076_timer": {
+    "rc": "0",
+    "seconds": "1",
+    "ingested": "ingested 0 / 1;  failures: 0;  rejected: 1",
+    "rejections": [
+      {
+        "reason_code": "SOURCE_DEFECT",
+        "detail": "076_timer_google_16k.tgz: expected one textured.obj, found 0"
+      }
+    ],
+    "failures": [],
+    "n_assets": 0,
+    "ladder": []
+  },
+  "072-e_toy_airplane": {
+    "rc": "0",
+    "seconds": "197",
+    "ingested": "ingested 0 / 1;  failures: 0;  rejected: 1",
+    "rejections": [
+      {
+        "reason_code": "MJCF_DEGENERATE_PART",
+        "detail": "Error: mesh volume is too small: ycb_072-e_toy_airplane_col016 . Try setting inertia to shell\nElement name 'ycb_072-e_toy_airplane_col016', id 17, line 0"
+      }
+    ],
+    "failures": [],
+    "n_assets": 0,
+    "ladder": [
+      {
+        "threshold": 0.05,
+        "status": "PASS",
+        "part_count": 31,
+        "params_sha": "19a39953cd3b9b2d5816cada044b226913952d92f29b20746191d3d1ef838671",
+        "normalized_hausdorff": 0.09703638943964202,
+        "under": 0.013202724637942644,
+        "over": 0.022326963955134466,
+        "detail": "Hausdorff 0.02233 of bbox diagonal, 31 parts"
+      }
+    ]
+  },
+  "065-i_cups": {
+    "rc": "0",
+    "seconds": "758",
+    "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+    "rejections": [],
+    "failures": [],
+    "n_assets": 1,
+    "gates": {
+      "coacd": false,
+      "collision": true,
+      "frame": true,
+      "friction": true,
+      "mass": true,
+      "scale": true,
+      "watertight": true
+    },
+    "ladder": [
+      {
+        "threshold": 0.05,
+        "status": "FAIL",
+        "part_count": 42,
+        "params_sha": "19a39953cd3b9b2d5816cada044b226913952d92f29b20746191d3d1ef838671",
+        "normalized_hausdorff": 0.029013797722882664,
+        "under": 0.004774894495018954,
+        "over": 0.02900674820270337,
+        "detail": "normalized symmetric Hausdorff 0.02901 > 0.0265 (the worst LIBERO candidate we accepted)"
+      },
+      {
+        "threshold": 0.03,
+        "status": "FAIL",
+        "part_count": 42,
+        "params_sha": "f4b14f2fd3fcc3806d4ffcb91bdece059e8cc0c9a0a6646e88d03bf199cdb9c3",
+        "normalized_hausdorff": 0.032778592204046594,
+        "under": 0.0006200110888256775,
+        "over": 0.03241644832772041,
+        "detail": "normalized symmetric Hausdorff 0.03242 > 0.0265 (the worst LIBERO candidate we accepted)"
+      },
+      {
+        "threshold": 0.02,
+        "status": "FAIL",
+        "part_count": 42,
+        "params_sha": "b20cce1a5cd952e86538e9b070ada386c3119fc191ecd813288d9b1431f6af0b",
+        "normalized_hausdorff": 0.028552893538089243,
+        "under": 0.006728449573586952,
+        "over": 0.029300321382427674,
+        "detail": "normalized symmetric Hausdorff 0.02930 > 0.0265 (the worst LIBERO candidate we accepted)"
+      }
+    ]
+  },
+  "065-d_cups": {
+    "rc": "0",
+    "seconds": "920",
+    "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+    "rejections": [],
+    "failures": [],
+    "n_assets": 1,
+    "gates": {
+      "coacd": false,
+      "collision": true,
+      "frame": true,
+      "friction": true,
+      "mass": true,
+      "scale": true,
+      "watertight": true
+    },
+    "ladder": [
+      {
+        "threshold": 0.05,
+        "status": "REPAIR_REFUSED",
+        "part_count": 0,
+        "params_sha": "828564f2456eaa927318f44cf1b9d1f711465509f825cf81b72badeb33469c85",
+        "normalized_hausdorff": null,
+        "under": null,
+        "over": null,
+        "detail": "{\"reason_code\": \"COACD_REPAIR_REFUSED\", \"violations\": [\"surface_gap_over_scale\"], \"measured\": {\"accepted\": false, \"limits\": {\"relative_area_gap\": 0.0001, \"relative_volume_gap\": 1e-06, \"surface_gap_over_scale\": 0.005, \"surface_subdivisions\": 8}, \"max_projection\": 2.110636583574743e-06, \"max_projection_over_scale\": 7.469556735261187e-05, \"method\": \"replace_with_exact_convex_hull_of_returned_vertices\", \"raw_faces\": 440, \"raw_vertices\": 222, \"relative_area_gap\": 1.467752955663984e-12, \"relative_volume_gap\": 1.2892594861235884e-10, \"repaired_faces\": 438, \"repaired_vertices\": 221, \"scale\": 0.028256517198820642, \"surface_gap\": 0.0003304645407885135, \"surface_gap_over_scale\": 0.011695161808628923}}"
+      },
+      {
+        "threshold": 0.03,
+        "status": "FAIL",
+        "part_count": 42,
+        "params_sha": "f4b14f2fd3fcc3806d4ffcb91bdece059e8cc0c9a0a6646e88d03bf199cdb9c3",
+        "normalized_hausdorff": 0.03292932869412522,
+        "under": 0.0004760059549512038,
+        "over": 0.03040129396643493,
+        "detail": "normalized symmetric Hausdorff 0.03040 > 0.0265 (the worst LIBERO candidate we accepted)"
+      },
+      {
+        "threshold": 0.02,
+        "status": "FAIL",
+        "part_count": 42,
+        "params_sha": "b20cce1a5cd952e86538e9b070ada386c3119fc191ecd813288d9b1431f6af0b",
+        "normalized_hausdorff": 0.038437424009758955,
+        "under": 0.00033677118607954736,
+        "over": 0.037389642354383856,
+        "detail": "normalized symmetric Hausdorff 0.03739 > 0.0265 (the worst LIBERO candidate we accepted)"
+      }
+    ]
+  },
+  "065-a_cups": {
+    "rc": "0",
+    "seconds": "1016",
+    "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+    "rejections": [],
+    "failures": [],
+    "n_assets": 1,
+    "gates": {
+      "coacd": false,
+      "collision": true,
+      "frame": true,
+      "friction": true,
+      "mass": true,
+      "scale": true,
+      "watertight": true
+    },
+    "ladder": [
+      {
+        "threshold": 0.05,
+        "status": "FAIL",
+        "part_count": 42,
+        "params_sha": "19a39953cd3b9b2d5816cada044b226913952d92f29b20746191d3d1ef838671",
+        "normalized_hausdorff": 0.04061266672677063,
+        "under": 0.000957302341290091,
+        "over": 0.03236714184190374,
+        "detail": "normalized symmetric Hausdorff 0.03237 > 0.0265 (the worst LIBERO candidate we accepted)"
+      },
+      {
+        "threshold": 0.03,
+        "status": "FAIL",
+        "part_count": 42,
+        "params_sha": "f4b14f2fd3fcc3806d4ffcb91bdece059e8cc0c9a0a6646e88d03bf199cdb9c3",
+        "normalized_hausdorff": 0.04130692225487937,
+        "under": 0.001513286174797422,
+        "over": 0.032349096273406326,
+        "detail": "normalized symmetric Hausdorff 0.03235 > 0.0265 (the worst LIBERO candidate we accepted)"
+      },
+      {
+        "threshold": 0.02,
+        "status": "FAIL",
+        "part_count": 42,
+        "params_sha": "b20cce1a5cd952e86538e9b070ada386c3119fc191ecd813288d9b1431f6af0b",
+        "normalized_hausdorff": 0.03588970967982762,
+        "under": 0.00034029188286344316,
+        "over": 0.03404203935084893,
+        "detail": "normalized symmetric Hausdorff 0.03404 > 0.0265 (the worst LIBERO candidate we accepted)"
+      }
+    ]
+  },
+  "073-f_lego_duplo": {
+    "rc": "0",
+    "seconds": "1038",
+    "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+    "rejections": [],
+    "failures": [],
+    "n_assets": 1,
+    "gates": {
+      "coacd": false,
+      "collision": true,
+      "frame": true,
+      "friction": true,
+      "mass": true,
+      "scale": true,
+      "watertight": true
+    },
+    "ladder": [
+      {
+        "threshold": 0.05,
+        "status": "FAIL",
+        "part_count": 42,
+        "params_sha": "19a39953cd3b9b2d5816cada044b226913952d92f29b20746191d3d1ef838671",
+        "normalized_hausdorff": 0.164706604240555,
+        "under": 0.0036776361246572678,
+        "over": 0.045672717565020414,
+        "detail": "normalized symmetric Hausdorff 0.04567 > 0.0265 (the worst LIBERO candidate we accepted)"
+      },
+      {
+        "threshold": 0.03,
+        "status": "REPAIR_REFUSED",
+        "part_count": 0,
+        "params_sha": "41321e2b7c5d3dd257c7d0a9b1b39c4e4832ed5ec635cddfc24bdd7c9325daa0",
+        "normalized_hausdorff": null,
+        "under": null,
+        "over": null,
+        "detail": "{\"reason_code\": \"COACD_REPAIR_REFUSED\", \"violations\": [\"surface_gap_over_scale\"], \"measured\": {\"accepted\": false, \"limits\": {\"relative_area_gap\": 0.0001, \"relative_volume_gap\": 1e-06, \"surface_gap_over_scale\": 0.005, \"surface_subdivisions\": 8}, \"max_projection\": 5.2589365226914845e-06, \"max_projection_over_scale\": 0.00037987514424549045, \"method\": \"replace_with_exact_convex_hull_of_returned_vertices\", \"raw_faces\": 536, \"raw_vertices\": 270, \"relative_area_gap\": 9.070723971597651e-13, \"relative_volume_gap\": 2.1362846397052096e-11, \"repaired_faces\": 536, \"repaired_vertices\": 270, \"scale\": 0.013843855283390036, \"surface_gap\": 0.00021866826514058553, \"surface_gap_over_scale\": 0.01579533017821599}}"
+      },
+      {
+        "threshold": 0.02,
+        "status": "FAIL",
+        "part_count": 42,
+        "params_sha": "b20cce1a5cd952e86538e9b070ada386c3119fc191ecd813288d9b1431f6af0b",
+        "normalized_hausdorff": 0.1688097546472001,
+        "under": 0.00022180137229688235,
+        "over": 0.04660542390513111,
+        "detail": "normalized symmetric Hausdorff 0.04661 > 0.0265 (the worst LIBERO candidate we accepted)"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 
 === ycb_065-a_cups ===
-/root/cwmj-horizontal/pipeline/assets/ingest_ycb.py:221: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:221: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
   tf.extractall(dest)
   mesh: 8461 verts / 16384 faces  watertight=False  uv=True  extents=[0.0571, 0.0574, 0.0615]
   ladder t=0.05 status=FAIL parts=42 sym=0.03237
@@ -18,7 +18,7 @@
   [PASS] collision   43 collidable / 1 visual geoms, margin 0, 4492 contacts while settling
   [PASS] mass        0.00442204 kg, density 35.4 kg/m^3, inertia realizable
   [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15423.0 mm above atan(mu)
-identity ledger: /root/embodied-data/registry/ycb-h0y-20260917T133328Z/065-a_cups/identity_ledger.json
+identity ledger: <lxc>/embodied-data/registry/ycb-h0y-20260917T133328Z/065-a_cups/identity_ledger.json
 
 ingested 1 / 1;  failures: 0;  rejected: 0
   ycb_065-a_cups             gates 1-7: FAIL ['coacd']

@@ -1,6 +1,6 @@
 
 === ycb_072-e_toy_airplane ===
-/root/cwmj-horizontal/pipeline/assets/ingest_ycb.py:221: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:221: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
   tf.extractall(dest)
   mesh: 8559 verts / 16384 faces  watertight=False  uv=True  extents=[0.0308, 0.0308, 0.0662]
   ladder t=0.05 status=PASS parts=31 sym=0.02233
@@ -8,6 +8,6 @@
   (old tool detail) normalized Hausdorff 0.09704 (7.68 mm)  [src->cand max 2.09 mm p95 1.23 | cand->src max 7.68 mm p95 2.83]
   !! 072-e_toy_airplane_google_16k.tgz: MJCF_DEGENERATE_PART: Error: mesh volume is too small: ycb_072-e_toy_airplane_col016 . Try setting inertia to shell
 Element name 'ycb_072-e_toy_airplane_col016', id 17, line 0
-identity ledger: /root/embodied-data/registry/ycb-h0y-20260917T133328Z/072-e_toy_airplane/identity_ledger.json
+identity ledger: <lxc>/embodied-data/registry/ycb-h0y-20260917T133328Z/072-e_toy_airplane/identity_ledger.json
 
 ingested 0 / 1;  failures: 0;  rejected: 1

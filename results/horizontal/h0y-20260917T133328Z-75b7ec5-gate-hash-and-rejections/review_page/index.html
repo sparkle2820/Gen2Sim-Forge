@@ -1,0 +1,109 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><title>H0y 复核页</title><link rel='stylesheet' href='_review_kit/review_kit.css'></head>
+<body data-page-id='h0y-20260917T133328Z'>
+<h1>H0y 复核页 —— 拒收重跑结果 + release-001 摘要</h1>
+<p class='rk-small'>提交：<code>75b7ec5（base）+ 本卡提交见回件 MANIFEST</code>。本页用 <code>_review_kit</code> 提供选项、意见与导出；导出的 JSON 请从中继机 <code>~/Downloads/</code> 取回。</p>
+<h2>1 只读摘要：release-001（不设裁决项）</h2>
+<table><thead><tr><th>项</th><th>值</th></tr></thead><tbody>
+<tr><td>放行件数</td><td>39</td></tr>
+<tr><td>保留件数</td><td>5</td></tr>
+<tr><td>隔离区附加标签件数</td><td>4</td></tr>
+<tr><td>门禁戳（当前）</td><td>v3 78867a9669f87b86…</td></tr>
+<tr><td>门禁范围</td><td>1-7</td></tr>
+<tr><td>门禁 8</td><td>PENDING (H1a-2)</td></tr>
+</tbody></table>
+<p class='rk-small'>保留：030_fork（FINE_STRUCTURE_FILLED）；037_scissors（AUDIT_FAIL/ARTICULATED_CANDIDATE）；037-a_scissors（AUDIT_FAIL/ARTICULATED_CANDIDATE）；037-b_scissors（AUDIT_FAIL/ARTICULATED_CANDIDATE）；038_padlock（AUDIT_FAIL/ARTICULATED_CANDIDATE）</p>
+<p class='rk-small'>隔离区标签：ARTICULATED_CANDIDATE: 059_chain, 050_medium_clamp, 051_large_clamp, 052_extra_large_clamp</p>
+<h2>2 方法说明</h2><pre>P5：用改造后的 pipeline/assets/ingest_ycb.py 重跑 H1b-2 的 6 件失败件。
+  导入口现在把三类可预期的失败转成结构化拒收（AssetRejected），不再让整件崩溃：
+    SOURCE_DEFECT        解包后没有 textured.obj
+    COACD_REPAIR_REFUSED coacd 拒绝发布凸性修复超限的部件（记录为一次阶梯尝试）
+    MJCF_DEGENERATE_PART MuJoCo 编译时报 &#x27;mesh volume is too small&#x27;
+  阶梯：REPAIR_REFUSED 与 FAIL 一样继续试下一档；都不过时有 FAIL 选最后一个 FAIL 档，
+  全是 REPAIR_REFUSED 才选最后一档；NOT_ADJUDICABLE 仍然立即停止。
+  修复限值 CONVEX_REPAIR_LIMITS 未改动。
+渲染：pipeline/assets/render_coacd_asset_compare.py，--background-rgb 0.95 0.95 0.95
+  （分割渲染判定未命中几何的像素，只替换写出的图片；数值判定仍用原始像素）。</pre>
+<h2>3 表头说明 / 分组</h2>
+<p>单位：t 为 CoACD 阈值（无量纲），parts 为凸片数。分组＝处理结果（拒绝 / 入库），无其它分带。</p>
+<h2>4 样本清单与结果表</h2>
+<table><thead><tr><th>id</th><th>ingested 原文</th><th>拒收码</th><th>阶梯 threshold/status/parts</th></tr></thead><tbody>
+<tr><td>076_timer</td><td>ingested 0 / 1;  failures: 0;  rejected: 1</td><td>SOURCE_DEFECT</td><td>（无阶梯记录）</td></tr>
+<tr><td>072-e_toy_airplane</td><td>ingested 0 / 1;  failures: 0;  rejected: 1</td><td>MJCF_DEGENERATE_PART</td><td>t=0.05 PASS parts=31</td></tr>
+<tr><td>065-a_cups</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td><td>—</td><td>t=0.05 FAIL parts=42；t=0.03 FAIL parts=42；t=0.02 FAIL parts=42</td></tr>
+<tr><td>065-d_cups</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td><td>—</td><td>t=0.05 REPAIR_REFUSED parts=0；t=0.03 FAIL parts=42；t=0.02 FAIL parts=42</td></tr>
+<tr><td>065-i_cups</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td><td>—</td><td>t=0.05 FAIL parts=42；t=0.03 FAIL parts=42；t=0.02 FAIL parts=42</td></tr>
+<tr><td>073-f_lego_duplo</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td><td>—</td><td>t=0.05 FAIL parts=42；t=0.03 REPAIR_REFUSED parts=0；t=0.02 FAIL parts=42</td></tr>
+</tbody></table>
+<p class='rk-small'>产物：076_timer 无任何产物；072-e_toy_airplane 的 MJCF 存在但MuJoCo 拒绝编译（这正是 MJCF_DEGENERATE_PART）；其余 4 件有完整产物。</p>
+<h2>5 预测与判定规则</h2><pre></pre>
+<table><thead><tr><th>编号</th><th>实测</th><th>判定</th></tr></thead><tbody>
+<tr><td>R1</td><td>6 件全部 failures: 0</td><td>成立</td></tr>
+<tr><td>R2</td><td>076_timer rejected: 1，拒收码 SOURCE_DEFECT</td><td>成立</td></tr>
+<tr><td>R3</td><td>072-e_toy_airplane rejected: 1，拒收码 MJCF_DEGENERATE_PART</td><td>成立</td></tr>
+<tr><td>R4</td><td>065-a / 065-d / 065-i / 073-f 全部 ingested 1 / 1，无异常（走的是允许的另一支）</td><td>成立</td></tr>
+</tbody></table>
+<h2>6 数值合理性自检（含参照样本）</h2>
+<table><thead><tr><th>项</th><th>检查</th><th>结论</th></tr></thead><tbody>
+<tr><td>参照样本 003_cracker_box</td><td>V1 验收用它与 024_bowl 出图；渲染数值字段改动前后完全一致</td><td>正常</td></tr>
+<tr><td>参照样本 024_bowl</td><td>同上；物体像素差异 1 LSB = 同脚本跑两遍的噪声底</td><td>正常</td></tr>
+<tr><td>恰好为 0</td><td>6 件的 failures 计数全部为 0（不是空值、不是缺字段）</td><td>正常</td></tr>
+<tr><td>REPAIR_REFUSED 实测出现</td><td>065-d（0.05 档）与 073-f（0.03 档）的 ladder.json 里出现该状态，且阶梯继续试下一档 —— 说明该分支真的被执行过</td><td>正常</td></tr>
+<tr><td>未出现分支</td><td>没有一件的选中档是 REPAIR_REFUSED，所以 COACD_REPAIR_REFUSED 拒收码本轮没有被端到端触发（单元测试覆盖了它）</td><td>需注意</td></tr>
+</tbody></table>
+<h2>7 图</h2>
+<h3>076_timer</h3><p class='rk-small'>无碰撞体产物 —— 无碰撞体产物</p>
+<h3>072-e_toy_airplane</h3><p class='rk-small'>无碰撞体产物 —— 无可用碰撞体（MJCF 无法编译，正是拒收原因）</p>
+<h3>065-a_cups</h3><img class='rk-image' src='overlays/065-a_cups.png' width='900'>
+<h3>065-d_cups</h3><img class='rk-image' src='overlays/065-d_cups.png' width='900'>
+<h3>065-i_cups</h3><img class='rk-image' src='overlays/065-i_cups.png' width='900'>
+<h3>073-f_lego_duplo</h3><img class='rk-image' src='overlays/073-f_lego_duplo.png' width='900'>
+<h2>8 逐件裁决</h2>
+<section class='rk-item' data-item='076_timer' data-options='接受拒收|重跑|单独分析'>
+<h3>076_timer</h3>
+<p>拒绝：源包里没有网格（导入器完全没进入 CoACD 阶段）</p>
+<p class='rk-small'>ingested 原文：<code>ingested 0 / 1;  failures: 0;  rejected: 1</code><br>阶梯：（无阶梯记录）</p>
+<p class='rk-small'>拒收 detail（前 300 字）：<code>076_timer_google_16k.tgz: expected one textured.obj, found 0</code></p>
+</section>
+<section class='rk-item' data-item='072-e_toy_airplane' data-options='接受拒收|重跑|单独分析'>
+<h3>072-e_toy_airplane</h3>
+<p>拒绝：CoACD 通过（31 片），但 MuJoCo 编译时凸片体积过小</p>
+<p class='rk-small'>ingested 原文：<code>ingested 0 / 1;  failures: 0;  rejected: 1</code><br>阶梯：t=0.05 PASS parts=31</p>
+<p class='rk-small'>拒收 detail（前 300 字）：<code>Error: mesh volume is too small: ycb_072-e_toy_airplane_col016 . Try setting inertia to shell
+Element name &#x27;ycb_072-e_toy_airplane_col016&#x27;, id 17, line 0</code></p>
+</section>
+<section class='rk-item' data-item='065-a_cups' data-options='接受拒收|重跑|单独分析'>
+<h3>065-a_cups</h3>
+<p>入库成功：三档全部 FAIL，仍按非 PASS 档记录并入库</p>
+<p class='rk-small'>ingested 原文：<code>ingested 1 / 1;  failures: 0;  rejected: 0</code><br>阶梯：t=0.05 FAIL parts=42；t=0.03 FAIL parts=42；t=0.02 FAIL parts=42</p>
+<img class='rk-image' src='overlays/065-a_cups.png' width='620'>
+</section>
+<section class='rk-item' data-item='065-d_cups' data-options='接受拒收|重跑|单独分析'>
+<h3>065-d_cups</h3>
+<p>入库成功：0.05 档拒绝修复，0.03/0.02 档 FAIL</p>
+<p class='rk-small'>ingested 原文：<code>ingested 1 / 1;  failures: 0;  rejected: 0</code><br>阶梯：t=0.05 REPAIR_REFUSED parts=0；t=0.03 FAIL parts=42；t=0.02 FAIL parts=42</p>
+<img class='rk-image' src='overlays/065-d_cups.png' width='620'>
+</section>
+<section class='rk-item' data-item='065-i_cups' data-options='接受拒收|重跑|单独分析'>
+<h3>065-i_cups</h3>
+<p>入库成功：三档全部 FAIL</p>
+<p class='rk-small'>ingested 原文：<code>ingested 1 / 1;  failures: 0;  rejected: 0</code><br>阶梯：t=0.05 FAIL parts=42；t=0.03 FAIL parts=42；t=0.02 FAIL parts=42</p>
+<img class='rk-image' src='overlays/065-i_cups.png' width='620'>
+</section>
+<section class='rk-item' data-item='073-f_lego_duplo' data-options='接受拒收|重跑|单独分析'>
+<h3>073-f_lego_duplo</h3>
+<p>入库成功：0.05 FAIL、0.03 拒绝修复、0.02 FAIL</p>
+<p class='rk-small'>ingested 原文：<code>ingested 1 / 1;  failures: 0;  rejected: 0</code><br>阶梯：t=0.05 FAIL parts=42；t=0.03 REPAIR_REFUSED parts=0；t=0.02 FAIL parts=42</p>
+<img class='rk-image' src='overlays/073-f_lego_duplo.png' width='620'>
+</section>
+<h2>9 已知局限</h2><ul><li>本页只交 P5 的重跑结果与选项，不放行/拒收的最终取舍仍由负责人裁决。</li><li>COACD_REPAIR_REFUSED 拒收码本轮只被单元测试覆盖，没有件端到端走到它。</li><li>072-e 与 076_timer 无法出图，原因是产物本身不存在/不可编译。</li><li>V1 的物体像素对比存在 1 LSB 的渲染器跨进程噪声（同脚本跑两遍同样有），因此判据是「不超过噪声底」而不是「严格为 0」。</li></ul>
+<h2>10 复现命令</h2><pre>cd $HOME/cwmj-horizontal
+PY=&quot;env -u PYTHONPATH $HOME/venvs/cwmj-assets/bin/python&quot;
+$PY &lt;R&gt;/release_001.py --registry &lt;lxc&gt;/embodied-data/registry/ycb-h1b2-&lt;TS&gt; \
+    --work &lt;lxc&gt;/embodied-data/derived/ycb/h1b2-&lt;TS&gt; \
+    --out &lt;lxc&gt;/embodied-data/release/ycb/release-001
+MUJOCO_GL=egl $PY pipeline/assets/render_coacd_asset_compare.py \
+    --original-mjcf &lt;mjcf&gt; --candidate-mjcf &lt;mjcf&gt; --output-dir &lt;out&gt; \
+    --width 640 --height 480 --background-rgb 0.95 0.95 0.95
+$PY &lt;R&gt;/make_review_page_h0y.py --run-dir &lt;run&gt; --render-dir &lt;render&gt; \
+    --kit-dir results/horizontal/_review_kit --release &lt;release.json&gt; --out &lt;page&gt;</pre>
+<script src='_review_kit/review_kit.js'></script></body></html>
