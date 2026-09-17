@@ -1,0 +1,4 @@
+R1: 6 件全部 failures: 0
+R2: 076_timer 为 rejected: 1，拒收码 SOURCE_DEFECT
+R3: 072-e_toy_airplane 为 rejected: 1，拒收码 MJCF_DEGENERATE_PART
+R4: 065-a / 065-d / 065-i / 073-f 每件要么 rejected: 1（COACD_REPAIR_REFUSED），要么 ingested 1 / 1，不会出现异常

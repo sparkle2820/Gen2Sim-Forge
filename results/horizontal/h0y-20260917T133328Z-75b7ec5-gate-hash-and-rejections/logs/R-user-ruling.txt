@@ -1,0 +1,14 @@
+负责人裁决（2026-09-17，执行 H0y 期间追加）
+
+原文：「对了037b和038都不予放行，这两个和037a处理方式一致，其他照15继续跑」
+
+解释与落地：
+- 037-b_scissors 与 038_padlock 都不予放行（两者都不进 release-001 的 assets）。
+- 二者的处理口径与 037-a_scissors 一致：保留在 holds 列表，reason 记 AUDIT_FAIL + ARTICULATED_CANDIDATE。
+- 因此 release-001 的件数由「放行 40 / 保留 4」变为「放行 39 / 保留 5」：
+  * 放行：H1b-2 标准入库 18 件 + SANITY:c2v_interior 21 件（原 22 件中移除 038_padlock）
+  * 保留：030_fork、037_scissors、037-a_scissors、037-b_scissors、038_padlock
+- 本卡其余部分（G/P/V/E）不受影响，照 15 号任务卡继续。
+- 备注（执行方观察，供规划方核对，不作为抗辩）：038_padlock 在分诊里不是可动件候选，
+  其主签名为 SANITY:c2v_interior（c2v p95 = 8.6849 mm）。若「ARTICULATED_CANDIDATE」
+  这一标签对 038 不适用，请规划方在下一卡更正标签文字；件是否放行的结论不变。
