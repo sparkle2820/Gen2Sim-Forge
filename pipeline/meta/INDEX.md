@@ -92,6 +92,7 @@ their role reads as — see `legacy/README.md`.
 | `cpu_oracle.py` | library | imported by 6 |
 | `domain_randomization.py` | library | imported by 2 |
 | `golden_fixtures.py` | library | imported by 2 |
+| `grasp_harness.py` | library | imported by 1 |
 | `image_orientation.py` | library | imported by 2 |
 | `mjwarp_ccd_kernel_cache_guard.py` | library | imported by 2 |
 | `mjwarp_gl_clamp.py` | library | imported by 3 |
@@ -100,8 +101,9 @@ their role reads as — see `legacy/README.md`.
 | `mujoco_live.py` | library | imported by 5 |
 | `osc_mass_solve.py` | library | imported by 3 |
 | `paths.py` | library | imported by 1 |
-| `physics_acceptance.py` | library | imported by 1 |
+| `physics_acceptance.py` | library | imported by 3 |
 | `predicate_progress.py` | library | imported by 2 |
+| `settle_cache.py` | library | imported by 1 |
 | `setup_robosuite_macros.py` | library | imported by 1 |
 | `training_lane.py` | library | imported by 2 |
 | `warp_collision_simplify.py` | library | imported by 4 |
@@ -246,7 +248,7 @@ their role reads as — see `legacy/README.md`.
 
 | role | count |
 |---|---:|
-| library | 90 |
+| library | 92 |
 | tool | 27 |
 | one-off | 34 |
 
@@ -255,7 +257,7 @@ their role reads as — see `legacy/README.md`.
 | `appearance/` | 18 |
 | `assets/` | 22 |
 | `corpus/` | 8 |
-| `env/` | 27 |
+| `env/` | 29 |
 | `eval/` | 13 |
 | `experiments/` | 2 |
 | `experiments/preflight/` | 4 |
