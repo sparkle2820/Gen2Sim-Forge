@@ -1,0 +1,26 @@
+
+=== ycb_051_large_clamp ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 9710 verts / 16384 faces  watertight=False  uv=True  extents=[0.12, 0.1711, 0.0392]
+<lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/triangles.py:659: RuntimeWarning: invalid value encountered in divide
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+  ladder t=0.05 status=FAIL parts=42 sym=0.03081
+  ladder t=0.03 status=FAIL parts=42 sym=0.02696
+  ladder t=0.02 status=FAIL parts=42 sym=0.03110
+  coacd: 42 parts, OLD surface-Hausdorff 0.03411; SOLID under 0.00003 over 0.03110 sym 0.03110
+  (old tool detail) normalized Hausdorff 0.03411 (7.25 mm)  [src->cand max 7.25 mm p95 3.84 | cand->src max 7.25 mm p95 3.51]
+  compiled: mass 0.0168597 kg  inertia [4.168e-05, 2.892e-05, 1.511e-05]
+  settle: 2820 contacts, resting pen 0.0080 mm, impact 0.168 mm, col/vis offset 0.0225
+  incline: 0.0037 mm below / 15550.8 mm above atan(0.95)
+  [PASS] watertight  42 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.1711 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 3.71e-08
+  [FAIL] coacd       normalized symmetric Hausdorff 0.03110 > 0.0265 (the worst LIBERO candidate we accepted)
+  [PASS] collision   43 collidable / 1 visual geoms, margin 0, 2820 contacts while settling
+  [PASS] mass        0.0168597 kg, density 44.8 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15550.8 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1b2-20260916T160041Z/051_large_clamp/identity_ledger.json
+
+ingested 1 / 1;  failures: 0
+  ycb_051_large_clamp        gates 1-7: FAIL ['coacd']

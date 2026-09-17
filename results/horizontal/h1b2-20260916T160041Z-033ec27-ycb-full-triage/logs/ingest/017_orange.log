@@ -1,0 +1,22 @@
+
+=== ycb_017_orange ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 8376 verts / 16384 faces  watertight=False  uv=True  extents=[0.0722, 0.074, 0.0714]
+  ladder t=0.05 status=PASS parts=4 sym=0.01778
+  coacd: 4 parts, OLD surface-Hausdorff 0.06718; SOLID under 0.00068 over 0.01778 sym 0.01778
+  (old tool detail) normalized Hausdorff 0.06718 (8.44 mm)  [src->cand max 1.81 mm p95 0.45 | cand->src max 8.44 mm p95 4.04]
+  compiled: mass 0.0209771 kg  inertia [1.161e-05, 1.135e-05, 1.129e-05]
+  settle: 3298 contacts, resting pen 0.0002 mm, impact 1.097 mm, col/vis offset 0.0049
+  incline: 0.0037 mm below / 15627.8 mm above atan(0.95)
+  [PASS] watertight  4 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.0740 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 2.08e-08
+  [PASS] coacd       Hausdorff 0.01778 of bbox diagonal, 4 parts
+  [PASS] collision   5 collidable / 1 visual geoms, margin 0, 3298 contacts while settling
+  [PASS] mass        0.0209771 kg, density 103.2 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15627.8 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1b2-20260916T160041Z/017_orange/identity_ledger.json
+
+ingested 1 / 1;  failures: 0
+  ycb_017_orange             gates 1-7: ALL PASS

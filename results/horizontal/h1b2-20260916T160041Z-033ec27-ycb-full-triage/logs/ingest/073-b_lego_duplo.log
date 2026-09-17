@@ -1,0 +1,24 @@
+
+=== ycb_073-b_lego_duplo ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 8679 verts / 16384 faces  watertight=False  uv=True  extents=[0.0369, 0.0368, 0.0433]
+  ladder t=0.05 status=FAIL parts=42 sym=0.03295
+  ladder t=0.03 status=FAIL parts=42 sym=0.04288
+  ladder t=0.02 status=FAIL parts=42 sym=0.04399
+  coacd: 42 parts, OLD surface-Hausdorff 0.16060; SOLID under 0.00652 over 0.04399 sym 0.04399
+  (old tool detail) normalized Hausdorff 0.16060 (10.88 mm)  [src->cand max 3.08 mm p95 1.56 | cand->src max 10.88 mm p95 6.39]
+  compiled: mass 0.00363874 kg  inertia [7.6e-07, 7.5e-07, 6.8e-07]
+  settle: 4540 contacts, resting pen 0.0001 mm, impact 0.897 mm, col/vis offset 0.0320
+  incline: 0.0037 mm below / 15356.4 mm above atan(0.95)
+  [PASS] watertight  42 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.0433 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 4.71e-08
+  [FAIL] coacd       normalized symmetric Hausdorff 0.04399 > 0.0265 (the worst LIBERO candidate we accepted)
+  [PASS] collision   43 collidable / 1 visual geoms, margin 0, 4540 contacts while settling
+  [PASS] mass        0.00363874 kg, density 83.9 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15356.4 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1b2-20260916T160041Z/073-b_lego_duplo/identity_ledger.json
+
+ingested 1 / 1;  failures: 0
+  ycb_073-b_lego_duplo       gates 1-7: FAIL ['coacd']

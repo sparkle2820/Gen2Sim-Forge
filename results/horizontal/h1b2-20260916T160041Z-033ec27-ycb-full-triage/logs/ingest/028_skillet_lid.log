@@ -1,0 +1,22 @@
+
+=== ycb_028_skillet_lid ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 10533 verts / 16384 faces  watertight=False  uv=True  extents=[0.2683, 0.2692, 0.0761]
+  ladder t=0.05 status=PASS parts=17 sym=0.02019
+  coacd: 17 parts, OLD surface-Hausdorff 0.02015; SOLID under 0.00014 over 0.02019 sym 0.02019
+  (old tool detail) normalized Hausdorff 0.02015 (7.81 mm)  [src->cand max 7.75 mm p95 5.04 | cand->src max 7.81 mm p95 4.62]
+  compiled: mass 0.0217966 kg  inertia [0.00027829, 0.00015619, 0.00014278]
+  settle: 4398 contacts, resting pen 0.0002 mm, impact 0.596 mm, col/vis offset 0.0191
+  incline: 0.0037 mm below / 15589.8 mm above atan(0.95)
+  [PASS] watertight  17 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.2692 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 1.14e-08
+  [PASS] coacd       Hausdorff 0.02019 of bbox diagonal, 17 parts
+  [PASS] collision   18 collidable / 1 visual geoms, margin 0, 4398 contacts while settling
+  [FAIL] mass        effective density 10.16 kg/m^3 outside [15.0, 11400.0]
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15589.8 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1b2-20260916T160041Z/028_skillet_lid/identity_ledger.json
+
+ingested 1 / 1;  failures: 0
+  ycb_028_skillet_lid        gates 1-7: FAIL ['mass']

@@ -2,6 +2,15 @@
 
 ## 2026-09-16
 
+### H1b-2 — YCB full set: 85 objects ingested on the LXC and triaged into release-candidate vs quarantine
+
+- Fetched all 85 `google_16k` archives (602.6 MB): GOT 76 / SKIP 9 / FAIL 0, zero byte-size mismatches, `SHA256SUMS` with 85 lines. Serial curl was capped at 30-45 KB/s, so the fetch ran 8-way and finished in about 25 minutes.
+- Ran the standard ingest over the whole set with P=7 in 64 min 16 s; all 85 finished with rc 0 and the circuit breaker never fired (`failures != 0` on 6/85 = 7.1%, floor is 10%).
+- Triage split the set into 22 `ADMITTED_STANDARD` (staging) and 63 `QUARANTINE`; largest signatures are `SANITY:c2v_interior` 22, `SANITY:part_cap_hit` 10, `COACD_FAIL:ladder_exhausted` 9, `COACD_NA:thin_wall` 7 and `ERROR:gate_failures` 6.
+- Audit sample: |S| = 22 -> stratified n=15 over diagonal terciles (q1 124.227 mm, q2 192.659 mm; layers 8/7/7 -> 5/5/5, seed 20260916) plus 4 risk picks, 19 in total.
+- K1, K3 and K4 hold; **K2 fails** — none of the ten `065-*` cups is `COACD_NA:thin_wall`, they land on part-cap, ladder-exhausted and gate failures instead.
+- Found a reproducibility defect: re-ingesting `003_cracker_box` produces byte-identical CoACD parts in a different part order, shifting the union-based c2v p95 from 18.9027 to 18.3403 mm (-3.0%); any union-based threshold needs a fixed part order. Review pages: `horizontal_review/h1b2-20260916T160041Z/{index,problems,audit}.html`.
+
 ### H1c-3 — the `003_cracker_box` bilateral outlier is an unremoved seam wall, not a cavity
 
 - Located the 2,532 outlier samples of `003_cracker_box`: all sit inside the visual bounding box and 99.6% are >=5 mm from its surface, so they are interior points — H1 holds, H3/H4/H5 fail.

@@ -1,0 +1,22 @@
+
+=== ycb_053_mini_soccer_ball ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 8411 verts / 16384 faces  watertight=False  uv=True  extents=[0.1281, 0.1278, 0.1256]
+  ladder t=0.05 status=PASS parts=1 sym=0.01023
+  coacd: 1 parts, OLD surface-Hausdorff 0.01545; SOLID under 0.00000 over 0.01023 sym 0.01023
+  (old tool detail) normalized Hausdorff 0.01545 (3.40 mm)  [src->cand max 3.40 mm p95 1.38 | cand->src max 2.35 mm p95 1.04]
+  compiled: mass 0.108651 kg  inertia [0.00018174, 0.00017612, 0.00017331]
+  settle: 1469 contacts, resting pen 0.0038 mm, impact 0.041 mm, col/vis offset 0.0000
+  incline: 0.0037 mm below / 15500.2 mm above atan(0.95)
+  [PASS] watertight  1 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.1281 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 8.81e-09
+  [PASS] coacd       Hausdorff 0.01023 of bbox diagonal, 1 parts
+  [PASS] collision   2 collidable / 1 visual geoms, margin 0, 1469 contacts while settling
+  [PASS] mass        0.108651 kg, density 103.1 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15500.2 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1b2-20260916T160041Z/053_mini_soccer_ball/identity_ledger.json
+
+ingested 1 / 1;  failures: 0
+  ycb_053_mini_soccer_ball   gates 1-7: ALL PASS

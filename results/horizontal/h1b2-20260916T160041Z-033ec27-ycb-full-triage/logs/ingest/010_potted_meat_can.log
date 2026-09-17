@@ -1,0 +1,22 @@
+
+=== ycb_010_potted_meat_can ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 8682 verts / 16384 faces  watertight=False  uv=True  extents=[0.1021, 0.0601, 0.0835]
+  ladder t=0.05 status=PASS parts=30 sym=0.01981
+  coacd: 30 parts, OLD surface-Hausdorff 0.17207; SOLID under 0.00022 over 0.01981 sym 0.01981
+  (old tool detail) normalized Hausdorff 0.17207 (24.94 mm)  [src->cand max 3.61 mm p95 2.08 | cand->src max 24.94 mm p95 15.11]
+  compiled: mass 0.0386162 kg  inertia [4.903e-05, 3.633e-05, 2.941e-05]
+  settle: 4384 contacts, resting pen 0.0001 mm, impact 1.199 mm, col/vis offset 0.0165
+  incline: 0.0037 mm below / 15323.5 mm above atan(0.95)
+  [PASS] watertight  30 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.1021 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 2.79e-08
+  [PASS] coacd       Hausdorff 0.01981 of bbox diagonal, 30 parts
+  [PASS] collision   31 collidable / 1 visual geoms, margin 0, 4384 contacts while settling
+  [PASS] mass        0.0386162 kg, density 92.0 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15323.5 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1b2-20260916T160041Z/010_potted_meat_can/identity_ledger.json
+
+ingested 1 / 1;  failures: 0
+  ycb_010_potted_meat_can    gates 1-7: ALL PASS

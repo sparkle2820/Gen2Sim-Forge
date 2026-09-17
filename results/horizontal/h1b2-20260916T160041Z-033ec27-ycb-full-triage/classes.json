@@ -1,0 +1,109 @@
+{
+  "SANITY:c2v_interior": [
+    "002_master_chef_can",
+    "003_cracker_box",
+    "004_sugar_box",
+    "006_mustard_bottle",
+    "007_tuna_fish_can",
+    "010_potted_meat_can",
+    "011_banana",
+    "012_strawberry",
+    "013_apple",
+    "015_peach",
+    "018_plum",
+    "019_pitcher_base",
+    "021_bleach_cleanser",
+    "022_windex_bottle",
+    "035_power_drill",
+    "038_padlock",
+    "043_phillips_screwdriver",
+    "061_foam_brick",
+    "070-b_colored_wood_blocks",
+    "071-b_nine_hole_peg_test",
+    "071_nine_hole_peg_test",
+    "072-b_toy_airplane"
+  ],
+  "SANITY:part_cap_hit": [
+    "005_tomato_soup_can",
+    "050_medium_clamp",
+    "059_chain",
+    "065-b_cups",
+    "065-g_cups",
+    "065-h_cups",
+    "065-j_cups",
+    "070-a_colored_wood_blocks",
+    "072-a_toy_airplane",
+    "077_rubiks_cube"
+  ],
+  "PASS_CLEAN": [
+    "008_pudding_box",
+    "009_gelatin_box",
+    "014_lemon",
+    "016_pear",
+    "017_orange",
+    "026_sponge",
+    "030_fork",
+    "036_wood_block",
+    "037-a_scissors",
+    "037-b_scissors",
+    "037_scissors",
+    "040_large_marker",
+    "044_flat_screwdriver",
+    "053_mini_soccer_ball",
+    "054_softball",
+    "055_baseball",
+    "056_tennis_ball",
+    "057_racquetball",
+    "058_golf_ball",
+    "063-b_marbles",
+    "071-c_nine_hole_peg_test",
+    "072-d_toy_airplane"
+  ],
+  "COACD_NA:thin_wall": [
+    "024_bowl",
+    "025_mug",
+    "027-a_skillet",
+    "027_skillet",
+    "029_plate",
+    "033_spatula",
+    "073-g_lego_duplo"
+  ],
+  "GATE_FAIL:mass": [
+    "028_skillet_lid"
+  ],
+  "COACD_NA:other": [
+    "031_spoon",
+    "032_knife",
+    "042_adjustable_wrench",
+    "052_extra_large_clamp"
+  ],
+  "SANITY:bbox_inflation_abs": [
+    "048_hammer"
+  ],
+  "COACD_FAIL:ladder_exhausted": [
+    "051_large_clamp",
+    "063-a_marbles",
+    "065-e_cups",
+    "065-f_cups",
+    "072-c_toy_airplane",
+    "073-a_lego_duplo",
+    "073-b_lego_duplo",
+    "073-c_lego_duplo",
+    "073-e_lego_duplo"
+  ],
+  "GATE_FAIL:scale": [
+    "062_dice"
+  ],
+  "ERROR:gate_failures": [
+    "065-a_cups",
+    "065-d_cups",
+    "065-i_cups",
+    "072-e_toy_airplane",
+    "073-f_lego_duplo",
+    "076_timer"
+  ],
+  "GATE_FAIL:watertight": [
+    "065-c_cups",
+    "073-d_lego_duplo"
+  ]
+}

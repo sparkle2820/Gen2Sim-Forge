@@ -1,0 +1,36 @@
+<lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/grouping.py:99: RuntimeWarning: invalid value encountered in cast
+  stacked = np.column_stack(stacked).round().astype(np.int64)
+<lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/triangles.py:659: RuntimeWarning: invalid value encountered in divide
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+<lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/triangles.py:659: RuntimeWarning: invalid value encountered in divide
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+<lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/grouping.py:99: RuntimeWarning: invalid value encountered in cast
+  stacked = np.column_stack(stacked).round().astype(np.int64)
+<lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/triangles.py:659: RuntimeWarning: invalid value encountered in divide
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+<lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/grouping.py:99: RuntimeWarning: invalid value encountered in cast
+  stacked = np.column_stack(stacked).round().astype(np.int64)
+<lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/triangles.py:659: RuntimeWarning: invalid value encountered in divide
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+<lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/triangles.py:659: RuntimeWarning: invalid value encountered in divide
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+<lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/grouping.py:99: RuntimeWarning: invalid value encountered in cast
+  stacked = np.column_stack(stacked).round().astype(np.int64)
+<lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/triangles.py:659: RuntimeWarning: invalid value encountered in divide
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+<lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/triangles.py:659: RuntimeWarning: invalid value encountered in divide
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+<lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/triangles.py:659: RuntimeWarning: invalid value encountered in divide
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+items 85 admitted 22 quarantine 63 sample 19
+  COACD_FAIL:ladder_exhausted: 9
+  COACD_NA:other: 4
+  COACD_NA:thin_wall: 7
+  ERROR:gate_failures: 6
+  GATE_FAIL:mass: 1
+  GATE_FAIL:scale: 1
+  GATE_FAIL:watertight: 2
+  PASS_CLEAN: 22
+  SANITY:bbox_inflation_abs: 1
+  SANITY:c2v_interior: 22
+  SANITY:part_cap_hit: 10

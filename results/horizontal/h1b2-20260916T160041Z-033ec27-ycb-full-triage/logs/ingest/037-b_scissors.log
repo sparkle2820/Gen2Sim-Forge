@@ -1,0 +1,22 @@
+
+=== ycb_037-b_scissors ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 8666 verts / 16384 faces  watertight=False  uv=True  extents=[0.1847, 0.1939, 0.0154]
+  ladder t=0.05 status=PASS parts=19 sym=0.02145
+  coacd: 19 parts, OLD surface-Hausdorff 0.02237; SOLID under 0.00599 over 0.02145 sym 0.02145
+  (old tool detail) normalized Hausdorff 0.02237 (6.00 mm)  [src->cand max 6.00 mm p95 3.58 | cand->src max 5.97 mm p95 3.29]
+  compiled: mass 0.00783615 kg  inertia [2.643e-05, 2.155e-05, 5.1e-06]
+  settle: 4428 contacts, resting pen 0.0002 mm, impact 0.447 mm, col/vis offset 0.0423
+  incline: 0.0037 mm below / 15672.7 mm above atan(0.95)
+  [PASS] watertight  19 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.1939 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 2.09e-08
+  [PASS] coacd       Hausdorff 0.02145 of bbox diagonal, 19 parts
+  [PASS] collision   20 collidable / 1 visual geoms, margin 0, 4428 contacts while settling
+  [PASS] mass        0.00783615 kg, density 33.6 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15672.7 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1b2-20260916T160041Z/037-b_scissors/identity_ledger.json
+
+ingested 1 / 1;  failures: 0
+  ycb_037-b_scissors         gates 1-7: ALL PASS

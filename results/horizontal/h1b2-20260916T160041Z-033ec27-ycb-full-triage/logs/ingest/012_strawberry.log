@@ -1,0 +1,22 @@
+
+=== ycb_012_strawberry ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 8372 verts / 16384 faces  watertight=False  uv=True  extents=[0.0452, 0.0453, 0.0457]
+  ladder t=0.05 status=PASS parts=14 sym=0.01641
+  coacd: 14 parts, OLD surface-Hausdorff 0.24540; SOLID under 0.00292 over 0.01641 sym 0.01641
+  (old tool detail) normalized Hausdorff 0.24540 (19.30 mm)  [src->cand max 1.34 mm p95 0.71 | cand->src max 19.30 mm p95 11.94]
+  compiled: mass 0.00509046 kg  inertia [1.21e-06, 1.1e-06, 9.9e-07]
+  settle: 2887 contacts, resting pen 0.0013 mm, impact 0.928 mm, col/vis offset 0.0042
+  incline: 0.0029 mm below / 15210.4 mm above atan(0.95)
+  [PASS] watertight  14 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.0457 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 2.24e-08
+  [PASS] coacd       Hausdorff 0.01641 of bbox diagonal, 14 parts
+  [PASS] collision   15 collidable / 1 visual geoms, margin 0, 2887 contacts while settling
+  [PASS] mass        0.00509046 kg, density 102.1 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.003 mm below / 15210.4 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1b2-20260916T160041Z/012_strawberry/identity_ledger.json
+
+ingested 1 / 1;  failures: 0
+  ycb_012_strawberry         gates 1-7: ALL PASS

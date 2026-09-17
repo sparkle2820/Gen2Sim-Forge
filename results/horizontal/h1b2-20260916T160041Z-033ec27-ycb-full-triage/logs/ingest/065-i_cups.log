@@ -1,0 +1,30 @@
+[2026-09-16 17:14:27.837] [CoACD] [info] Processing [100.0%]
+[2026-09-16 17:14:27.837] [CoACD] [info]  - Merge Convex Hulls
+[2026-09-16 17:14:52.021] [CoACD] [warning] Max concavity 0.08238560336396189 exceeds the threshold 0.03 due to 42 convex hull limitation
+[2026-09-16 17:14:52.021] [CoACD] [info] Compute Time: 347.7426070338115s
+[2026-09-16 17:14:52.021] [CoACD] [info] # Convex Hulls: 42
+inputs=1
+<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/extracted/065-i_cups/065-i_cups/google_16k/textured.obj: vertices=8401 faces=16384 watertight=False extents=[0.098168, 0.097972, 0.075554]
+
+Traceback (most recent call last):
+  File "<lxc>/cwmj-horizontal/pipeline/assets/coacd_asset_pipeline.py", line 472, in <module>
+    main()
+    ~~~~^^
+  File "<lxc>/cwmj-horizontal/pipeline/assets/coacd_asset_pipeline.py", line 438, in main
+    record = run_one(
+        source,
+    ...<3 lines>...
+        args.repair_numerical_convexity,
+    )
+  File "<lxc>/cwmj-horizontal/pipeline/assets/coacd_asset_pipeline.py", line 293, in run_one
+    part, convex_repair = numerical_convexity_repair(part)
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<lxc>/cwmj-horizontal/pipeline/assets/coacd_asset_pipeline.py", line 167, in numerical_convexity_repair
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: numerical convexity repair exceeds limits: {"accepted": false, "limits": {"relative_area_gap": 0.0001, "relative_volume_gap": 1e-06, "surface_gap_over_scale": 0.005, "surface_subdivisions": 8}, "max_projection": 5.872752268671483e-07, "max_projection_over_scale": 2.5107170535534345e-05, "method": "replace_with_exact_convex_hull_of_returned_vertices", "raw_faces": 608, "raw_vertices": 306, "relative_area_gap": 3.0953490794638956e-13, "relative_volume_gap": 1.3930744755291752e-10, "repaired_faces": 606, "repaired_vertices": 305, "scale": 0.02339073716156003, "surface_gap": 0.00025238051554791053, "surface_gap_over_scale": 0.010789763221428895, "violations": ["surface_gap_over_scale"]}
+
+identity ledger: <lxc>/embodied-data/registry/ycb-h1b2-20260916T160041Z/065-i_cups/identity_ledger.json
+
+ingested 0 / 1;  failures: 1

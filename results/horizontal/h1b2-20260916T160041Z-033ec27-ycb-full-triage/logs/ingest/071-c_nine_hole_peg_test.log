@@ -1,0 +1,22 @@
+
+=== ycb_071-c_nine_hole_peg_test ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 8356 verts / 16384 faces  watertight=False  uv=True  extents=[0.0379, 0.0125, 0.0067]
+  ladder t=0.05 status=PASS parts=1 sym=0.01672
+  coacd: 1 parts, OLD surface-Hausdorff 0.01676; SOLID under 0.00000 over 0.01672 sym 0.01672
+  (old tool detail) normalized Hausdorff 0.01676 (0.68 mm)  [src->cand max 0.65 mm p95 0.43 | cand->src max 0.68 mm p95 0.43]
+  compiled: mass 0.000142141 kg  inertia [2e-08, 2e-08, 0.0]
+  settle: 3892 contacts, resting pen 0.0002 mm, impact 0.896 mm, col/vis offset 0.0009
+  incline: 0.0037 mm below / 15398.1 mm above atan(0.95)
+  [PASS] watertight  1 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.0379 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 4.73e-08
+  [PASS] coacd       Hausdorff 0.01672 of bbox diagonal, 1 parts
+  [PASS] collision   2 collidable / 1 visual geoms, margin 0, 3892 contacts while settling
+  [PASS] mass        0.000142141 kg, density 112.6 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15398.1 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1b2-20260916T160041Z/071-c_nine_hole_peg_test/identity_ledger.json
+
+ingested 1 / 1;  failures: 0
+  ycb_071-c_nine_hole_peg_test gates 1-7: ALL PASS

@@ -1,0 +1,30 @@
+[2026-09-16 17:33:00.150] [CoACD] [info] Processing [100.0%]
+[2026-09-16 17:33:00.150] [CoACD] [info]  - Merge Convex Hulls
+[2026-09-16 17:33:21.962] [CoACD] [warning] Max concavity 0.09165412203124347 exceeds the threshold 0.03 due to 42 convex hull limitation
+[2026-09-16 17:33:21.962] [CoACD] [info] Compute Time: 418.6459127459675s
+[2026-09-16 17:33:21.962] [CoACD] [info] # Convex Hulls: 42
+inputs=1
+<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/extracted/073-f_lego_duplo/073-f_lego_duplo/google_16k/textured.obj: vertices=8717 faces=16384 watertight=False extents=[0.036605, 0.036684, 0.043421999999999995]
+
+Traceback (most recent call last):
+  File "<lxc>/cwmj-horizontal/pipeline/assets/coacd_asset_pipeline.py", line 472, in <module>
+    main()
+    ~~~~^^
+  File "<lxc>/cwmj-horizontal/pipeline/assets/coacd_asset_pipeline.py", line 438, in main
+    record = run_one(
+        source,
+    ...<3 lines>...
+        args.repair_numerical_convexity,
+    )
+  File "<lxc>/cwmj-horizontal/pipeline/assets/coacd_asset_pipeline.py", line 293, in run_one
+    part, convex_repair = numerical_convexity_repair(part)
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<lxc>/cwmj-horizontal/pipeline/assets/coacd_asset_pipeline.py", line 167, in numerical_convexity_repair
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: numerical convexity repair exceeds limits: {"accepted": false, "limits": {"relative_area_gap": 0.0001, "relative_volume_gap": 1e-06, "surface_gap_over_scale": 0.005, "surface_subdivisions": 8}, "max_projection": 5.2589365226914845e-06, "max_projection_over_scale": 0.00037987514424549045, "method": "replace_with_exact_convex_hull_of_returned_vertices", "raw_faces": 536, "raw_vertices": 270, "relative_area_gap": 9.070723971597651e-13, "relative_volume_gap": 2.1362846397052096e-11, "repaired_faces": 536, "repaired_vertices": 270, "scale": 0.013843855283390036, "surface_gap": 0.00021866826514058553, "surface_gap_over_scale": 0.01579533017821599, "violations": ["surface_gap_over_scale"]}
+
+identity ledger: <lxc>/embodied-data/registry/ycb-h1b2-20260916T160041Z/073-f_lego_duplo/identity_ledger.json
+
+ingested 0 / 1;  failures: 1

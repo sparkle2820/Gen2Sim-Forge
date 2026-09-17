@@ -1,0 +1,22 @@
+
+=== ycb_057_racquetball ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 8374 verts / 16384 faces  watertight=False  uv=True  extents=[0.0558, 0.0561, 0.0556]
+  ladder t=0.05 status=PASS parts=1 sym=0.00417
+  coacd: 1 parts, OLD surface-Hausdorff 0.00452; SOLID under 0.00000 over 0.00417 sym 0.00417
+  (old tool detail) normalized Hausdorff 0.00452 (0.44 mm)  [src->cand max 0.44 mm p95 0.34 | cand->src max 0.41 mm p95 0.31]
+  compiled: mass 0.00940364 kg  inertia [3e-06, 3e-06, 2.98e-06]
+  settle: 1468 contacts, resting pen 0.0012 mm, impact 1.017 mm, col/vis offset 0.0000
+  incline: 0.0037 mm below / 15479.0 mm above atan(0.95)
+  [PASS] watertight  1 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.0561 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 5.73e-08
+  [PASS] coacd       Hausdorff 0.00417 of bbox diagonal, 1 parts
+  [PASS] collision   2 collidable / 1 visual geoms, margin 0, 1468 contacts while settling
+  [PASS] mass        0.00940364 kg, density 103.3 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15479.0 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1b2-20260916T160041Z/057_racquetball/identity_ledger.json
+
+ingested 1 / 1;  failures: 0
+  ycb_057_racquetball        gates 1-7: ALL PASS

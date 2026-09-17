@@ -1,0 +1,22 @@
+
+=== ycb_043_phillips_screwdriver ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 8481 verts / 16384 faces  watertight=False  uv=True  extents=[0.1949, 0.107, 0.0355]
+  ladder t=0.05 status=PASS parts=5 sym=0.01640
+  coacd: 5 parts, OLD surface-Hausdorff 0.04730; SOLID under 0.00001 over 0.01640 sym 0.01640
+  (old tool detail) normalized Hausdorff 0.04730 (10.65 mm)  [src->cand max 5.50 mm p95 2.37 | cand->src max 10.65 mm p95 4.03]
+  compiled: mass 0.00953223 kg  inertia [1.577e-05, 1.575e-05, 1.21e-06]
+  settle: 2938 contacts, resting pen 0.0048 mm, impact 0.422 mm, col/vis offset 0.0875
+  incline: 0.0037 mm below / 16144.0 mm above atan(0.95)
+  [PASS] watertight  5 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.1949 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 6.96e-08
+  [PASS] coacd       Hausdorff 0.01640 of bbox diagonal, 5 parts
+  [PASS] collision   6 collidable / 1 visual geoms, margin 0, 2938 contacts while settling
+  [PASS] mass        0.00953223 kg, density 84.2 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 16144.0 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1b2-20260916T160041Z/043_phillips_screwdriver/identity_ledger.json
+
+ingested 1 / 1;  failures: 0
+  ycb_043_phillips_screwdriver gates 1-7: ALL PASS

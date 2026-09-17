@@ -1,0 +1,8 @@
+
+=== ycb_076_timer ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  !! 076_timer_google_16k.tgz: ValueError: 076_timer_google_16k.tgz: expected one textured.obj, found 0
+identity ledger: <lxc>/embodied-data/registry/ycb-h1b2-20260916T160041Z/076_timer/identity_ledger.json
+
+ingested 0 / 1;  failures: 1

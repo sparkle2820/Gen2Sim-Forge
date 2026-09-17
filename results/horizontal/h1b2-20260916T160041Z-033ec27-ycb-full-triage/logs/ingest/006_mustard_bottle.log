@@ -1,0 +1,24 @@
+
+=== ycb_006_mustard_bottle ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 8423 verts / 16384 faces  watertight=False  uv=True  extents=[0.0972, 0.0666, 0.1913]
+<lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/triangles.py:659: RuntimeWarning: invalid value encountered in divide
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+  ladder t=0.05 status=PASS parts=5 sym=0.01916
+  coacd: 5 parts, OLD surface-Hausdorff 0.11144; SOLID under 0.00012 over 0.01916 sym 0.01916
+  (old tool detail) normalized Hausdorff 0.11144 (25.04 mm)  [src->cand max 4.36 mm p95 2.98 | cand->src max 25.04 mm p95 13.50]
+  compiled: mass 0.0679138 kg  inertia [0.00019246, 0.0001678, 5.081e-05]
+  settle: 4407 contacts, resting pen 0.0001 mm, impact 0.448 mm, col/vis offset 0.0114
+  incline: 0.0037 mm below / 15913.6 mm above atan(0.95)
+  [PASS] watertight  5 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.1913 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 6.32e-08
+  [PASS] coacd       Hausdorff 0.01916 of bbox diagonal, 5 parts
+  [PASS] collision   6 collidable / 1 visual geoms, margin 0, 4407 contacts while settling
+  [PASS] mass        0.0679138 kg, density 97.2 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15913.6 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1b2-20260916T160041Z/006_mustard_bottle/identity_ledger.json
+
+ingested 1 / 1;  failures: 0
+  ycb_006_mustard_bottle     gates 1-7: ALL PASS

@@ -1,0 +1,22 @@
+
+=== ycb_002_master_chef_can ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 16141 verts / 16384 faces  watertight=False  uv=True  extents=[0.1025, 0.1024, 0.1402]
+  ladder t=0.05 status=PASS parts=8 sym=0.01965
+  coacd: 8 parts, OLD surface-Hausdorff 0.04264; SOLID under 0.00388 over 0.01965 sym 0.01965
+  (old tool detail) normalized Hausdorff 0.04264 (8.60 mm)  [src->cand max 4.07 mm p95 3.35 | cand->src max 8.60 mm p95 7.74]
+  compiled: mass 0.113528 kg  inertia [0.00025954, 0.00025873, 0.00014741]
+  settle: 4452 contacts, resting pen 0.0001 mm, impact 1.144 mm, col/vis offset 0.0032
+  incline: 0.0037 mm below / 15816.1 mm above atan(0.95)
+  [PASS] watertight  8 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.1402 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 1.80e-08
+  [PASS] coacd       Hausdorff 0.01965 of bbox diagonal, 8 parts
+  [PASS] collision   9 collidable / 1 visual geoms, margin 0, 4452 contacts while settling
+  [PASS] mass        0.113528 kg, density 99.4 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15816.1 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1b2-20260916T160041Z/002_master_chef_can/identity_ledger.json
+
+ingested 1 / 1;  failures: 0
+  ycb_002_master_chef_can    gates 1-7: ALL PASS
