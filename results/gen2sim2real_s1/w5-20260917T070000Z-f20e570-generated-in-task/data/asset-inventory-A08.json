@@ -1,0 +1,23 @@
+{
+  "schema": "asset_inventory_v1_addendum",
+  "code_baseline": "f20e570",
+  "note": "A08 is LIBERO's tomato_sauce benchmark can, imported through the same S3 chain as G01 (its generation) so the two appearance faces are comparable; W5 step 4/7.",
+  "assets": [
+    {
+      "id": "A08",
+      "candidate_id": "tomato_sauce",
+      "mesh_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/textured.obj",
+      "mjcf_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/tomato_sauce.xml",
+      "texture_path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/texture_map.png",
+      "source_family": "LIBERO",
+      "mjcf_mesh_scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "candidate_geometry_hash": "386990872e353c1c",
+      "source_asset_license": "UNDECLARED (LIBERO)",
+      "cpu_xml_compile": "NOT_RUN"
+    }
+  ]
+}

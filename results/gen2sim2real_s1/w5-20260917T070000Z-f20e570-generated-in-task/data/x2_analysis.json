@@ -1,0 +1,247 @@
+{
+ "task": "libero_10/t0",
+ "episodes": 50,
+ "arms": {
+  "native": {
+   "cpu_judge": {
+    "k": 32,
+    "n": 50,
+    "rate": 0.64,
+    "wilson95": [
+     0.5014101687285786,
+     0.7586125035053739
+    ],
+    "config": "warp/native/cpu",
+    "swap": {}
+   },
+   "warp_judge": {
+    "k": 32,
+    "n": 50,
+    "rate": 0.64,
+    "wilson95": [
+     0.5014101687285786,
+     0.7586125035053739
+    ],
+    "config": "warp/native/cpu",
+    "swap": {}
+   },
+   "timing_s": {
+    "wall": 2107.9,
+    "policy": 429.7,
+    "sim_chunk_step": 1354.1,
+    "mjwarp_render": 33.91,
+    "gs_service": 0.0,
+    "composite": 0.0,
+    "observation_frames": 17650
+   }
+  },
+  "native_gen": {
+   "cpu_judge": {
+    "k": 27,
+    "n": 50,
+    "rate": 0.54,
+    "wilson95": [
+     0.403988713961299,
+     0.6703034781055446
+    ],
+    "config": "warp/native/cpu",
+    "swap": {
+     "tomato_sauce": "/root/asset_packages/G01/libero_object/tomato_sauce.xml"
+    },
+    "diff_vs_ref": -0.1,
+    "z": -1.0166045992028057,
+    "p": 0.3093415654139364,
+    "agree": 45,
+    "flips": [
+     1,
+     6,
+     17,
+     39,
+     47
+    ]
+   },
+   "warp_judge": {
+    "k": 27,
+    "n": 50,
+    "rate": 0.54,
+    "wilson95": [
+     0.403988713961299,
+     0.6703034781055446
+    ],
+    "config": "warp/native/cpu",
+    "swap": {
+     "tomato_sauce": "/root/asset_packages/G01/libero_object/tomato_sauce.xml"
+    },
+    "diff_vs_ref": -0.1,
+    "z": -1.0166045992028057,
+    "p": 0.3093415654139364,
+    "agree": 45,
+    "flips": [
+     1,
+     6,
+     17,
+     39,
+     47
+    ]
+   },
+   "timing_s": {
+    "wall": 2619.6,
+    "policy": 433.8,
+    "sim_chunk_step": 1387.3,
+    "mjwarp_render": 34.04,
+    "gs_service": 0.0,
+    "composite": 0.0,
+    "observation_frames": 17650
+   },
+   "settled_identical_to_ref": 0
+  },
+  "gsplat_a08": {
+   "cpu_judge": {
+    "k": 31,
+    "n": 50,
+    "rate": 0.62,
+    "wilson95": [
+     0.48150446927775903,
+     0.7413721069227714
+    ],
+    "config": "warp/gsplat/cpu",
+    "swap": {},
+    "diff_vs_ref": -0.02,
+    "z": -0.20712325533373352,
+    "p": 0.8359136007500891,
+    "agree": 45,
+    "flips": [
+     1,
+     4,
+     15,
+     20,
+     24
+    ]
+   },
+   "warp_judge": {
+    "k": 31,
+    "n": 50,
+    "rate": 0.62,
+    "wilson95": [
+     0.48150446927775903,
+     0.7413721069227714
+    ],
+    "config": "warp/gsplat/cpu",
+    "swap": {},
+    "diff_vs_ref": -0.02,
+    "z": -0.20712325533373352,
+    "p": 0.8359136007500891,
+    "agree": 45,
+    "flips": [
+     1,
+     4,
+     15,
+     20,
+     24
+    ]
+   },
+   "timing_s": {
+    "wall": 2683.0,
+    "policy": 399.3,
+    "sim_chunk_step": 1994.3,
+    "mjwarp_render": 32.64,
+    "gs_service": 500.75,
+    "composite": 118.93,
+    "observation_frames": 17650
+   },
+   "gs_service": {
+    "renders": 35300,
+    "render_ms_total": 479418.8,
+    "wire_ms_total": 497212.1,
+    "identity_checks": 17650,
+    "distinct_artifact_sha256": [
+     "ecd93ab577b82cc5bec252597585472752446bb29a723df59df78474295796b0"
+    ],
+    "distinct_backends": [
+     "gsplat_cuda"
+    ]
+   },
+   "settled_identical_to_ref": 0
+  },
+  "gsplat_g01": {
+   "cpu_judge": {
+    "k": 27,
+    "n": 50,
+    "rate": 0.54,
+    "wilson95": [
+     0.403988713961299,
+     0.6703034781055446
+    ],
+    "config": "warp/gsplat/cpu",
+    "swap": {
+     "tomato_sauce": "/root/asset_packages/G01/libero_object/tomato_sauce.xml"
+    },
+    "diff_vs_ref": -0.1,
+    "z": -1.0166045992028057,
+    "p": 0.3093415654139364,
+    "agree": 41,
+    "flips": [
+     1,
+     2,
+     4,
+     6,
+     13,
+     15,
+     24,
+     39,
+     47
+    ]
+   },
+   "warp_judge": {
+    "k": 27,
+    "n": 50,
+    "rate": 0.54,
+    "wilson95": [
+     0.403988713961299,
+     0.6703034781055446
+    ],
+    "config": "warp/gsplat/cpu",
+    "swap": {
+     "tomato_sauce": "/root/asset_packages/G01/libero_object/tomato_sauce.xml"
+    },
+    "diff_vs_ref": -0.1,
+    "z": -1.0166045992028057,
+    "p": 0.3093415654139364,
+    "agree": 41,
+    "flips": [
+     1,
+     2,
+     4,
+     6,
+     13,
+     15,
+     24,
+     39,
+     47
+    ]
+   },
+   "timing_s": {
+    "wall": 3102.5,
+    "policy": 404.7,
+    "sim_chunk_step": 2020.4,
+    "mjwarp_render": 32.23,
+    "gs_service": 497.87,
+    "composite": 112.25,
+    "observation_frames": 17650
+   },
+   "gs_service": {
+    "renders": 35300,
+    "render_ms_total": 476556.7,
+    "wire_ms_total": 494295.9,
+    "identity_checks": 17650,
+    "distinct_artifact_sha256": [
+     "1bce6397faadf410f3bf5a3ab07ef7fb20f7e48c2c56064cab9ab85d6b60a4f1"
+    ],
+    "distinct_backends": [
+     "gsplat_cuda"
+    ]
+   },
+   "settled_identical_to_ref": 0
+  }
+ }
+}

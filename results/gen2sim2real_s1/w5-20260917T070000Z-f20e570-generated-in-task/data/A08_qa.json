@@ -1,0 +1,50 @@
+{
+  "geometry_gate": {
+    "status": "NOT_SCORED",
+    "note": "gate v4 calibrated on A01/A04/A07 only"
+  },
+  "appearance_fit": {
+    "asset": "A08",
+    "train_views": 300,
+    "iters": 8333,
+    "train_s": 44.9,
+    "points": 149976,
+    "psnr_mean": 42.18010473109869,
+    "psnr_min": 35.52299604192682,
+    "ssim_mean": 0.9875128269195557,
+    "floater_frac_mean": 0.009340517433537244,
+    "floater_frac_max": 0.014891564243466588,
+    "npz": "/root/x2/gs_dense_A08.npz"
+  },
+  "mjcf": {
+    "compiles": true,
+    "body_mass_total_kg": 0.02663,
+    "declared_mass_kg": 0.02663
+  },
+  "canonical_is_watertight": false,
+  "repaired_is_watertight": true,
+  "physicalize": {
+    "extents_mm": [
+      66.46979999999999,
+      82.84671,
+      70.19821000000002
+    ],
+    "repaired": {
+      "vertices": 205024,
+      "faces": 410272,
+      "watertight": true,
+      "euler": -112,
+      "volume_cm3": 245.6373595047696,
+      "pitch_m": 0.000497331753094379,
+      "surface_voxels": 125933,
+      "filled_voxels": 1996425,
+      "volume_fraction_of_bbox": 0.6354315051919307
+    },
+    "coacd": {
+      "seconds": 2.9,
+      "hulls": 1,
+      "params": "threshold 0.02, real_metric, no_merge"
+    }
+  },
+  "frame": "LIBERO tomato_sauce (S3 canonical = MJCF body frame)"
+}

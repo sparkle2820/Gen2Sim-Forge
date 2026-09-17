@@ -1,0 +1,15 @@
+<mujoco model="A08_package">
+  <compiler angle="radian" meshdir=""/>
+  <asset>
+    <mesh name="A08_visual" file="/root/w5_appearance/run_a08/canonical_asset/A08/canonical.obj"/>
+    <mesh name="A08_hull0" file="/root/w5_phys/benchmark/coacd/assets/canonical-b8f14ac86f/part_000.obj"/>
+  </asset>
+  <worldbody>
+    <body name="A08" pos="0 0 0">
+      <freejoint name="A08_free"/>
+      <inertial pos="-7.68409624332143e-05 -0.0006597250121978116 -0.0020247578973969058" mass="0.02663" fullinertia="1.9584180480098762e-05 1.4722600910918653e-05 1.955199040853114e-05 3.426290672432274e-08 7.0931532868521555e-09 -1.0204089706834645e-08"/>
+      <geom name="A08_visual" type="mesh" mesh="A08_visual" group="2" contype="0" conaffinity="0" density="0"/>
+      <geom name="A08_hull0" type="mesh" mesh="A08_hull0" group="3"/>
+    </body>
+  </worldbody>
+</mujoco>

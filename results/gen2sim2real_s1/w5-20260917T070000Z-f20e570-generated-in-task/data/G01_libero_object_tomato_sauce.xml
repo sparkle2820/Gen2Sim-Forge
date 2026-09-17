@@ -1,0 +1,20 @@
+<mujoco model="textured">
+  <asset>
+  <texture file="/root/w5_appearance/source/G01/G01_texture.png" name="tex-G01" type="2d" />
+  <material name="G01_mat" reflectance="0.5" texrepeat="1 1" texture="tex-G01" texuniform="false" />
+  <mesh file="/root/w5_appearance/source/G01/G01.obj" name="G01_vis" scale="1 1 1" />
+  <mesh name="G01_hull0" file="/root/w5_phys/generated/coacd/assets/canonical-8232415299/part_000.obj"/>
+  </asset>
+  <worldbody>
+    <body>
+      <body name="object">
+      <inertial pos="-0.00038478028671804583 -0.0001374578810734513 -0.001985221134009225" mass="0.02663" fullinertia="2.002217590523747e-05 1.4499028640465646e-05 2.0097630425918138e-05 1.5905321540381782e-07 -7.312648496066105e-08 6.476726549695133e-08"/>
+      <geom name="G01_visual" solimp="0.998 0.998 0.001" solref="0.001 1" friction="0.95 0.3 0.1" density="100" type="mesh" mesh="G01_vis" pos="-0.0005051258307156856 0.0028707655527450675 -0.0019360986787271472" quat="0.5441844943162913 -0.5560303819732302 0.4421734176218209 0.44629151819977997" conaffinity="0" contype="0" group="1" material="G01_mat" />
+      <geom name="G01_hull0" solimp="0.998 0.998 0.001" solref="0.001 1" friction="0.95 0.3 0.1" type="mesh" mesh="G01_hull0" group="0" pos="-0.0005051258307156856 0.0028707655527450675 -0.0019360986787271472" quat="0.5441844943162913 -0.5560303819732302 0.4421734176218209 0.44629151819977997" rgba="0.8 0.8 0.8 0.3"/>
+      </body>
+      <site rgba="0 0 0 0" size="0.005" pos="0 0 -0.06" name="bottom_site" />
+<site rgba="0 0 0 0" size="0.005" pos="0 0 0.04" name="top_site" />
+<site rgba="0 0 0 0" size="0.005" pos="0.025 0.025 0" name="horizontal_radius_site" />
+    </body>
+  </worldbody>
+</mujoco>

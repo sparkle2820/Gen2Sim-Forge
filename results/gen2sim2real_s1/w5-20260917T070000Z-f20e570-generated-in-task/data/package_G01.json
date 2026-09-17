@@ -1,0 +1,95 @@
+{
+  "appearance": {
+    "T_object_splat": [
+      [
+        0.21061309906314854,
+        -0.9774535568957335,
+        -0.015055451334798508,
+        -0.0005051258307156856
+      ],
+      [
+        -0.005993860298944746,
+        -0.016691809788721656,
+        0.9998427161932478,
+        0.0028707655527450675
+      ],
+      [
+        -0.9775511220093461,
+        -0.21048973276113853,
+        -0.009374233857315735,
+        -0.0019360986787271472
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "artifact": {
+      "bytes": 8400276,
+      "path": "G01_gs_dense300.npz",
+      "sha256": "1bce6397faadf410f3bf5a3ab07ef7fb20f7e48c2c56064cab9ab85d6b60a4f1"
+    },
+    "color_encoding": "direct_linear_rgb"
+  },
+  "asset_id": "G01",
+  "physics": {
+    "canonical_mesh": {
+      "bytes": 22458605,
+      "path": "/root/w5_phys/generated/canonical.obj",
+      "sha256": "8232415299938706b58009585683364952b05cc0e6f7732a258fe88e7da4189f"
+    },
+    "collision_hulls": [
+      {
+        "bytes": 62464,
+        "path": "/root/w5_phys/generated/coacd/assets/canonical-8232415299/part_000.obj",
+        "sha256": "eca306fb79e53194c2bdfc43dde69f5b8a2215f26294fd24c1ff91b39ecf7a83"
+      }
+    ],
+    "hull_count": 1,
+    "mjcf": {
+      "bytes": 1390,
+      "path": "G01.xml",
+      "sha256": "3f54e98e68bb0b2c87daf94bcb1591788b4da34eb1f0a2963a0c46dfe6da061c"
+    },
+    "properties": {
+      "canonical_mass_at_density_100": 0.02517443253515427,
+      "canonical_volume_m3": 0.00025174432950021995,
+      "inertia_diag_kg_m2": [
+        1.4493654650254218e-05,
+        1.998285429740512e-05,
+        2.0142326023961915e-05
+      ],
+      "inertia_full_object_frame": [
+        2.002217590523747e-05,
+        1.4499028640465646e-05,
+        2.0097630425918138e-05,
+        1.5905321540381782e-07,
+        -7.312648496066105e-08,
+        6.476726549695133e-08
+      ],
+      "inertia_source": "nominal",
+      "mass_kg": 0.02663,
+      "source": "nominal: libero_10 t0 compiled body mass of tomato_sauce_1_main, 0.02663 kg (LIBERO tomato_sauce.xml density=100 over its 24 collision boxes), read from warp_vec_env.libero_model_and_inits on 2026-09-17; inertia_source nominal, to be replaced by W5b measurements"
+    }
+  },
+  "provenance": {
+    "appearance_artifact_sha256": "1bce6397faadf410f3bf5a3ab07ef7fb20f7e48c2c56064cab9ab85d6b60a4f1",
+    "appearance_release_reason": "300-view fit @8333 on G01's own renders (37.194 dB); geometry gate not scored",
+    "appearance_release_status": "candidate",
+    "canonical_geometry_hash": "709ef94ce6c59557",
+    "coacd_directory": "canonical-8232415299",
+    "generation": "TRELLIS.2-4B seed 43 pipeline_type 512 from a MuJoCo render of LIBERO tomato_sauce (W5 step 1)",
+    "libero_object_xml": "/root/asset_packages/G01/libero_object/tomato_sauce.xml",
+    "object_frame": "LIBERO tomato_sauce frame; canonical mesh file stays in the TRELLIS frame, T_bench_from_gen in qa",
+    "physics_face": "voxel repair 1/256 + largest component + CoACD threshold 0.02 real_metric no_merge (W5 step 2)",
+    "physics_snapshot_sha256": "7818c5293acd6d22a6a7327c362f3fbc263db96a95ecf39df06bdb011e06e2a8",
+    "qa_report": {
+      "bytes": 3794,
+      "path": "G01_qa.json",
+      "sha256": "bbe5e893e19f73612fd5a4c35fb20b55d6c4329aadade9e3594b295dfd46bb4c"
+    }
+  },
+  "schema": "gen2sim2real_asset_package_v1"
+}

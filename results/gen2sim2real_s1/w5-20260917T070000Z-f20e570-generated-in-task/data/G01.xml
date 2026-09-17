@@ -1,0 +1,19 @@
+<mujoco model="G01_package">
+  <compiler angle="radian" meshdir=""/>
+  <asset>
+    <mesh name="G01_visual" file="/root/w5_phys/generated/canonical.obj"/>
+    <mesh name="G01_hull0" file="/root/w5_phys/generated/coacd/assets/canonical-8232415299/part_000.obj"/>
+  </asset>
+  <worldbody>
+    <body name="G01" pos="0 0 0">
+      <freejoint name="G01_free"/>
+      <!-- object frame = LIBERO tomato_sauce frame: every geom carries
+           T_bench_from_gen (see provenance); mass is the benchmark's nominal,
+           inertia the watertight canonical mesh's, rotated and rescaled -->
+      <inertial pos="-0.00038478028671804583 -0.0001374578810734513 -0.001985221134009225" mass="0.02663" fullinertia="2.002217590523747e-05 1.4499028640465646e-05 2.0097630425918138e-05 1.5905321540381782e-07 -7.312648496066105e-08 6.476726549695133e-08"/>
+      <geom name="G01_visual" type="mesh" mesh="G01_visual" group="2" pos="-0.0005051258307156856 0.0028707655527450675 -0.0019360986787271472" quat="0.5441844943162913 -0.5560303819732302 0.4421734176218209 0.44629151819977997"
+            contype="0" conaffinity="0" density="0"/>
+      <geom name="G01_hull0" type="mesh" mesh="G01_hull0" group="3" pos="-0.0005051258307156856 0.0028707655527450675 -0.0019360986787271472" quat="0.5441844943162913 -0.5560303819732302 0.4421734176218209 0.44629151819977997"/>
+    </body>
+  </worldbody>
+</mujoco>

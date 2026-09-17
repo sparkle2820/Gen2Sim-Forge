@@ -65,7 +65,7 @@ SCHEMA = "stage1a_asset_import_v1"
 # It is kept out of ACTIVE_IDS: the frozen Stage1 A run and the gates hashed from
 # it must stay reproducible, and a generated asset is not a pilot -- it is the
 # thing the pilots exist to be compared against.
-KNOWN_IDS = ("A01", "A04", "A06", "A07", "G01")
+KNOWN_IDS = ("A01", "A04", "A06", "A07", "G01", "A08")
 ACTIVE_IDS = ("A01", "A04", "A07")
 PILOT_IDS = ACTIVE_IDS  # kept as the historical name used by callers
 
@@ -119,6 +119,17 @@ SEMANTIC_CONSTRAINTS = {
                           "lid rim profile"],
         "source": "W5 2026-09-16; appearance face uses the ORIGINAL textured mesh, "
         "physics face the voxel-repaired one, differing by ~0.3 mm",
+    },
+    "A08": {
+        "identity": "tomato-sauce can (LIBERO stable_hope_objects, the benchmark "
+        "G01 was generated from)",
+        "task_relevance": "the grasp target LIVING_ROOM_SCENE2's task names "
+        "(libero_10 t0); the original whose rendering face the "
+        "gsplat-original arm of W5 step 7 uses",
+        "must_preserve": ["cylindrical silhouette", "label layout and colours",
+                          "lid rim profile"],
+        "source": "W5 step 4, 2026-09-17; same S3 chain as G01 so the two "
+        "appearance faces are comparable",
     },
     "A07": {
         "identity": "black ceramic bowl (LIBERO stable_scanned_objects)",

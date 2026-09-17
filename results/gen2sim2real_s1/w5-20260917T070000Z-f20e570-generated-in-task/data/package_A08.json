@@ -1,0 +1,92 @@
+{
+  "appearance": {
+    "T_object_splat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "artifact": {
+      "bytes": 8400276,
+      "path": "A08_gs_dense300.npz",
+      "sha256": "ecd93ab577b82cc5bec252597585472752446bb29a723df59df78474295796b0"
+    },
+    "color_encoding": "direct_linear_rgb"
+  },
+  "asset_id": "A08",
+  "physics": {
+    "canonical_mesh": {
+      "bytes": 6756643,
+      "path": "/root/w5_appearance/run_a08/canonical_asset/A08/canonical.obj",
+      "sha256": "4b1fec379368218bc3f5ccaeb858115b8d7d94981e257fa21c6ecd09bd6f8b9c"
+    },
+    "collision_hulls": [
+      {
+        "bytes": 44798,
+        "path": "/root/w5_phys/benchmark/coacd/assets/canonical-b8f14ac86f/part_000.obj",
+        "sha256": "9e723ffcd311a200a789071893a9d8bc21b4892ceab0cd5b355ebe6ee19422b8"
+      }
+    ],
+    "hull_count": 1,
+    "mjcf": {
+      "bytes": 856,
+      "path": "A08.xml",
+      "sha256": "b7b8434bbb4a76be94758244e87507c7bc3aa9bc60031c2395d19be323e53c63"
+    },
+    "properties": {
+      "inertia_diag_kg_m2": [
+        1.4722337678649163e-05,
+        1.955055655747061e-05,
+        1.9585877563428778e-05
+      ],
+      "inertia_full_object_frame": [
+        1.9584180480098762e-05,
+        1.4722600910918653e-05,
+        1.955199040853114e-05,
+        3.426290672432274e-08,
+        7.0931532868521555e-09,
+        -1.0204089706834645e-08
+      ],
+      "inertia_source": "repaired watertight mesh inertia rescaled to the benchmark mass",
+      "mass_kg": 0.02663,
+      "repaired_volume_m3": 0.000245637356336435,
+      "source": "libero_10 t0 compiled body mass of tomato_sauce_1_main, 0.02663 kg (LIBERO tomato_sauce.xml density=100 over its 24 collision boxes), read from warp_vec_env.libero_model_and_inits on 2026-09-17; import_report total_mass_kg=0.054483133075"
+    }
+  },
+  "provenance": {
+    "appearance_artifact_sha256": "ecd93ab577b82cc5bec252597585472752446bb29a723df59df78474295796b0",
+    "appearance_release_reason": "300-view fit @8333 on A08's own renders (42.180 dB); geometry gate not scored",
+    "appearance_release_status": "candidate",
+    "canonical_geometry_hash": "14a35f6bedc07a7c",
+    "coacd_directory": "canonical-b8f14ac86f",
+    "physics_snapshot_sha256": "7b22a769075f81bb91fa5f9d7b72954c8b8ffd13c6571d6148729af245514b2e",
+    "qa_report": {
+      "bytes": 1273,
+      "path": "A08_qa.json",
+      "sha256": "7a58e56fa515ea3a9cc9e984d54a4da99a92fc4fec05c6ef68e99010326af59a"
+    },
+    "role": "benchmark counterpart of G01 for W5 step 7",
+    "s3_run_dir": "/root/w5_appearance/run_a08"
+  },
+  "schema": "gen2sim2real_asset_package_v1"
+}
