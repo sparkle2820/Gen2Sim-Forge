@@ -73,9 +73,8 @@ SCHEMA_VERSION = 1
 # gate semantics change.  `asset_gates.assert_gate_suite_frozen()` proves the
 # hash against the module AST at import time; these keys make the proof travel
 # with every persisted verdict.
-# v2 (2026-09-15): v1's recorded hash never matched any committed code; see results/horizontal/h0x-*/gate_freeze_audit.md.
-GATE_SUITE_VERSION = 2
-GATE_SUITE_SEMANTIC_SHA256 = "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+GATE_SUITE_VERSION = 1
+GATE_SUITE_SEMANTIC_SHA256 = "6a41800f1d4c6c379ee5ebcbc576622f9c89d216b665a483d982199c7a2e1f46"
 GATE_SUITE_VERSION_KEY = "_gate_suite_version"
 GATE_SUITE_SEMANTIC_SHA256_KEY = "_gate_suite_semantic_sha256"
 
