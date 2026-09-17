@@ -1,5 +1,14 @@
 # Gate-suite freeze audit (H0x X2a)
 
+## Correction (2026-09-17, H0y)
+
+The conclusion below is wrong. All "actual" hashes in this file were computed on
+Python 3.13.  `compute_gate_suite_semantic_sha256()` hashed `ast.dump(...)`,
+whose output differs between interpreter versions; on Python 3.10 (every
+vertical-line environment) the v1 value `6a41800f…` always matched.  Commit
+`5ad4a27` (v2) was reverted in H0y and the hash was replaced by an
+interpreter-independent canonical form (v3).  See `results/horizontal/h0y-*/`.
+
 Date: 2026-09-15
 
 ## Conclusion

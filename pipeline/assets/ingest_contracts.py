@@ -73,9 +73,18 @@ SCHEMA_VERSION = 1
 # gate semantics change.  `asset_gates.assert_gate_suite_frozen()` proves the
 # hash against the module AST at import time; these keys make the proof travel
 # with every persisted verdict.
-# v2 (2026-09-15): v1's recorded hash never matched any committed code; see results/horizontal/h0x-*/gate_freeze_audit.md.
-GATE_SUITE_VERSION = 2
-GATE_SUITE_SEMANTIC_SHA256 = "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+# v3 (2026-09-17): hash scheme canonical-ast-v1 (pipeline/assets/gate_suite_hash.py),
+# identical on Python 3.10 and 3.13.  Gate semantics are unchanged since v1.
+GATE_SUITE_VERSION = 3
+GATE_SUITE_SEMANTIC_SHA256 = "78867a9669f87b86be9fdbc760ac2dd4fe8ce8849c2228a5b3619d0bf128ef57"
+# Stamps written by the old ast.dump-based hash for the SAME gate AST as v3:
+# v1 was computed on Python 3.10, v2 on Python 3.13.  Evidence:
+# results/horizontal/h0y-*/ (canonical AST identical at b1a490d..HEAD).
+# Empty this set when gate semantics next change.
+GATE_SUITE_EQUIVALENT_STAMPS = frozenset({
+    (1, "6a41800f1d4c6c379ee5ebcbc576622f9c89d216b665a483d982199c7a2e1f46"),
+    (2, "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"),
+})
 GATE_SUITE_VERSION_KEY = "_gate_suite_version"
 GATE_SUITE_SEMANTIC_SHA256_KEY = "_gate_suite_semantic_sha256"
 
@@ -497,16 +506,25 @@ def frozen_gate_threshold(values: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def assert_gate_result_current(result: GateResult) -> None:
-    """Refuse a verdict made by any suite other than the current frozen one."""
-    if result.threshold.get(GATE_SUITE_VERSION_KEY) != GATE_SUITE_VERSION:
+    """Refuse a verdict made by any suite other than the current frozen one.
+
+    Stamps written by the old ``ast.dump``-based hash for the same gate AST are
+    accepted: v1 (Python 3.10) and v2 (Python 3.13) pin the same semantics as
+    v3, so swapping the hash algorithm must not invalidate historical PASSes.
+    """
+    version = result.threshold.get(GATE_SUITE_VERSION_KEY)
+    sha = result.threshold.get(GATE_SUITE_SEMANTIC_SHA256_KEY)
+    if (version, sha) == (GATE_SUITE_VERSION, GATE_SUITE_SEMANTIC_SHA256):
+        return
+    if (version, sha) in GATE_SUITE_EQUIVALENT_STAMPS:
+        return
+    if version != GATE_SUITE_VERSION:
         raise ValueError(
             f"{result.gate}: gate suite version "
-            f"{result.threshold.get(GATE_SUITE_VERSION_KEY)!r} is not current "
+            f"{version!r} is not current "
             f"version {GATE_SUITE_VERSION}")
-    if (result.threshold.get(GATE_SUITE_SEMANTIC_SHA256_KEY)
-            != GATE_SUITE_SEMANTIC_SHA256):
-        raise ValueError(
-            f"{result.gate}: gate suite semantic hash is stale; re-run the gate")
+    raise ValueError(
+        f"{result.gate}: gate suite semantic hash is stale; re-run the gate")
 
 
 # The eight gates, named once. `asset_gates.py` implements exactly these and

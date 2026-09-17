@@ -53,6 +53,7 @@ import hashlib
 import json
 import math
 import os
+import sys
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -63,6 +64,8 @@ from ingest_contracts import (
     LIBERO_OBJECT_FRICTION, MUJOCO_DEFAULT_FRICTION, REQUIRED_GATES,
     TARGET_UP_AXIS, UnitsFrame, frozen_gate_threshold,
 )
+
+import gate_suite_hash
 
 
 class GateRejection(Exception):
@@ -266,38 +269,27 @@ def _result(gate: str, passed: bool, measured: dict, threshold_keys: Sequence[st
 
 
 def compute_gate_suite_semantic_sha256(path: Optional[str] = None) -> str:
-    """Hash executable gate semantics, independent of comments and line numbers.
+    """Hash executable gate semantics, independent of comments and the interpreter.
 
     All top-level functions/classes plus the threshold and dispatch tables are
-    canonicalised through ``ast.dump``.  Runtime values imported from the
-    contract are included explicitly so changing a contact convention cannot
-    preserve the hash merely because the import spelling stayed the same.
+    canonicalised through :mod:`gate_suite_hash`: node type name plus non-empty
+    fields, with typed scalar leaves.  ``ast.dump`` is deliberately NOT used --
+    its output differs between Python versions (3.13 omits empty fields that
+    3.10 prints), which made the frozen gate identity depend on the
+    interpreter.  Runtime values imported from the contract are included
+    explicitly so changing a contact convention cannot preserve the hash merely
+    because the import spelling stayed the same.
     """
     source_path = path or __file__
     with open(source_path, "r", encoding="utf-8") as fh:
-        tree = ast.parse(fh.read(), filename=source_path)
-    nodes = []
-    for node in tree.body:
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-            nodes.append(node)
-        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
-            names = []
-            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
-            for target in targets:
-                if isinstance(target, ast.Name):
-                    names.append(target.id)
-            if set(names) & {"THRESHOLDS", "GATE_FUNCS"}:
-                nodes.append(node)
-    payload = {
-        "ast": [ast.dump(node, annotate_fields=True, include_attributes=False)
-                for node in nodes],
+        source = fh.read()
+    extras = {
         "required_gates": list(REQUIRED_GATES),
         "libero_object_friction": list(LIBERO_OBJECT_FRICTION),
         "mujoco_default_friction": list(MUJOCO_DEFAULT_FRICTION),
         "target_up_axis": TARGET_UP_AXIS,
     }
-    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
-    return hashlib.sha256(encoded).hexdigest()
+    return gate_suite_hash.suite_sha256(source, extras, source_path)
 
 
 def gate_suite_manifest() -> Dict[str, Any]:
@@ -316,7 +308,8 @@ def assert_gate_suite_frozen() -> None:
         raise RuntimeError(
             "asset gate semantics changed without a suite-version freeze update: "
             f"expected {GATE_SUITE_SEMANTIC_SHA256}, actual {actual}. Audit the "
-            "change, bump GATE_SUITE_VERSION, and record the new hash.")
+            "change, bump GATE_SUITE_VERSION, and record the new hash."
+            f" (python {sys.version.split()[0]}, scheme {gate_suite_hash.HASH_SCHEME})")
 
 
 def _enforce(res: GateResult, strict: bool) -> GateResult:
