@@ -1,0 +1,191 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><title>H1b-3 复核页</title><link rel='stylesheet' href='_review_kit/review_kit.css'></head>
+<body data-page-id='h1b3-20260918T115524Z'>
+<h1>H1b-3 复核页 —— 回收候选 / 分诊差异 / 048_hammer / release-002 草案</h1>
+<p class='rk-small'>提交：<code>33f11b2（base）+ 本卡提交见回件 MANIFEST</code>。数据来源：第 1 节 ← <code>gate8_recover.json</code> + <code>render/&lt;id&gt;/</code>；第 2 节 ← <code>triage_diff.csv</code>；第 3 节 ← <code>d/hammer_bbox.json</code>；第 4 节 ← <code>e/release.json</code>。</p>
+<h2>1 回收候选 11 件</h2>
+<table><thead><tr><th>id</th><th>v3 标记</th><th>片数</th><th>c2v p95 mm</th><th>bbox 最大差 mm</th><th>finite</th><th>物体像素 %</th><th>cpu_std</th><th>MAE obj</th><th>门禁 8</th></tr></thead><tbody>
+<tr><td>005_tomato_soup_can</td><td>CAP_HIT;C2V_INTERIOR</td><td>42</td><td>21.171</td><td>0.928</td><td>PASS</td><td>7.452</td><td>15.69</td><td>12.90</td><td>PASS</td></tr>
+<tr><td>048_hammer</td><td>BBOX_INFLATION</td><td>6</td><td>4.489</td><td>3.170</td><td>PASS</td><td>1.215</td><td>7.65</td><td>14.64</td><td>PASS</td></tr>
+<tr><td>050_medium_clamp</td><td>CAP_HIT;ARTICULATED_CANDIDATE</td><td>42</td><td>2.922</td><td>0.869</td><td>PASS</td><td>2.594</td><td>3.05</td><td>5.94</td><td>PASS</td></tr>
+<tr><td>059_chain</td><td>CAP_HIT;C2V_INTERIOR;BBOX_INFLATION;ARTICULATED_CANDIDATE</td><td>42</td><td>5.857</td><td>3.176</td><td>PASS</td><td>1.105</td><td>10.58</td><td>31.43</td><td>PASS</td></tr>
+<tr><td>065-b_cups</td><td>CAP_HIT</td><td>42</td><td>1.530</td><td>0.588</td><td>PASS</td><td>5.408</td><td>16.71</td><td>4.71</td><td>PASS</td></tr>
+<tr><td>065-g_cups</td><td>CAP_HIT</td><td>42</td><td>2.215</td><td>0.848</td><td>PASS</td><td>5.646</td><td>15.64</td><td>4.78</td><td>PASS</td></tr>
+<tr><td>065-h_cups</td><td>CAP_HIT</td><td>42</td><td>2.457</td><td>0.826</td><td>PASS</td><td>4.700</td><td>15.68</td><td>5.23</td><td>PASS</td></tr>
+<tr><td>065-j_cups</td><td>CAP_HIT</td><td>42</td><td>2.965</td><td>1.070</td><td>PASS</td><td>4.871</td><td>18.22</td><td>5.27</td><td>PASS</td></tr>
+<tr><td>070-a_colored_wood_blocks</td><td>CAP_HIT;C2V_INTERIOR</td><td>42</td><td>28.136</td><td>1.346</td><td>PASS</td><td>8.325</td><td>15.09</td><td>11.52</td><td>PASS</td></tr>
+<tr><td>072-a_toy_airplane</td><td>CAP_HIT;C2V_INTERIOR</td><td>42</td><td>10.774</td><td>2.556</td><td>PASS</td><td>3.986</td><td>14.08</td><td>13.40</td><td>PASS</td></tr>
+<tr><td>077_rubiks_cube</td><td>CAP_HIT;C2V_INTERIOR</td><td>42</td><td>14.797</td><td>0.798</td><td>PASS</td><td>2.924</td><td>10.82</td><td>10.70</td><td>PASS</td></tr>
+</tbody></table>
+<section class='rk-item' data-item='005_tomato_soup_can' data-options='放行|继续保留|需要更多信息'>
+<h3>005_tomato_soup_can</h3>
+<p class='rk-small'>标记 CAP_HIT;C2V_INTERIOR；片数 42.0；原因 COMPLEX_RIGID</p>
+<img class='rk-image' src='overlays/005_tomato_soup_can.png' width='760'>
+</section>
+<section class='rk-item' data-item='048_hammer' data-options='放行|继续保留|需要更多信息'>
+<h3>048_hammer</h3>
+<p class='rk-small'>标记 BBOX_INFLATION；片数 6.0；原因 COMPLEX_RIGID</p>
+<img class='rk-image' src='overlays/048_hammer.png' width='760'>
+</section>
+<section class='rk-item' data-item='050_medium_clamp' data-options='放行|继续保留|需要更多信息'>
+<h3>050_medium_clamp</h3>
+<p class='rk-small'>标记 CAP_HIT;ARTICULATED_CANDIDATE；片数 42.0；原因 INTERACTIVE</p>
+<img class='rk-image' src='overlays/050_medium_clamp.png' width='760'>
+</section>
+<section class='rk-item' data-item='059_chain' data-options='放行|继续保留|需要更多信息'>
+<h3>059_chain</h3>
+<p class='rk-small'>标记 CAP_HIT;C2V_INTERIOR;BBOX_INFLATION;ARTICULATED_CANDIDATE；片数 42.0；原因 INTERACTIVE</p>
+<img class='rk-image' src='overlays/059_chain.png' width='760'>
+</section>
+<section class='rk-item' data-item='065-b_cups' data-options='放行|继续保留|需要更多信息'>
+<h3>065-b_cups</h3>
+<p class='rk-small'>标记 CAP_HIT；片数 42.0；原因 THIN_WALL</p>
+<img class='rk-image' src='overlays/065-b_cups.png' width='760'>
+</section>
+<section class='rk-item' data-item='065-g_cups' data-options='放行|继续保留|需要更多信息'>
+<h3>065-g_cups</h3>
+<p class='rk-small'>标记 CAP_HIT；片数 42.0；原因 THIN_WALL</p>
+<img class='rk-image' src='overlays/065-g_cups.png' width='760'>
+</section>
+<section class='rk-item' data-item='065-h_cups' data-options='放行|继续保留|需要更多信息'>
+<h3>065-h_cups</h3>
+<p class='rk-small'>标记 CAP_HIT；片数 42.0；原因 THIN_WALL</p>
+<img class='rk-image' src='overlays/065-h_cups.png' width='760'>
+</section>
+<section class='rk-item' data-item='065-j_cups' data-options='放行|继续保留|需要更多信息'>
+<h3>065-j_cups</h3>
+<p class='rk-small'>标记 CAP_HIT；片数 42.0；原因 THIN_WALL</p>
+<img class='rk-image' src='overlays/065-j_cups.png' width='760'>
+</section>
+<section class='rk-item' data-item='070-a_colored_wood_blocks' data-options='放行|继续保留|需要更多信息'>
+<h3>070-a_colored_wood_blocks</h3>
+<p class='rk-small'>标记 CAP_HIT;C2V_INTERIOR；片数 42.0；原因 COMPLEX_RIGID</p>
+<img class='rk-image' src='overlays/070-a_colored_wood_blocks.png' width='760'>
+</section>
+<section class='rk-item' data-item='072-a_toy_airplane' data-options='放行|继续保留|需要更多信息'>
+<h3>072-a_toy_airplane</h3>
+<p class='rk-small'>标记 CAP_HIT;C2V_INTERIOR；片数 42.0；原因 COMPLEX_RIGID</p>
+<img class='rk-image' src='overlays/072-a_toy_airplane.png' width='760'>
+</section>
+<section class='rk-item' data-item='077_rubiks_cube' data-options='放行|继续保留|需要更多信息'>
+<h3>077_rubiks_cube</h3>
+<p class='rk-small'>标记 CAP_HIT;C2V_INTERIOR；片数 42.0；原因 COMPLEX_RIGID</p>
+<img class='rk-image' src='overlays/077_rubiks_cube.png' width='760'>
+</section>
+<h2>2 分诊差异</h2>
+<table><thead><tr><th>项</th><th>值</th></tr></thead><tbody>
+<tr><td>通道件数</td><td>{&quot;ADMITTED_STANDARD&quot;: 55, &quot;QUARANTINE&quot;: 24, &quot;REJECTED&quot;: 6}</td></tr>
+<tr><td>标记件数</td><td>{&quot;C2V_INTERIOR&quot;: 27, &quot;CAP_HIT&quot;: 10, &quot;ARTICULATED_CANDIDATE&quot;: 5, &quot;BBOX_INFLATION&quot;: 2}</td></tr>
+<tr><td>变化</td><td>{&quot;QUARANTINE-&gt;ADMITTED_STANDARD&quot;: 33, &quot;QUARANTINE-&gt;REJECTED&quot;: 6}</td></tr>
+</tbody></table>
+<p class='rk-small'>变化件清单（通道 + 标记）：</p>
+<table><thead><tr><th>id</th><th>旧通道</th><th>新通道</th><th>v3 标记</th></tr></thead><tbody>
+<tr><td>002_master_chef_can</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>003_cracker_box</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>004_sugar_box</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>005_tomato_soup_can</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>CAP_HIT;C2V_INTERIOR</td></tr>
+<tr><td>006_mustard_bottle</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>007_tuna_fish_can</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>010_potted_meat_can</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>011_banana</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>012_strawberry</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>013_apple</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>015_peach</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>018_plum</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>019_pitcher_base</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>021_bleach_cleanser</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>022_windex_bottle</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>035_power_drill</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>038_padlock</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>043_phillips_screwdriver</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>048_hammer</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>BBOX_INFLATION</td></tr>
+<tr><td>050_medium_clamp</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>CAP_HIT;ARTICULATED_CANDIDATE</td></tr>
+<tr><td>059_chain</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>CAP_HIT;C2V_INTERIOR;BBOX_INFLATION;ARTICULATED_CANDIDATE</td></tr>
+<tr><td>061_foam_brick</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>065-a_cups</td><td>QUARANTINE</td><td>REJECTED</td><td></td></tr>
+<tr><td>065-b_cups</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>CAP_HIT</td></tr>
+<tr><td>065-d_cups</td><td>QUARANTINE</td><td>REJECTED</td><td></td></tr>
+<tr><td>065-g_cups</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>CAP_HIT</td></tr>
+<tr><td>065-h_cups</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>CAP_HIT</td></tr>
+<tr><td>065-i_cups</td><td>QUARANTINE</td><td>REJECTED</td><td></td></tr>
+<tr><td>065-j_cups</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>CAP_HIT</td></tr>
+<tr><td>070-a_colored_wood_blocks</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>CAP_HIT;C2V_INTERIOR</td></tr>
+<tr><td>070-b_colored_wood_blocks</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>071-b_nine_hole_peg_test</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>071_nine_hole_peg_test</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>072-a_toy_airplane</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>CAP_HIT;C2V_INTERIOR</td></tr>
+<tr><td>072-b_toy_airplane</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>C2V_INTERIOR</td></tr>
+<tr><td>072-e_toy_airplane</td><td>QUARANTINE</td><td>REJECTED</td><td></td></tr>
+<tr><td>073-f_lego_duplo</td><td>QUARANTINE</td><td>REJECTED</td><td></td></tr>
+<tr><td>076_timer</td><td>QUARANTINE</td><td>REJECTED</td><td></td></tr>
+<tr><td>077_rubiks_cube</td><td>QUARANTINE</td><td>ADMITTED_STANDARD</td><td>CAP_HIT;C2V_INTERIOR</td></tr>
+</tbody></table>
+<section class='rk-item' data-item='triage-rules' data-options='接受新规则|调整标记定义'><p class='rk-small'>对分诊 v3 的裁决</p></section>
+<h2>3 048_hammer 诊断</h2>
+<table><thead><tr><th>项</th><th>值</th></tr></thead><tbody>
+<tr><td>视觉包围盒 mm</td><td>[&quot;182.200&quot;, &quot;332.722&quot;, &quot;32.862&quot;]</td></tr>
+<tr><td>碰撞包围盒 mm</td><td>[&quot;184.876&quot;, &quot;335.281&quot;, &quot;36.032&quot;]</td></tr>
+<tr><td>三轴绝对差 mm</td><td>[&quot;2.676&quot;, &quot;2.559&quot;, &quot;3.170&quot;]</td></tr>
+<tr><td>按轴外扩合计 mm</td><td>{&quot;x&quot;: &quot;2.676&quot;, &quot;y&quot;: &quot;2.559&quot;, &quot;z&quot;: &quot;5.350&quot;}</td></tr>
+<tr><td>外扩合计 mm</td><td>10.585</td></tr>
+<tr><td>最大片</td><td>part 0（体积 250108 mm³，超出 3.889 mm，方向 z-）</td></tr>
+<tr><td>最大片占比</td><td>0.3674</td></tr>
+<tr><td>D-H1 单轴集中 / D-H2 单片主导</td><td>True / False</td></tr>
+</tbody></table>
+<p class='rk-small'>逐片外扩（mm）：</p>
+<table><thead><tr><th>片号</th><th>体积 mm³</th><th>x</th><th>y</th><th>z</th><th>合计</th><th>轴</th><th>方向</th></tr></thead><tbody>
+<tr><td>0</td><td>250108</td><td>1.284</td><td>1.279</td><td>1.326</td><td>3.889</td><td>z</td><td>-</td></tr>
+<tr><td>3</td><td>15587</td><td>1.392</td><td>0.000</td><td>2.295</td><td>3.687</td><td>z</td><td>+</td></tr>
+<tr><td>2</td><td>24983</td><td>0.000</td><td>1.280</td><td>1.652</td><td>2.932</td><td>z</td><td>-</td></tr>
+<tr><td>1</td><td>11180</td><td>0.000</td><td>0.000</td><td>0.078</td><td>0.078</td><td>z</td><td>+</td></tr>
+<tr><td>4</td><td>48940</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td></td><td></td></tr>
+<tr><td>5</td><td>25014</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td></td><td></td></tr>
+</tbody></table>
+<img class='rk-image' src='overlays/048_hammer.png' width='760'>
+<section class='rk-item' data-item='048_hammer' data-options='放行|保留|再诊断'><p class='rk-small'>对 048_hammer 的裁决</p></section>
+<h2>4 release-002 草案</h2>
+<p>status = <code>DRAFT (H1b-3)</code>；signed_off 为空 = <code>True</code>；在册 <b>48</b> 件、holds <b>7</b> 件；本卡新增 9 件。</p>
+<table><thead><tr><th>新增件</th><th>标记</th></tr></thead><tbody>
+<tr><td>005_tomato_soup_can</td><td>CAP_HIT;C2V_INTERIOR</td></tr>
+<tr><td>048_hammer</td><td>BBOX_INFLATION</td></tr>
+<tr><td>065-b_cups</td><td>CAP_HIT</td></tr>
+<tr><td>065-g_cups</td><td>CAP_HIT</td></tr>
+<tr><td>065-h_cups</td><td>CAP_HIT</td></tr>
+<tr><td>065-j_cups</td><td>CAP_HIT</td></tr>
+<tr><td>070-a_colored_wood_blocks</td><td>CAP_HIT;C2V_INTERIOR</td></tr>
+<tr><td>072-a_toy_airplane</td><td>CAP_HIT;C2V_INTERIOR</td></tr>
+<tr><td>077_rubiks_cube</td><td>CAP_HIT;C2V_INTERIOR</td></tr>
+</tbody></table>
+<table><thead><tr><th>holds</th><th>reasons</th><th>备注</th></tr></thead><tbody>
+<tr><td>030_fork</td><td>FINE_STRUCTURE_FILLED</td><td>叉齿间隙被碰撞体填上；阶梯停在 0.03、7 片</td></tr>
+<tr><td>037-a_scissors</td><td>AUDIT_FAIL/ARTICULATED_CANDIDATE</td><td>抽样审核不通过，且属于有可动部件的资产</td></tr>
+<tr><td>037-b_scissors</td><td>AUDIT_FAIL/ARTICULATED_CANDIDATE</td><td>负责人 2026-09-17 追加裁决：与 037-a 处理方式一致，不予放行</td></tr>
+<tr><td>037_scissors</td><td>AUDIT_FAIL/ARTICULATED_CANDIDATE</td><td>抽样审核不通过，且属于有可动部件的资产</td></tr>
+<tr><td>038_padlock</td><td>AUDIT_FAIL/ARTICULATED_CANDIDATE</td><td>负责人 2026-09-17 追加裁决：与 037-a 处理方式一致，不予放行</td></tr>
+<tr><td>050_medium_clamp</td><td>ARTICULATED_CANDIDATE</td><td>带 ARTICULATED_CANDIDATE 标记，不作为刚体放行</td></tr>
+<tr><td>059_chain</td><td>ARTICULATED_CANDIDATE</td><td>带 ARTICULATED_CANDIDATE 标记，不作为刚体放行</td></tr>
+</tbody></table>
+<section class='rk-item' data-item='release-002' data-options='同意签发|修改名单后签发|暂不签发'><p class='rk-small'>对 release-002 草案的裁决（本卡不签发）</p></section>
+<h2>5 方法说明</h2><pre>分诊 v3（triage_v3.py）：通道只按七项 CPU 门禁定（全过 = ADMITTED_STANDARD；
+  任一不过或 coacd 不可裁决 = QUARANTINE；结构化拒收/无清单 = REJECTED）。
+  标记只用于复查，不影响通道：CAP_HIT（片数=42）、C2V_INTERIOR（c2v p95&gt;5mm 且
+  离群点在视觉包围盒内 ≥0.5）、BBOX_INFLATION（任一轴绝对差&gt;3mm）、
+  ARTICULATED_CANDIDATE（人工名单 037/050/059）。
+门禁 8：verify_ycb_mjwarp.py，--camera-fill 0.5，nworld=64 steps=200，与基线同一次运行。
+048_hammer 诊断（diag_hammer_bbox.py）：逐片比较世界系 AABB 与视觉 AABB 的三轴超出量。
+release-002 草案（release_draft.py）：release-001 的裁决不再被 v3 覆盖。</pre>
+<h2>6 表头说明 / 分组</h2><p>单位 mm；物体像素 % 为分割图计数；MAE 为物体区平均绝对误差。分组＝四节。</p>
+<h2>7 样本清单</h2><p>第 1 节 11 件回收候选；第 2 节 85 件分诊差异；第 3 节 `048_hammer`；第 4 节 release-002 草案。</p>
+<h2>8 预测与判定规则</h2><p>B-H1–B-H4、C-H1–C-H4、D-H1–D-H2 的实测与判定见报告正文。</p>
+<h2>9 数值合理性自检与已知局限</h2><ul><li>B-H1–B-H4、C-H1–C-H4 全部成立；D-H1 成立、D-H2 不成立（最大片只占 36.7%）。</li><li>本卡不跑 CoACD，全部基于 H1b-2 已有产物；`pipeline/` 一个字未改。</li><li>release-002 只是草案，`signed_off` 为空。</li><li>11 件里 `050_medium_clamp` 与 `059_chain` 带 `ARTICULATED_CANDIDATE`，不作为刚体放行。</li></ul>
+<h2>10 复现命令</h2><pre>$PY &lt;R&gt;/triage_v3.py --triage &lt;h1b2 triage.csv&gt; --registry &lt;h1b2 reg&gt; \
+    --v2 &lt;h1a2 triage_v2.csv&gt; --out &lt;run&gt;/b
+CUDA_VISIBLE_DEVICES=0 MUJOCO_GL=egl env -u PYTHONPATH \
+  <lxc>/miniconda3/envs/openvla-oft-mj313/bin/python pipeline/assets/verify_ycb_mjwarp.py \
+  --worlds $(cat &lt;run&gt;/worlds-recover.list) --baseline &lt;run&gt;/baseline_worlds/*.xml \
+  --nworld 64 --steps 200 --gate-baseline --camera-fill 0.5 \
+  --out &lt;run&gt;/gate8_recover.json --png-dir &lt;run&gt;/gate8_png
+$PY &lt;R&gt;/diag_hammer_bbox.py --mjcf &lt;h1b2&gt;/mjcf/048_hammer/ycb_048_hammer.xml --out &lt;run&gt;/d
+$PY &lt;R&gt;/release_draft.py --h1b2-registry &lt;reg&gt; --release-001 &lt;release-001/release.json&gt; \
+    --gate8 &lt;run&gt;/gate8_recover.json --triage-v3 &lt;run&gt;/b/triage_v3.csv \
+    --out-dir &lt;release-002-draft&gt; --run-tag &lt;tag&gt;</pre>
+<script src='_review_kit/review_kit.js'></script></body></html>
