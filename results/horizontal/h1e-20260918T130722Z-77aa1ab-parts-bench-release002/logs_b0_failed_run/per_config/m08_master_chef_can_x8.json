@@ -5,8 +5,8 @@
     "tier": "standard",
     "tier_cap": 42,
     "copies": 8,
-    "world_xml": "/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can_world.xml",
-    "obj_xml": "/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can.xml",
+    "world_xml": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can_world.xml",
+    "obj_xml": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can.xml",
     "source_dir": "h1b2-20260916T160041Z/mjcf/002_master_chef_can",
     "status": "ERROR",
     "error": "AttributeError: 'mujoco._structs.MjModel' object has no attribute 'geom_xpos'"

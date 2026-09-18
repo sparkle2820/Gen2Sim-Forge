@@ -42,7 +42,7 @@ def part_dirs(derived_root: Path, asset: str):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--logs", nargs="+", required=True)
-    ap.add_argument("--derived-root", default="/root/embodied-data/derived/ycb")
+    ap.add_argument("--derived-root", default="<lxc>/embodied-data/derived/ycb")
     ap.add_argument("--out-md", required=True)
     ap.add_argument("--out-csv", required=True)
     args = ap.parse_args()

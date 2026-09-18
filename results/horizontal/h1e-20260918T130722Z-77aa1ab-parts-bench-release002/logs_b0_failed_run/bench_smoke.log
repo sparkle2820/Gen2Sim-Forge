@@ -1,4 +1,4 @@
-[bench] start p01_soccer_ball_std world=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/053_mini_soccer_ball/ycb_053_mini_soccer_ball_world.xml
+[bench] start p01_soccer_ball_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/053_mini_soccer_ball/ycb_053_mini_soccer_ball_world.xml
 [bench] ERROR p01_soccer_ball_std: TypeError: 'Event' object is not callable
-[bench] start p01_soccer_ball_std world=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/053_mini_soccer_ball/ycb_053_mini_soccer_ball_world.xml
+[bench] start p01_soccer_ball_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/053_mini_soccer_ball/ycb_053_mini_soccer_ball_world.xml
 [bench] done p01_soccer_ball_std step_ms=4.1373 steps_per_s=15469.0 peak=1232 contact=ncollision:64.0 finite=True wall=2.748s

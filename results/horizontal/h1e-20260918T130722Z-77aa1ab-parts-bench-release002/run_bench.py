@@ -17,7 +17,7 @@ import sys
 import time
 
 BASELINE_PIDS = {440268}          # 同事常驻 w3_gs_service.py
-PY = "/root/miniconda3/envs/openvla-oft-mj313/bin/python"
+PY = "<lxc>/miniconda3/envs/openvla-oft-mj313/bin/python"
 
 # 与 bench_parts.CSV_FIELDS 保持一致；驱动自己不能 import bench_parts，
 # 因为系统 python3 没有 numpy（第一版在这里崩过一次）。

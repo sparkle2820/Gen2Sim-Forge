@@ -4,7 +4,7 @@
 原始 JSON 由 `repair_limits.py` 从日志正则解析（不手抄）。
 
 - 被拒次数：4
-- 日志来源：/root/cwmj-horizontal/results/horizontal/h1b2-20260916T160041Z-033ec27-ycb-full-triage/logs/ingest/065-a_cups.log, /root/cwmj-horizontal/results/horizontal/h1b2-20260916T160041Z-033ec27-ycb-full-triage/logs/ingest/065-d_cups.log, /root/cwmj-horizontal/results/horizontal/h1b2-20260916T160041Z-033ec27-ycb-full-triage/logs/ingest/065-i_cups.log, /root/cwmj-horizontal/results/horizontal/h1b2-20260916T160041Z-033ec27-ycb-full-triage/logs/ingest/073-f_lego_duplo.log
+- 日志来源：<lxc>/cwmj-horizontal/results/horizontal/h1b2-20260916T160041Z-033ec27-ycb-full-triage/logs/ingest/065-a_cups.log, <lxc>/cwmj-horizontal/results/horizontal/h1b2-20260916T160041Z-033ec27-ycb-full-triage/logs/ingest/065-d_cups.log, <lxc>/cwmj-horizontal/results/horizontal/h1b2-20260916T160041Z-033ec27-ycb-full-triage/logs/ingest/065-i_cups.log, <lxc>/cwmj-horizontal/results/horizontal/h1b2-20260916T160041Z-033ec27-ycb-full-triage/logs/ingest/073-f_lego_duplo.log
 
 ## 逐次被拒（限值 0.005 下的实测值）
 

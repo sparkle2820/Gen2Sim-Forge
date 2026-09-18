@@ -5,8 +5,8 @@
     "tier": "complex_rigid",
     "tier_cap": 80,
     "copies": 4,
-    "world_xml": "/root/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml",
-    "obj_xml": "/root/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks.xml",
+    "world_xml": "<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml",
+    "obj_xml": "<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks.xml",
     "source_dir": "h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks",
     "status": "ERROR",
     "error": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"

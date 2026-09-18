@@ -5,8 +5,8 @@
     "tier": "standard",
     "tier_cap": 42,
     "copies": 4,
-    "world_xml": "/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml",
-    "obj_xml": "/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups.xml",
+    "world_xml": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml",
+    "obj_xml": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups.xml",
     "source_dir": "h1b2-20260916T160041Z/mjcf/065-b_cups",
     "status": "ERROR",
     "error": "RuntimeError: Failed to allocate 1711276032 bytes on device 'cuda:0'"

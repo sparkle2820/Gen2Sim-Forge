@@ -4,7 +4,7 @@ Warp 1.17.0 initialized:
      "cpu"      : "x86_64"
      "cuda:0"   : "NVIDIA GeForce RTX 3090" (24 GiB, sm_86, mempool enabled)
    Kernel cache:
-     /root/.cache/warp/1.17.0
+     <lxc>/.cache/warp/1.17.0
 Module mujoco_warp._src.smooth 8c63ed1 load on device 'cuda:0' took 11.36 ms  (cached)
 Module _nxn_broadphase__locals__kernel_04e59282 04e5928 load on device 'cuda:0' took 0.64 ms  (cached)
 Module _primitive_narrowphase__locals__primitive_narrowphase_17210ec6 17210ec load on device 'cuda:0' took 1.41 ms  (cached)

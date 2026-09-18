@@ -5,8 +5,8 @@
     "tier": "complex_rigid",
     "tier_cap": 80,
     "copies": 8,
-    "world_xml": "/root/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml",
-    "obj_xml": "/root/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks.xml",
+    "world_xml": "<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml",
+    "obj_xml": "<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks.xml",
     "source_dir": "h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks",
     "status": "ERROR",
     "error": "AttributeError: 'mujoco._structs.MjModel' object has no attribute 'geom_xpos'"

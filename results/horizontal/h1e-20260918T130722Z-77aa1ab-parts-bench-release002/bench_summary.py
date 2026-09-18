@@ -58,7 +58,7 @@ def main() -> int:
     ap.add_argument("--csv", required=True)
     ap.add_argument("--capacity", required=True)
     ap.add_argument("--triage", required=True)
-    ap.add_argument("--derived-root", default="/root/embodied-data/derived/ycb")
+    ap.add_argument("--derived-root", default="<lxc>/embodied-data/derived/ycb")
     ap.add_argument("--out-md", required=True)
     ap.add_argument("--out-png", required=True)
     args = ap.parse_args()

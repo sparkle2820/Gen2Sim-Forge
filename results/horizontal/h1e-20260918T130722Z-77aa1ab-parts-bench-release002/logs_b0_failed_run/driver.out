@@ -1,9 +1,9 @@
 Traceback (most recent call last):
-  File "/root/cwmj-horizontal/results/horizontal/h1e-20260918T130722Z-77aa1ab-parts-bench-release002/run_bench.py", line 131, in <module>
+  File "<lxc>/cwmj-horizontal/results/horizontal/h1e-20260918T130722Z-77aa1ab-parts-bench-release002/run_bench.py", line 131, in <module>
     sys.exit(main())
              ^^^^^^
-  File "/root/cwmj-horizontal/results/horizontal/h1e-20260918T130722Z-77aa1ab-parts-bench-release002/run_bench.py", line 119, in main
+  File "<lxc>/cwmj-horizontal/results/horizontal/h1e-20260918T130722Z-77aa1ab-parts-bench-release002/run_bench.py", line 119, in main
     import bench_parts
-  File "/root/cwmj-horizontal/results/horizontal/h1e-20260918T130722Z-77aa1ab-parts-bench-release002/bench_parts.py", line 24, in <module>
+  File "<lxc>/cwmj-horizontal/results/horizontal/h1e-20260918T130722Z-77aa1ab-parts-bench-release002/bench_parts.py", line 24, in <module>
     import numpy as np
 ModuleNotFoundError: No module named 'numpy'

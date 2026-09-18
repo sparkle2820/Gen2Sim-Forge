@@ -16,10 +16,10 @@ import mujoco_warp as mjw
 import numpy as np
 import warp as wp
 
-WOOD = "/root/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks"
+WOOD = "<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks"
 WOOD_WORLD = f"{WOOD}/ycb_070-a_colored_wood_blocks_world.xml"
 WOOD_OBJ = f"{WOOD}/ycb_070-a_colored_wood_blocks.xml"
-CUPS = "/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups"
+CUPS = "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups"
 CUPS_WORLD = f"{CUPS}/ycb_065-b_cups_world.xml"
 CUPS_OBJ = f"{CUPS}/ycb_065-b_cups.xml"
 

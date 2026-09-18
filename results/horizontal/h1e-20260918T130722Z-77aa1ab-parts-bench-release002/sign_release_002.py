@@ -13,7 +13,7 @@ import shutil
 import sys
 from pathlib import Path
 
-REPO = Path("/root/cwmj-horizontal")
+REPO = Path("<lxc>/cwmj-horizontal")
 sys.path.insert(0, str(REPO / "pipeline" / "assets"))
 sys.path.insert(0, str(REPO / "pipeline"))
 
@@ -151,7 +151,7 @@ def main() -> int:
     ap.add_argument("--verdicts", required=True)
     ap.add_argument("--draft-dir", required=True)
     ap.add_argument("--release-001", required=True)
-    ap.add_argument("--ledger-root", default="/root/embodied-data")
+    ap.add_argument("--ledger-root", default="<lxc>/embodied-data")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--out-checks", required=True)
     ap.add_argument("--out-diff", required=True)

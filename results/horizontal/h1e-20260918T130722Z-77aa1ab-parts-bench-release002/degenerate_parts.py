@@ -27,7 +27,7 @@ def load_mjcf_surfaces(path: Path):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--logs", nargs="+", required=True)
-    ap.add_argument("--derived-root", default="/root/embodied-data/derived/ycb")
+    ap.add_argument("--derived-root", default="<lxc>/embodied-data/derived/ycb")
     ap.add_argument("--mjcf-surfaces", required=True,
                     help="mjcf_surfaces.py 所在目录（复用现成度量）")
     ap.add_argument("--out-md", required=True)
