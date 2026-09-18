@@ -1,0 +1,38 @@
+benchmark  raw    28588 faces  wt=False euler=69     boundary=3718   nonmanifold=0    
+           voxel repair 1/128 -> wt=True euler=-38
+benchmark  ->  101490 faces  vol  256.56 cm^3  mass 0.02566 kg  1 hulls  4s
+
+t2_42      raw   950425 faces  wt=False euler=5363   boundary=332718 nonmanifold=2    
+           voxel repair 1/128 -> wt=True euler=52
+t2_42      ->  138858 faces  vol  188.24 cm^3  mass 0.01882 kg  8 hulls  41s
+
+t2_43      raw   950187 faces  wt=False euler=4127   boundary=355403 nonmanifold=0    
+           voxel repair 1/128 -> wt=True euler=146
+t2_43      ->   65804 faces  vol  260.56 cm^3  mass 0.02606 kg  1 hulls  7s
+
+t2_44      raw   969186 faces  wt=False euler=6238   boundary=359808 nonmanifold=0    
+           voxel repair 1/128 -> wt=True euler=106
+t2_44      ->  138632 faces  vol  251.34 cm^3  mass 0.02513 kg  2 hulls  17s
+
+hy_42      raw  1091500 faces  wt=False euler=4      boundary=0      nonmanifold=6    
+           debris: 7 components, dropped 38 faces (0.0035%) -> watertight
+hy_42      -> 1091462 faces  vol  236.28 cm^3  mass 0.02363 kg  1 hulls  11s
+
+hy_43      raw  1171158 faces  wt=False euler=-3     boundary=0      nonmanifold=2    
+           debris: 2 components, dropped 2 faces (0.0002%) -> watertight
+hy_43      -> 1171156 faces  vol  239.32 cm^3  mass 0.02393 kg  1 hulls  12s
+
+hy_44      raw  1106586 faces  wt=False euler=6      boundary=0      nonmanifold=16   
+           debris: 13 components, dropped 16 faces (0.0014%) -> watertight
+hy_44      -> 1106570 faces  vol  237.69 cm^3  mass 0.02377 kg  1 hulls  11s
+
+arm         repaired  volume_cm3    mass_kg   hulls   euler
+benchmark        yes      256.56    0.02566       1     -38
+t2_42            yes      188.24    0.01882       8      52
+t2_43            yes      260.56    0.02606       1     146
+t2_44            yes      251.34    0.02513       2     106
+hy_42             no      236.28    0.02363       1      -2
+hy_43             no      239.32    0.02393       1      -4
+hy_44             no      237.69    0.02377       1      -4
+TRELLIS.2  survived 3/3, volume spread 72.33 cm^3 = 31.0% of mean 233.38 cm^3
+Hunyuan3D  survived 3/3, volume spread 3.05 cm^3 = 1.3% of mean 237.76 cm^3

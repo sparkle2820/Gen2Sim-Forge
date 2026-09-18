@@ -1,0 +1,326 @@
+[
+ {
+  "tag": "benchmark",
+  "source": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/textured.obj",
+  "scale_m_per_unit": 0.01,
+  "raw": {
+   "vertices": 16222,
+   "faces": 28588,
+   "watertight": false,
+   "euler": 69
+  },
+  "extents_mm": [
+   66.46979999999999,
+   82.84671,
+   70.19821000000002
+  ],
+  "repaired": {
+   "vertices": 205024,
+   "faces": 410272,
+   "watertight": true,
+   "euler": -112,
+   "volume_cm3": 245.6373595047696,
+   "pitch_m": 0.000497331753094379,
+   "surface_voxels": 125933,
+   "filled_voxels": 1996425,
+   "volume_fraction_of_bbox": 0.6354315051919307,
+   "shell": false
+  },
+  "decimate_requested": false,
+  "decimated": {
+   "faces": 410272,
+   "watertight": true,
+   "applied": false
+  },
+  "coacd": {
+   "seconds": 2.9,
+   "hulls": 1,
+   "params": "threshold 0.02, real_metric, no_merge"
+  },
+  "inertial": {
+   "com": [
+    -7.684104079415909e-05,
+    -0.0006597249143437882,
+    -0.002024757162696437
+   ],
+   "mass_kg": 0.024563735950476957,
+   "inertia_diag": [
+    1.3580007696292519e-05,
+    1.8033598521341912e-05,
+    1.8066178800586742e-05
+   ],
+   "density_kg_m3": 100.0,
+   "source": "repaired watertight mesh at a fixed density"
+  },
+  "visual": "/root/hy3d_s2_256/benchmark/canonical.obj",
+  "hulls": [
+   "/root/hy3d_s2_256/benchmark/coacd/assets/canonical-b8f14ac86f/part_000.obj"
+  ],
+  "total_s": 13.9,
+  "gates": {
+   "watertight": {
+    "passed": true,
+    "detail": "1 parts all watertight and convex",
+    "measured": {
+     "n_parts": 1,
+     "total_part_volume_m3": 0.00029181921527624265,
+     "max_relative_convexity_gap": 1.319571810888705e-09,
+     "visual_mesh_watertight": true,
+     "visual_mesh_faces": 410272
+    }
+   },
+   "scale": {
+    "passed": true,
+    "detail": "longest bbox edge 0.0828 m in [0.0316, 0.88]"
+   },
+   "coacd": {
+    "passed": false,
+    "detail": "normalized symmetric Hausdorff 0.06992 > 0.0265 (the worst LIBERO candidate we accepted)",
+    "measurement": "surface_hausdorff",
+    "solid": {
+     "attempted": false,
+     "why_skipped": "refuses on the benchmark arm (containment reliability 0.784 < 0.9) and peaks 32.6 GB / OOM-kills on these meshes; see probe_gates.py"
+    },
+    "sampled_symmetric_hausdorff_mm": 8.95239559191554,
+    "sampled_symmetric_hausdorff_normalized": 0.06992112299727617,
+    "coacd_part_count": 1
+   }
+  }
+ },
+ {
+  "tag": "hy42",
+  "source": "/root/hy3d_gen/tomato_sauce_seed42.glb",
+  "scale_m_per_unit": 0.048273348711362976,
+  "raw": {
+   "vertices": 545747,
+   "faces": 1091500,
+   "watertight": false,
+   "euler": 4
+  },
+  "extents_mm": [
+   86.36332435460392,
+   77.6918915436742,
+   71.97697552957133
+  ],
+  "repaired": {
+   "vertices": 200868,
+   "faces": 402668,
+   "watertight": true,
+   "euler": -466,
+   "volume_cm3": 243.02141617210938,
+   "pitch_m": 0.0005338193098763654,
+   "surface_voxels": 114044,
+   "filled_voxels": 1597253,
+   "volume_fraction_of_bbox": 0.5032061118155693,
+   "shell": false
+  },
+  "decimate_requested": false,
+  "decimated": {
+   "faces": 402668,
+   "watertight": true,
+   "applied": false
+  },
+  "coacd": {
+   "seconds": 3.0,
+   "hulls": 1,
+   "params": "threshold 0.02, real_metric, no_merge"
+  },
+  "inertial": {
+   "com": [
+    0.0008416037503892424,
+    -0.001875695843459963,
+    0.000501349984155886
+   ],
+   "mass_kg": 0.024302141617210938,
+   "inertia_diag": [
+    1.3688538803083787e-05,
+    1.7146254357431674e-05,
+    1.7556688611881864e-05
+   ],
+   "density_kg_m3": 100.0,
+   "source": "repaired watertight mesh at a fixed density"
+  },
+  "visual": "/root/hy3d_s2_256/hy42/canonical.obj",
+  "hulls": [
+   "/root/hy3d_s2_256/hy42/coacd/assets/canonical-14832a1d98/part_000.obj"
+  ],
+  "total_s": 7.2,
+  "gates": {
+   "watertight": {
+    "passed": true,
+    "detail": "1 parts all watertight and convex",
+    "measured": {
+     "n_parts": 1,
+     "total_part_volume_m3": 0.0003121437490419654,
+     "max_relative_convexity_gap": 1.5949261554025112e-09,
+     "visual_mesh_watertight": true,
+     "visual_mesh_faces": 402668
+    }
+   },
+   "scale": {
+    "passed": true,
+    "detail": "longest bbox edge 0.0864 m in [0.0316, 0.88]"
+   },
+   "coacd": {
+    "passed": false,
+    "detail": "normalized symmetric Hausdorff 0.09625 > 0.0265 (the worst LIBERO candidate we accepted)",
+    "measurement": "surface_hausdorff",
+    "solid": {
+     "attempted": false,
+     "why_skipped": "refuses on the benchmark arm (containment reliability 0.784 < 0.9) and peaks 32.6 GB / OOM-kills on these meshes; see probe_gates.py"
+    },
+    "sampled_symmetric_hausdorff_mm": 13.267301222997071,
+    "sampled_symmetric_hausdorff_normalized": 0.09625206977756859,
+    "coacd_part_count": 1
+   }
+  }
+ },
+ {
+  "tag": "hy43",
+  "source": "/root/hy3d_gen/tomato_sauce_seed43.glb",
+  "scale_m_per_unit": 0.0465878094682901,
+  "raw": {
+   "vertices": 585574,
+   "faces": 1171158,
+   "watertight": false,
+   "euler": -3
+  },
+  "extents_mm": [
+   93.03369414155317,
+   79.93491304510538,
+   72.65082217931835
+  ],
+  "repaired": {
+   "vertices": 166257,
+   "faces": 334026,
+   "watertight": false,
+   "euler": -708,
+   "volume_cm3": 247.5231018893755,
+   "pitch_m": 0.0005568701628227551,
+   "surface_voxels": 103089,
+   "filled_voxels": 1432486,
+   "volume_fraction_of_bbox": 0.4581402330331956,
+   "shell": false
+  },
+  "s2_failed": {
+   "step": "watertight_repair",
+   "at_div": 256,
+   "shell": false,
+   "watertight": false,
+   "euler": -708,
+   "pitch_sweep": [
+    {
+     "div": 64,
+     "faces": 14590,
+     "watertight": true,
+     "euler": 4,
+     "shell": false,
+     "volume_cm3": 281.27907729449754,
+     "volume_fraction_of_bbox": 0.5206191302364034
+    },
+    {
+     "div": 128,
+     "faces": 64676,
+     "watertight": true,
+     "euler": -2,
+     "shell": false,
+     "volume_cm3": 259.8502388108212,
+     "volume_fraction_of_bbox": 0.48095651700311487
+    },
+    {
+     "div": 192,
+     "faces": 189316,
+     "watertight": false,
+     "euler": -168,
+     "shell": false,
+     "volume_cm3": 252.14421931377512,
+     "volume_fraction_of_bbox": 0.46669345411651253
+    },
+    {
+     "div": 384,
+     "faces": 802274,
+     "watertight": false,
+     "euler": -1138,
+     "shell": false,
+     "volume_cm3": 243.98532479698352,
+     "volume_fraction_of_bbox": 0.4515921653613048
+    }
+   ]
+  },
+  "total_s": 13.4
+ },
+ {
+  "tag": "hy44",
+  "source": "/root/hy3d_gen/tomato_sauce_seed44.glb",
+  "scale_m_per_unit": 0.04772791846578998,
+  "raw": {
+   "vertices": 553281,
+   "faces": 1106586,
+   "watertight": false,
+   "euler": 6
+  },
+  "extents_mm": [
+   90.82159451548286,
+   81.911216660298,
+   69.25807597284823
+  ],
+  "repaired": {
+   "vertices": 164897,
+   "faces": 331006,
+   "watertight": false,
+   "euler": -591,
+   "volume_cm3": 247.91773272306528,
+   "pitch_m": 0.0005490288296905624,
+   "surface_voxels": 104805,
+   "filled_voxels": 1496833,
+   "volume_fraction_of_bbox": 0.48117678932871155,
+   "shell": false
+  },
+  "s2_failed": {
+   "step": "watertight_repair",
+   "at_div": 256,
+   "shell": false,
+   "watertight": false,
+   "euler": -591,
+   "pitch_sweep": [
+    {
+     "div": 64,
+     "faces": 14904,
+     "watertight": true,
+     "euler": 14,
+     "shell": false,
+     "volume_cm3": 282.0025279560635,
+     "volume_fraction_of_bbox": 0.5473310420116411
+    },
+    {
+     "div": 128,
+     "faces": 73784,
+     "watertight": true,
+     "euler": 20,
+     "shell": false,
+     "volume_cm3": 258.82194372459406,
+     "volume_fraction_of_bbox": 0.5023404760979004
+    },
+    {
+     "div": 192,
+     "faces": 175718,
+     "watertight": false,
+     "euler": -169,
+     "shell": false,
+     "volume_cm3": 250.3754355516724,
+     "volume_fraction_of_bbox": 0.485946877951272
+    },
+    {
+     "div": 384,
+     "faces": 856402,
+     "watertight": false,
+     "euler": -1074,
+     "shell": false,
+     "volume_cm3": 244.10051681291378,
+     "volume_fraction_of_bbox": 0.47376805871615424
+    }
+   ]
+  },
+  "total_s": 12.5
+ }
+]

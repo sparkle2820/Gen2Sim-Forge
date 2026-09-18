@@ -1,0 +1,56 @@
+{
+ "seed42": {
+  "align_s": 8.0,
+  "icp_cost": 1.542149807356863e-08,
+  "recovered_scale": NaN,
+  "bench_to_gen_mm": {
+   "mean": 2.288452508959683,
+   "p95": 6.874296527328236,
+   "p99": 9.325596368542321,
+   "max": 12.167236267772761
+  },
+  "gen_to_bench_mm": {
+   "mean": 3.584211975590277,
+   "p95": 11.623071140723072,
+   "p99": 23.25214334638721,
+   "max": 31.92741260770889
+  },
+  "method": "trimesh.registration.mesh_other + nearest-vertex KD-tree, on the 1/256 voxel-REPAIRED meshes (w5_register.py measured raw ones)"
+ },
+ "seed43": {
+  "align_s": 3.4,
+  "icp_cost": 2.2279837877862688e-09,
+  "recovered_scale": NaN,
+  "bench_to_gen_mm": {
+   "mean": 1.6739384943881184,
+   "p95": 4.3286359930145775,
+   "p99": 4.946888652357773,
+   "max": 6.220149025065105
+  },
+  "gen_to_bench_mm": {
+   "mean": 1.0131501165012042,
+   "p95": 2.689853548288077,
+   "p99": 4.218639455102896,
+   "max": 7.762628287436735
+  },
+  "method": "trimesh.registration.mesh_other + nearest-vertex KD-tree, on the 1/256 voxel-REPAIRED meshes (w5_register.py measured raw ones)"
+ },
+ "seed44": {
+  "align_s": 4.3,
+  "icp_cost": 3.5641419744044145e-09,
+  "recovered_scale": 1.0381994440721942,
+  "bench_to_gen_mm": {
+   "mean": 1.9295361872515404,
+   "p95": 5.673554256501768,
+   "p99": 7.066987928697411,
+   "max": 7.597201886606113
+  },
+  "gen_to_bench_mm": {
+   "mean": 2.2336678497282088,
+   "p95": 4.743931062228956,
+   "p99": 5.941088302453621,
+   "max": 9.41112290162038
+  },
+  "method": "trimesh.registration.mesh_other + nearest-vertex KD-tree, on the 1/256 voxel-REPAIRED meshes (w5_register.py measured raw ones)"
+ }
+}

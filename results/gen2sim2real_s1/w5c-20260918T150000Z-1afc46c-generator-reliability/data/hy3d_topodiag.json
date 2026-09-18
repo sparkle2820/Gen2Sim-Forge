@@ -1,0 +1,158 @@
+[
+ {
+  "file": "/root/hy3d_gen/tomato_sauce_seed42.glb",
+  "as_loaded": {
+   "vertices": 545747,
+   "faces": 1091500,
+   "euler": 4,
+   "components": 7,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 6,
+   "degenerate_faces": 17,
+   "duplicate_faces": 0,
+   "component_face_counts": [
+    1091462,
+    32,
+    2,
+    1,
+    1,
+    1
+   ],
+   "watertight": false,
+   "volume_cm3": 236.27521884827325
+  },
+  "largest_component": {
+   "vertices": 545729,
+   "faces": 1091462,
+   "euler": -2,
+   "components": 1,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0,
+   "degenerate_faces": 11,
+   "duplicate_faces": 0,
+   "component_face_counts": [
+    1091462
+   ],
+   "watertight": true,
+   "volume_cm3": 236.27522720702711
+  },
+  "cleaned": {
+   "vertices": 545729,
+   "faces": 1091455,
+   "euler": -4,
+   "components": 1,
+   "boundary_edges": 11,
+   "nonmanifold_edges": 0,
+   "degenerate_faces": 4,
+   "duplicate_faces": 0,
+   "component_face_counts": [
+    1091455
+   ],
+   "watertight": false,
+   "volume_cm3": 236.2752271605842
+  }
+ },
+ {
+  "file": "/root/hy3d_gen/tomato_sauce_seed43.glb",
+  "as_loaded": {
+   "vertices": 585574,
+   "faces": 1171158,
+   "euler": -3,
+   "components": 2,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 2,
+   "degenerate_faces": 62,
+   "duplicate_faces": 0,
+   "component_face_counts": [
+    1171156,
+    2
+   ],
+   "watertight": false,
+   "volume_cm3": 239.3238814688529
+  },
+  "largest_component": {
+   "vertices": 585574,
+   "faces": 1171156,
+   "euler": -4,
+   "components": 1,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0,
+   "degenerate_faces": 60,
+   "duplicate_faces": 0,
+   "component_face_counts": [
+    1171156
+   ],
+   "watertight": true,
+   "volume_cm3": 239.32388146885282
+  },
+  "cleaned": {
+   "vertices": 585574,
+   "faces": 1171099,
+   "euler": -21,
+   "components": 1,
+   "boundary_edges": 91,
+   "nonmanifold_edges": 0,
+   "degenerate_faces": 1,
+   "duplicate_faces": 0,
+   "component_face_counts": [
+    1171099
+   ],
+   "watertight": false,
+   "volume_cm3": 239.32388145579375
+  }
+ },
+ {
+  "file": "/root/hy3d_gen/tomato_sauce_seed44.glb",
+  "as_loaded": {
+   "vertices": 553281,
+   "faces": 1106586,
+   "euler": 6,
+   "components": 13,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 16,
+   "degenerate_faces": 43,
+   "duplicate_faces": 0,
+   "component_face_counts": [
+    1106570,
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "watertight": false,
+   "volume_cm3": 237.68630158893964
+  },
+  "largest_component": {
+   "vertices": 553281,
+   "faces": 1106570,
+   "euler": -4,
+   "components": 1,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0,
+   "degenerate_faces": 27,
+   "duplicate_faces": 0,
+   "component_face_counts": [
+    1106570
+   ],
+   "watertight": true,
+   "volume_cm3": 237.68630158893987
+  },
+  "cleaned": {
+   "vertices": 553281,
+   "faces": 1106551,
+   "euler": -9,
+   "components": 2,
+   "boundary_edges": 31,
+   "nonmanifold_edges": 1,
+   "degenerate_faces": 2,
+   "duplicate_faces": 1,
+   "component_face_counts": [
+    1106549,
+    2
+   ],
+   "watertight": false,
+   "volume_cm3": 237.68630150736172
+  }
+ }
+]

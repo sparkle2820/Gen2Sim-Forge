@@ -1,0 +1,354 @@
+[
+ {
+  "tag": "benchmark",
+  "source": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/textured.obj",
+  "scale_m_per_unit": 0.01,
+  "raw": {
+   "vertices": 16222,
+   "faces": 28588,
+   "watertight": false,
+   "euler": 69
+  },
+  "extents_mm": [
+   66.46979999999999,
+   82.84671,
+   70.19821000000002
+  ],
+  "repaired": {
+   "vertices": 50707,
+   "faces": 101490,
+   "watertight": true,
+   "euler": -38,
+   "volume_cm3": 256.56278944046164,
+   "pitch_m": 0.000994663506188758,
+   "surface_voxels": 31383,
+   "filled_voxels": 260585,
+   "volume_fraction_of_bbox": 0.6636941538497012,
+   "shell": false
+  },
+  "decimate_requested": false,
+  "decimated": {
+   "faces": 101490,
+   "watertight": true,
+   "applied": false
+  },
+  "coacd": {
+   "seconds": 1.1,
+   "hulls": 1,
+   "params": "threshold 0.02, real_metric, no_merge"
+  },
+  "inertial": {
+   "com": [
+    -7.690867689808342e-05,
+    -0.0004930481995031931,
+    -0.0020988935902390266
+   ],
+   "mass_kg": 0.025656278944046162,
+   "inertia_diag": [
+    1.4429107565179491e-05,
+    1.957566742706437e-05,
+    1.9668173638212897e-05
+   ],
+   "density_kg_m3": 100.0,
+   "source": "repaired watertight mesh at a fixed density"
+  },
+  "visual": "/root/hy3d_s2_128/benchmark/canonical.obj",
+  "hulls": [
+   "/root/hy3d_s2_128/benchmark/coacd/assets/canonical-bffbb9beda/part_000.obj"
+  ],
+  "total_s": 3.7,
+  "gates": {
+   "watertight": {
+    "passed": true,
+    "detail": "1 parts all watertight and convex",
+    "measured": {
+     "n_parts": 1,
+     "total_part_volume_m3": 0.00030106909688444063,
+     "max_relative_convexity_gap": 3.498707341787716e-09,
+     "visual_mesh_watertight": true,
+     "visual_mesh_faces": 101490
+    }
+   },
+   "scale": {
+    "passed": true,
+    "detail": "longest bbox edge 0.0828 m in [0.0316, 0.88]"
+   },
+   "coacd": {
+    "passed": false,
+    "detail": "normalized symmetric Hausdorff 0.07499 > 0.0265 (the worst LIBERO candidate we accepted)",
+    "measurement": "surface_hausdorff",
+    "solid": {
+     "attempted": false,
+     "why_skipped": "refuses on the benchmark arm (containment reliability 0.784 < 0.9) and peaks 32.6 GB / OOM-kills on these meshes; see probe_gates.py"
+    },
+    "sampled_symmetric_hausdorff_mm": 9.654940035075187,
+    "sampled_symmetric_hausdorff_normalized": 0.0749896253515221,
+    "coacd_part_count": 1
+   }
+  }
+ },
+ {
+  "tag": "hy42",
+  "source": "/root/hy3d_gen/tomato_sauce_seed42.glb",
+  "scale_m_per_unit": 0.048273348711362976,
+  "raw": {
+   "vertices": 545747,
+   "faces": 1091500,
+   "watertight": false,
+   "euler": 4
+  },
+  "extents_mm": [
+   86.36332435460392,
+   77.6918915436742,
+   71.97697552957133
+  ],
+  "repaired": {
+   "vertices": 41355,
+   "faces": 82554,
+   "watertight": true,
+   "euler": 78,
+   "volume_cm3": 264.74007381380545,
+   "pitch_m": 0.0010676386197527308,
+   "surface_voxels": 28569,
+   "filled_voxels": 216874,
+   "volume_fraction_of_bbox": 0.5481772976389265,
+   "shell": false
+  },
+  "decimate_requested": false,
+  "decimated": {
+   "faces": 82554,
+   "watertight": true,
+   "applied": false
+  },
+  "coacd": {
+   "seconds": 0.9,
+   "hulls": 1,
+   "params": "threshold 0.02, real_metric, no_merge"
+  },
+  "inertial": {
+   "com": [
+    0.0028130441018282782,
+    -0.0019113672596866305,
+    0.00022390026667582391
+   ],
+   "mass_kg": 0.026474007381380546,
+   "inertia_diag": [
+    1.5144954373514971e-05,
+    2.0198046946559215e-05,
+    2.0665874594589465e-05
+   ],
+   "density_kg_m3": 100.0,
+   "source": "repaired watertight mesh at a fixed density"
+  },
+  "visual": "/root/hy3d_s2_128/hy42/canonical.obj",
+  "hulls": [
+   "/root/hy3d_s2_128/hy42/coacd/assets/canonical-005c8c01d7/part_000.obj"
+  ],
+  "total_s": 2.5,
+  "gates": {
+   "watertight": {
+    "passed": true,
+    "detail": "1 parts all watertight and convex",
+    "measured": {
+     "n_parts": 1,
+     "total_part_volume_m3": 0.0003227023133671938,
+     "max_relative_convexity_gap": 3.729671223488023e-09,
+     "visual_mesh_watertight": true,
+     "visual_mesh_faces": 82554
+    }
+   },
+   "scale": {
+    "passed": true,
+    "detail": "longest bbox edge 0.0864 m in [0.0316, 0.88]"
+   },
+   "coacd": {
+    "passed": false,
+    "detail": "normalized symmetric Hausdorff 0.10067 > 0.0265 (the worst LIBERO candidate we accepted)",
+    "measurement": "surface_hausdorff",
+    "solid": {
+     "attempted": false,
+     "why_skipped": "refuses on the benchmark arm (containment reliability 0.784 < 0.9) and peaks 32.6 GB / OOM-kills on these meshes; see probe_gates.py"
+    },
+    "sampled_symmetric_hausdorff_mm": 13.879300412743312,
+    "sampled_symmetric_hausdorff_normalized": 0.1006663585501229,
+    "coacd_part_count": 1
+   }
+  }
+ },
+ {
+  "tag": "hy43",
+  "source": "/root/hy3d_gen/tomato_sauce_seed43.glb",
+  "scale_m_per_unit": 0.0465878094682901,
+  "raw": {
+   "vertices": 585574,
+   "faces": 1171158,
+   "watertight": false,
+   "euler": -3
+  },
+  "extents_mm": [
+   93.03369414155317,
+   79.93491304510538,
+   72.65082217931835
+  ],
+  "repaired": {
+   "vertices": 32336,
+   "faces": 64676,
+   "watertight": true,
+   "euler": -2,
+   "volume_cm3": 259.8502388108212,
+   "pitch_m": 0.0011137403256455101,
+   "surface_voxels": 25811,
+   "filled_voxels": 188033,
+   "volume_fraction_of_bbox": 0.48095651700311487,
+   "shell": false
+  },
+  "decimate_requested": false,
+  "decimated": {
+   "faces": 64676,
+   "watertight": true,
+   "applied": false
+  },
+  "coacd": {
+   "seconds": 0.8,
+   "hulls": 1,
+   "params": "threshold 0.02, real_metric, no_merge"
+  },
+  "inertial": {
+   "com": [
+    -0.0028985321188588777,
+    -0.004719913936581025,
+    -0.000406642230690422
+   ],
+   "mass_kg": 0.02598502388108212,
+   "inertia_diag": [
+    1.381792035032878e-05,
+    2.0246653711028636e-05,
+    2.041476134500278e-05
+   ],
+   "density_kg_m3": 100.0,
+   "source": "repaired watertight mesh at a fixed density"
+  },
+  "visual": "/root/hy3d_s2_128/hy43/canonical.obj",
+  "hulls": [
+   "/root/hy3d_s2_128/hy43/coacd/assets/canonical-aea77ece69/part_000.obj"
+  ],
+  "total_s": 2.6,
+  "gates": {
+   "watertight": {
+    "passed": true,
+    "detail": "1 parts all watertight and convex",
+    "measured": {
+     "n_parts": 1,
+     "total_part_volume_m3": 0.00030379297308563285,
+     "max_relative_convexity_gap": 1.2307157012726663e-09,
+     "visual_mesh_watertight": true,
+     "visual_mesh_faces": 64676
+    }
+   },
+   "scale": {
+    "passed": true,
+    "detail": "longest bbox edge 0.0930 m in [0.0316, 0.88]"
+   },
+   "coacd": {
+    "passed": false,
+    "detail": "normalized symmetric Hausdorff 0.07883 > 0.0265 (the worst LIBERO candidate we accepted)",
+    "measurement": "surface_hausdorff",
+    "solid": {
+     "attempted": false,
+     "why_skipped": "refuses on the benchmark arm (containment reliability 0.784 < 0.9) and peaks 32.6 GB / OOM-kills on these meshes; see probe_gates.py"
+    },
+    "sampled_symmetric_hausdorff_mm": 11.367333630053327,
+    "sampled_symmetric_hausdorff_normalized": 0.07882662027890794,
+    "coacd_part_count": 1
+   }
+  }
+ },
+ {
+  "tag": "hy44",
+  "source": "/root/hy3d_gen/tomato_sauce_seed44.glb",
+  "scale_m_per_unit": 0.04772791846578998,
+  "raw": {
+   "vertices": 553281,
+   "faces": 1106586,
+   "watertight": false,
+   "euler": 6
+  },
+  "extents_mm": [
+   90.82159451548286,
+   81.911216660298,
+   69.25807597284823
+  ],
+  "repaired": {
+   "vertices": 36912,
+   "faces": 73784,
+   "watertight": true,
+   "euler": 20,
+   "volume_cm3": 258.82194372459406,
+   "pitch_m": 0.0010980576593811247,
+   "surface_voxels": 26442,
+   "filled_voxels": 195397,
+   "volume_fraction_of_bbox": 0.5023404760979004,
+   "shell": false
+  },
+  "decimate_requested": false,
+  "decimated": {
+   "faces": 73784,
+   "watertight": true,
+   "applied": false
+  },
+  "coacd": {
+   "seconds": 0.9,
+   "hulls": 1,
+   "params": "threshold 0.02, real_metric, no_merge"
+  },
+  "inertial": {
+   "com": [
+    -0.0006086148390382382,
+    -0.004208024854263487,
+    -0.0010374445113420121
+   ],
+   "mass_kg": 0.025882194372459408,
+   "inertia_diag": [
+    1.419233149671992e-05,
+    1.9426605125663702e-05,
+    2.0133525158778628e-05
+   ],
+   "density_kg_m3": 100.0,
+   "source": "repaired watertight mesh at a fixed density"
+  },
+  "visual": "/root/hy3d_s2_128/hy44/canonical.obj",
+  "hulls": [
+   "/root/hy3d_s2_128/hy44/coacd/assets/canonical-9ee81d9cd3/part_000.obj"
+  ],
+  "total_s": 2.4,
+  "gates": {
+   "watertight": {
+    "passed": true,
+    "detail": "1 parts all watertight and convex",
+    "measured": {
+     "n_parts": 1,
+     "total_part_volume_m3": 0.0003004816525630631,
+     "max_relative_convexity_gap": 4.882173632565485e-10,
+     "visual_mesh_watertight": true,
+     "visual_mesh_faces": 73784
+    }
+   },
+   "scale": {
+    "passed": true,
+    "detail": "longest bbox edge 0.0908 m in [0.0316, 0.88]"
+   },
+   "coacd": {
+    "passed": false,
+    "detail": "normalized symmetric Hausdorff 0.09660 > 0.0265 (the worst LIBERO candidate we accepted)",
+    "measurement": "surface_hausdorff",
+    "solid": {
+     "attempted": false,
+     "why_skipped": "refuses on the benchmark arm (containment reliability 0.784 < 0.9) and peaks 32.6 GB / OOM-kills on these meshes; see probe_gates.py"
+    },
+    "sampled_symmetric_hausdorff_mm": 13.739665203669707,
+    "sampled_symmetric_hausdorff_normalized": 0.09660372374100351,
+    "coacd_part_count": 1
+   }
+  }
+ }
+]

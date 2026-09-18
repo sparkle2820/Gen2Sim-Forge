@@ -1,0 +1,93 @@
+benchmark  raw   28588 faces wt=False euler=69      extents [66.5, 82.8, 70.2] mm
+benchmark  repaired  101490 faces wt=True  euler=-38    volume 256.56 cm^3 (66% of bbox)
+benchmark  coacd 1 hulls in 1.1s
+benchmark  mass 0.0257 kg  total 3.7s
+
+  gate watertight  PASS  1 parts all watertight and convex
+  gate scale       PASS  longest bbox edge 0.0828 m in [0.0316, 0.88]
+  gate coacd       FAIL  normalized symmetric Hausdorff 0.07499 > 0.0265 (the worst LIBERO candidate we accepted)
+seed42     raw  950425 faces wt=False euler=5363    extents [66.5, 70.6, 89.9] mm
+seed42     repaired  138858 faces wt=True  euler=52     volume 188.24 cm^3 (45% of bbox)
+seed42     coacd 8 hulls in 18.9s
+seed42     mass 0.0188 kg  total 27.1s
+
+  gate watertight  PASS  8 parts all watertight and convex
+  gate scale       PASS  longest bbox edge 0.0899 m in [0.0316, 0.88]
+  gate coacd       FAIL  normalized symmetric Hausdorff 0.09827 > 0.0265 (the worst LIBERO candidate we accepted)
+seed43     raw  950187 faces wt=False euler=4127    extents [66.6, 72.2, 87.8] mm
+seed43     repaired   65804 faces wt=True  euler=146    volume 260.56 cm^3 (62% of bbox)
+seed43     coacd 1 hulls in 0.9s
+seed43     mass 0.0261 kg  total 5.7s
+
+  gate watertight  PASS  1 parts all watertight and convex
+  gate scale       PASS  longest bbox edge 0.0878 m in [0.0316, 0.88]
+  gate coacd       FAIL  normalized symmetric Hausdorff 0.08067 > 0.0265 (the worst LIBERO candidate we accepted)
+seed44     raw  969186 faces wt=False euler=6238    extents [67.2, 72.1, 89.5] mm
+seed44     repaired  138632 faces wt=True  euler=106    volume 251.34 cm^3 (58% of bbox)
+seed44     coacd 2 hulls in 9.6s
+seed44     mass 0.0251 kg  total 16.0s
+
+  gate watertight  PASS  2 parts all watertight and convex
+  gate scale       PASS  longest bbox edge 0.0895 m in [0.0316, 0.88]
+  gate coacd       FAIL  normalized symmetric Hausdorff 0.10836 > 0.0265 (the worst LIBERO candidate we accepted)
+
+===== repaired-mesh deviation to the repaired benchmark =====
+/root/w5c_s2_seeds.py:257: RuntimeWarning: invalid value encountered in scalar power
+  "recovered_scale": float(np.linalg.det(matrix[:3, :3]) ** (1 / 3)),
+seed42   icp 1.54e-08  bench->gen mean 2.29 p99 9.33 mm | gen->bench mean 3.58 p99 23.25 mm
+seed43   icp 2.23e-09  bench->gen mean 1.67 p99 4.95 mm | gen->bench mean 1.01 p99 4.22 mm
+seed44   icp 3.56e-09  bench->gen mean 1.93 p99 7.07 mm | gen->bench mean 2.23 p99 5.94 mm
+
+===== spread across seeds (benchmark for reference) =====
+arm        volume_cm3    mass_kg    hulls   euler                   extents_mm
+benchmark      256.56    0.02566        1     -38           [66.5, 82.8, 70.2]
+seed42         188.24    0.01882        8      52           [66.5, 70.6, 89.9]
+seed43         260.56    0.02606        1     146           [66.6, 72.2, 87.8]
+seed44         251.34    0.02513        2     106           [67.2, 72.1, 89.5]
+S2 survival: 3 of 3 generated seeds
+
+generated volume: mean 233.38 cm^3, spread 72.33 cm^3 (31.0% of mean), benchmark 256.56 (-9.0% off)
+wrote /root/w5c128/physicalize.json and /root/w5c128/register_repaired.json
+===DROP128===
+benchmark  FAIL  max |v| 0.03374 m/s  max |w| 0.8669 rad/s  worst resting penetration -1.5039 mm
+    rest height mm: [35.0, 35.0, 34.9, 34.5, 41.5, 41.2, 32.5, 33.0, 32.5, 41.5, 41.2, 35.0]
+    settled tilt  : [0.0, 0.0, 42.0, 56.0, 90.0, 91.0, 90.0, 90.0, 90.0, 90.0, 91.0, 0.0]
+    failures: ['orientation 5 still moving at 0.03374 m/s', 'orientation 10 still moving at 0.02875 m/s']
+seed42     FAIL  max |v| 0.04176 m/s  max |w| 1.2222 rad/s  worst resting penetration -0.3843 mm
+    rest height mm: [45.2, 45.2, 45.2, 34.1, 33.6, 34.1, 33.8, 33.9, 34.1, 34.1, 33.8, 33.8]
+    settled tilt  : [1.0, 1.0, 1.0, 91.0, 93.0, 91.0, 90.0, 91.0, 92.0, 91.0, 90.0, 90.0]
+    failures: ['orientation 5 still moving at 0.01073 m/s', 'orientation 7 still moving at 0.01411 m/s', 'orientation 9 still moving at 0.04176 m/s']
+seed43     FAIL  max |v| 0.01865 m/s  max |w| 0.5874 rad/s  worst resting penetration -0.6399 mm
+    rest height mm: [44.5, 44.5, 44.5, 32.7, 32.9, 32.9, 33.1, 32.7, 33.2, 32.8, 32.9, 32.8]
+    settled tilt  : [0.0, 0.0, 0.0, 90.0, 90.0, 90.0, 90.0, 89.0, 90.0, 89.0, 90.0, 90.0]
+    failures: ['orientation 3 still moving at 0.01865 m/s']
+seed44     PASS  max |v| 0.00315 m/s  max |w| 0.0777 rad/s  worst resting penetration -0.5133 mm
+    rest height mm: [44.2, 44.2, 44.2, 33.7, 33.7, 33.7, 33.7, 33.6, 33.6, 33.6, 33.7, 33.6]
+    settled tilt  : [5.0, 5.0, 5.0, 90.0, 90.0, 90.0, 90.0, 90.0, 90.0, 90.0, 90.0, 90.0]
+
+arm        rest mean mm   |d rest| max  tilt mean deg   |d tilt| max
+benchmark           36.5              -           60.8              -
+seed42             36.7           10.2           68.6           90.3
+seed43             35.8            9.6           67.3           89.9
+seed44             36.3            9.3           68.7           89.9
+
+seed-to-seed rest-height spread 1.3 mm across 3 seeds, against a worst generated-to-benchmark gap of 10.2 mm
+wrote /root/w5c128/drop.json
+===DROP256===
+benchmark  FAIL  max |v| 0.01152 m/s  max |w| 0.3321 rad/s  worst resting penetration -0.3761 mm
+    rest height mm: [34.9, 34.8, 34.9, 34.4, 41.2, 41.2, 32.6, 32.5, 32.3, 41.2, 41.2, 34.7]
+    settled tilt  : [1.0, 22.0, 18.0, 45.0, 90.0, 90.0, 97.0, 102.0, 104.0, 90.0, 90.0, 27.0]
+    failures: ['orientation 6 still moving at 0.01009 m/s', 'orientation 11 still moving at 0.01152 m/s']
+seed42     skipped: S2 failed at the watertight step
+seed43     FAIL  max |v| 0.04604 m/s  max |w| 1.3790 rad/s  worst resting penetration -0.7180 mm
+    rest height mm: [43.7, 43.7, 43.7, 32.3, 32.4, 32.5, 32.2, 32.8, 32.6, 32.4, 32.4, 32.6]
+    settled tilt  : [0.0, 0.0, 0.0, 90.0, 90.0, 89.0, 90.0, 89.0, 90.0, 90.0, 90.0, 90.0]
+    failures: ['orientation 3 still moving at 0.04049 m/s', 'orientation 5 still moving at 0.01282 m/s', 'orientation 6 still moving at 0.04604 m/s']
+seed44     skipped: S2 failed at the watertight step
+
+arm        rest mean mm   |d rest| max  tilt mean deg   |d tilt| max
+benchmark           36.3              -           64.7              -
+seed43             35.3            8.8           67.3           63.2
+
+only 1 generated arm survived S2; seed-to-seed spread is undefined
+wrote /root/w5c/drop.json

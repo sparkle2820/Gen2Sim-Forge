@@ -1,0 +1,64 @@
+=== WEIGHTS READY
+ 655648152 /root/hy3d_weights/hunyuan3d-vae-v2-1/model.fp16.ckpt
+7366389768 /root/hy3d_weights/hunyuan3d-dit-v2-1/model.fp16.ckpt
+
+=== GENERATE (hy3d env, GPU0)
+using moe
+using moe
+using moe
+PointCrossAttentionEncoder INFO: pc_sharpedge_size is zero
+pipeline loaded in 26.6 s, vram 7670 MiB
+2026-09-18 14:44:51,018 - hy3dgen.shapgen - INFO - The parameters `mc_algo` is deprecated, and will be removed in future versions.
+Please use: 
+from hy3dshape.models.autoencoders import SurfaceExtractors
+pipeline.vae.surface_extractor = SurfaceExtractors[mc_algo]() instead
+  self.gen = func(*args, **kwds)
+seed 42   72.6s  1091500 faces  watertight=False euler=4       extents [1.789, 1.6094, 1.491]
+2026-09-18 14:46:04,290 - hy3dgen.shapgen - INFO - The parameters `mc_algo` is deprecated, and will be removed in future versions.
+Please use: 
+from hy3dshape.models.autoencoders import SurfaceExtractors
+pipeline.vae.surface_extractor = SurfaceExtractors[mc_algo]() instead
+  self.gen = func(*args, **kwds)
+seed 43   72.6s  1171158 faces  watertight=False euler=-3      extents [1.997, 1.7158, 1.5594]
+2026-09-18 14:47:17,630 - hy3dgen.shapgen - INFO - The parameters `mc_algo` is deprecated, and will be removed in future versions.
+Please use: 
+from hy3dshape.models.autoencoders import SurfaceExtractors
+pipeline.vae.surface_extractor = SurfaceExtractors[mc_algo]() instead
+  self.gen = func(*args, **kwds)
+seed 44   72.9s  1106586 faces  watertight=False euler=6       extents [1.9029, 1.7162, 1.4511]
+watertight: 0 of 3 seeds
+wrote /root/hy3d_gen/generate.json
+
+=== REGISTER (rlinf-train: has scipy + trimesh)
+hy42     icp 4.24e-10  scale 0.048273 m/unit  raw wt=False euler=4        bench->gen 0.88/3.72 mm  gen->bench 1.07/3.18 mm
+hy43     icp 1.45e-09  scale 0.046588 m/unit  raw wt=False euler=-3       bench->gen 1.20/4.86 mm  gen->bench 1.48/4.97 mm
+hy44     icp 7.69e-10  scale 0.047728 m/unit  raw wt=False euler=6        bench->gen 1.17/3.95 mm  gen->bench 1.28/3.35 mm
+
+ARMS=[["benchmark", "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/textured.obj", 0.01], ["hy42", "/root/hy3d_gen/tomato_sauce_seed42.glb", 0.048273348711362976], ["hy43", "/root/hy3d_gen/tomato_sauce_seed43.glb", 0.0465878094682901], ["hy44", "/root/hy3d_gen/tomato_sauce_seed44.glb", 0.04772791846578998]]
+wrote /root/hy3d_gen/register.json
+ARMS=[["benchmark", "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/textured.obj", 0.01], ["hy42", "/root/hy3d_gen/tomato_sauce_seed42.glb", 0.048273348711362976], ["hy43", "/root/hy3d_gen/tomato_sauce_seed43.glb", 0.0465878094682901], ["hy44", "/root/hy3d_gen/tomato_sauce_seed44.glb", 0.04772791846578998]]
+
+=== S2 at pitch 1/256 (same script the TRELLIS.2 seeds ran)
+===== spread across seeds (benchmark for reference) =====
+arm        volume_cm3    mass_kg    hulls   euler                   extents_mm
+benchmark      245.64    0.02456        1    -112           [66.5, 82.8, 70.2]
+hy42           243.02    0.02430        1    -466           [86.4, 77.7, 72.0]
+hy43           247.52          -        -    -708           [93.0, 79.9, 72.7]   S2 FAILED (not watertight)
+hy44           247.92          -        -    -591           [90.8, 81.9, 69.3]   S2 FAILED (not watertight)
+S2 survival: 1 of 3 generated seeds
+
+generated volume: mean 243.02 cm^3, spread 0.00 cm^3 (0.0% of mean), benchmark 245.64 (-1.1% off)
+wrote /root/hy3d_s2_256/physicalize.json and /root/hy3d_s2_256/register_repaired.json
+
+=== S2 at pitch 1/128 (same script the TRELLIS.2 seeds ran)
+===== spread across seeds (benchmark for reference) =====
+arm        volume_cm3    mass_kg    hulls   euler                   extents_mm
+benchmark      256.56    0.02566        1     -38           [66.5, 82.8, 70.2]
+hy42           264.74    0.02647        1      78           [86.4, 77.7, 72.0]
+hy43           259.85    0.02599        1      -2           [93.0, 79.9, 72.7]
+hy44           258.82    0.02588        1      20           [90.8, 81.9, 69.3]
+S2 survival: 3 of 3 generated seeds
+
+generated volume: mean 261.14 cm^3, spread 5.92 cm^3 (2.3% of mean), benchmark 256.56 (1.8% off)
+wrote /root/hy3d_s2_128/physicalize.json and /root/hy3d_s2_128/register_repaired.json
+=== ALL DONE

@@ -1,0 +1,121 @@
+[
+ {
+  "family": "benchmark",
+  "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/textured.obj",
+  "before": {
+   "watertight": false,
+   "euler": 69,
+   "faces": 28588,
+   "volume_cm3": 236.97504097853445
+  },
+  "after": {
+   "watertight": false,
+   "euler": 115,
+   "faces": 28639,
+   "volume_cm3": 236.9646653206876
+  },
+  "delta_volume_cm3": -0.010375657846850572
+ },
+ {
+  "family": "trellis2",
+  "path": "/root/w5_gen/tomato_sauce_seed42.glb",
+  "before": {
+   "watertight": false,
+   "euler": 5363,
+   "faces": 950425,
+   "volume_cm3": 15.335842970955428
+  },
+  "after": {
+   "watertight": false,
+   "euler": 23232,
+   "faces": 972506,
+   "volume_cm3": 15.420162822795612
+  },
+  "delta_volume_cm3": 0.08431985184018487
+ },
+ {
+  "family": "trellis2",
+  "path": "/root/w5_gen/tomato_sauce_seed43.glb",
+  "before": {
+   "watertight": false,
+   "euler": 4127,
+   "faces": 950187,
+   "volume_cm3": 8.504615415527132
+  },
+  "after": {
+   "watertight": false,
+   "euler": 23177,
+   "faces": 974189,
+   "volume_cm3": 8.402699089491325
+  },
+  "delta_volume_cm3": -0.10191632603580736
+ },
+ {
+  "family": "trellis2",
+  "path": "/root/w5_gen/tomato_sauce_seed44.glb",
+  "before": {
+   "watertight": false,
+   "euler": 6238,
+   "faces": 969186,
+   "volume_cm3": 14.851405426473526
+  },
+  "after": {
+   "watertight": false,
+   "euler": 25837,
+   "faces": 993324,
+   "volume_cm3": 14.561087313202421
+  },
+  "delta_volume_cm3": -0.29031811327110546
+ },
+ {
+  "family": "hunyuan3d",
+  "path": "/root/hy3d_gen/tomato_sauce_seed42.glb",
+  "before": {
+   "watertight": false,
+   "euler": 4,
+   "faces": 1091500,
+   "volume_cm3": 236.27521884827325
+  },
+  "after": {
+   "watertight": false,
+   "euler": 4,
+   "faces": 1091500,
+   "volume_cm3": 236.27521884827325
+  },
+  "delta_volume_cm3": 0.0
+ },
+ {
+  "family": "hunyuan3d",
+  "path": "/root/hy3d_gen/tomato_sauce_seed43.glb",
+  "before": {
+   "watertight": false,
+   "euler": -3,
+   "faces": 1171158,
+   "volume_cm3": 239.3238814688529
+  },
+  "after": {
+   "watertight": false,
+   "euler": -3,
+   "faces": 1171158,
+   "volume_cm3": 239.3238814688529
+  },
+  "delta_volume_cm3": 0.0
+ },
+ {
+  "family": "hunyuan3d",
+  "path": "/root/hy3d_gen/tomato_sauce_seed44.glb",
+  "before": {
+   "watertight": false,
+   "euler": 6,
+   "faces": 1106586,
+   "volume_cm3": 237.68630158893964
+  },
+  "after": {
+   "watertight": false,
+   "euler": 6,
+   "faces": 1106586,
+   "volume_cm3": 237.68630158893964
+  },
+  "delta_volume_cm3": 0.0
+ }
+]

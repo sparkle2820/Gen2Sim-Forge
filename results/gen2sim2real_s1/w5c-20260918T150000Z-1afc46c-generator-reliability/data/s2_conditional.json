@@ -1,0 +1,263 @@
+[
+ {
+  "tag": "benchmark",
+  "source": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/textured.obj",
+  "raw": {
+   "faces": 28588,
+   "watertight": false,
+   "euler": 69,
+   "boundary_edges": 3718,
+   "nonmanifold_edges": 0
+  },
+  "debris_path_considered": false,
+  "repair": {
+   "applied": true,
+   "voxel_div": 128,
+   "pitch_m": 0.000994663506188758,
+   "shell": false,
+   "volume_fraction_of_bbox": 0.6636941538497012
+  },
+  "coacd": {
+   "hulls": 1,
+   "seconds": 1.1
+  },
+  "final": {
+   "faces": 101490,
+   "watertight": true,
+   "euler": -38,
+   "volume_cm3": 256.56278944046164,
+   "mass_kg": 0.025656278944046162
+  },
+  "extents_mm": [
+   66.64245491464679,
+   84.54639802604444,
+   70.62110893940182
+  ],
+  "total_s": 3.8
+ },
+ {
+  "tag": "t2_42",
+  "source": "/root/w5_gen/tomato_sauce_seed42.glb",
+  "raw": {
+   "faces": 950425,
+   "watertight": false,
+   "euler": 5363,
+   "boundary_edges": 332718,
+   "nonmanifold_edges": 2
+  },
+  "debris_path_considered": false,
+  "repair": {
+   "applied": true,
+   "voxel_div": 128,
+   "pitch_m": 0.0010326469734815882,
+   "shell": false,
+   "volume_fraction_of_bbox": 0.4466614376094121
+  },
+  "coacd": {
+   "hulls": 8,
+   "seconds": 31.7
+  },
+  "final": {
+   "faces": 138858,
+   "watertight": true,
+   "euler": 52,
+   "volume_cm3": 188.23656409283456,
+   "mass_kg": 0.018823656409283455
+  },
+  "extents_mm": [
+   67.12205327630325,
+   71.25264117022958,
+   91.90558063986134
+  ],
+  "total_s": 41.4
+ },
+ {
+  "tag": "t2_43",
+  "source": "/root/w5_gen/tomato_sauce_seed43.glb",
+  "raw": {
+   "faces": 950187,
+   "watertight": false,
+   "euler": 4127,
+   "boundary_edges": 355403,
+   "nonmanifold_edges": 0
+  },
+  "debris_path_considered": false,
+  "repair": {
+   "applied": true,
+   "voxel_div": 128,
+   "pitch_m": 0.001029758156200386,
+   "shell": false,
+   "volume_fraction_of_bbox": 0.6162542635049935
+  },
+  "coacd": {
+   "hulls": 1,
+   "seconds": 0.8
+  },
+  "final": {
+   "faces": 65804,
+   "watertight": true,
+   "euler": 146,
+   "volume_cm3": 260.5631176591642,
+   "mass_kg": 0.02605631176591642
+  },
+  "extents_mm": [
+   66.93428015302507,
+   73.1128290902274,
+   89.58895958943359
+  ],
+  "total_s": 6.9
+ },
+ {
+  "tag": "t2_44",
+  "source": "/root/w5_gen/tomato_sauce_seed44.glb",
+  "raw": {
+   "faces": 969186,
+   "watertight": false,
+   "euler": 6238,
+   "boundary_edges": 359808,
+   "nonmanifold_edges": 0
+  },
+  "debris_path_considered": false,
+  "repair": {
+   "applied": true,
+   "voxel_div": 128,
+   "pitch_m": 0.0010401728819591143,
+   "shell": false,
+   "volume_fraction_of_bbox": 0.5796459091604975
+  },
+  "coacd": {
+   "hulls": 2,
+   "seconds": 9.4
+  },
+  "final": {
+   "faces": 138632,
+   "watertight": true,
+   "euler": 106,
+   "volume_cm3": 251.3380369804776,
+   "mass_kg": 0.025133803698047758
+  },
+  "extents_mm": [
+   67.61123732734242,
+   72.81210173713801,
+   90.49504073044292
+  ],
+  "total_s": 17.3
+ },
+ {
+  "tag": "hy_42",
+  "source": "/root/hy3d_gen/tomato_sauce_seed42.glb",
+  "raw": {
+   "faces": 1091500,
+   "watertight": false,
+   "euler": 4,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 6
+  },
+  "debris_path_considered": true,
+  "debris": {
+   "components": 7,
+   "kept": 1,
+   "dropped_faces": 38,
+   "dropped_fraction": 3.481447549244159e-05
+  },
+  "repair": {
+   "applied": false,
+   "why": "watertight after dropping 38 debris faces"
+  },
+  "coacd": {
+   "hulls": 1,
+   "seconds": 6.0
+  },
+  "final": {
+   "faces": 1091462,
+   "watertight": true,
+   "euler": -2,
+   "volume_cm3": 236.27522720702711,
+   "mass_kg": 0.023627522720702714
+  },
+  "extents_mm": [
+   86.36332435460392,
+   77.6918915436742,
+   71.97697552957133
+  ],
+  "total_s": 10.6
+ },
+ {
+  "tag": "hy_43",
+  "source": "/root/hy3d_gen/tomato_sauce_seed43.glb",
+  "raw": {
+   "faces": 1171158,
+   "watertight": false,
+   "euler": -3,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 2
+  },
+  "debris_path_considered": true,
+  "debris": {
+   "components": 2,
+   "kept": 1,
+   "dropped_faces": 2,
+   "dropped_fraction": 1.7077115128787063e-06
+  },
+  "repair": {
+   "applied": false,
+   "why": "watertight after dropping 2 debris faces"
+  },
+  "coacd": {
+   "hulls": 1,
+   "seconds": 6.5
+  },
+  "final": {
+   "faces": 1171156,
+   "watertight": true,
+   "euler": -4,
+   "volume_cm3": 239.32388146885282,
+   "mass_kg": 0.02393238814688528
+  },
+  "extents_mm": [
+   93.03369414155317,
+   79.93491304510538,
+   72.65082217931835
+  ],
+  "total_s": 11.5
+ },
+ {
+  "tag": "hy_44",
+  "source": "/root/hy3d_gen/tomato_sauce_seed44.glb",
+  "raw": {
+   "faces": 1106586,
+   "watertight": false,
+   "euler": 6,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 16
+  },
+  "debris_path_considered": true,
+  "debris": {
+   "components": 13,
+   "kept": 1,
+   "dropped_faces": 16,
+   "dropped_fraction": 1.4458885256093968e-05
+  },
+  "repair": {
+   "applied": false,
+   "why": "watertight after dropping 16 debris faces"
+  },
+  "coacd": {
+   "hulls": 1,
+   "seconds": 6.1
+  },
+  "final": {
+   "faces": 1106570,
+   "watertight": true,
+   "euler": -4,
+   "volume_cm3": 237.68630158893987,
+   "mass_kg": 0.023768630158893987
+  },
+  "extents_mm": [
+   90.82159451548286,
+   81.911216660298,
+   69.25807597284823
+  ],
+  "total_s": 10.8
+ }
+]

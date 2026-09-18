@@ -1,0 +1,20 @@
+{
+ "seed43": {
+  "align_s": 11.8,
+  "icp_cost": 2.437329164666578e-09,
+  "recovered_scale": NaN,
+  "bench_to_gen_mm": {
+   "mean": 1.5721316369817275,
+   "p95": 4.71967674655452,
+   "p99": 5.211702201116877,
+   "max": 6.315289612965658
+  },
+  "gen_to_bench_mm": {
+   "mean": 0.8184600532484293,
+   "p95": 3.0450618104040315,
+   "p99": 3.446463533306617,
+   "max": 7.627748872968594
+  },
+  "method": "trimesh.registration.mesh_other + nearest-vertex KD-tree, on the 1/256 voxel-REPAIRED meshes (w5_register.py measured raw ones)"
+ }
+}

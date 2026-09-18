@@ -1,0 +1,48 @@
+benchmark  raw   28588 faces wt=False euler=69      extents [66.5, 82.8, 70.2] mm
+benchmark  repaired  410272 faces wt=True  euler=-112   volume 245.64 cm^3 (64% of bbox)
+benchmark  coacd 1 hulls in 3.0s
+benchmark  mass 0.0246 kg  total 13.9s
+
+  gate watertight  PASS  1 parts all watertight and convex
+  gate scale       PASS  longest bbox edge 0.0828 m in [0.0316, 0.88]
+  gate coacd       FAIL  normalized symmetric Hausdorff 0.06992 > 0.0265 (the worst LIBERO candidate we accepted)
+seed42     raw  950425 faces wt=False euler=5363    extents [66.5, 70.6, 89.9] mm
+seed42     repaired  816308 faces wt=False euler=-763   volume 173.02 cm^3 (41% of bbox)
+  seed42   pitch 1/64   faces   30720 wt=True  euler=22      vol 215.40 cm^3 (51%)
+  seed42   pitch 1/128  faces  138858 wt=True  euler=52      vol 188.24 cm^3 (45%)
+  seed42   pitch 1/192  faces  386524 wt=True  euler=44      vol 178.40 cm^3 (42%)
+  seed42   pitch 1/384  faces 2329954 wt=False euler=-3131   vol 167.98 cm^3 (40%)
+seed42     S2 FAILED at the watertight step (96.6s)
+seed43     raw  950187 faces wt=False euler=4127    extents [66.6, 72.2, 87.8] mm
+seed43     repaired  283886 faces wt=True  euler=486    volume 251.74 cm^3 (60% of bbox)
+seed43     coacd 1 hulls in 2.1s
+seed43     mass 0.0252 kg  total 17.2s
+
+  gate watertight  PASS  1 parts all watertight and convex
+  gate scale       PASS  longest bbox edge 0.0878 m in [0.0316, 0.88]
+  gate coacd       FAIL  normalized symmetric Hausdorff 0.07821 > 0.0265 (the worst LIBERO candidate we accepted)
+seed44     raw  969186 faces wt=False euler=6238    extents [67.2, 72.1, 89.5] mm
+seed44     repaired  786490 faces wt=False euler=-199   volume 235.66 cm^3 (54% of bbox)
+  seed44   pitch 1/64   faces   20808 wt=True  euler=26      vol 287.96 cm^3 (66%)
+  seed44   pitch 1/128  faces  138632 wt=True  euler=106     vol 251.34 cm^3 (58%)
+  seed44   pitch 1/192  faces  384190 wt=False euler=-165    vol 240.54 cm^3 (55%)
+  seed44   pitch 1/384  faces 2207870 wt=True  euler=68      vol 231.96 cm^3 (53%)
+seed44     S2 FAILED at the watertight step (83.9s)
+
+===== repaired-mesh deviation to the repaired benchmark =====
+seed42   skipped: S2 failed
+/root/w5c_s2_seeds.py:255: RuntimeWarning: invalid value encountered in scalar power
+  "recovered_scale": float(np.linalg.det(matrix[:3, :3]) ** (1 / 3)),
+seed43   icp 2.44e-09  bench->gen mean 1.57 p99 5.21 mm | gen->bench mean 0.82 p99 3.45 mm
+seed44   skipped: S2 failed
+
+===== spread across seeds (benchmark for reference) =====
+arm        volume_cm3    mass_kg    hulls   euler                   extents_mm
+benchmark      245.64    0.02456        1    -112           [66.5, 82.8, 70.2]
+seed42         173.02          -        -    -763           [66.5, 70.6, 89.9]   S2 FAILED (not watertight)
+seed43         251.74    0.02517        1     486           [66.6, 72.2, 87.8]
+seed44         235.66          -        -    -199           [67.2, 72.1, 89.5]   S2 FAILED (not watertight)
+S2 survival: 1 of 3 generated seeds
+
+generated volume: mean 251.74 cm^3, spread 0.00 cm^3 (0.0% of mean), benchmark 245.64 (2.5% off)
+wrote /root/w5c/physicalize.json and /root/w5c/register_repaired.json

@@ -1,0 +1,60 @@
+{
+ "model": "tencent/Hunyuan3D-2.1 (shape only)",
+ "weights": "/root/hy3d_weights",
+ "image": "/root/w5_input/tomato_sauce_az035.png",
+ "octree_resolution": 384,
+ "num_inference_steps": 50,
+ "mc_algo": "mc",
+ "matte": "alpha from black background, threshold max(RGB)>8",
+ "load_s": 26.6,
+ "runs": [
+  {
+   "seed": 42,
+   "seconds": 72.6,
+   "vram_mib": 9394,
+   "vertices": 545747,
+   "faces": 1091500,
+   "watertight": false,
+   "euler": 4,
+   "extents": [
+    1.7890477180480957,
+    1.6094158291816711,
+    1.4910292625427246
+   ],
+   "path": "/root/hy3d_gen/tomato_sauce_seed42.glb",
+   "bytes": 19647736
+  },
+  {
+   "seed": 43,
+   "seconds": 72.6,
+   "vram_mib": 9394,
+   "vertices": 585574,
+   "faces": 1171158,
+   "watertight": false,
+   "euler": -3,
+   "extents": [
+    1.9969536066055298,
+    1.715790331363678,
+    1.5594384670257568
+   ],
+   "path": "/root/hy3d_gen/tomato_sauce_seed43.glb",
+   "bytes": 21081556
+  },
+  {
+   "seed": 44,
+   "seconds": 72.9,
+   "vram_mib": 9394,
+   "vertices": 553281,
+   "faces": 1106586,
+   "watertight": false,
+   "euler": 6,
+   "extents": [
+    1.902902901172638,
+    1.7162117958068848,
+    1.4511019587516785
+   ],
+   "path": "/root/hy3d_gen/tomato_sauce_seed44.glb",
+   "bytes": 19919180
+  }
+ ]
+}
