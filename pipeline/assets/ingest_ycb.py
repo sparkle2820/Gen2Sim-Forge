@@ -111,6 +111,18 @@ COACD_ARGS = ["--threshold", "0.05", "--max-convex-hull", "42",
 
 COACD_THRESHOLD_LADDER = (0.05, 0.03, 0.02)
 
+# Producer profiles. `standard` reproduces the calibrated ladder exactly; the
+# other two exist to MEASURE what the current 42-hull cap costs these shapes.
+# Nothing here changes a gate: the coacd gate still adjudicates every rung.
+COACD_PROFILES = {
+    "standard": {"ladder": (0.05, 0.03, 0.02), "max_convex_hull": 42,
+                 "real_metric": False},
+    "thin_wall": {"ladder": (0.05, 0.01), "max_convex_hull": 150,
+                  "real_metric": False},
+    "complex_rigid": {"ladder": (20, 10, 5), "max_convex_hull": 80,
+                      "real_metric": True},
+}
+
 
 class AssetRejected(Exception):
     """A fail-closed refusal with a stable reason code (not a pipeline crash)."""
@@ -121,7 +133,8 @@ class AssetRejected(Exception):
         self.detail = detail
 
 
-def coacd_repair_refused(threshold: float, exc: RuntimeError) -> dict:
+def coacd_repair_refused(threshold: float, exc: RuntimeError,
+                         profile: str = "standard") -> dict:
     """Turn a refused convexity repair into an attempt, not an exception.
 
     `coacd_asset_pipeline` refuses to publish a part whose convex repair is out
@@ -147,19 +160,34 @@ def coacd_repair_refused(threshold: float, exc: RuntimeError) -> dict:
         "solid": None, "haus": None, "nh": None, "nh_old": None,
         "normalized_hausdorff": None, "under": None, "over": None,
         "params_sha": hashlib.sha256(
-            json.dumps(coacd_args_for(threshold), sort_keys=True).encode()).hexdigest(),
-        "detail": detail,
+            json.dumps(coacd_args_for(threshold, profile), sort_keys=True).encode()
+        ).hexdigest(),
+        "detail": detail, "profile": profile,
     }
 
 
-def coacd_args_for(threshold: float) -> list[str]:
-    """COACD_ARGS with only the `--threshold` value replaced."""
+def coacd_args_for(threshold: float, profile: str = "standard") -> list[str]:
+    """COACD_ARGS with the profile's `--threshold` and `--max-convex-hull`.
+
+    Only those two values are ever replaced, and `--real-metric` is appended
+    only for a profile that declares it. `coacd_args_for(t)` is unchanged for
+    every existing caller.
+    """
+    spec = COACD_PROFILES[profile]
     out = list(COACD_ARGS)
     for i in range(len(out) - 1):
         if out[i] == "--threshold":
             out[i + 1] = f"{threshold:g}"
-            return out
-    raise ValueError("COACD_ARGS missing --threshold")
+            break
+    else:
+        raise ValueError("COACD_ARGS missing --threshold")
+    for i in range(len(out) - 1):
+        if out[i] == "--max-convex-hull":
+            out[i + 1] = str(spec["max_convex_hull"])
+            break
+    if spec["real_metric"] and "--real-metric" not in out:
+        out.append("--real-metric")
+    return out
 
 
 def run_coacd_ladder(thresholds, attempt_fn):
@@ -351,7 +379,8 @@ def compiled_mesh_extents(model, mesh_name: str) -> np.ndarray:
 
 
 
-def _run_one_coacd(threshold: float, obj: Path, work: Path, ycb_id: str) -> dict:
+def _run_one_coacd(threshold: float, obj: Path, work: Path, ycb_id: str,
+                   profile: str = "standard") -> dict:
     import coacd_solid_metrics as CSM
     from coacd_surface_metrics import measure_surface_hausdorff
 
@@ -364,10 +393,10 @@ def _run_one_coacd(threshold: float, obj: Path, work: Path, ycb_id: str) -> dict
         try:
             _run([sys.executable, os.path.join(HERE, "coacd_asset_pipeline.py"),
                   "--input", str(obj), "--output-root", str(root)]
-                 + coacd_args_for(threshold))
+                 + coacd_args_for(threshold, profile))
         except RuntimeError as exc:
             if "numerical convexity repair exceeds limits" in str(exc):
-                return coacd_repair_refused(threshold, exc)
+                return coacd_repair_refused(threshold, exc, profile)
             raise
     index = json.loads((root / "index.json").read_text())
     rec = index["assets"][0]
@@ -404,7 +433,7 @@ def _run_one_coacd(threshold: float, obj: Path, work: Path, ycb_id: str) -> dict
         detail = gate.detail
         under = over = None
     return {
-        "threshold": threshold, "status": status, "gate": gate,
+        "threshold": threshold, "status": status, "gate": gate, "profile": profile,
         "coacd_root": root, "part_count": len(parts), "params_sha": params_sha,
         "normalized_hausdorff": nh_old, "under": under, "over": over,
         "detail": detail, "parts": parts, "rec": rec, "solid": solid,
@@ -413,7 +442,7 @@ def _run_one_coacd(threshold: float, obj: Path, work: Path, ycb_id: str) -> dict
 
 def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
                identity_ledger: AR.IdentityLedger,
-               archive_sha: str) -> IngestedAsset:
+               archive_sha: str, coacd_profile: str = "standard") -> IngestedAsset:
     import mujoco
     import trimesh
     sys.path.insert(0, os.path.dirname(HERE))
@@ -442,8 +471,9 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
 
     # ---- CoACD ladder: retry with a smaller producer threshold on a
     # measurable FAIL, and stop immediately on NOT_ADJUDICABLE.
-    chosen, ladder_attempts = run_coacd_ladder(COACD_THRESHOLD_LADDER,
-                                               lambda t: _run_one_coacd(t, obj, work, ycb_id))
+    chosen, ladder_attempts = run_coacd_ladder(
+        COACD_PROFILES[coacd_profile]["ladder"],
+        lambda t: _run_one_coacd(t, obj, work, ycb_id, coacd_profile))
     for attempt in ladder_attempts:
         sym = (f"{attempt['nh']:.5f}" if attempt['solid'] is not None else "REFUSED")
         print(f"  ladder t={attempt['threshold']:g} status={attempt['status']} "
@@ -469,6 +499,7 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
             "under": a["under"],
             "over": a["over"],
             "detail": a["detail"],
+            "profile": a.get("profile", coacd_profile),
         }
         for a in ladder_attempts
     ], ensure_ascii=False))
@@ -615,6 +646,9 @@ def main():
     )
     ap.add_argument("--out", required=True)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--coacd-profile", choices=tuple(COACD_PROFILES),
+                    default="standard",
+                    help="producer threshold ladder + hull cap (default: standard)")
     a = ap.parse_args()
 
     work = Path(a.work).expanduser().resolve(); work.mkdir(parents=True, exist_ok=True)
@@ -630,7 +664,8 @@ def main():
     for t in tgzs:
         sha = sha256_file(str(t))
         try:
-            asset = ingest_one(t, work, reg, identity_ledger, sha)
+            asset = ingest_one(t, work, reg, identity_ledger, sha,
+                               coacd_profile=a.coacd_profile)
             man.assets[asset.name] = asset
         except AssetRejected as exc:
             print(f"  !! {t.name}: {exc.reason_code}: {exc.detail}", flush=True)
