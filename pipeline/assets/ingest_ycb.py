@@ -384,6 +384,57 @@ def compiled_mesh_extents(model, mesh_name: str) -> np.ndarray:
 
 
 
+def route_after_ladder(auto_route, profile, chosen, attempts, thickness_ratio):
+    """Should this standard-ladder result be re-run in another channel?
+
+    Pure: no I/O, no CoACD. The trigger is the RESULT (the 42-hull cap or a
+    fully exhausted ladder), never a prediction from descriptors -- H1a-3
+    measured that the best descriptor covered only 12 of 19.
+    """
+    routing = {"triggered": False, "reason": None, "thickness_ratio": None,
+               "routed_to": None, "standard_profile": profile,
+               "standard_part_count": chosen["part_count"] if chosen else None,
+               "standard_status": chosen["status"] if chosen else None}
+    if not auto_route or profile != "standard":
+        return routing
+    hit_cap = bool(chosen) and chosen["part_count"] == COACD_PROFILES["standard"]["max_convex_hull"]
+    exhausted = bool(attempts) and all(a["status"] == "FAIL" for a in attempts)
+    if not (hit_cap or exhausted):
+        return routing
+    target = ("thin_wall" if (thickness_ratio is not None and thickness_ratio < 0.02)
+              else "complex_rigid")
+    routing.update({"triggered": True,
+                    "reason": "part_cap_hit" if hit_cap else "ladder_exhausted",
+                    "thickness_ratio": thickness_ratio, "routed_to": target})
+    return routing
+
+
+def _thickness_ratio(extracted_dir, obj_path):
+    """Median wall thickness / bbox diagonal of the visual mesh, or None.
+
+    Computed only for the assets that actually route, so the standard path pays
+    nothing for this. `thin_wall_metrics` lives with the H1c-1 results.
+    """
+    try:
+        import trimesh
+        script = (Path(HERE).resolve().parents[1] / "results" / "horizontal"
+                  / "h1c1-20260916T130518Z-28d5e5a-thin-wall-metrics")
+        if str(script) not in sys.path:
+            sys.path.insert(0, str(script))
+        import thin_wall_metrics as TWM
+        mesh = trimesh.load(str(obj_path), force="mesh", process=True)
+        pts, fidx = trimesh.sample.sample_surface(mesh, 2000, seed=0)
+        normals = np.asarray(mesh.face_normals, dtype=float)[fidx]
+        thickness, _ = TWM.local_thickness(mesh, pts, normals)
+        finite = thickness[np.isfinite(thickness)]
+        diag = float(np.linalg.norm(mesh.extents))
+        if not len(finite) or diag <= 0:
+            return None
+        return float(np.median(finite) / diag)
+    except Exception:
+        return None
+
+
 def coacd_cache_dir(work: Path, ycb_id: str, threshold: float,
                     profile: str = "standard") -> Path:
     """Where a rung's decomposition is cached.
@@ -460,7 +511,8 @@ def _run_one_coacd(threshold: float, obj: Path, work: Path, ycb_id: str,
 
 def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
                identity_ledger: AR.IdentityLedger,
-               archive_sha: str, coacd_profile: str = "standard") -> IngestedAsset:
+               archive_sha: str, coacd_profile: str = "standard",
+               auto_route: bool = False) -> IngestedAsset:
     import mujoco
     import trimesh
     sys.path.insert(0, os.path.dirname(HERE))
@@ -492,6 +544,22 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
     chosen, ladder_attempts = run_coacd_ladder(
         COACD_PROFILES[coacd_profile]["ladder"],
         lambda t: _run_one_coacd(t, obj, work, ycb_id, coacd_profile))
+    needs_route = (auto_route and coacd_profile == "standard"
+                   and (chosen["part_count"] == COACD_PROFILES["standard"]["max_convex_hull"]
+                        or all(a["status"] == "FAIL" for a in ladder_attempts)))
+    ratio = _thickness_ratio(work / "extracted" / ycb_id, obj) if needs_route else None
+    routing = route_after_ladder(auto_route, coacd_profile, chosen, ladder_attempts, ratio)
+    if routing["triggered"]:
+        target = routing["routed_to"]
+        routed, routed_attempts = run_coacd_ladder(
+            COACD_PROFILES[target]["ladder"],
+            lambda t: _run_one_coacd(t, obj, work, ycb_id, target))
+        ladder_attempts = ladder_attempts + routed_attempts
+        chosen = routed
+        routing["routed_part_count"] = routed["part_count"]
+        routing["routed_status"] = routed["status"]
+        print("  routing: %s -> %s (thickness_ratio=%s)"
+              % (routing["reason"], target, ratio), flush=True)
     for attempt in ladder_attempts:
         sym = (f"{attempt['nh']:.5f}" if attempt['solid'] is not None else "REFUSED")
         print(f"  ladder t={attempt['threshold']:g} status={attempt['status']} "
@@ -507,7 +575,7 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
     haus = chosen["haus"]
     ladder_path = work / "coacd" / ycb_id / "ladder.json"
     ladder_path.parent.mkdir(parents=True, exist_ok=True)
-    ladder_path.write_text(json.dumps([
+    ladder_path.write_text(json.dumps({"routing": routing, "attempts": [
         {
             "threshold": a["threshold"],
             "status": a["status"],
@@ -520,7 +588,7 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
             "profile": a.get("profile", coacd_profile),
         }
         for a in ladder_attempts
-    ], ensure_ascii=False))
+    ]}, ensure_ascii=False))
     if chosen["status"] == "REPAIR_REFUSED":
         # ladder.json above is the evidence; the asset itself is a rejection.
         raise AssetRejected("COACD_REPAIR_REFUSED", chosen["detail"])
@@ -667,6 +735,9 @@ def main():
     ap.add_argument("--coacd-profile", choices=tuple(COACD_PROFILES),
                     default="standard",
                     help="producer threshold ladder + hull cap (default: standard)")
+    ap.add_argument("--auto-route", action="store_true",
+                    help="if the standard ladder hits the hull cap or exhausts, "
+                         "re-run once in thin_wall or complex_rigid")
     a = ap.parse_args()
 
     work = Path(a.work).expanduser().resolve(); work.mkdir(parents=True, exist_ok=True)
@@ -683,7 +754,8 @@ def main():
         sha = sha256_file(str(t))
         try:
             asset = ingest_one(t, work, reg, identity_ledger, sha,
-                               coacd_profile=a.coacd_profile)
+                               coacd_profile=a.coacd_profile,
+                               auto_route=a.auto_route)
             man.assets[asset.name] = asset
         except AssetRejected as exc:
             print(f"  !! {t.name}: {exc.reason_code}: {exc.detail}", flush=True)
