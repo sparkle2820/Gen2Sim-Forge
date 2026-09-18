@@ -26,7 +26,17 @@
 
 **已知限度**（写在 docstring 里）：`geometry_descriptor` 按顶点数加权，某个部件网格特别密时会主导拼接项。这是描述子固有的，不是本次引入。
 
-**迁移代价近似为零**：`results/` 与 `pipeline/catalogs/` 里没有落盘的真实 `collision_hash`，只有 `asset_identity_fixtures.json` 的占位 `aaaaaaaaaaaaaaaa`。已在 PR#2 问横向 H1b-2 的清单里有没有，若有就把版本切换做成可选参数。
+~~**迁移代价近似为零**：`results/` 与 `pipeline/catalogs/` 里没有落盘的真实 `collision_hash`，只有 `asset_identity_fixtures.json` 的占位 `aaaaaaaaaaaaaaaa`。已在 PR#2 问横向 H1b-2 的清单里有没有，若有就把版本切换做成可选参数。~~
+
+> ⚠️ **上一段已更正（2026-09-18，`x4-…-coacd-identity`）**。当时问横向的那个问题没等到回复，本轮自己去 `horizontal/h1` 上查了：
+>
+> - **仓库 tracked 的部分成立**：`pipeline/catalogs/asset_identity_{ledger,audit,fixtures}.json`（main 上已有）里只有占位 `aaaaaaaaaaaaaaaa`，没有真实键，所以**代码与既有测试不受影响**。
+> - **但横向的回合产物里有真实 v1 键**：`results/horizontal/h1a-20260915T151052Z-d74378d-ycb-pilot/identity_ledger.json` 有 5 个
+>   （`4031657abfda5690`、`4919cfdaa078bfa5`、`9b26bd2c7fa32f3b`、`a8141a812f29b2c8`、`c35f23dba9555752`），
+>   h0y / h1a3 / h1a4 三份 `release.json` 与 h1b1/h1b1b 的逐件 manifest 各带若干。这些清单在 v2 下不可比。
+> - **缓解仍然成立**：版本号进哈希输入，v1 键与 v2 键由构造不可能相等，所以旧清单是**可检测的旧**，不会被误当作同一身份。
+> - 所以正确的说法是：**迁移不破坏代码，但会让横向已签发的 release-001 / YCB 身份账本里的 `collision_hash` 列失去可比性**，合并时要么重算，要么在清单里标出该列所属版本。
+> - 更要紧的是：这些键里有一部分**本来就不可复现**，原因不在哈希版本，见 §6。
 
 **测试** `pipeline/assets/test_collision_hash_arrangement.py`（9 项）：移开一个部件 → 变（并断言两件的 `geometry_hash` 相等，把「v1 为什么分不开」钉进测试）；同距离换方向 → 变；原地旋转 → 变；部件顺序 → 不变；整装配旋转+平移+放大 3× → 不变；同一块空间切成 1 件 vs 2 件 → 不同；v1/v2 不可能同键；单部件（`ingest_duobench` 的用法）可用；空列表仍拒。
 

@@ -1,0 +1,11 @@
+Warning: remote port forwarding failed for listen port 17797
+=== 003_cracker_box: runs ['r2', 'r3']
+   r2     3 parts  v1 4031657abfda5690  v2 18a2c13f0196a403  (1755 verts, bbox diag 0.282102)
+   r3     3 parts  v1 4031657abfda5690  v2 18a2c13f0196a403  (1755 verts, bbox diag 0.282102)
+   -> distinct keys over 2 runs: v1 1, v2 1   v2 NO WORSE
+
+=== 024_bowl: runs ['r2', 'r3']
+   r2    42 parts  v1 9b26bd2c7fa32f3b  v2 a6fb778142b185dd  (11660 verts, bbox diag 0.236296)
+   r3    42 parts  v1 b50307fcdfed2858  v2 6e0349ef9d2d8c43  (11660 verts, bbox diag 0.236296)
+   -> distinct keys over 2 runs: v1 2, v2 2   v2 NO WORSE
+

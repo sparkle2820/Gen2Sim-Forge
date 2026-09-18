@@ -1,0 +1,187 @@
+OMP_NUM_THREADS=1  source=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/extracted/024_bowl/024_bowl/google_16k/textured.obj  8485 verts 16384 faces
+[2026-09-18 12:54:16.567] [CoACD] [info] threshold               0.05
+[2026-09-18 12:54:16.567] [CoACD] [info] max # convex hull       -1
+[2026-09-18 12:54:16.567] [CoACD] [info] preprocess mode         auto
+[2026-09-18 12:54:16.567] [CoACD] [info] preprocess resolution   50
+[2026-09-18 12:54:16.567] [CoACD] [info] pca                     false
+[2026-09-18 12:54:16.567] [CoACD] [info] mcts max depth          3
+[2026-09-18 12:54:16.567] [CoACD] [info] mcts nodes              20
+[2026-09-18 12:54:16.567] [CoACD] [info] mcts iterations         150
+[2026-09-18 12:54:16.567] [CoACD] [info] merge                   true
+[2026-09-18 12:54:16.567] [CoACD] [info] decimate                false
+[2026-09-18 12:54:16.567] [CoACD] [info] max_ch_vertex           256
+[2026-09-18 12:54:16.567] [CoACD] [info] extrude                 false
+[2026-09-18 12:54:16.567] [CoACD] [info] extrude margin          0.01
+[2026-09-18 12:54:16.567] [CoACD] [info] approximate mode        ch
+[2026-09-18 12:54:16.567] [CoACD] [info] seed                    0
+[2026-09-18 12:54:16.567] [CoACD] [info] Real metric mode: mesh max length = 16.15 cm
+[2026-09-18 12:54:16.567] [CoACD] [info] Real metric mode: error threshold = 5.00 cm
+[2026-09-18 12:54:16.567] [CoACD] [info] Real metric mode: threshold 5.0000 cm (real) -> 0.4955 (normalized)
+[2026-09-18 12:54:16.567] [CoACD] [info]  - Manifold Check
+[2026-09-18 12:54:16.573] [CoACD] [info] 	Unclosed mesh
+[2026-09-18 12:54:16.573] [CoACD] [info] Manifold Check Time: 0.005602s
+[2026-09-18 12:54:16.574] [CoACD] [info] Mesh Manifoldness: false
+[2026-09-18 12:54:16.574] [CoACD] [info]  - Preprocess
+[2026-09-18 12:54:16.574] [CoACD] [info] Preprocess resolution: 50
+[2026-09-18 12:54:16.617] [CoACD] [info] Preprocess Time: 0.579874s
+[2026-09-18 12:54:16.618] [CoACD] [info] # Points: 38370
+[2026-09-18 12:54:16.618] [CoACD] [info] # Triangles: 76736
+[2026-09-18 12:54:16.618] [CoACD] [info]  - Decomposition (MCTS)
+[2026-09-18 12:54:16.618] [CoACD] [info] iter 0 ---- waiting pool: 1
+[2026-09-18 12:54:16.618] [CoACD] [info] Processing [0.0%]
+[2026-09-18 12:54:23.888] [CoACD] [info] Processing [100.0%]
+[2026-09-18 12:54:23.889] [CoACD] [info] iter 1 ---- waiting pool: 2
+[2026-09-18 12:54:23.889] [CoACD] [info] Processing [0.0%]
+[2026-09-18 12:54:27.625] [CoACD] [info] Processing [50.0%]
+[2026-09-18 12:54:31.434] [CoACD] [info] Processing [100.0%]
+[2026-09-18 12:54:31.434] [CoACD] [info] iter 2 ---- waiting pool: 4
+[2026-09-18 12:54:31.434] [CoACD] [info] Processing [0.0%]
+[2026-09-18 12:54:31.464] [CoACD] [info] Processing [25.0%]
+[2026-09-18 12:54:31.494] [CoACD] [info] Processing [50.0%]
+[2026-09-18 12:54:31.525] [CoACD] [info] Processing [75.0%]
+[2026-09-18 12:54:31.555] [CoACD] [info] Processing [100.0%]
+[2026-09-18 12:54:31.555] [CoACD] [info]  - Merge Convex Hulls
+[2026-09-18 12:54:32.324] [CoACD] [info] Compute Time: 15.70602923608385s
+[2026-09-18 12:54:32.324] [CoACD] [info] # Convex Hulls: 4
+  run 1   15.8s    4 parts    4276 verts  v1 a73625aa2e0d64a3  v2 c953ecbc4a6414ad  raw 742e5f5fdadbbed0
+[2026-09-18 12:54:32.327] [CoACD] [info] threshold               0.05
+[2026-09-18 12:54:32.327] [CoACD] [info] max # convex hull       -1
+[2026-09-18 12:54:32.327] [CoACD] [info] preprocess mode         auto
+[2026-09-18 12:54:32.327] [CoACD] [info] preprocess resolution   50
+[2026-09-18 12:54:32.327] [CoACD] [info] pca                     false
+[2026-09-18 12:54:32.327] [CoACD] [info] mcts max depth          3
+[2026-09-18 12:54:32.327] [CoACD] [info] mcts nodes              20
+[2026-09-18 12:54:32.327] [CoACD] [info] mcts iterations         150
+[2026-09-18 12:54:32.327] [CoACD] [info] merge                   true
+[2026-09-18 12:54:32.327] [CoACD] [info] decimate                false
+[2026-09-18 12:54:32.327] [CoACD] [info] max_ch_vertex           256
+[2026-09-18 12:54:32.327] [CoACD] [info] extrude                 false
+[2026-09-18 12:54:32.327] [CoACD] [info] extrude margin          0.01
+[2026-09-18 12:54:32.327] [CoACD] [info] approximate mode        ch
+[2026-09-18 12:54:32.327] [CoACD] [info] seed                    0
+[2026-09-18 12:54:32.327] [CoACD] [info] Real metric mode: mesh max length = 16.15 cm
+[2026-09-18 12:54:32.327] [CoACD] [info] Real metric mode: error threshold = 5.00 cm
+[2026-09-18 12:54:32.327] [CoACD] [info] Real metric mode: threshold 5.0000 cm (real) -> 0.4955 (normalized)
+[2026-09-18 12:54:32.327] [CoACD] [info]  - Manifold Check
+[2026-09-18 12:54:32.333] [CoACD] [info] 	Unclosed mesh
+[2026-09-18 12:54:32.333] [CoACD] [info] Manifold Check Time: 0.005554s
+[2026-09-18 12:54:32.334] [CoACD] [info] Mesh Manifoldness: false
+[2026-09-18 12:54:32.334] [CoACD] [info]  - Preprocess
+[2026-09-18 12:54:32.334] [CoACD] [info] Preprocess resolution: 50
+[2026-09-18 12:54:32.364] [CoACD] [info] Preprocess Time: 0.47156s
+[2026-09-18 12:54:32.364] [CoACD] [info] # Points: 38370
+[2026-09-18 12:54:32.364] [CoACD] [info] # Triangles: 76736
+[2026-09-18 12:54:32.364] [CoACD] [info]  - Decomposition (MCTS)
+[2026-09-18 12:54:32.364] [CoACD] [info] iter 0 ---- waiting pool: 1
+[2026-09-18 12:54:32.364] [CoACD] [info] Processing [0.0%]
+[2026-09-18 12:54:39.524] [CoACD] [info] Processing [100.0%]
+[2026-09-18 12:54:39.524] [CoACD] [info] iter 1 ---- waiting pool: 2
+[2026-09-18 12:54:39.524] [CoACD] [info] Processing [0.0%]
+[2026-09-18 12:54:43.258] [CoACD] [info] Processing [50.0%]
+[2026-09-18 12:54:47.071] [CoACD] [info] Processing [100.0%]
+[2026-09-18 12:54:47.072] [CoACD] [info] iter 2 ---- waiting pool: 4
+[2026-09-18 12:54:47.072] [CoACD] [info] Processing [0.0%]
+[2026-09-18 12:54:47.101] [CoACD] [info] Processing [25.0%]
+[2026-09-18 12:54:47.132] [CoACD] [info] Processing [50.0%]
+[2026-09-18 12:54:47.162] [CoACD] [info] Processing [75.0%]
+[2026-09-18 12:54:47.193] [CoACD] [info] Processing [100.0%]
+[2026-09-18 12:54:47.193] [CoACD] [info]  - Merge Convex Hulls
+[2026-09-18 12:54:47.960] [CoACD] [info] Compute Time: 15.596160208107904s
+[2026-09-18 12:54:47.960] [CoACD] [info] # Convex Hulls: 4
+  run 2   15.6s    4 parts    4276 verts  v1 a73625aa2e0d64a3  v2 c953ecbc4a6414ad  raw 742e5f5fdadbbed0
+  -> identical produced coordinates: True | v1 same: True | v2 same: True
+{"omp": "1", "runs": [{"run": 1, "secs": 15.8, "parts": 4, "verts": 4276, "v1": "a73625aa2e0d64a3", "v2": "c953ecbc4a6414ad", "raw_vertex_sha": "742e5f5fdadbbed0"}, {"run": 2, "secs": 15.6, "parts": 4, "verts": 4276, "v1": "a73625aa2e0d64a3", "v2": "c953ecbc4a6414ad", "raw_vertex_sha": "742e5f5fdadbbed0"}]}
+===DEFAULT-THREADS===
+OMP_NUM_THREADS=8  source=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/extracted/024_bowl/024_bowl/google_16k/textured.obj  8485 verts 16384 faces
+[2026-09-18 12:54:48.787] [CoACD] [info] threshold               0.05
+[2026-09-18 12:54:48.787] [CoACD] [info] max # convex hull       -1
+[2026-09-18 12:54:48.787] [CoACD] [info] preprocess mode         auto
+[2026-09-18 12:54:48.787] [CoACD] [info] preprocess resolution   50
+[2026-09-18 12:54:48.787] [CoACD] [info] pca                     false
+[2026-09-18 12:54:48.787] [CoACD] [info] mcts max depth          3
+[2026-09-18 12:54:48.787] [CoACD] [info] mcts nodes              20
+[2026-09-18 12:54:48.787] [CoACD] [info] mcts iterations         150
+[2026-09-18 12:54:48.787] [CoACD] [info] merge                   true
+[2026-09-18 12:54:48.787] [CoACD] [info] decimate                false
+[2026-09-18 12:54:48.787] [CoACD] [info] max_ch_vertex           256
+[2026-09-18 12:54:48.787] [CoACD] [info] extrude                 false
+[2026-09-18 12:54:48.787] [CoACD] [info] extrude margin          0.01
+[2026-09-18 12:54:48.787] [CoACD] [info] approximate mode        ch
+[2026-09-18 12:54:48.787] [CoACD] [info] seed                    0
+[2026-09-18 12:54:48.787] [CoACD] [info] Real metric mode: mesh max length = 16.15 cm
+[2026-09-18 12:54:48.787] [CoACD] [info] Real metric mode: error threshold = 5.00 cm
+[2026-09-18 12:54:48.787] [CoACD] [info] Real metric mode: threshold 5.0000 cm (real) -> 0.4955 (normalized)
+[2026-09-18 12:54:48.787] [CoACD] [info]  - Manifold Check
+[2026-09-18 12:54:48.793] [CoACD] [info] 	Unclosed mesh
+[2026-09-18 12:54:48.793] [CoACD] [info] Manifold Check Time: 0.005527s
+[2026-09-18 12:54:48.795] [CoACD] [info] Mesh Manifoldness: false
+[2026-09-18 12:54:48.795] [CoACD] [info]  - Preprocess
+[2026-09-18 12:54:48.795] [CoACD] [info] Preprocess resolution: 50
+[2026-09-18 12:54:48.833] [CoACD] [info] Preprocess Time: 0.547287s
+[2026-09-18 12:54:48.833] [CoACD] [info] # Points: 38370
+[2026-09-18 12:54:48.833] [CoACD] [info] # Triangles: 76736
+[2026-09-18 12:54:48.833] [CoACD] [info]  - Decomposition (MCTS)
+[2026-09-18 12:54:48.833] [CoACD] [info] iter 0 ---- waiting pool: 1
+[2026-09-18 12:54:48.835] [CoACD] [info] Processing [0.0%]
+[2026-09-18 12:54:56.054] [CoACD] [info] Processing [100.0%]
+[2026-09-18 12:54:56.054] [CoACD] [info] iter 1 ---- waiting pool: 2
+[2026-09-18 12:54:56.054] [CoACD] [info] Processing [0.0%]
+[2026-09-18 12:54:56.054] [CoACD] [info] Processing [50.0%]
+[2026-09-18 12:55:00.033] [CoACD] [info] Processing [100.0%]
+[2026-09-18 12:55:00.034] [CoACD] [info] iter 2 ---- waiting pool: 4
+[2026-09-18 12:55:00.034] [CoACD] [info] Processing [0.0%]
+[2026-09-18 12:55:00.034] [CoACD] [info] Processing [25.0%]
+[2026-09-18 12:55:00.034] [CoACD] [info] Processing [50.0%]
+[2026-09-18 12:55:00.034] [CoACD] [info] Processing [75.0%]
+[2026-09-18 12:55:00.089] [CoACD] [info] Processing [100.0%]
+[2026-09-18 12:55:00.089] [CoACD] [info]  - Merge Convex Hulls
+[2026-09-18 12:55:00.254] [CoACD] [info] Compute Time: 11.420582609949633s
+[2026-09-18 12:55:00.254] [CoACD] [info] # Convex Hulls: 4
+  run 1   11.5s    4 parts    4276 verts  v1 a73625aa2e0d64a3  v2 c953ecbc4a6414ad  raw 742e5f5fdadbbed0
+[2026-09-18 12:55:00.257] [CoACD] [info] threshold               0.05
+[2026-09-18 12:55:00.257] [CoACD] [info] max # convex hull       -1
+[2026-09-18 12:55:00.257] [CoACD] [info] preprocess mode         auto
+[2026-09-18 12:55:00.257] [CoACD] [info] preprocess resolution   50
+[2026-09-18 12:55:00.257] [CoACD] [info] pca                     false
+[2026-09-18 12:55:00.257] [CoACD] [info] mcts max depth          3
+[2026-09-18 12:55:00.257] [CoACD] [info] mcts nodes              20
+[2026-09-18 12:55:00.257] [CoACD] [info] mcts iterations         150
+[2026-09-18 12:55:00.257] [CoACD] [info] merge                   true
+[2026-09-18 12:55:00.257] [CoACD] [info] decimate                false
+[2026-09-18 12:55:00.257] [CoACD] [info] max_ch_vertex           256
+[2026-09-18 12:55:00.257] [CoACD] [info] extrude                 false
+[2026-09-18 12:55:00.257] [CoACD] [info] extrude margin          0.01
+[2026-09-18 12:55:00.257] [CoACD] [info] approximate mode        ch
+[2026-09-18 12:55:00.257] [CoACD] [info] seed                    0
+[2026-09-18 12:55:00.257] [CoACD] [info] Real metric mode: mesh max length = 16.15 cm
+[2026-09-18 12:55:00.257] [CoACD] [info] Real metric mode: error threshold = 5.00 cm
+[2026-09-18 12:55:00.257] [CoACD] [info] Real metric mode: threshold 5.0000 cm (real) -> 0.4955 (normalized)
+[2026-09-18 12:55:00.257] [CoACD] [info]  - Manifold Check
+[2026-09-18 12:55:00.263] [CoACD] [info] 	Unclosed mesh
+[2026-09-18 12:55:00.263] [CoACD] [info] Manifold Check Time: 0.01999s
+[2026-09-18 12:55:00.264] [CoACD] [info] Mesh Manifoldness: false
+[2026-09-18 12:55:00.264] [CoACD] [info]  - Preprocess
+[2026-09-18 12:55:00.264] [CoACD] [info] Preprocess resolution: 50
+[2026-09-18 12:55:00.295] [CoACD] [info] Preprocess Time: 0.492095s
+[2026-09-18 12:55:00.296] [CoACD] [info] # Points: 38370
+[2026-09-18 12:55:00.296] [CoACD] [info] # Triangles: 76736
+[2026-09-18 12:55:00.296] [CoACD] [info]  - Decomposition (MCTS)
+[2026-09-18 12:55:00.296] [CoACD] [info] iter 0 ---- waiting pool: 1
+[2026-09-18 12:55:00.296] [CoACD] [info] Processing [0.0%]
+[2026-09-18 12:55:07.412] [CoACD] [info] Processing [100.0%]
+[2026-09-18 12:55:07.412] [CoACD] [info] iter 1 ---- waiting pool: 2
+[2026-09-18 12:55:07.412] [CoACD] [info] Processing [0.0%]
+[2026-09-18 12:55:07.412] [CoACD] [info] Processing [50.0%]
+[2026-09-18 12:55:11.300] [CoACD] [info] Processing [100.0%]
+[2026-09-18 12:55:11.301] [CoACD] [info] iter 2 ---- waiting pool: 4
+[2026-09-18 12:55:11.301] [CoACD] [info] Processing [0.0%]
+[2026-09-18 12:55:11.301] [CoACD] [info] Processing [25.0%]
+[2026-09-18 12:55:11.301] [CoACD] [info] Processing [50.0%]
+[2026-09-18 12:55:11.301] [CoACD] [info] Processing [75.0%]
+[2026-09-18 12:55:11.334] [CoACD] [info] Processing [100.0%]
+[2026-09-18 12:55:11.334] [CoACD] [info]  - Merge Convex Hulls
+[2026-09-18 12:55:11.506] [CoACD] [info] Compute Time: 11.210421289782971s
+[2026-09-18 12:55:11.506] [CoACD] [info] # Convex Hulls: 4
+  run 2   11.2s    4 parts    4276 verts  v1 a73625aa2e0d64a3  v2 c953ecbc4a6414ad  raw bb816e284a35bfbe
+  -> identical produced coordinates: False | v1 same: True | v2 same: True
+{"omp": "8", "runs": [{"run": 1, "secs": 11.5, "parts": 4, "verts": 4276, "v1": "a73625aa2e0d64a3", "v2": "c953ecbc4a6414ad", "raw_vertex_sha": "742e5f5fdadbbed0"}, {"run": 2, "secs": 11.2, "parts": 4, "verts": 4276, "v1": "a73625aa2e0d64a3", "v2": "c953ecbc4a6414ad", "raw_vertex_sha": "bb816e284a35bfbe"}]}
