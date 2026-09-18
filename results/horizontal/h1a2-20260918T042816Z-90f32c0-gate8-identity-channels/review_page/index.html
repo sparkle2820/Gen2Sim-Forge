@@ -1,0 +1,161 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><title>H1a-2 复核页</title><link rel='stylesheet' href='_review_kit/review_kit.css'></head>
+<body data-page-id='h1a2-20260918T042816Z'>
+<h1>H1a-2 复核页 —— 门禁 8 / 重复组 / 两条通道</h1>
+<p class='rk-small'>提交：<code>90f32c0（base）+ 本卡提交见回件 MANIFEST</code>。本页用 <code>_review_kit</code> 记录裁决并导出 JSON（默认落在 `~/Downloads/`）。</p>
+<h2>1 门禁 8（GPU0）</h2>
+<p>判据下限 floor = 本次运行里 LIBERO 基线资产的最差 MAE-object。</p>
+<table><thead><tr><th>项</th><th>值</th></tr></thead><tbody>
+<tr><td>floor（MAE-object 最大值）</td><td>40.954</td></tr>
+<tr><td>floor 来自</td><td>akita_black_bowl</td></tr>
+<tr><td>基线行数 / 资产行数 / 错误数</td><td>4 / 39 / 2</td></tr>
+<tr><td>资产 PASS / FAIL</td><td>42 / 1</td></tr>
+</tbody></table>
+<h3>1.1 LIBERO 基线</h3>
+<table><thead><tr><th>body</th><th>finite</th><th>cpu_std</th><th>mjwarp_std</th><th>MAE obj</th><th>MAE vflip</th><th>判定</th><th>物体像素 %</th></tr></thead><tbody>
+<tr><td>akita_black_bowl</td><td>True</td><td>18.82</td><td>20.71</td><td>40.95</td><td>35.38</td><td>PASS</td><td>2.5</td></tr>
+<tr><td>basket</td><td>True</td><td>37.40</td><td>38.57</td><td>30.26</td><td>46.77</td><td>PASS</td><td>11.4</td></tr>
+<tr><td>chefmate_8_frypan</td><td>True</td><td>11.86</td><td>13.77</td><td>8.40</td><td>33.50</td><td>PASS</td><td>6.7</td></tr>
+<tr><td>glazed_rim_porcelain_ramekin</td><td>True</td><td>16.39</td><td>18.45</td><td>17.08</td><td>35.76</td><td>PASS</td><td>1.6</td></tr>
+</tbody></table>
+<h3>1.2 被测资产（release-001 的 39 件）</h3>
+<table><thead><tr><th>body</th><th>finite</th><th>cpu_std</th><th>mjwarp_std</th><th>MAE obj</th><th>MAE vflip</th><th>判定</th><th>物体像素 %</th></tr></thead><tbody>
+<tr><td>ycb_008_pudding_box</td><td>True</td><td>11.52</td><td>14.90</td><td>24.65</td><td>34.50</td><td>PASS</td><td>2.3</td></tr>
+<tr><td>ycb_009_gelatin_box</td><td>True</td><td>11.88</td><td>15.21</td><td>24.55</td><td>34.64</td><td>PASS</td><td>1.5</td></tr>
+<tr><td>ycb_014_lemon</td><td>True</td><td>10.23</td><td>14.71</td><td>9.17</td><td>34.48</td><td>PASS</td><td>0.8</td></tr>
+<tr><td>ycb_016_pear</td><td>True</td><td>7.40</td><td>13.69</td><td>12.05</td><td>34.15</td><td>PASS</td><td>1.1</td></tr>
+<tr><td>ycb_017_orange</td><td>True</td><td>9.88</td><td>14.38</td><td>8.50</td><td>34.39</td><td>PASS</td><td>1.3</td></tr>
+<tr><td>ycb_026_sponge</td><td>True</td><td>15.58</td><td>18.50</td><td>24.95</td><td>35.78</td><td>PASS</td><td>1.3</td></tr>
+<tr><td>ycb_036_wood_block</td><td>True</td><td>17.86</td><td>15.77</td><td>5.01</td><td>35.11</td><td>PASS</td><td>8.9</td></tr>
+<tr><td>ycb_040_large_marker</td><td>True</td><td>5.87</td><td>13.62</td><td>32.91</td><td>33.92</td><td>PASS</td><td>0.5</td></tr>
+<tr><td>ycb_044_flat_screwdriver</td><td>True</td><td>4.05</td><td>12.62</td><td>12.56</td><td>33.63</td><td>PASS</td><td>0.7</td></tr>
+<tr><td>ycb_053_mini_soccer_ball</td><td>True</td><td>24.08</td><td>23.49</td><td>18.68</td><td>38.65</td><td>PASS</td><td>3.8</td></tr>
+<tr><td>ycb_054_softball</td><td>True</td><td>16.81</td><td>18.70</td><td>17.31</td><td>35.93</td><td>PASS</td><td>2.1</td></tr>
+<tr><td>ycb_055_baseball</td><td>True</td><td>16.07</td><td>17.89</td><td>15.70</td><td>35.69</td><td>PASS</td><td>1.4</td></tr>
+<tr><td>ycb_056_tennis_ball</td><td>True</td><td>11.54</td><td>15.47</td><td>17.31</td><td>34.60</td><td>PASS</td><td>1.2</td></tr>
+<tr><td>ycb_057_racquetball</td><td>True</td><td>5.95</td><td>12.82</td><td>6.16</td><td>33.51</td><td>PASS</td><td>0.9</td></tr>
+<tr><td>ycb_058_golf_ball</td><td>True</td><td>9.33</td><td>14.40</td><td>14.61</td><td>34.35</td><td>PASS</td><td>0.5</td></tr>
+<tr><td>ycb_063-b_marbles</td><td>True</td><td>2.72</td><td>12.39</td><td>12.99</td><td>33.67</td><td>PASS</td><td>0.3</td></tr>
+<tr><td>ycb_071-c_nine_hole_peg_test</td><td>True</td><td>0.43</td><td>12.27</td><td>16.40</td><td>33.65</td><td>FAIL</td><td>0.1</td></tr>
+<tr><td>ycb_072-d_toy_airplane</td><td>True</td><td>2.94</td><td>12.40</td><td>11.66</td><td>33.63</td><td>PASS</td><td>0.4</td></tr>
+<tr><td>ycb_002_master_chef_can</td><td>True</td><td>15.01</td><td>17.24</td><td>13.91</td><td>34.55</td><td>PASS</td><td>4.9</td></tr>
+<tr><td>ycb_003_cracker_box</td><td>True</td><td>15.58</td><td>16.94</td><td>10.63</td><td>33.85</td><td>PASS</td><td>11.4</td></tr>
+<tr><td>ycb_004_sugar_box</td><td>True</td><td>16.07</td><td>16.83</td><td>11.94</td><td>35.67</td><td>PASS</td><td>5.3</td></tr>
+<tr><td>ycb_006_mustard_bottle</td><td>True</td><td>16.14</td><td>17.73</td><td>10.31</td><td>35.69</td><td>PASS</td><td>3.5</td></tr>
+<tr><td>ycb_007_tuna_fish_can</td><td>True</td><td>6.83</td><td>13.00</td><td>17.04</td><td>33.85</td><td>PASS</td><td>1.4</td></tr>
+<tr><td>ycb_010_potted_meat_can</td><td>True</td><td>8.31</td><td>13.38</td><td>14.07</td><td>33.80</td><td>PASS</td><td>2.6</td></tr>
+<tr><td>ycb_011_banana</td><td>True</td><td>15.27</td><td>17.92</td><td>13.21</td><td>35.54</td><td>PASS</td><td>1.9</td></tr>
+<tr><td>ycb_012_strawberry</td><td>True</td><td>4.52</td><td>12.71</td><td>14.11</td><td>33.75</td><td>PASS</td><td>0.5</td></tr>
+<tr><td>ycb_013_apple</td><td>True</td><td>7.86</td><td>13.53</td><td>6.68</td><td>33.91</td><td>PASS</td><td>1.6</td></tr>
+<tr><td>ycb_015_peach</td><td>True</td><td>8.68</td><td>14.13</td><td>10.02</td><td>34.29</td><td>PASS</td><td>0.9</td></tr>
+<tr><td>ycb_018_plum</td><td>True</td><td>2.78</td><td>12.36</td><td>8.15</td><td>33.56</td><td>PASS</td><td>0.7</td></tr>
+<tr><td>ycb_019_pitcher_base</td><td>True</td><td>14.96</td><td>14.35</td><td>4.02</td><td>32.52</td><td>PASS</td><td>10.4</td></tr>
+<tr><td>ycb_021_bleach_cleanser</td><td>True</td><td>21.36</td><td>19.87</td><td>10.82</td><td>37.56</td><td>PASS</td><td>6.2</td></tr>
+<tr><td>ycb_022_windex_bottle</td><td>True</td><td>12.40</td><td>15.32</td><td>11.82</td><td>33.80</td><td>PASS</td><td>5.7</td></tr>
+<tr><td>ycb_035_power_drill</td><td>True</td><td>10.80</td><td>15.13</td><td>10.78</td><td>33.80</td><td>PASS</td><td>3.8</td></tr>
+<tr><td>ycb_043_phillips_screwdriver</td><td>True</td><td>5.09</td><td>12.68</td><td>11.31</td><td>33.61</td><td>PASS</td><td>1.1</td></tr>
+<tr><td>ycb_061_foam_brick</td><td>True</td><td>2.92</td><td>12.47</td><td>4.41</td><td>33.24</td><td>PASS</td><td>1.6</td></tr>
+<tr><td>ycb_070-b_colored_wood_blocks</td><td>True</td><td>1.74</td><td>12.30</td><td>5.69</td><td>33.60</td><td>PASS</td><td>0.3</td></tr>
+<tr><td>ycb_071-b_nine_hole_peg_test</td><td>True</td><td>18.64</td><td>18.87</td><td>11.56</td><td>36.48</td><td>PASS</td><td>3.5</td></tr>
+<tr><td>ycb_071_nine_hole_peg_test</td><td>True</td><td>18.78</td><td>19.07</td><td>12.47</td><td>36.54</td><td>PASS</td><td>3.6</td></tr>
+<tr><td>ycb_072-b_toy_airplane</td><td>True</td><td>11.07</td><td>14.71</td><td>8.84</td><td>34.46</td><td>PASS</td><td>1.9</td></tr>
+</tbody></table>
+<h3>1.3 错误行</h3>
+<table><thead><tr><th>路径</th><th>错误</th></tr></thead><tbody>
+<tr><td>basin_faucet_base_world.xml</td><td>ValueError: Error: Error opening file &#x27;&lt;home&gt;/workspace/robosuite-master/robosuite/models/assets/textures/ceramic.png&#x27;</td></tr>
+<tr><td>basin_faucet_movable_world.xml</td><td>ValueError: Error: Error opening file &#x27;&lt;home&gt;/workspace/robosuite-master/robosuite/models/assets/textures/ceramic.png&#x27;</td></tr>
+</tbody></table>
+<h3>1.4 FAIL 件的 CPU / MJWarp 对比图</h3>
+<h4>ycb_071-c_nine_hole_peg_test</h4><img class='rk-image' src='overlays/gate8-ycb_071-c_nine_hole_peg_test.png' width='900'>
+<section class='rk-item' data-item='gate8-ycb_071-c_nine_hole_peg_test' data-options='接受 FAIL 并移出 release|重跑|单独分析'>
+<h3>ycb_071-c_nine_hole_peg_test</h3><p class='rk-small'>cpu render has pixel std 0.4350 &lt; 1.0: the object is a flat patch, which is what a missing UV or a failed material bind looks like</p>
+</section>
+<h2>2 重复组（身份账本合并）</h2>
+<h3>geometry_hash <code>83dc0861b73141e6</code></h3>
+<table><thead><tr><th>字段</th><th>组内是否相同</th></tr></thead><tbody>
+<tr><td>visual_mesh_sha256</td><td>True</td></tr>
+<tr><td>collision_hash</td><td>True</td></tr>
+<tr><td>mjcf_sha256</td><td>False</td></tr>
+<tr><td>upstream_archive_sha256</td><td>False</td></tr>
+</tbody></table>
+<table><thead><tr><th>id</th><th>visual_mesh_sha256</th><th>collision_hash</th><th>mjcf_sha256</th></tr></thead><tbody>
+<tr><td>037-a_scissors</td><td>57e86a1f6424b29a</td><td>7446b2264c9361d0</td><td>6fcaeca0f48b0d2d</td></tr>
+<tr><td>037_scissors</td><td>57e86a1f6424b29a</td><td>7446b2264c9361d0</td><td>569cabfb31e117c0</td></tr>
+</tbody></table>
+<section class='rk-item' data-item='dup-83dc0861b73141e6' data-options='保留第一件|保留指定件|两件都留并标记 VARIANT'>
+<p class='rk-small'>负责人裁决（请在意见框写清保留哪一件）</p></section>
+<h2>3 两条通道与预筛门</h2>
+<h3>3.1 预筛通道件数（E 节）</h3>
+<table><thead><tr><th>通道</th><th>件数</th><th>规则</th></tr></thead><tbody>
+<tr><td>COMPLEX_RIGID</td><td>39</td><td>solidity &lt; 0.5 or components &gt;= 3</td></tr>
+<tr><td>INTERACTIVE</td><td>7</td><td>id starts with one of (&#x27;037&#x27;, &#x27;059&#x27;, &#x27;050&#x27;, &#x27;051&#x27;, &#x27;052&#x27;)</td></tr>
+<tr><td>SIMPLE_RIGID</td><td>20</td><td>everything else</td></tr>
+<tr><td>THIN_WALL</td><td>19</td><td>thickness_median/diagonal &lt; 0.02</td></tr>
+</tbody></table>
+<h3>3.2 通道 × 原症状（件数）</h3>
+<table><thead><tr><th>通道</th><th>COACD_FAIL:ladder_exhausted</th><th>COACD_NA:other</th><th>COACD_NA:thin_wall</th><th>ERROR:gate_failures</th><th>GATE_FAIL:mass</th><th>GATE_FAIL:scale</th><th>GATE_FAIL:watertight</th><th>PASS_CLEAN</th><th>SANITY:bbox_inflation_abs</th><th>SANITY:c2v_interior</th><th>SANITY:part_cap_hit</th></tr></thead><tbody>
+<tr><td>COMPLEX_RIGID</td><td>6</td><td>2</td><td>0</td><td>2</td><td>0</td><td>0</td><td>1</td><td>10</td><td>1</td><td>13</td><td>4</td></tr>
+<tr><td>INTERACTIVE</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>0</td><td>0</td><td>2</td></tr>
+<tr><td>SIMPLE_RIGID</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>9</td><td>0</td><td>9</td><td>0</td></tr>
+<tr><td>THIN_WALL</td><td>2</td><td>1</td><td>7</td><td>3</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>4</td></tr>
+</tbody></table>
+<h3>3.3 G 节通道数据</h3>
+<h4>thin</h4>
+<table><thead><tr><th>id</th><th>档位</th><th>各档 threshold/status/parts</th><th>选中档片数</th><th>选中档状态</th><th>coacd 对称 Hausdorff</th><th>耗时 s</th><th>ingested</th></tr></thead><tbody>
+<tr><td>024_bowl</td><td>thin_wall</td><td>t=0.05 NOT_ADJUDICABLE parts=53</td><td>53</td><td>NOT_ADJUDICABLE</td><td>0.02058</td><td>105</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>025_mug</td><td>thin_wall</td><td>t=0.05 REPAIR_REFUSED parts=0; t=0.01 NOT_ADJUDICABLE parts=150</td><td>150</td><td>NOT_ADJUDICABLE</td><td>0.06094</td><td>1074</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>027-a_skillet</td><td>thin_wall</td><td>t=0.05 NOT_ADJUDICABLE parts=39</td><td>39</td><td>NOT_ADJUDICABLE</td><td>0.04879</td><td>70</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>027_skillet</td><td>thin_wall</td><td>t=0.05 NOT_ADJUDICABLE parts=39</td><td>39</td><td>NOT_ADJUDICABLE</td><td>0.02608</td><td>64</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>029_plate</td><td>thin_wall</td><td>t=0.05 NOT_ADJUDICABLE parts=25</td><td>25</td><td>NOT_ADJUDICABLE</td><td>0.02149</td><td>54</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>033_spatula</td><td>thin_wall</td><td>t=0.05 NOT_ADJUDICABLE parts=4</td><td>4</td><td>NOT_ADJUDICABLE</td><td>0.02921</td><td>26</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>065-a_cups</td><td>thin_wall</td><td></td><td>None</td><td>None</td><td>None</td><td>508</td><td></td></tr>
+<tr><td>065-b_cups</td><td>thin_wall</td><td></td><td>None</td><td>None</td><td>None</td><td>441</td><td></td></tr>
+<tr><td>065-c_cups</td><td>thin_wall</td><td>t=0.05 FAIL parts=68; t=0.01 REPAIR_REFUSED parts=0</td><td>68</td><td>FAIL</td><td>0.03214</td><td>1416</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>065-d_cups</td><td>thin_wall</td><td></td><td>None</td><td>None</td><td>None</td><td>1746</td><td></td></tr>
+<tr><td>065-e_cups</td><td>thin_wall</td><td>t=0.05 FAIL parts=103; t=0.01 FAIL parts=150</td><td>150</td><td>FAIL</td><td>0.03933</td><td>1526</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>065-f_cups</td><td>thin_wall</td><td>t=0.05 FAIL parts=150; t=0.01 FAIL parts=150</td><td>150</td><td>FAIL</td><td>0.04142</td><td>1529</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>065-g_cups</td><td>thin_wall</td><td>t=0.05 FAIL parts=85; t=0.01 FAIL parts=150</td><td>150</td><td>FAIL</td><td>0.02098</td><td>1297</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>065-h_cups</td><td>thin_wall</td><td>t=0.05 FAIL parts=73; t=0.01 FAIL parts=150</td><td>150</td><td>FAIL</td><td>0.01922</td><td>975</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>065-i_cups</td><td>thin_wall</td><td>t=0.05 FAIL parts=96; t=0.01 FAIL parts=150</td><td>150</td><td>FAIL</td><td>0.01601</td><td>719</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>065-j_cups</td><td>thin_wall</td><td>t=0.05 FAIL parts=91; t=0.01 FAIL parts=150</td><td>150</td><td>FAIL</td><td>0.01871</td><td>589</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>073-g_lego_duplo</td><td>thin_wall</td><td>t=0.05 NOT_ADJUDICABLE parts=61</td><td>61</td><td>NOT_ADJUDICABLE</td><td>0.03085</td><td>61</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+</tbody></table>
+<h4>complex</h4>
+<table><thead><tr><th>id</th><th>档位</th><th>各档 threshold/status/parts</th><th>选中档片数</th><th>选中档状态</th><th>coacd 对称 Hausdorff</th><th>耗时 s</th><th>ingested</th></tr></thead><tbody>
+<tr><td>005_tomato_soup_can</td><td>complex_rigid</td><td>t=20 FAIL parts=1; t=10 FAIL parts=1; t=5 FAIL parts=1</td><td>1</td><td>FAIL</td><td>0.05041</td><td>125</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>024_bowl</td><td>complex_rigid</td><td>t=20 NOT_ADJUDICABLE parts=1</td><td>1</td><td>NOT_ADJUDICABLE</td><td>0.22544</td><td>17</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>025_mug</td><td>complex_rigid</td><td>t=20 NOT_ADJUDICABLE parts=1</td><td>1</td><td>NOT_ADJUDICABLE</td><td>0.22765</td><td>22</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>050_medium_clamp</td><td>complex_rigid</td><td>t=20 FAIL parts=1; t=10 FAIL parts=1; t=5 FAIL parts=1</td><td>1</td><td>FAIL</td><td>0.22375</td><td>68</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>051_large_clamp</td><td>complex_rigid</td><td>t=20 FAIL parts=1; t=10 FAIL parts=1; t=5 FAIL parts=1</td><td>1</td><td>FAIL</td><td>0.21589</td><td>61</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>059_chain</td><td>complex_rigid</td><td>t=20 FAIL parts=1; t=10 FAIL parts=1; t=5 FAIL parts=1</td><td>1</td><td>FAIL</td><td>0.10119</td><td>36</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>065-b_cups</td><td>complex_rigid</td><td>t=20 FAIL parts=1; t=10 FAIL parts=1; t=5 FAIL parts=1</td><td>1</td><td>FAIL</td><td>0.22749</td><td>127</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>070-a_colored_wood_blocks</td><td>complex_rigid</td><td>t=20 FAIL parts=1; t=10 FAIL parts=1; t=5 FAIL parts=1</td><td>1</td><td>FAIL</td><td>0.22391</td><td>102</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>072-a_toy_airplane</td><td>complex_rigid</td><td>t=20 FAIL parts=1; t=10 FAIL parts=1; t=5 FAIL parts=1</td><td>1</td><td>FAIL</td><td>0.19652</td><td>106</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>072-c_toy_airplane</td><td>complex_rigid</td><td>t=20 FAIL parts=1; t=10 FAIL parts=1; t=5 FAIL parts=1</td><td>1</td><td>FAIL</td><td>0.18272</td><td>120</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>073-a_lego_duplo</td><td>complex_rigid</td><td>t=20 FAIL parts=1; t=10 FAIL parts=1; t=5 FAIL parts=1</td><td>1</td><td>FAIL</td><td>0.16108</td><td>51</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+<tr><td>077_rubiks_cube</td><td>complex_rigid</td><td>t=20 PASS parts=1</td><td>1</td><td>PASS</td><td>0.06354</td><td>23</td><td>ingested 1 / 1;  failures: 0;  rejected: 0</td></tr>
+</tbody></table>
+<h4>代表件叠加图（浅灰背景，来自 G 节产物）</h4>
+<p>033_spatula</p><img class='rk-image' src='overlays/channel-033_spatula.png' width='900'>
+<p>029_plate</p><img class='rk-image' src='overlays/channel-029_plate.png' width='900'>
+<p>027_skillet</p><img class='rk-image' src='overlays/channel-027_skillet.png' width='900'>
+<p class='rk-small'>本部分只作为门禁上限讨论的输入，不设裁决项。</p>
+<h2>4 方法说明</h2><pre>门禁 8：pipeline/assets/verify_ycb_mjwarp.py，nworld=64 steps=200，CUDA_VISIBLE_DEVICES=0；
+  判据 = 步进数值有限 + CPU/MJWarp 物体区 MAE ≤ 本次运行基线的最差值。
+身份合并：merge_identity.py 把 85 份单件账本重放进一个新账本，fail-closed 地拒绝重复 geometry。
+预筛通道：triage_v2.py，INTERACTIVE（人工名单）→ THIN_WALL（壁厚比&lt;0.02）→
+  COMPLEX_RIGID（实体度&lt;0.5 或连通分量&gt;=3）→ SIMPLE_RIGID。</pre>
+<h2>5 表头说明 / 分组</h2><p>MAE 为 0–255 像素尺度；finite 为全部世界步进后数值有限；物体像素 % 为判定为非背景的像素占比。分组＝三节（门禁 8 / 重复组 / 通道数据）。</p>
+<h2>6 样本清单</h2><p>门禁 8：release-001 的 39 件 + 6 件 LIBERO 基线（4 件可加载）；重复组：037-a_scissors 与 037_scissors；通道：85 件 H1b-2 资产。</p>
+<h2>7 预测与判定规则</h2><p>B-H1/B-H2/B-H3、C-H1/C-H2/C-H3、E-H1..E-H4、G-H1..G-H3 的实测与判定见报告正文；本页只呈现数据。</p>
+<h2>8 数值合理性自检</h2><p>见报告正文（含 floor 来源、错误行、重复组字段一致性）。</p>
+<h2>9 已知局限</h2><ul><li>2 件 LIBERO 基线引用了同事机器上的绝对纹理路径，无法加载，floor 只由 4 件定义。</li><li>LIBERO 资产 XML 本身没有关节；为保证可步进，基线世界在顶层 body 上注入了一个 free joint。</li><li>G 节片数超过门禁上限 42 是预期现象，数据只用于讨论上限，不放行任何资产。</li><li>E 节实体度对 84/85 件不可靠（视觉网格非 watertight），COMPLEX_RIGID 实际由连通分量驱动。</li></ul>
+<h2>10 复现命令</h2><pre>CUDA_VISIBLE_DEVICES=0 MUJOCO_GL=egl env -u PYTHONPATH \
+  <lxc>/miniconda3/envs/openvla-oft-mj313/bin/python pipeline/assets/verify_ycb_mjwarp.py \
+  --worlds &lt;39 world xml&gt; --baseline &lt;6 baseline world xml&gt; --nworld 64 --steps 200 \
+  --gate-baseline --out &lt;run&gt;/gate8.json --png-dir &lt;run&gt;/gate8_png
+$PY &lt;R&gt;/merge_identity.py --source-registry &lt;h1b2 registry&gt; --out &lt;merged&gt;
+$PY &lt;R&gt;/triage_v2.py --triage &lt;h1b2 triage.csv&gt; --work &lt;h1b2 derived&gt; \
+  --registry &lt;h1b2 registry&gt; --out &lt;run&gt;/e
+$PY &lt;R&gt;/make_review_page_h1a2.py --run-dir &lt;run&gt; --kit-dir results/horizontal/_review_kit \
+  --out ~/horizontal_review/h1a2-&lt;TS&gt;</pre>
+<script src='_review_kit/review_kit.js'></script></body></html>

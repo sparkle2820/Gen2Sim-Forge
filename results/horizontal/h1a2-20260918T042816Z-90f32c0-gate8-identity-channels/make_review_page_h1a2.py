@@ -54,6 +54,12 @@ def main() -> int:
         if src.is_file():
             shutil.copy2(src, out / "overlays" / f"gate8-{body}.png")
 
+    channel_reps = ["033_spatula", "029_plate", "027_skillet"]
+    for oid in channel_reps:
+        src = run / "render" / oid / "candidate_collision_visual_overlay_grid.png"
+        if src.is_file():
+            shutil.copy2(src, out / "overlays" / f"channel-{oid}.png")
+
     def rows_of(records, role):
         out_rows = []
         for r in records:
@@ -152,6 +158,12 @@ def main() -> int:
                              r.get("coacd_status"), f(r.get("coacd_norm_hausdorff"), 5),
                              f(r["seconds"], 0), r["ingested"])
                             for r in payload]))
+        p.append("<h4>代表件叠加图（浅灰背景，来自 G 节产物）</h4>")
+        for oid in channel_reps:
+            img = out / "overlays" / f"channel-{oid}.png"
+            if img.is_file():
+                p.append(f"<p>{html.escape(oid)}</p>"
+                         f"<img class='rk-image' src='overlays/channel-{oid}.png' width='900'>")
     p.append("<p class='rk-small'>本部分只作为门禁上限讨论的输入，不设裁决项。</p>")
 
     p.append("<h2>4 方法说明</h2><pre>" + html.escape(

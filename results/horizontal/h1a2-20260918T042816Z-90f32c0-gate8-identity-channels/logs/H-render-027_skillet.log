@@ -1,0 +1,74 @@
+{
+  "background_rgb": [
+    0.95,
+    0.95,
+    0.95
+  ],
+  "camera_center": [
+    -0.03363318175284774,
+    0.05027128716354545,
+    0.06143132884510466
+  ],
+  "camera_distance": 1.7855481425796065,
+  "candidate_grid": "<relay>/horizontal_runs/h1a2-20260918T042816Z/render/027_skillet/candidate_collision_visual_overlay_grid.png",
+  "candidate_mjcf": "/mnt/relaydata/embodied-data/derived/ycb/h1a2-20260918T042816Z/mjcf/027_skillet/ycb_027_skillet.xml",
+  "candidate_mjcf_sha256": "47867ae3cf3171563864bdb58518e90b776d1440dff0d033ebd1302d87750623",
+  "collision_groups": [
+    0
+  ],
+  "collision_rgba": [
+    0.0,
+    1.0,
+    0.25,
+    1.0
+  ],
+  "comparison_grid": "<relay>/horizontal_runs/h1a2-20260918T042816Z/render/027_skillet/original_candidate_collision_overlay_grid.png",
+  "format_version": 1,
+  "gl_backend": "egl",
+  "max_visual_mean_abs_diff": 0.5,
+  "mujoco_version": "3.9.0",
+  "original_mjcf": "/mnt/relaydata/embodied-data/derived/ycb/h1a2-20260918T042816Z/mjcf/027_skillet/ycb_027_skillet.xml",
+  "original_mjcf_sha256": "47867ae3cf3171563864bdb58518e90b776d1440dff0d033ebd1302d87750623",
+  "resolution": [
+    640,
+    480
+  ],
+  "views": {
+    "oblique": [
+      45.0,
+      -25.0
+    ],
+    "side": [
+      90.0,
+      0.0
+    ],
+    "top": [
+      90.0,
+      -89.0
+    ]
+  },
+  "visual_groups": [
+    1
+  ],
+  "visual_identity_pass": true,
+  "visual_pixel_diffs": {
+    "oblique": {
+      "heatmap": "<relay>/horizontal_runs/h1a2-20260918T042816Z/render/027_skillet/visual_diff.oblique.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    },
+    "side": {
+      "heatmap": "<relay>/horizontal_runs/h1a2-20260918T042816Z/render/027_skillet/visual_diff.side.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    },
+    "top": {
+      "heatmap": "<relay>/horizontal_runs/h1a2-20260918T042816Z/render/027_skillet/visual_diff.top.png",
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "nonzero_pixels": 0
+    }
+  }
+}
