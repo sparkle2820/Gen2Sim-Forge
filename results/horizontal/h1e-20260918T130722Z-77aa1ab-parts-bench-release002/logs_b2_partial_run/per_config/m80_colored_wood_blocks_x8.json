@@ -1,0 +1,14 @@
+[
+  {
+    "label": "m80_colored_wood_blocks_x8",
+    "asset_id": "070-a_colored_wood_blocks",
+    "tier": "complex_rigid",
+    "tier_cap": 80,
+    "copies": 8,
+    "world_xml": "/root/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml",
+    "obj_xml": "/root/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks.xml",
+    "source_dir": "h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks",
+    "status": "ERROR",
+    "error": "ValueError: Error: cannot compile child spec if attached by reference to a parent spec"
+  }
+]

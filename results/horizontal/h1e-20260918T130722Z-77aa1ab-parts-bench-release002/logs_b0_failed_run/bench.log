@@ -1,0 +1,44 @@
+[bench] start p01_soccer_ball_std world=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/053_mini_soccer_ball/ycb_053_mini_soccer_ball_world.xml
+[bench] done p01_soccer_ball_std step_ms=4.1434 steps_per_s=15446.35 peak=1232 contact=ncollision:64.0 finite=True wall=5.158s
+[bench] start p02_sugar_box_std world=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/004_sugar_box/ycb_004_sugar_box_world.xml
+[bench] done p02_sugar_box_std step_ms=5.0723 steps_per_s=12617.51 peak=1232 contact=ncollision:64.0 finite=True wall=5.704s
+[bench] start p08_master_chef_can_std world=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can_world.xml
+[bench] done p08_master_chef_can_std step_ms=4.1587 steps_per_s=15389.3 peak=1232 contact=ncollision:320.0 finite=True wall=5.154s
+[bench] start p08_toy_airplane_b_std world=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/072-b_toy_airplane/ycb_072-b_toy_airplane_world.xml
+[bench] done p08_toy_airplane_b_std step_ms=4.1511 steps_per_s=15417.53 peak=1232 contact=ncollision:448.0 finite=True wall=5.06s
+[bench] start p20_windex_bottle_std world=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/022_windex_bottle/ycb_022_windex_bottle_world.xml
+[bench] done p20_windex_bottle_std step_ms=5.5243 steps_per_s=11585.15 peak=1232 contact=ncollision:859.0 finite=True wall=5.961s
+[bench] start p20_scissors_std world=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/037_scissors/ycb_037_scissors_world.xml
+[bench] done p20_scissors_std step_ms=4.0659 steps_per_s=15740.49 peak=1232 contact=ncollision:1216.0 finite=True wall=4.992s
+[bench] start p42_cups_b_std world=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml
+[bench] done p42_cups_b_std step_ms=4.1716 steps_per_s=15341.94 peak=1232 contact=ncollision:768.0 finite=True wall=5.1s
+[bench] start p42_tomato_soup_can_std world=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/005_tomato_soup_can/ycb_005_tomato_soup_can_world.xml
+[bench] done p42_tomato_soup_can_std step_ms=4.1919 steps_per_s=15267.38 peak=1232 contact=ncollision:896.0 finite=True wall=5.18s
+[bench] start p72_cups_b_thin_h1a4 world=/root/embodied-data/derived/ycb/h1a4-20260918T080454Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml
+[bench] done p72_cups_b_thin_h1a4 step_ms=4.2498 steps_per_s=15059.68 peak=1232 contact=ncollision:1280.0 finite=True wall=5.244s
+[bench] start p80_colored_wood_blocks_complex world=/root/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml
+[bench] done p80_colored_wood_blocks_complex step_ms=4.3698 steps_per_s=14645.85 peak=1232 contact=ncollision:1920.0 finite=True wall=5.254s
+[bench] start p80_toy_airplane_a_complex world=/root/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/072-a_toy_airplane/ycb_072-a_toy_airplane_world.xml
+[bench] done p80_toy_airplane_a_complex step_ms=4.3262 steps_per_s=14793.7 peak=1232 contact=ncollision:960.0 finite=True wall=5.237s
+[bench] start p150_cups_a_thin_h1a3 world=/root/embodied-data/derived/ycb/h1a3-20260918T061744Z/thin/mjcf/065-a_cups/ycb_065-a_cups_world.xml
+[bench] done p150_cups_a_thin_h1a3 step_ms=4.0861 steps_per_s=15662.96 peak=1232 contact=ncollision:1920.0 finite=True wall=5.063s
+[bench] start p150_cups_d_thin_h1a3 world=/root/embodied-data/derived/ycb/h1a3-20260918T061744Z/thin/mjcf/065-d_cups/ycb_065-d_cups_world.xml
+[bench] done p150_cups_d_thin_h1a3 step_ms=4.2865 steps_per_s=14930.69 peak=1232 contact=ncollision:2688.0 finite=True wall=5.265s
+[bench] start m08_master_chef_can_x1 world=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can_world.xml
+[bench] done m08_master_chef_can_x1 step_ms=4.2312 steps_per_s=15125.85 peak=1232 contact=ncollision:320.0 finite=True wall=5.197s
+[bench] start m08_master_chef_can_x4 world=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can_world.xml
+[bench] ERROR m08_master_chef_can_x4: AttributeError: 'mujoco._structs.MjModel' object has no attribute 'geom_xpos'
+[bench] start m08_master_chef_can_x8 world=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can_world.xml
+[bench] ERROR m08_master_chef_can_x8: AttributeError: 'mujoco._structs.MjModel' object has no attribute 'geom_xpos'
+[bench] start m42_cups_b_x1 world=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml
+[bench] done m42_cups_b_x1 step_ms=4.0281 steps_per_s=15888.34 peak=1232 contact=ncollision:768.0 finite=True wall=5.178s
+[bench] start m42_cups_b_x4 world=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml
+[bench] ERROR m42_cups_b_x4: AttributeError: 'mujoco._structs.MjModel' object has no attribute 'geom_xpos'
+[bench] start m42_cups_b_x8 world=/root/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml
+[bench] ERROR m42_cups_b_x8: AttributeError: 'mujoco._structs.MjModel' object has no attribute 'geom_xpos'
+[bench] start m80_colored_wood_blocks_x1 world=/root/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml
+[bench] done m80_colored_wood_blocks_x1 step_ms=4.3427 steps_per_s=14737.41 peak=1232 contact=ncollision:1920.0 finite=True wall=5.267s
+[bench] start m80_colored_wood_blocks_x4 world=/root/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml
+[bench] ERROR m80_colored_wood_blocks_x4: AttributeError: 'mujoco._structs.MjModel' object has no attribute 'geom_xpos'
+[bench] start m80_colored_wood_blocks_x8 world=/root/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml
+[bench] ERROR m80_colored_wood_blocks_x8: AttributeError: 'mujoco._structs.MjModel' object has no attribute 'geom_xpos'
