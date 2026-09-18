@@ -1,0 +1,1954 @@
+{
+  "release": "ycb-release-001",
+  "decided_by": "负责人",
+  "decided_at": "2026-09-17",
+  "gate_suite_current": {
+    "version": 3,
+    "sha256": "78867a9669f87b86be9fdbc760ac2dd4fe8ce8849c2228a5b3619d0bf128ef57"
+  },
+  "gates_verified": "1-7",
+  "gate8": "VERIFIED (H1a-3)",
+  "assets": [
+    {
+      "id": "008_pudding_box",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "ADMITTED_STANDARD",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/008_pudding_box/manifest.json",
+      "manifest_sha256": "d87cc1095f9efae83d9d509b993477ebe6a565a4b4fdeb8dd25e87fe6653c1a8",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/008_pudding_box/ycb_008_pudding_box.xml",
+      "mjcf_sha256": "4cccb766c6b7471cb2bdac0a4a051106957166aad382cdcbdcfaf4aeea08c2bc",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 27.416173570019723 vs baseline max 40.954394693200655",
+        "mae_object": 27.416173570019723,
+        "cpu_std": 7.6447436589300635,
+        "object_pixel_fraction": 0.01031494140625,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.272601633033292
+      }
+    },
+    {
+      "id": "009_gelatin_box",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "ADMITTED_STANDARD",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/009_gelatin_box/manifest.json",
+      "manifest_sha256": "dcea524f02fc77654c23efdbbcea6e63af7bb83bca9650216ec42ed7e687ff7e",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/009_gelatin_box/ycb_009_gelatin_box.xml",
+      "mjcf_sha256": "6af9212e66e7c9a7a11fb9b8a1eb61a592480aefc7acdc2b5bb26291df0e4b1f",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 26.547619047619047 vs baseline max 40.954394693200655",
+        "mae_object": 26.547619047619047,
+        "cpu_std": 9.78451157885116,
+        "object_pixel_fraction": 0.01025390625,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.21967902102736508
+      }
+    },
+    {
+      "id": "014_lemon",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "ADMITTED_STANDARD",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/014_lemon/manifest.json",
+      "manifest_sha256": "2f853cc26b5f09f667e9c2b3d93a99df01008a34b3fea6b37ec7c6b037fb76fa",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/014_lemon/ycb_014_lemon.xml",
+      "mjcf_sha256": "b26c9e80292869321aa0b9ee695f29de3872a10bd323e5db0c5a9a42d9256d04",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 9.498708010335918 vs baseline max 40.954394693200655",
+        "mae_object": 9.498708010335918,
+        "cpu_std": 10.158331251779847,
+        "object_pixel_fraction": 0.00787353515625,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.18184775562670685
+      }
+    },
+    {
+      "id": "016_pear",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "ADMITTED_STANDARD",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/016_pear/manifest.json",
+      "manifest_sha256": "8a8232198da5ce209021860f75483182c2263e1c747e7636c1161b24db5b13e8",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/016_pear/ycb_016_pear.xml",
+      "mjcf_sha256": "203111b3abcb1a16d16ab6963dc400da0bb41f433494e8de3be9bf4eee8de2b4",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 14.992592592592588 vs baseline max 40.954394693200655",
+        "mae_object": 14.992592592592588,
+        "cpu_std": 4.773887356017818,
+        "object_pixel_fraction": 0.0054931640625,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.26778998219403566
+      }
+    },
+    {
+      "id": "017_orange",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "ADMITTED_STANDARD",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/017_orange/manifest.json",
+      "manifest_sha256": "daaf384b8b4c35e38696bffda3aa7403fe5c5e504f0983a4dbfe2a095aea47b4",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/017_orange/ycb_017_orange.xml",
+      "mjcf_sha256": "ffba8d52a93b8af7fe282cd6403597fff2dc78b062521fc217cbc5cbec017a7c",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 8.807407407407407 vs baseline max 40.954394693200655",
+        "mae_object": 8.807407407407407,
+        "cpu_std": 7.797702133752392,
+        "object_pixel_fraction": 0.00823974609375,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.21999321795049168
+      }
+    },
+    {
+      "id": "026_sponge",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "ADMITTED_STANDARD",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/026_sponge/manifest.json",
+      "manifest_sha256": "9edbc4a21da3cfd1f38a78379a7834796ea9b50ef6c635d2c0f406f3891439a8",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/026_sponge/ycb_026_sponge.xml",
+      "mjcf_sha256": "a60947c7efda3c2de04cb0bb1a19180d2d8c69e80fb41073b6e651550d285662",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 30.638364779874212 vs baseline max 40.954394693200655",
+        "mae_object": 30.638364779874212,
+        "cpu_std": 10.458503604270808,
+        "object_pixel_fraction": 0.0064697265625,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.26326935516645705
+      }
+    },
+    {
+      "id": "036_wood_block",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "ADMITTED_STANDARD",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/036_wood_block/manifest.json",
+      "manifest_sha256": "e7fc537e0c7dd89830d7ed57c8e4ea787e6621fa80666b871f69658fbe8e0828",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/036_wood_block/ycb_036_wood_block.xml",
+      "mjcf_sha256": "24b4a298a2912534981584d80f7a9751df8d88b5f8670d22bebfb5518cdbb326",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 10.102201257861637 vs baseline max 40.954394693200655",
+        "mae_object": 10.102201257861637,
+        "cpu_std": 6.518210959323352,
+        "object_pixel_fraction": 0.012939453125,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.4435391547515885
+      }
+    },
+    {
+      "id": "040_large_marker",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "ADMITTED_STANDARD",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/040_large_marker/manifest.json",
+      "manifest_sha256": "1dcb70d30fd70f101260940bd292b60840417a47e29f9370b552c87071ca6597",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/040_large_marker/ycb_040_large_marker.xml",
+      "mjcf_sha256": "6b371d35e1b95ab7b8961ef9eead7f6bfc606bed7d9ad714d724ddf5423284b6",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 40.454545454545446 vs baseline max 40.954394693200655",
+        "mae_object": 40.454545454545446,
+        "cpu_std": 4.64822586919733,
+        "object_pixel_fraction": 0.00335693359375,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.2259592695586007
+      }
+    },
+    {
+      "id": "053_mini_soccer_ball",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "ADMITTED_STANDARD",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/053_mini_soccer_ball/manifest.json",
+      "manifest_sha256": "3a1b87b85eb172f3d08b7cc48a5a77e7b1099c75a26893ad6fcf2ef1f2c4e9b6",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/053_mini_soccer_ball/ycb_053_mini_soccer_ball.xml",
+      "mjcf_sha256": "cd2db6d6bf97146f34ddd04d859cbe67ab0be2e77042e3eae7b196ebe084aca1",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 28.54074074074074 vs baseline max 40.954394693200655",
+        "mae_object": 28.54074074074074,
+        "cpu_std": 10.295624618763092,
+        "object_pixel_fraction": 0.00823974609375,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.384179821741475
+      }
+    },
+    {
+      "id": "054_softball",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "ADMITTED_STANDARD",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/054_softball/manifest.json",
+      "manifest_sha256": "52785e836552ddd1eb54dc951ee1f790270f80303a20fd7c4793ccf4691c0fb5",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/054_softball/ycb_054_softball.xml",
+      "mjcf_sha256": "77b3fab9c10124e86fd22a530a78dee470fac8b4782a8ab52b0ce6be2e17f82b",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 22.046568627450977 vs baseline max 40.954394693200655",
+        "mae_object": 22.046568627450977,
+        "cpu_std": 9.936274993481558,
+        "object_pixel_fraction": 0.00830078125,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.2894834232771613
+      }
+    },
+    {
+      "id": "055_baseball",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "ADMITTED_STANDARD",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/055_baseball/manifest.json",
+      "manifest_sha256": "85129663b33536580f3b0189ef6c9e0434759665103c0249305ef33600add9b1",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/055_baseball/ycb_055_baseball.xml",
+      "mjcf_sha256": "a8c0a05ff398ad4e8e98611992751d290901c9305a7cfa4b240ae5ac41ea58ff",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 19.446913580246914 vs baseline max 40.954394693200655",
+        "mae_object": 19.446913580246914,
+        "cpu_std": 12.231701511822541,
+        "object_pixel_fraction": 0.00823974609375,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.22299134200530693
+      }
+    },
+    {
+      "id": "056_tennis_ball",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "ADMITTED_STANDARD",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/056_tennis_ball/manifest.json",
+      "manifest_sha256": "802f5db08dad38458b0abdef8a53e439c28a25910d79e2a7e7b05973fb227982",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/056_tennis_ball/ycb_056_tennis_ball.xml",
+      "mjcf_sha256": "174a583157f9a9346d76224a3ecf222ac65507c1c1102a75025ef0796d5b4bbf",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 19.257575757575758 vs baseline max 40.954394693200655",
+        "mae_object": 19.257575757575758,
+        "cpu_std": 9.326832810838292,
+        "object_pixel_fraction": 0.008056640625,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.20344478616262884
+      }
+    },
+    {
+      "id": "057_racquetball",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "ADMITTED_STANDARD",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/057_racquetball/manifest.json",
+      "manifest_sha256": "0e9e5992670af2e7b750af59c17152fa82200b32e19a3ab0019bbb80cd0e78d9",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/057_racquetball/ycb_057_racquetball.xml",
+      "mjcf_sha256": "e27ecf58cd0035138a325c6c1a5fcffb219f5d5cb5204463e54a4f4a4f4fc3fc",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 5.8765432098765435 vs baseline max 40.954394693200655",
+        "mae_object": 5.8765432098765435,
+        "cpu_std": 5.633360955185142,
+        "object_pixel_fraction": 0.00823974609375,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.1693223793668573
+      }
+    },
+    {
+      "id": "058_golf_ball",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "ADMITTED_STANDARD",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/058_golf_ball/manifest.json",
+      "manifest_sha256": "ec7a4ab917ab0c12af75d3617abaf3dd17bb4bf4c47fe4c081d2fe9395f7b211",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/058_golf_ball/ycb_058_golf_ball.xml",
+      "mjcf_sha256": "2f920b363e669bc3e26cfe3760106f8a1b4bff818281aad8de16879f95114d18",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 12.055137844611528 vs baseline max 40.954394693200655",
+        "mae_object": 12.055137844611528,
+        "cpu_std": 12.576117187482204,
+        "object_pixel_fraction": 0.00811767578125,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.12916919714861438
+      }
+    },
+    {
+      "id": "063-b_marbles",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "ADMITTED_STANDARD",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/063-b_marbles/manifest.json",
+      "manifest_sha256": "f8c0893d6217b5a6328d8049bcaaac2d2e7ff20fe1b5118bc84258c62f26de1e",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/063-b_marbles/ycb_063-b_marbles.xml",
+      "mjcf_sha256": "dc922b92fcc820685b38f3c99abb3ce42e7364d3b14d278212879b0ce511ad11",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 11.760416666666668 vs baseline max 40.954394693200655",
+        "mae_object": 11.760416666666668,
+        "cpu_std": 4.526221738844821,
+        "object_pixel_fraction": 0.0078125,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.10582194644410009
+      }
+    },
+    {
+      "id": "071-c_nine_hole_peg_test",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "ADMITTED_STANDARD",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/071-c_nine_hole_peg_test/manifest.json",
+      "manifest_sha256": "53e7c631d459f87df08385fad63ca18f16dc7f1ba769b62f535f2649a39cf81a",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/071-c_nine_hole_peg_test/ycb_071-c_nine_hole_peg_test.xml",
+      "mjcf_sha256": "186cae781cfd2aaf132280954a4a227b32ffc1f4c4df3915c9c898c4e0ffc0eb",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 10.830188679245284 vs baseline max 40.954394693200655",
+        "mae_object": 10.830188679245284,
+        "cpu_std": 1.330394947853338,
+        "object_pixel_fraction": 0.00323486328125,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.06995666754093968
+      }
+    },
+    {
+      "id": "072-d_toy_airplane",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "ADMITTED_STANDARD",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/072-d_toy_airplane/manifest.json",
+      "manifest_sha256": "d373639c07f26061e2c28bc6c749f3deda9a3f5524be4d544aa7e8f2f855ae06",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/072-d_toy_airplane/ycb_072-d_toy_airplane.xml",
+      "mjcf_sha256": "40315cb3aace5d617cc502ea5d445fda1524927a80fbbf48d59cc44931fe2219",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 11.96135265700483 vs baseline max 40.954394693200655",
+        "mae_object": 11.96135265700483,
+        "cpu_std": 2.965702902131695,
+        "object_pixel_fraction": 0.00421142578125,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.17963858903419347
+      }
+    },
+    {
+      "id": "002_master_chef_can",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/002_master_chef_can/manifest.json",
+      "manifest_sha256": "b43d5acfe1bc70cc56a09ee3de22427442aef5bc197565f65061f9b6d9c12850",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can.xml",
+      "mjcf_sha256": "04e7288c36e70858d2fdd6e8f46bbf0113f5ca4609585aa1c87ba229eea4f70c",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 21.404896421845574 vs baseline max 40.954394693200655",
+        "mae_object": 21.404896421845574,
+        "cpu_std": 5.997418138662974,
+        "object_pixel_fraction": 0.01080322265625,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.379429424208766
+      }
+    },
+    {
+      "id": "003_cracker_box",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/003_cracker_box/manifest.json",
+      "manifest_sha256": "dc199d6544c6a110cbc62aa323ed19c9ba2cec5a8d5d3ac1432369777f5689ec",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/003_cracker_box/ycb_003_cracker_box.xml",
+      "mjcf_sha256": "3529067f6514ff20b5b7caf71bccb204b28f9337a22a47fd9b50f907e10c1697",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 14.938211382113822 vs baseline max 40.954394693200655",
+        "mae_object": 14.938211382113822,
+        "cpu_std": 4.833469738993158,
+        "object_pixel_fraction": 0.01251220703125,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.5201061710733592
+      }
+    },
+    {
+      "id": "004_sugar_box",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/004_sugar_box/manifest.json",
+      "manifest_sha256": "0ed7b5d6a0a9bb81cdad0ffc777fe153500518249cfd64314b232e54879434e7",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/004_sugar_box/ycb_004_sugar_box.xml",
+      "mjcf_sha256": "2c4a8495a6235cd840a34a704f87609e0b73f907a1f670dc516fd0eefe85e401",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 17.80035650623886 vs baseline max 40.954394693200655",
+        "mae_object": 17.80035650623886,
+        "cpu_std": 7.130568141574733,
+        "object_pixel_fraction": 0.01141357421875,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.3756403236492585
+      }
+    },
+    {
+      "id": "006_mustard_bottle",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/006_mustard_bottle/manifest.json",
+      "manifest_sha256": "42745e0bdf72093e9f21279a51ad0c6037b14cbd5862474037f01e0debcbab5f",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/006_mustard_bottle/ycb_006_mustard_bottle.xml",
+      "mjcf_sha256": "3ebb5c7a16e6f4fccbc3e140362c938ef8918a73fbcd83edcd519092b28654da",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 14.97594501718213 vs baseline max 40.954394693200655",
+        "mae_object": 14.97594501718213,
+        "cpu_std": 5.733679754252051,
+        "object_pixel_fraction": 0.00592041015625,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.4356163789758794
+      }
+    },
+    {
+      "id": "007_tuna_fish_can",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/007_tuna_fish_can/manifest.json",
+      "manifest_sha256": "89afa454444008a85d849e022b298eeedde940dc291aecf33d19c03238cd6c17",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/007_tuna_fish_can/ycb_007_tuna_fish_can.xml",
+      "mjcf_sha256": "27af21354dc8158312d34231d0777fc5bc7f2ca8790b93d3676c144b28366771",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 17.628930817610062 vs baseline max 40.954394693200655",
+        "mae_object": 17.628930817610062,
+        "cpu_std": 5.34408707849923,
+        "object_pixel_fraction": 0.00970458984375,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.21750993070865862
+      }
+    },
+    {
+      "id": "010_potted_meat_can",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/010_potted_meat_can/manifest.json",
+      "manifest_sha256": "ef76f3f218146e8d9aac74eb5fbc007b2b17dc2f44fa31dbaf7e62321d563904",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/010_potted_meat_can/ycb_010_potted_meat_can.xml",
+      "mjcf_sha256": "34fae88b20b276c7ff969732972151b86934fe0b4af250e9de2dc6dd7c5b8617",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 17.33173076923077 vs baseline max 40.954394693200655",
+        "mae_object": 17.33173076923077,
+        "cpu_std": 5.498839114018293,
+        "object_pixel_fraction": 0.0126953125,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.25719141733262835
+      }
+    },
+    {
+      "id": "011_banana",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/011_banana/manifest.json",
+      "manifest_sha256": "28d9030778a1a9ff53e6341da9ce0c2214a19fa4e20ab2812cf42058347634a8",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/011_banana/ycb_011_banana.xml",
+      "mjcf_sha256": "b28fb72abbfd7e5e7b7c50d5ac8695b57d4cf08d997b973dc8f84acc15d4f070",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 20.78095238095238 vs baseline max 40.954394693200655",
+        "mae_object": 20.78095238095238,
+        "cpu_std": 6.501670923427571,
+        "object_pixel_fraction": 0.0042724609375,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.3921714123309842
+      }
+    },
+    {
+      "id": "012_strawberry",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/012_strawberry/manifest.json",
+      "manifest_sha256": "2afbe5bbb72a120df96507d9eada70637c2fa42ec02f2a4d03de4a26a307f6b6",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/012_strawberry/ycb_012_strawberry.xml",
+      "mjcf_sha256": "b6af4dc14b670ff86d86926bc1a98f7f86c2deb6716ce6f1cf02602f9391ae7c",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 12.170666666666664 vs baseline max 40.954394693200655",
+        "mae_object": 12.170666666666664,
+        "cpu_std": 5.531849770220254,
+        "object_pixel_fraction": 0.00762939453125,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.1513254668426294
+      }
+    },
+    {
+      "id": "013_apple",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/013_apple/manifest.json",
+      "manifest_sha256": "f840abb121ed0dd56977d4bfde2e3bec56c340fe36b87d16807a810363e3379b",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/013_apple/ycb_013_apple.xml",
+      "mjcf_sha256": "e655d415baa1e02af3f74305f2023bfec2b86e641db2ff950d7cb1df35c9205f",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 8.384615384615385 vs baseline max 40.954394693200655",
+        "mae_object": 8.384615384615385,
+        "cpu_std": 5.476648785267683,
+        "object_pixel_fraction": 0.0079345703125,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.24568573470443295
+      }
+    },
+    {
+      "id": "015_peach",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/015_peach/manifest.json",
+      "manifest_sha256": "2ea6ed8608e5bba86bc6bbbe1c1849b8c600b44f110a2a66dcf80c2729e36e29",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/015_peach/ycb_015_peach.xml",
+      "mjcf_sha256": "f6514c0582d3daa0ed00f298d222e2cc3ef5fa4a9fdc13b06ec77353cef27fee",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 10.104166666666668 vs baseline max 40.954394693200655",
+        "mae_object": 10.104166666666668,
+        "cpu_std": 7.982887370750539,
+        "object_pixel_fraction": 0.0078125,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.1935609958932481
+      }
+    },
+    {
+      "id": "018_plum",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/018_plum/manifest.json",
+      "manifest_sha256": "92325813a902c071dc892fcd78e8582cdecc029fbec5788705e51adb9a390f41",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/018_plum/ycb_018_plum.xml",
+      "mjcf_sha256": "72026438ca6006af3698f73dc6fe55a558a7b3ce0dfffd253d60a8e23abaa324",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 7.660968660968662 vs baseline max 40.954394693200655",
+        "mae_object": 7.660968660968662,
+        "cpu_std": 2.863882057296853,
+        "object_pixel_fraction": 0.00714111328125,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.17504218861743812
+      }
+    },
+    {
+      "id": "019_pitcher_base",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/019_pitcher_base/manifest.json",
+      "manifest_sha256": "b2ac6b1e54284df01943d5e385236f44e0cd2143419d6cd50abbe8f90f4c1efd",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/019_pitcher_base/ycb_019_pitcher_base.xml",
+      "mjcf_sha256": "354803304ac96ee6c419a45e12f0317ea63255cdd62b98ded5f88ffe327881ac",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 10.177011494252874 vs baseline max 40.954394693200655",
+        "mae_object": 10.177011494252874,
+        "cpu_std": 4.6057215329502075,
+        "object_pixel_fraction": 0.00885009765625,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.6235336063673349
+      }
+    },
+    {
+      "id": "021_bleach_cleanser",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/021_bleach_cleanser/manifest.json",
+      "manifest_sha256": "b76fc53954e022fb2128cfd537bffd3636a880c0d39246171b4026ddabd4d7fe",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/021_bleach_cleanser/ycb_021_bleach_cleanser.xml",
+      "mjcf_sha256": "15937f4fd8d8ac04c8a961ae75e47dbb41ffa8a5c81a6d52175ac6da26347b54",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 17.96 vs baseline max 40.954394693200655",
+        "mae_object": 17.96,
+        "cpu_std": 6.349101645078143,
+        "object_pixel_fraction": 0.006103515625,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.5566451531553027
+      }
+    },
+    {
+      "id": "022_windex_bottle",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/022_windex_bottle/manifest.json",
+      "manifest_sha256": "f47059c51a60870c74b4fcffdbc6348ebe64f79d2fad65cb8d62b6bb5db126de",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/022_windex_bottle/ycb_022_windex_bottle.xml",
+      "mjcf_sha256": "33ed466b3652dee69046d8f8a3a32cdbde7903244a113c459cb54b75d7032ea1",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 16.340740740740742 vs baseline max 40.954394693200655",
+        "mae_object": 16.340740740740742,
+        "cpu_std": 3.697238170138739,
+        "object_pixel_fraction": 0.0054931640625,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.5728005985480691
+      }
+    },
+    {
+      "id": "035_power_drill",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/035_power_drill/manifest.json",
+      "manifest_sha256": "dae1288e0a3010ddcad8f95597bac44ecf6dd8c96f42c0ae0a5efe8470d5c1b8",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/035_power_drill/ycb_035_power_drill.xml",
+      "mjcf_sha256": "651c35a5ad0a852fc8202195576fb22f8ee54021a044794a7bd8f2da3e28debb",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 16.310861423220974 vs baseline max 40.954394693200655",
+        "mae_object": 16.310861423220974,
+        "cpu_std": 3.4492955267082213,
+        "object_pixel_fraction": 0.00543212890625,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.5048625855371013
+      }
+    },
+    {
+      "id": "043_phillips_screwdriver",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/043_phillips_screwdriver/manifest.json",
+      "manifest_sha256": "435f31ec202c588fcc261c39c58cd527a3e04d83805d5cdc1433ec6b9131394c",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/043_phillips_screwdriver/ycb_043_phillips_screwdriver.xml",
+      "mjcf_sha256": "6263e90badbbd1b76deb1e88b8815ccc9e04d0756a624e389ddf417ab3ca2371",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 16.093333333333334 vs baseline max 40.954394693200655",
+        "mae_object": 16.093333333333334,
+        "cpu_std": 1.30092680733707,
+        "object_pixel_fraction": 0.00152587890625,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.5534723495523457
+      }
+    },
+    {
+      "id": "061_foam_brick",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/061_foam_brick/manifest.json",
+      "manifest_sha256": "213624eaf8a7df0f15496be84a055ad1e74a139dca4824254c8bd02363beffb7",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/061_foam_brick/ycb_061_foam_brick.xml",
+      "mjcf_sha256": "517901424f93b84af9655ee8124de110f995b87e857b2bf2a7bd8508b4af0ba4",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 4.652841781874041 vs baseline max 40.954394693200655",
+        "mae_object": 4.652841781874041,
+        "cpu_std": 2.5958934105354925,
+        "object_pixel_fraction": 0.01324462890625,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.20036566173968276
+      }
+    },
+    {
+      "id": "070-b_colored_wood_blocks",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/070-b_colored_wood_blocks/manifest.json",
+      "manifest_sha256": "c6e1edb4c10446e94e5c4de90cd7f0c609ed16d1dabc76623f6a59906ffe8361",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/070-b_colored_wood_blocks/ycb_070-b_colored_wood_blocks.xml",
+      "mjcf_sha256": "2f728c9dc1bc707cecd2302a110fb27c76a468612bee66a51b62a771ce5f4e82",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 4.509803921568627 vs baseline max 40.954394693200655",
+        "mae_object": 4.509803921568627,
+        "cpu_std": 3.060472189008146,
+        "object_pixel_fraction": 0.00726318359375,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.10707042384986391
+      }
+    },
+    {
+      "id": "071-b_nine_hole_peg_test",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/071-b_nine_hole_peg_test/manifest.json",
+      "manifest_sha256": "031903a289a306ce3fc32fd0c3ac8588a148c66d6da28ff0d138d53fb8fbe1fa",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/071-b_nine_hole_peg_test/ycb_071-b_nine_hole_peg_test.xml",
+      "mjcf_sha256": "50659f7b6deb95888e69cd2dd49612dfb02f41435337a9b8d3eeed40fc10bcbe",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 19.92258064516129 vs baseline max 40.954394693200655",
+        "mae_object": 19.92258064516129,
+        "cpu_std": 8.909228713149847,
+        "object_pixel_fraction": 0.00946044921875,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.35241584403305165
+      }
+    },
+    {
+      "id": "071_nine_hole_peg_test",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/071_nine_hole_peg_test/manifest.json",
+      "manifest_sha256": "f5f720990abf1007eb53c27fb1f8676c649eda11cccdea0a705d7cb51e5f3854",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/071_nine_hole_peg_test/ycb_071_nine_hole_peg_test.xml",
+      "mjcf_sha256": "27550c4d4f164a24016e4e105983edf79282862e822ce5ee438431926cf90589",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 22.262172284644198 vs baseline max 40.954394693200655",
+        "mae_object": 22.262172284644198,
+        "cpu_std": 6.1287772604599855,
+        "object_pixel_fraction": 0.00543212890625,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.4805347487072512
+      }
+    },
+    {
+      "id": "072-b_toy_airplane",
+      "source_run": "h1b2-20260916T160041Z",
+      "origin": "C2V_INTERIOR_VISUAL_OK",
+      "manifest_rel": "registry/ycb-h1b2-20260916T160041Z/072-b_toy_airplane/manifest.json",
+      "manifest_sha256": "eb0476b0451cd628ba28c696d472c87c8e9cf65140f5085af89f522fdceb2521",
+      "mjcf_rel": "derived/ycb/h1b2-20260916T160041Z/mjcf/072-b_toy_airplane/ycb_072-b_toy_airplane.xml",
+      "mjcf_sha256": "12123d31fb2d0c4965e9df9af4967790396900b1bdfaae7b7814f1c8e2db44db",
+      "gate_stamps": {
+        "watertight": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "scale": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "frame": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "coacd": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "collision": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "mass": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        },
+        "friction": {
+          "version": 2,
+          "sha256": "969d14a357f2cbac744a39c57fea6a715751203b2d8f6def54cfb1315b58ff79"
+        }
+      },
+      "gate8": {
+        "passed": true,
+        "detail": "both renderers OK; MAE 13.084745762711867 vs baseline max 40.954394693200655",
+        "mae_object": 13.084745762711867,
+        "cpu_std": 4.665185244709489,
+        "object_pixel_fraction": 0.00360107421875,
+        "camera_fit": 4.0,
+        "camera_fit_diag": 0.43117520759711947
+      }
+    }
+  ],
+  "holds": [
+    {
+      "id": "030_fork",
+      "reasons": [
+        "FINE_STRUCTURE_FILLED"
+      ],
+      "note": "叉齿间隙被碰撞体填上；阶梯停在 0.03、7 片"
+    },
+    {
+      "id": "037_scissors",
+      "reasons": [
+        "AUDIT_FAIL",
+        "ARTICULATED_CANDIDATE"
+      ],
+      "note": "抽样审核不通过，且属于有可动部件的资产"
+    },
+    {
+      "id": "037-a_scissors",
+      "reasons": [
+        "AUDIT_FAIL",
+        "ARTICULATED_CANDIDATE"
+      ],
+      "note": "抽样审核不通过，且属于有可动部件的资产"
+    },
+    {
+      "id": "037-b_scissors",
+      "reasons": [
+        "AUDIT_FAIL",
+        "ARTICULATED_CANDIDATE"
+      ],
+      "note": "负责人 2026-09-17 追加裁决：与 037-a 处理方式一致，不予放行"
+    },
+    {
+      "id": "038_padlock",
+      "reasons": [
+        "AUDIT_FAIL",
+        "ARTICULATED_CANDIDATE"
+      ],
+      "note": "负责人 2026-09-17 追加裁决：与 037-a 处理方式一致，不予放行"
+    },
+    {
+      "id": "044_flat_screwdriver",
+      "reasons": [
+        "GATE8_FAIL"
+      ],
+      "note": "门禁 8 未通过：cpu render has pixel std 0.9342 < 1.0: the object is a flat patch, which is what a missing UV or a failed material bind looks like"
+    }
+  ],
+  "quarantine_tags": {
+    "ARTICULATED_CANDIDATE": [
+      "059_chain",
+      "050_medium_clamp",
+      "051_large_clamp",
+      "052_extra_large_clamp"
+    ]
+  },
+  "identity_check_037_vs_037a": {
+    "per_asset": {
+      "037_scissors": {
+        "registry_key": "83dc0861b73141e6",
+        "registry": {
+          "geometry_hash": null,
+          "visual_mesh_sha256": "57e86a1f6424b29aa44ba498b1d43a9c0728e42a8e0e729f8780cd7fb4ccb43b",
+          "collision_hash": "7446b2264c9361d0",
+          "mjcf_sha256": "569cabfb31e117c0e1731744339610620d52c061fb634333b7f174bcf217afdd"
+        },
+        "manifest": {
+          "geometry_hash": "83dc0861b73141e6",
+          "visual_mesh_sha256": "57e86a1f6424b29aa44ba498b1d43a9c0728e42a8e0e729f8780cd7fb4ccb43b"
+        }
+      },
+      "037-a_scissors": {
+        "registry_key": "83dc0861b73141e6",
+        "registry": {
+          "geometry_hash": null,
+          "visual_mesh_sha256": "57e86a1f6424b29aa44ba498b1d43a9c0728e42a8e0e729f8780cd7fb4ccb43b",
+          "collision_hash": "7446b2264c9361d0",
+          "mjcf_sha256": "6fcaeca0f48b0d2d6658c431ed8c0060420b5ba1db61207cacda477b7828b56a"
+        },
+        "manifest": {
+          "geometry_hash": "83dc0861b73141e6",
+          "visual_mesh_sha256": "57e86a1f6424b29aa44ba498b1d43a9c0728e42a8e0e729f8780cd7fb4ccb43b"
+        }
+      }
+    },
+    "fields_identical": {
+      "registry": {
+        "collision_hash": true,
+        "visual_mesh_sha256": true,
+        "geometry_hash": true,
+        "mjcf_sha256": false
+      },
+      "manifest": {
+        "visual_mesh_sha256": true,
+        "geometry_hash": true
+      }
+    }
+  },
+  "gate8_run": {
+    "floor": 40.954394693200655,
+    "baseline": [
+      "akita_black_bowl",
+      "basket",
+      "chefmate_8_frypan",
+      "glazed_rim_porcelain_ramekin"
+    ],
+    "nworld": 64,
+    "steps": 200,
+    "camera_fit": 4.0
+  },
+  "signed_off": {
+    "by": "负责人",
+    "at": "2026-09-18",
+    "card": "H1a-3",
+    "gates": "1-8",
+    "identity": "ycb-merged-h1a3-20260918T061744Z"
+  }
+}

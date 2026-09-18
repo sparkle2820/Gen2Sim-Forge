@@ -1,0 +1,24 @@
+
+=== ycb_072-c_toy_airplane ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:254: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 8543 verts / 16384 faces  watertight=False  uv=True  extents=[0.0307, 0.0306, 0.0667]
+  ladder t=0.02 status=FAIL parts=1 sym=0.12266
+  ladder t=0.01 status=FAIL parts=7 sym=0.09049
+  ladder t=0.005 status=FAIL parts=23 sym=0.05197
+  coacd: 23 parts, OLD surface-Hausdorff 0.09930; SOLID under 0.01468 over 0.05197 sym 0.05197
+  (old tool detail) normalized Hausdorff 0.09930 (7.90 mm)  [src->cand max 4.18 mm p95 2.24 | cand->src max 7.90 mm p95 2.66]
+  compiled: mass 0.00274278 kg  inertia [1.31e-06, 1.3e-06, 3e-07]
+  settle: 4388 contacts, resting pen 0.0002 mm, impact 1.067 mm, col/vis offset 0.0157
+  incline: 0.0037 mm below / 15845.0 mm above atan(0.95)
+  [PASS] watertight  23 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.0667 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 4.48e-09
+  [FAIL] coacd       normalized symmetric Hausdorff 0.05197 > 0.0265 (the worst LIBERO candidate we accepted)
+  [PASS] collision   24 collidable / 1 visual geoms, margin 0, 4388 contacts while settling
+  [PASS] mass        0.00274278 kg, density 61.8 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15845.0 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1a3-20260918T061744Z/complex/072-c_toy_airplane/identity_ledger.json
+
+ingested 1 / 1;  failures: 0;  rejected: 0
+  ycb_072-c_toy_airplane     gates 1-7: FAIL ['coacd']

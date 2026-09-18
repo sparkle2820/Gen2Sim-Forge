@@ -1,0 +1,186 @@
+{
+  "complex": [
+    {
+      "id": "005_tomato_soup_can",
+      "profile": "complex_rigid",
+      "rc": "0",
+      "seconds": 223.0,
+      "peak_kb": null,
+      "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+      "ladder": "t=0.02 FAIL parts=1; t=0.01 FAIL parts=1; t=0.005 FAIL parts=16",
+      "chosen_parts": 16,
+      "chosen_status": "FAIL",
+      "norm_hausdorff": 0.22453482822936485
+    },
+    {
+      "id": "024_bowl",
+      "profile": "complex_rigid",
+      "rc": "0",
+      "seconds": 76.0,
+      "peak_kb": null,
+      "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+      "ladder": "t=0.02 NOT_ADJUDICABLE parts=10",
+      "chosen_parts": 10,
+      "chosen_status": "NOT_ADJUDICABLE",
+      "norm_hausdorff": 0.06557099526307923
+    },
+    {
+      "id": "025_mug",
+      "profile": "complex_rigid",
+      "rc": "0",
+      "seconds": 104.0,
+      "peak_kb": null,
+      "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+      "ladder": "t=0.02 NOT_ADJUDICABLE parts=8",
+      "chosen_parts": 8,
+      "chosen_status": "NOT_ADJUDICABLE",
+      "norm_hausdorff": 0.09596878274023364
+    },
+    {
+      "id": "050_medium_clamp",
+      "profile": "complex_rigid",
+      "rc": "0",
+      "seconds": 166.0,
+      "peak_kb": null,
+      "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+      "ladder": "t=0.02 FAIL parts=2; t=0.01 FAIL parts=6; t=0.005 FAIL parts=24",
+      "chosen_parts": 24,
+      "chosen_status": "FAIL",
+      "norm_hausdorff": 0.04840108717022886
+    },
+    {
+      "id": "051_large_clamp",
+      "profile": "complex_rigid",
+      "rc": "0",
+      "seconds": 204.0,
+      "peak_kb": null,
+      "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+      "ladder": "t=0.02 FAIL parts=5; t=0.01 FAIL parts=22; t=0.005 FAIL parts=79",
+      "chosen_parts": 79,
+      "chosen_status": "FAIL",
+      "norm_hausdorff": 0.034172137614222525
+    },
+    {
+      "id": "059_chain",
+      "profile": "complex_rigid",
+      "rc": "0",
+      "seconds": 103.0,
+      "peak_kb": null,
+      "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+      "ladder": "t=0.02 FAIL parts=16; t=0.01 PASS parts=41",
+      "chosen_parts": 41,
+      "chosen_status": "PASS",
+      "norm_hausdorff": 0.022977119811395524
+    },
+    {
+      "id": "065-b_cups",
+      "profile": "complex_rigid",
+      "rc": "0",
+      "seconds": 481.0,
+      "peak_kb": null,
+      "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+      "ladder": "t=0.02 FAIL parts=5; t=0.01 FAIL parts=10; t=0.005 FAIL parts=27",
+      "chosen_parts": 27,
+      "chosen_status": "FAIL",
+      "norm_hausdorff": 0.035044968192398024
+    },
+    {
+      "id": "070-a_colored_wood_blocks",
+      "profile": "complex_rigid",
+      "rc": "0",
+      "seconds": 512.0,
+      "peak_kb": null,
+      "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+      "ladder": "t=0.02 FAIL parts=6; t=0.01 FAIL parts=32; t=0.005 FAIL parts=80",
+      "chosen_parts": 80,
+      "chosen_status": "FAIL",
+      "norm_hausdorff": 0.20572018676973178
+    },
+    {
+      "id": "072-a_toy_airplane",
+      "profile": "complex_rigid",
+      "rc": "0",
+      "seconds": 499.0,
+      "peak_kb": null,
+      "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+      "ladder": "t=0.02 FAIL parts=15; t=0.01 FAIL parts=51; t=0.005 FAIL parts=80",
+      "chosen_parts": 80,
+      "chosen_status": "FAIL",
+      "norm_hausdorff": 0.07371533653733935
+    },
+    {
+      "id": "072-c_toy_airplane",
+      "profile": "complex_rigid",
+      "rc": "0",
+      "seconds": 276.0,
+      "peak_kb": null,
+      "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+      "ladder": "t=0.02 FAIL parts=1; t=0.01 FAIL parts=7; t=0.005 FAIL parts=23",
+      "chosen_parts": 23,
+      "chosen_status": "FAIL",
+      "norm_hausdorff": 0.0992970604217212
+    },
+    {
+      "id": "073-a_lego_duplo",
+      "profile": "complex_rigid",
+      "rc": "0",
+      "seconds": 171.0,
+      "peak_kb": null,
+      "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+      "ladder": "t=0.02 FAIL parts=1; t=0.01 FAIL parts=4; t=0.005 FAIL parts=30",
+      "chosen_parts": 30,
+      "chosen_status": "FAIL",
+      "norm_hausdorff": 0.05607463815346011
+    },
+    {
+      "id": "077_rubiks_cube",
+      "profile": "complex_rigid",
+      "rc": "0",
+      "seconds": 26.0,
+      "peak_kb": null,
+      "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+      "ladder": "t=0.02 PASS parts=1",
+      "chosen_parts": 1,
+      "chosen_status": "PASS",
+      "norm_hausdorff": 0.06353902734468694
+    }
+  ],
+  "cups": [
+    {
+      "id": "065-a_cups",
+      "profile": "thin_wall",
+      "rc": "0",
+      "seconds": 838.0,
+      "peak_kb": 62291120,
+      "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+      "ladder": "t=0.05 FAIL parts=110; t=0.01 FAIL parts=150",
+      "chosen_parts": 150,
+      "chosen_status": "FAIL",
+      "norm_hausdorff": 0.04095722848970761
+    },
+    {
+      "id": "065-b_cups",
+      "profile": "thin_wall",
+      "rc": "0",
+      "seconds": 724.0,
+      "peak_kb": 61103684,
+      "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+      "ladder": "t=0.05 FAIL parts=72; t=0.01 FAIL parts=150",
+      "chosen_parts": 150,
+      "chosen_status": "FAIL",
+      "norm_hausdorff": 0.033688974348327495
+    },
+    {
+      "id": "065-d_cups",
+      "profile": "thin_wall",
+      "rc": "0",
+      "seconds": 626.0,
+      "peak_kb": 57643964,
+      "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+      "ladder": "t=0.05 FAIL parts=82; t=0.01 FAIL parts=150",
+      "chosen_parts": 150,
+      "chosen_status": "FAIL",
+      "norm_hausdorff": 0.033393112114781236
+    }
+  ]
+}

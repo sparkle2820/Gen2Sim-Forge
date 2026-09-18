@@ -1,0 +1,30 @@
+  [PASS] collision   151 collidable / 1 visual geoms, margin 0, 4559 contacts while settling
+  [PASS] mass        0.00356876 kg, density 28.6 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15311.2 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1a3-20260918T061744Z/complex/thin/065-a_cups/identity_ledger.json
+
+ingested 1 / 1;  failures: 0;  rejected: 0
+  ycb_065-a_cups             gates 1-7: FAIL ['coacd']
+	Command being timed: "env -u PYTHONPATH <lxc>/venvs/cwmj-assets/bin/python pipeline/assets/ingest_ycb.py --ycb-root <lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/thin/in/065-a_cups --work <lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/thin --registry <lxc>/embodied-data/registry/ycb-h1a3-20260918T061744Z/complex/thin/065-a_cups/registry.json --identity-ledger <lxc>/embodied-data/registry/ycb-h1a3-20260918T061744Z/complex/thin/065-a_cups/identity_ledger.json --coacd-profile thin_wall --out <lxc>/embodied-data/registry/ycb-h1a3-20260918T061744Z/complex/thin/065-a_cups/manifest.json"
+	User time (seconds): 2971.56
+	System time (seconds): 31.76
+	Percent of CPU this job got: 358%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:57.91
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 62291120
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 7729795
+	Voluntary context switches: 6087
+	Involuntary context switches: 421343
+	Swaps: 0
+	File system inputs: 302519
+	File system outputs: 26987
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

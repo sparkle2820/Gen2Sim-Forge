@@ -1,0 +1,14 @@
+  stacked = np.column_stack(stacked).round().astype(np.int64)
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+  stacked = np.column_stack(stacked).round().astype(np.int64)
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+  stacked = np.column_stack(stacked).round().astype(np.int64)
+  stacked = np.column_stack(stacked).round().astype(np.int64)
+=== synthetic anchors (mine) ===
+  solid_cube           watertight=      p50=0.0000 p95=0.0000
+  sphere               watertight=      p50=0.0000 p95=0.0000
+  cup_wall             watertight=      p50=0.0000 p95=0.1586
+  hemisphere_shell     watertight=      p50=0.0000 p95=0.2039
+rows=85 failed=1 degraded_to_uniform=0
+failed: ['076_timer']

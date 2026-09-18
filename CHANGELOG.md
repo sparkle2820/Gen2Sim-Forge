@@ -2,6 +2,15 @@
 
 ## 2026-09-16
 
+### H1a-3 — adaptive probe camera, corrected complex-rigid units, concavity proxy, release-001 signed
+
+- Added `--camera-fit K` to the render gate: the probe camera moves to `max(K * object_diagonal, 0.08) m` along its original direction and `K=0` leaves every byte untouched (tested). `071-c_nine_hole_peg_test` goes from `cpu_std` 0.435 to 1.330 and PASSes; `044_flat_screwdriver` becomes the new and only FAIL at 0.934, so 3 of the 5 camera predictions hold.
+- The LIBERO baselines were not reframed — their inner body is named `object`, not the file stem — so the floor stayed at exactly 40.954 and B-H4 failed; that mismatch is reported as a finding rather than tuned away.
+- Complex-rigid now uses 0.02/0.01/0.005 **metres**: chosen hull counts are 16/10/8/24/79/41/27/80/80/23/30/1 (median 27), where the old 20/10/5 (metres) returned a single hull for all twelve.
+- The three SIGKILLed cups all complete at P=2 with peaks of 55–59 GiB each, an order of magnitude above the 16 GiB predicted and the direct explanation for the P=6 kill.
+- The hull-gap concavity proxy separates the classes (median 0.0842 for capped/exhausted vs 0.0340 otherwise) but no threshold covers ≥15/19 while flagging ≤30; the best candidates reach 12/19 (thickness ratio) and 10/19 (hull gap).
+- `object_id_alias_of` lets `037_scissors` be recorded as an alias of `037-a_scissors` instead of refused; ycb-release-001 is signed with 38 assets (`044_flat_screwdriver` moved to holds) and 266/266 stamp checks pass.
+
 ### H1a-2 — gate 8 on the release set, one merged identity ledger, revised triage, two producer channels
 
 - Ran gate 8 (MJWarp parallel stepping + CPU/MJWarp render MAE) over release-001's 39 assets with LIBERO baselines: all 39 step `finite=True`, 38 PASS / 1 FAIL (`071-c_nine_hole_peg_test`), floor 40.954 measured from `akita_black_bowl` in the same run.

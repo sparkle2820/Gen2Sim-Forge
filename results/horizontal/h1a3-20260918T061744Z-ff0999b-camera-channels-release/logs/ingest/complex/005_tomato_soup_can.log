@@ -1,0 +1,26 @@
+
+=== ycb_005_tomato_soup_can ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:254: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 8746 verts / 16384 faces  watertight=False  uv=True  extents=[0.0679, 0.0677, 0.1019]
+<lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/triangles.py:659: RuntimeWarning: invalid value encountered in divide
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+  ladder t=0.02 status=FAIL parts=1 sym=0.04912
+  ladder t=0.01 status=FAIL parts=1 sym=0.04912
+  ladder t=0.005 status=FAIL parts=16 sym=0.03189
+  coacd: 16 parts, OLD surface-Hausdorff 0.22453; SOLID under 0.00326 over 0.03189 sym 0.03189
+  (old tool detail) normalized Hausdorff 0.22453 (31.42 mm)  [src->cand max 4.86 mm p95 3.02 | cand->src max 31.42 mm p95 21.45]
+  compiled: mass 0.0351024 kg  inertia [3.862e-05, 3.841e-05, 2.011e-05]
+  settle: 4416 contacts, resting pen 0.0001 mm, impact 1.143 mm, col/vis offset 0.0143
+  incline: 0.0033 mm below / 15651.6 mm above atan(0.95)
+  [PASS] watertight  16 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.1019 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 3.14e-08
+  [FAIL] coacd       normalized symmetric Hausdorff 0.03189 > 0.0265 (the worst LIBERO candidate we accepted)
+  [PASS] collision   17 collidable / 1 visual geoms, margin 0, 4416 contacts while settling
+  [PASS] mass        0.0351024 kg, density 98.2 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.003 mm below / 15651.6 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1a3-20260918T061744Z/complex/005_tomato_soup_can/identity_ledger.json
+
+ingested 1 / 1;  failures: 0;  rejected: 0
+  ycb_005_tomato_soup_can    gates 1-7: FAIL ['coacd']

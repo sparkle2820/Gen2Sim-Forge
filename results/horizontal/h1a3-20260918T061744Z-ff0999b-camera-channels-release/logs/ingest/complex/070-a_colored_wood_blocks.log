@@ -1,0 +1,24 @@
+
+=== ycb_070-a_colored_wood_blocks ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:254: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 13502 verts / 16384 faces  watertight=False  uv=True  extents=[0.1421, 0.1412, 0.1654]
+  ladder t=0.02 status=FAIL parts=6 sym=0.05740
+  ladder t=0.01 status=FAIL parts=32 sym=0.03165
+  ladder t=0.005 status=FAIL parts=80 sym=0.01793
+  coacd: 80 parts, OLD surface-Hausdorff 0.20572; SOLID under 0.00691 over 0.01793 sym 0.01793
+  (old tool detail) normalized Hausdorff 0.20572 (53.44 mm)  [src->cand max 8.19 mm p95 3.47 | cand->src max 53.44 mm p95 28.59]
+  compiled: mass 0.256898 kg  inertia [0.00088916, 0.0008618, 0.00070897]
+  settle: 4149 contacts, resting pen 0.0002 mm, impact 1.069 mm, col/vis offset 0.0643
+  incline: 0.0037 mm below / 15999.6 mm above atan(0.95)
+  [PASS] watertight  80 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.1654 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 2.35e-08
+  [FAIL] coacd       80 parts > cap 42
+  [PASS] collision   81 collidable / 1 visual geoms, margin 0, 4149 contacts while settling
+  [PASS] mass        0.256898 kg, density 87.8 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15999.6 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1a3-20260918T061744Z/complex/070-a_colored_wood_blocks/identity_ledger.json
+
+ingested 1 / 1;  failures: 0;  rejected: 0
+  ycb_070-a_colored_wood_blocks gates 1-7: FAIL ['coacd']

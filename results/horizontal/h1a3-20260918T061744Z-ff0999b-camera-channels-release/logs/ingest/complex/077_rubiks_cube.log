@@ -1,0 +1,22 @@
+
+=== ycb_077_rubiks_cube ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:254: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 8939 verts / 16384 faces  watertight=False  uv=True  extents=[0.0757, 0.0761, 0.0579]
+  ladder t=0.02 status=PASS parts=1 sym=0.02168
+  coacd: 1 parts, OLD surface-Hausdorff 0.06354; SOLID under 0.00000 over 0.02168 sym 0.02168
+  (old tool detail) normalized Hausdorff 0.06354 (7.75 mm)  [src->cand max 7.75 mm p95 3.22 | cand->src max 2.73 mm p95 1.10]
+  compiled: mass 0.0197525 kg  inertia [1.109e-05, 1.109e-05, 1.101e-05]
+  settle: 2984 contacts, resting pen 0.0010 mm, impact 1.115 mm, col/vis offset 0.0001
+  incline: 0.0037 mm below / 15873.4 mm above atan(0.95)
+  [PASS] watertight  1 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.0761 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 8.59e-09
+  [PASS] coacd       Hausdorff 0.02168 of bbox diagonal, 1 parts
+  [PASS] collision   2 collidable / 1 visual geoms, margin 0, 2984 contacts while settling
+  [PASS] mass        0.0197525 kg, density 103.9 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15873.4 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1a3-20260918T061744Z/complex/077_rubiks_cube/identity_ledger.json
+
+ingested 1 / 1;  failures: 0;  rejected: 0
+  ycb_077_rubiks_cube        gates 1-7: ALL PASS
