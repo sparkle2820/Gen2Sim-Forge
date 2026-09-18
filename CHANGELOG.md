@@ -2,6 +2,15 @@
 
 ## 2026-09-16
 
+### H1b-3 — triage v3, recovery of the cap-hit assets, `048_hammer` diagnosis, release-002 draft
+
+- Triage v3 decides the channel from the seven CPU gates alone (tags no longer quarantine anything): **55 admitted / 24 quarantined / 6 rejected**, with 33 assets moving from quarantine to admitted and **zero** moving the other way.
+- Tags for later review: `C2V_INTERIOR` 27, `CAP_HIT` 10, `ARTICULATED_CANDIDATE` 5, `BBOX_INFLATION` 2. All ten `CAP_HIT` assets pass the coacd gate — hitting the 42-hull cap is not a defect.
+- Gate 8 over the 11 recovery candidates: **11 PASS / 0 FAIL**, and the floor is bit-identical to H1a-4 (40.1788908765653, all four baselines identical), so the rig is stable across runs.
+- `048_hammer`'s 3.136 mm inflation is **not** single-part: all six parts overhang by ~1.3 mm along z− and the largest part holds only 36.7% of the total, so D-H2 fails.
+- `release-002-draft` lists 48 assets and 7 holds (`050_medium_clamp` and `059_chain` stay held as articulated), 336/336 stamp checks pass, `status: DRAFT (H1b-3)` and `signed_off` empty — nothing is signed.
+- Nothing under `pipeline/` changed this card; every script lives in the results directory.
+
 ### H1a-4 — field-of-view framing with a true AABB, routing by result, gate 8 re-run
 
 - `fit_probe_camera` now sizes the probe camera from the field of view (`--camera-fill 0.5`, `distance = diag / (2*fill*tan(fovy/2))`) using each geom's true `geom_aabb` corners instead of `geom_rbound`. `--camera-fit` is kept but deprecated and refused alongside `--camera-fill`.

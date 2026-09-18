@@ -1,0 +1,1155 @@
+{
+  "baseline": [
+    {
+      "body": "akita_black_bowl",
+      "world": "<lxc>/horizontal_runs/h1b3-20260918T115524Z/baseline_worlds/akita_black_bowl_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 1.0,
+      "qvel_absmax": 1.3354963357414817e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 22.057079821856256,
+      "mjwarp_std": 22.919435404934465,
+      "mae_identity": 33.886433919270836,
+      "mae_vflip": 36.064168294270836,
+      "mae_object": 40.1788908765653,
+      "mae_background": 33.66416008425488,
+      "object_pixel_fraction": 0.03411865234375,
+      "cpu_mean": 3.7204182942708335,
+      "mjwarp_mean": 36.340983072916664,
+      "cpu_initial_std": 19.038031951766,
+      "object_fraction_segment": 0.03253173828125,
+      "camera_fit": 0.0,
+      "camera_fill": 0.5,
+      "camera_body_lookup": "fallback",
+      "camera_fit_center": [
+        0.0002936616385925406,
+        -0.10016321859558674,
+        0.026175893346634702
+      ],
+      "camera_fit_dist": 0.5521736614459763,
+      "camera_fit_diag": 0.22871781935613317,
+      "camera_fit_geoms": 41,
+      "camera_fit_p0": [
+        0.45,
+        -0.45,
+        0.35
+      ],
+      "camera_fit_p_new": [
+        0.3791995854679928,
+        -0.3949227484046037,
+        0.2990181057486231
+      ],
+      "camera_refit_applied": false,
+      "role": "baseline"
+    },
+    {
+      "body": "basket",
+      "world": "<lxc>/horizontal_runs/h1b3-20260918T115524Z/baseline_worlds/basket_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999971985816956,
+      "qvel_absmax": 1.1479168279038277e-05,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 35.62598987801348,
+      "mjwarp_std": 36.89518705850096,
+      "mae_identity": 33.289754231770836,
+      "mae_vflip": 45.718546549479164,
+      "mae_object": 30.061180185514107,
+      "mae_background": 33.66083701939436,
+      "object_pixel_fraction": 0.10308837890625,
+      "cpu_mean": 10.552469889322916,
+      "mjwarp_mean": 43.19659423828125,
+      "cpu_initial_std": 37.346789300986565,
+      "object_fraction_segment": 0.100830078125,
+      "camera_fit": 0.0,
+      "camera_fill": 0.5,
+      "camera_body_lookup": "fallback",
+      "camera_fit_center": [
+        0.001530862008085207,
+        0.002561149377306178,
+        0.07419782247679306
+      ],
+      "camera_fit_dist": 0.7298036736254647,
+      "camera_fit_diag": 0.3022945794853753,
+      "camera_fit_geoms": 6,
+      "camera_fit_p0": [
+        0.45,
+        -0.45,
+        0.35
+      ],
+      "camera_fit_p_new": [
+        0.47295708357139504,
+        -0.4731665531633722,
+        0.36411828173265987
+      ],
+      "camera_refit_applied": false,
+      "role": "baseline"
+    },
+    {
+      "body": "chefmate_8_frypan",
+      "world": "<lxc>/horizontal_runs/h1b3-20260918T115524Z/baseline_worlds/chefmate_8_frypan_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 1.0,
+      "qvel_absmax": 4.861983597947983e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 7.902480732523608,
+      "mjwarp_std": 13.097228068293921,
+      "mae_identity": 32.98046875,
+      "mae_vflip": 33.614217122395836,
+      "mae_object": 10.74517906336088,
+      "mae_background": 33.65731656184487,
+      "object_pixel_fraction": 0.029541015625,
+      "cpu_mean": 1.2791748046875,
+      "mjwarp_mean": 34.003336588541664,
+      "cpu_initial_std": 11.8596161274716,
+      "object_fraction_segment": 0.0283203125,
+      "camera_fit": 0.0,
+      "camera_fill": 0.5,
+      "camera_body_lookup": "fallback",
+      "camera_fit_center": [
+        0.08360126772726756,
+        -0.0001983306924448619,
+        0.026264656081216024
+      ],
+      "camera_fit_dist": 1.0172219625587315,
+      "camera_fit_diag": 0.42134713283560327,
+      "camera_fit_geoms": 26,
+      "camera_fit_p0": [
+        0.45,
+        -0.45,
+        0.35
+      ],
+      "camera_fit_p_new": [
+        0.6446056396530169,
+        -0.6889035055597158,
+        0.5219458014792178
+      ],
+      "camera_refit_applied": false,
+      "role": "baseline"
+    },
+    {
+      "body": "glazed_rim_porcelain_ramekin",
+      "world": "<lxc>/horizontal_runs/h1b3-20260918T115524Z/baseline_worlds/glazed_rim_porcelain_ramekin_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 1.0,
+      "qvel_absmax": 3.422951749598724e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 27.064149831697716,
+      "mjwarp_std": 25.43707497649866,
+      "mae_identity": 32.729024251302086,
+      "mae_vflip": 38.067647298177086,
+      "mae_object": 11.928605200945627,
+      "mae_background": 33.66430682228884,
+      "object_pixel_fraction": 0.04302978515625,
+      "cpu_mean": 5.1929931640625,
+      "mjwarp_mean": 37.53399658203125,
+      "cpu_initial_std": 16.332208760141917,
+      "object_fraction_segment": 0.041748046875,
+      "camera_fit": 0.0,
+      "camera_fill": 0.5,
+      "camera_body_lookup": "fallback",
+      "camera_fit_center": [
+        2.968904540133835e-05,
+        -0.0002374074915379859,
+        0.0216679993511439
+      ],
+      "camera_fit_dist": 0.4367330266898487,
+      "camera_fit_diag": 0.18090074279118623,
+      "camera_fit_geoms": 26,
+      "camera_fit_p0": [
+        0.45,
+        -0.45,
+        0.35
+      ],
+      "camera_fit_p_new": [
+        0.2745199079234354,
+        -0.274600914272447,
+        0.22195659735124768
+      ],
+      "camera_refit_applied": false,
+      "role": "baseline"
+    }
+  ],
+  "assets": [
+    {
+      "body": "ycb_005_tomato_soup_can",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/005_tomato_soup_can/ycb_005_tomato_soup_can_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999991059303284,
+      "qvel_absmax": 1.379210880259052e-05,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 15.694970529253531,
+      "mjwarp_std": 15.201477705121535,
+      "mae_identity": 32.092081705729164,
+      "mae_vflip": 33.8839111328125,
+      "mae_object": 12.896170442286948,
+      "mae_background": 33.65837074201215,
+      "object_pixel_fraction": 0.075439453125,
+      "cpu_mean": 4.187479654947917,
+      "mjwarp_mean": 35.374043782552086,
+      "cpu_initial_std": 8.186316071895359,
+      "object_fraction_segment": 0.07452392578125,
+      "camera_fit": 0.0,
+      "camera_fill": 0.5,
+      "camera_body_lookup": "name",
+      "camera_fit_center": [
+        -0.012929451537433342,
+        0.08565944770740339,
+        0.06962925374031839
+      ],
+      "camera_fit_dist": 0.3847337171310621,
+      "camera_fit_diag": 0.15936192353789988,
+      "camera_fit_geoms": 43,
+      "camera_fit_p0": [
+        0.45,
+        -0.45,
+        0.35
+      ],
+      "camera_fit_p_new": [
+        0.22096506847958336,
+        -0.18498181090772778,
+        0.21128621876043724
+      ],
+      "camera_refit_applied": false,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_048_hammer",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/048_hammer/ycb_048_hammer_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999934434890747,
+      "qvel_absmax": 8.06314801593544e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 7.649249090824296,
+      "mjwarp_std": 13.296985425399056,
+      "mae_identity": 33.416035970052086,
+      "mae_vflip": 33.98248291015625,
+      "mae_object": 14.635220125786166,
+      "mae_background": 33.66223513892324,
+      "object_pixel_fraction": 0.012939453125,
+      "cpu_mean": 0.7425130208333334,
+      "mjwarp_mean": 34.04388427734375,
+      "cpu_initial_std": 12.100843543245897,
+      "object_fraction_segment": 0.01214599609375,
+      "camera_fit": 0.0,
+      "camera_fill": 0.5,
+      "camera_body_lookup": "name",
+      "camera_fit_center": [
+        -0.0257837830160947,
+        -0.027748780647601223,
+        0.03580568680148143
+      ],
+      "camera_fit_dist": 1.0688191806309995,
+      "camera_fit_diag": 0.4427194003418588,
+      "camera_fit_geoms": 7,
+      "camera_fit_p0": [
+        0.45,
+        -0.45,
+        0.35
+      ],
+      "camera_fit_p_new": [
+        0.6909601278034826,
+        -0.6638486249685576,
+        0.5091233340983407
+      ],
+      "camera_refit_applied": false,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_050_medium_clamp",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/050_medium_clamp/ycb_050_medium_clamp_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9998791217803955,
+      "qvel_absmax": 0.3932977318763733,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 3.045727556052996,
+      "mjwarp_std": 12.665026152360529,
+      "mae_identity": 32.926839192708336,
+      "mae_vflip": 33.0067138671875,
+      "mae_object": 5.93875968992248,
+      "mae_background": 33.65423509255778,
+      "object_pixel_fraction": 0.0262451171875,
+      "cpu_mean": 0.3868204752604167,
+      "mjwarp_mean": 33.20562744140625,
+      "cpu_initial_std": 1.452891664759158,
+      "object_fraction_segment": 0.02593994140625,
+      "camera_fit": 0.0,
+      "camera_fill": 0.5,
+      "camera_body_lookup": "name",
+      "camera_fit_center": [
+        0.01419916661081188,
+        -0.01339211258418422,
+        0.0342060515154505
+      ],
+      "camera_fit_dist": 0.33275035413208,
+      "camera_fit_diag": 0.13782970956595778,
+      "camera_fit_geoms": 43,
+      "camera_fit_p0": [
+        0.45,
+        -0.45,
+        0.35
+      ],
+      "camera_fit_p_new": [
+        0.22344738019625995,
+        -0.2230278302779321,
+        0.18583338794708013
+      ],
+      "camera_refit_applied": false,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_059_chain",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/059_chain/ycb_059_chain_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999992847442627,
+      "qvel_absmax": 6.398955974873388e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 10.577582354238773,
+      "mjwarp_std": 16.03289833248485,
+      "mae_identity": 33.628946940104164,
+      "mae_vflip": 34.763631184895836,
+      "mae_object": 31.434139784946236,
+      "mae_background": 33.66267972235994,
+      "object_pixel_fraction": 0.01513671875,
+      "cpu_mean": 1.0093180338541667,
+      "mjwarp_mean": 34.3934326171875,
+      "cpu_initial_std": 21.470227982044218,
+      "object_fraction_segment": 0.01104736328125,
+      "camera_fit": 0.0,
+      "camera_fill": 0.5,
+      "camera_body_lookup": "name",
+      "camera_fit_center": [
+        -0.02816249684744286,
+        0.018578682129004903,
+        0.02985321894209577
+      ],
+      "camera_fit_dist": 1.3353228371631354,
+      "camera_fit_diag": 0.5531088292994906,
+      "camera_fit_geoms": 43,
+      "camera_fit_p0": [
+        0.45,
+        -0.45,
+        0.35
+      ],
+      "camera_fit_p_new": [
+        0.8322456592148184,
+        -0.824584306434132,
+        0.605927050276434
+      ],
+      "camera_refit_applied": false,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_065-b_cups",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.999995768070221,
+      "qvel_absmax": 6.807248155382695e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 16.711718490621728,
+      "mjwarp_std": 16.273566653440188,
+      "mae_identity": 32.047566731770836,
+      "mae_vflip": 33.518513997395836,
+      "mae_object": 4.709017889740781,
+      "mae_background": 33.6609139680693,
+      "object_pixel_fraction": 0.05572509765625,
+      "cpu_mean": 3.4043172200520835,
+      "mjwarp_mean": 35.182963053385414,
+      "cpu_initial_std": 7.641908369449277,
+      "object_fraction_segment": 0.0540771484375,
+      "camera_fit": 0.0,
+      "camera_fill": 0.5,
+      "camera_body_lookup": "name",
+      "camera_fit_center": [
+        -0.028156193803914854,
+        -0.05717025380535511,
+        0.052200637079062036
+      ],
+      "camera_fit_dist": 0.31487058104869825,
+      "camera_fit_diag": 0.13042366506266764,
+      "camera_fit_geoms": 43,
+      "camera_fit_p0": [
+        0.45,
+        -0.45,
+        0.35
+      ],
+      "camera_fit_p_new": [
+        0.19107369908352398,
+        -0.2372788130945994,
+        0.18873870409796972
+      ],
+      "camera_refit_applied": false,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_065-g_cups",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-g_cups/ycb_065-g_cups_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999998211860657,
+      "qvel_absmax": 2.9851448744011577e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 15.639037476927811,
+      "mjwarp_std": 16.521026094769972,
+      "mae_identity": 31.98419189453125,
+      "mae_vflip": 33.79815673828125,
+      "mae_object": 4.782791185729276,
+      "mae_background": 33.66411768517919,
+      "object_pixel_fraction": 0.05816650390625,
+      "cpu_mean": 2.76171875,
+      "mjwarp_mean": 34.435323079427086,
+      "cpu_initial_std": 9.242754557846613,
+      "object_fraction_segment": 0.05645751953125,
+      "camera_fit": 0.0,
+      "camera_fill": 0.5,
+      "camera_body_lookup": "name",
+      "camera_fit_center": [
+        0.012593563881703424,
+        0.02718296556350567,
+        0.057365317458895844
+      ],
+      "camera_fit_dist": 0.41702251155102954,
+      "camera_fit_diag": 0.17273638009932712,
+      "camera_fit_geoms": 43,
+      "camera_fit_p0": [
+        0.45,
+        -0.45,
+        0.35
+      ],
+      "camera_fit_p_new": [
+        0.2693633521574356,
+        -0.2529367558650792,
+        0.22915004505694578
+      ],
+      "camera_refit_applied": false,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_065-h_cups",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-h_cups/ycb_065-h_cups_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999997019767761,
+      "qvel_absmax": 8.079784947767621e-07,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 15.679708939627247,
+      "mjwarp_std": 15.999956696222714,
+      "mae_identity": 32.283793131510414,
+      "mae_vflip": 34.088643391927086,
+      "mae_object": 5.231738035264484,
+      "mae_background": 33.661556553346166,
+      "object_pixel_fraction": 0.0484619140625,
+      "cpu_mean": 2.9707845052083335,
+      "mjwarp_mean": 35.015034993489586,
+      "cpu_initial_std": 10.766565533397745,
+      "object_fraction_segment": 0.0469970703125,
+      "camera_fit": 0.0,
+      "camera_fill": 0.5,
+      "camera_body_lookup": "name",
+      "camera_fit_center": [
+        0.0037660763954324855,
+        0.014653546571735163,
+        0.05752869515918786
+      ],
+      "camera_fit_dist": 0.4761504738502831,
+      "camera_fit_diag": 0.197227983999163,
+      "camera_fit_geoms": 43,
+      "camera_fit_p0": [
+        0.45,
+        -0.45,
+        0.35
+      ],
+      "camera_fit_p_new": [
+        0.3040801287554549,
+        -0.2980568551548491,
+        0.2543609799982079
+      ],
+      "camera_refit_applied": false,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_065-j_cups",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-j_cups/ycb_065-j_cups_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999998211860657,
+      "qvel_absmax": 4.3539876060094684e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 18.224549343794873,
+      "mjwarp_std": 17.89230629100811,
+      "mae_identity": 32.227457682291664,
+      "mae_vflip": 35.129313151041664,
+      "mae_object": 5.266988339364696,
+      "mae_background": 33.664309439622855,
+      "object_pixel_fraction": 0.05059814453125,
+      "cpu_mean": 3.2405802408854165,
+      "mjwarp_mean": 35.177347819010414,
+      "cpu_initial_std": 12.905544965202226,
+      "object_fraction_segment": 0.0487060546875,
+      "camera_fit": 0.0,
+      "camera_fill": 0.5,
+      "camera_body_lookup": "name",
+      "camera_fit_center": [
+        -0.023919157391001047,
+        -0.016878676209451132,
+        0.05904655881494259
+      ],
+      "camera_fit_dist": 0.50511459784101,
+      "camera_fit_diag": 0.20922531697837798,
+      "camera_fit_geoms": 43,
+      "camera_fit_p0": [
+        0.45,
+        -0.45,
+        0.35
+      ],
+      "camera_fit_p_new": [
+        0.31569258186226923,
+        -0.32725457848349626,
+        0.26754457511492197
+      ],
+      "camera_refit_applied": false,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_070-a_colored_wood_blocks",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999532699584961,
+      "qvel_absmax": 0.03701164573431015,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 15.086565425743537,
+      "mjwarp_std": 17.005244673933035,
+      "mae_identity": 31.789591471354168,
+      "mae_vflip": 34.282877604166664,
+      "mae_object": 11.519267822736031,
+      "mae_background": 33.65986666666667,
+      "object_pixel_fraction": 0.08447265625,
+      "cpu_mean": 3.32861328125,
+      "mjwarp_mean": 34.6458740234375,
+      "cpu_initial_std": 16.183639400760107,
+      "object_fraction_segment": 0.083251953125,
+      "camera_fit": 0.0,
+      "camera_fill": 0.5,
+      "camera_body_lookup": "name",
+      "camera_fit_center": [
+        0.0193384230814211,
+        0.009886214205632717,
+        0.09772980218530031
+      ],
+      "camera_fit_dist": 0.7295388808363931,
+      "camera_fit_diag": 0.30218489872092325,
+      "camera_fit_geoms": 43,
+      "camera_fit_p0": [
+        0.45,
+        -0.45,
+        0.35
+      ],
+      "camera_fit_p_new": [
+        0.48227367811297456,
+        -0.4844637656139757,
+        0.3689050697766504
+      ],
+      "camera_refit_applied": false,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_072-a_toy_airplane",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/072-a_toy_airplane/ycb_072-a_toy_airplane_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999991655349731,
+      "qvel_absmax": 5.02052171214018e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 14.083133722194239,
+      "mjwarp_std": 16.329774950439855,
+      "mae_identity": 32.82928466796875,
+      "mae_vflip": 34.912129720052086,
+      "mae_object": 13.398120672601383,
+      "mae_background": 33.66293231487376,
+      "object_pixel_fraction": 0.0411376953125,
+      "cpu_mean": 2.1255696614583335,
+      "mjwarp_mean": 34.70489501953125,
+      "cpu_initial_std": 24.75058114659161,
+      "object_fraction_segment": 0.03985595703125,
+      "camera_fit": 0.0,
+      "camera_fill": 0.5,
+      "camera_body_lookup": "name",
+      "camera_fit_center": [
+        0.03661973657559457,
+        0.009336605102710865,
+        0.09835722337756661
+      ],
+      "camera_fit_dist": 1.1443523332979502,
+      "camera_fit_diag": 0.4740062565853073,
+      "camera_fit_geoms": 43,
+      "camera_fit_p0": [
+        0.45,
+        -0.45,
+        0.35
+      ],
+      "camera_fit_p_new": [
+        0.7455983994414621,
+        -0.7784606868950485,
+        0.5299437674754868
+      ],
+      "camera_refit_applied": false,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_077_rubiks_cube",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/077_rubiks_cube/ycb_077_rubiks_cube_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999973773956299,
+      "qvel_absmax": 0.05865582823753357,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 10.820151505246129,
+      "mjwarp_std": 14.628507917846845,
+      "mae_identity": 32.973103841145836,
+      "mae_vflip": 33.791707356770836,
+      "mae_object": 10.703252032520325,
+      "mae_background": 33.66255558352211,
+      "object_pixel_fraction": 0.030029296875,
+      "cpu_mean": 1.4807332356770833,
+      "mjwarp_mean": 34.165425618489586,
+      "cpu_initial_std": 7.2648276083750805,
+      "object_fraction_segment": 0.02923583984375,
+      "camera_fit": 0.0,
+      "camera_fill": 0.5,
+      "camera_body_lookup": "name",
+      "camera_fit_center": [
+        -0.01643758443165986,
+        -3.3670139928453774e-05,
+        0.04904843332464348
+      ],
+      "camera_fit_dist": 0.4897649528917438,
+      "camera_fit_diag": 0.20286728586278027,
+      "camera_fit_geoms": 43,
+      "camera_fit_p0": [
+        0.45,
+        -0.45,
+        0.35
+      ],
+      "camera_fit_p_new": [
+        0.30325934897417517,
+        -0.3084411840143167,
+        0.2553210326629368
+      ],
+      "camera_refit_applied": false,
+      "role": "asset"
+    }
+  ],
+  "baseline_mae_max": 40.1788908765653,
+  "simulation_gate": {
+    "akita_black_bowl": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 1.0,
+        "qvel_absmax": 1.3354963357414817e-06
+      }
+    },
+    "basket": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999971985816956,
+        "qvel_absmax": 1.1479168279038277e-05
+      }
+    },
+    "chefmate_8_frypan": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 1.0,
+        "qvel_absmax": 4.861983597947983e-06
+      }
+    },
+    "glazed_rim_porcelain_ramekin": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 1.0,
+        "qvel_absmax": 3.422951749598724e-06
+      }
+    },
+    "ycb_005_tomato_soup_can": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999991059303284,
+        "qvel_absmax": 1.379210880259052e-05
+      }
+    },
+    "ycb_048_hammer": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999934434890747,
+        "qvel_absmax": 8.06314801593544e-06
+      }
+    },
+    "ycb_050_medium_clamp": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9998791217803955,
+        "qvel_absmax": 0.3932977318763733
+      }
+    },
+    "ycb_059_chain": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999992847442627,
+        "qvel_absmax": 6.398955974873388e-06
+      }
+    },
+    "ycb_065-b_cups": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.999995768070221,
+        "qvel_absmax": 6.807248155382695e-06
+      }
+    },
+    "ycb_065-g_cups": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999998211860657,
+        "qvel_absmax": 2.9851448744011577e-06
+      }
+    },
+    "ycb_065-h_cups": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999997019767761,
+        "qvel_absmax": 8.079784947767621e-07
+      }
+    },
+    "ycb_065-j_cups": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999998211860657,
+        "qvel_absmax": 4.3539876060094684e-06
+      }
+    },
+    "ycb_070-a_colored_wood_blocks": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999532699584961,
+        "qvel_absmax": 0.03701164573431015
+      }
+    },
+    "ycb_072-a_toy_airplane": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999991655349731,
+        "qvel_absmax": 5.02052171214018e-06
+      }
+    },
+    "ycb_077_rubiks_cube": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999973773956299,
+        "qvel_absmax": 0.05865582823753357
+      }
+    }
+  },
+  "render_gate": {
+    "ycb_005_tomato_soup_can": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 12.896170442286948 vs baseline max 40.1788908765653",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 15.694970529253531,
+        "mjwarp_image_std": 15.201477705121535,
+        "render_mae": 12.896170442286948,
+        "baseline_mae_max": 40.1788908765653,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_048_hammer": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 14.635220125786166 vs baseline max 40.1788908765653",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 7.649249090824296,
+        "mjwarp_image_std": 13.296985425399056,
+        "render_mae": 14.635220125786166,
+        "baseline_mae_max": 40.1788908765653,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_050_medium_clamp": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 5.93875968992248 vs baseline max 40.1788908765653",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 3.045727556052996,
+        "mjwarp_image_std": 12.665026152360529,
+        "render_mae": 5.93875968992248,
+        "baseline_mae_max": 40.1788908765653,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_059_chain": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 31.434139784946236 vs baseline max 40.1788908765653",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 10.577582354238773,
+        "mjwarp_image_std": 16.03289833248485,
+        "render_mae": 31.434139784946236,
+        "baseline_mae_max": 40.1788908765653,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_065-b_cups": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 4.709017889740781 vs baseline max 40.1788908765653",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 16.711718490621728,
+        "mjwarp_image_std": 16.273566653440188,
+        "render_mae": 4.709017889740781,
+        "baseline_mae_max": 40.1788908765653,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_065-g_cups": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 4.782791185729276 vs baseline max 40.1788908765653",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 15.639037476927811,
+        "mjwarp_image_std": 16.521026094769972,
+        "render_mae": 4.782791185729276,
+        "baseline_mae_max": 40.1788908765653,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_065-h_cups": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 5.231738035264484 vs baseline max 40.1788908765653",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 15.679708939627247,
+        "mjwarp_image_std": 15.999956696222714,
+        "render_mae": 5.231738035264484,
+        "baseline_mae_max": 40.1788908765653,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_065-j_cups": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 5.266988339364696 vs baseline max 40.1788908765653",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 18.224549343794873,
+        "mjwarp_image_std": 17.89230629100811,
+        "render_mae": 5.266988339364696,
+        "baseline_mae_max": 40.1788908765653,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_070-a_colored_wood_blocks": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 11.519267822736031 vs baseline max 40.1788908765653",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 15.086565425743537,
+        "mjwarp_image_std": 17.005244673933035,
+        "render_mae": 11.519267822736031,
+        "baseline_mae_max": 40.1788908765653,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_072-a_toy_airplane": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 13.398120672601383 vs baseline max 40.1788908765653",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 14.083133722194239,
+        "mjwarp_image_std": 16.329774950439855,
+        "render_mae": 13.398120672601383,
+        "baseline_mae_max": 40.1788908765653,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_077_rubiks_cube": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 10.703252032520325 vs baseline max 40.1788908765653",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 10.820151505246129,
+        "mjwarp_image_std": 14.628507917846845,
+        "render_mae": 10.703252032520325,
+        "baseline_mae_max": 40.1788908765653,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "akita_black_bowl": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 40.1788908765653 vs baseline max 40.1788908765653",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 22.057079821856256,
+        "mjwarp_image_std": 22.919435404934465,
+        "render_mae": 40.1788908765653,
+        "baseline_mae_max": 40.1788908765653,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "basket": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 30.061180185514107 vs baseline max 40.1788908765653",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 35.62598987801348,
+        "mjwarp_image_std": 36.89518705850096,
+        "render_mae": 30.061180185514107,
+        "baseline_mae_max": 40.1788908765653,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "chefmate_8_frypan": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 10.74517906336088 vs baseline max 40.1788908765653",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 7.902480732523608,
+        "mjwarp_image_std": 13.097228068293921,
+        "render_mae": 10.74517906336088,
+        "baseline_mae_max": 40.1788908765653,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "glazed_rim_porcelain_ramekin": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 11.928605200945627 vs baseline max 40.1788908765653",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 27.064149831697716,
+        "mjwarp_image_std": 25.43707497649866,
+        "render_mae": 11.928605200945627,
+        "baseline_mae_max": 40.1788908765653,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    }
+  },
+  "errors": [
+    [
+      "<lxc>/horizontal_runs/h1b3-20260918T115524Z/baseline_worlds/basin_faucet_base_world.xml",
+      "ValueError: Error: Error opening file '<home>/workspace/robosuite-master/robosuite/models/assets/textures/ceramic.png'"
+    ],
+    [
+      "<lxc>/horizontal_runs/h1b3-20260918T115524Z/baseline_worlds/basin_faucet_movable_world.xml",
+      "ValueError: Error: Error opening file '<home>/workspace/robosuite-master/robosuite/models/assets/textures/ceramic.png'"
+    ]
+  ],
+  "gate_baseline": true,
+  "camera_fit": 0.0,
+  "camera_fill": 0.5,
+  "gate_suite": {
+    "version": 3,
+    "semantic_sha256": "78867a9669f87b86be9fdbc760ac2dd4fe8ce8849c2228a5b3619d0bf128ef57"
+  },
+  "rig": {
+    "nworld": 64,
+    "steps": 200,
+    "mujoco_version": "3.13.0",
+    "mujoco_warp_version": "3.13.0",
+    "warp_version": "1.17.0",
+    "mjwarp_gl_clamp_order": 0,
+    "renderer": {
+      "implementation": "mujoco_warp.render",
+      "source_path": "<lxc>/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/mujoco_warp/_src/render.py",
+      "source_sha256": "f80fed92e354ea5365ba14b1c66aa772087f4f39b07314cd46f7d348392a49ab"
+    },
+    "renderer_runtime_calls": {
+      "stock": 30,
+      "gl_clamp": 0
+    }
+  }
+}

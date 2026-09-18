@@ -1,0 +1,120 @@
+[verify-render] requested gl_clamp_order=0 implementation=mujoco_warp.render source_sha256=f80fed92e354ea5365ba14b1c66aa772087f4f39b07314cd46f7d348392a49ab
+libEGL warning: pci id for fd 4: 10de:2204, driver (null)
+
+pci id for fd 5: 10de:2204, driver (null)
+pci id for fd 6: 10de:2204, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 4: 10de:2204, driver (null)
+
+pci id for fd 5: 10de:2204, driver (null)
+pci id for fd 6: 10de:2204, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 4: 10de:2204, driver (null)
+
+libEGL warning: pci id for fd 4: 10de:2204, driver (null)
+
+pci id for fd 5: 10de:2204, driver (null)
+pci id for fd 6: 10de:2204, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 4: 10de:2204, driver (null)
+
+pci id for fd 5: 10de:2204, driver (null)
+pci id for fd 6: 10de:2204, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 4: 10de:2204, driver (null)
+
+Warp 1.17.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.3
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 3090" (24 GiB, sm_86, mempool enabled)
+   Kernel cache:
+     <lxc>/.cache/warp/1.17.0
+Module mujoco_warp._src.smooth 8c63ed1 load on device 'cuda:0' took 12.04 ms  (cached)
+Module _nxn_broadphase__locals__kernel_04e59282 04e5928 load on device 'cuda:0' took 0.65 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_e80637b8 e80637b load on device 'cuda:0' took 1.35 ms  (cached)
+Module mujoco_warp._src.constraint 8d4d513 load on device 'cuda:0' took 0.51 ms  (cached)
+Module _friction_dof__locals__kernel_f5f6cb7e f5f6cb7 load on device 'cuda:0' took 0.76 ms  (cached)
+Module _efc_contact_init__locals__kernel_377ad1ea 377ad1e load on device 'cuda:0' took 0.71 ms  (cached)
+Module _efc_contact_jac_dense__locals__kernel_6b457580 747ee66 load on device 'cuda:0' took 0.73 ms  (cached)
+Module _efc_contact_update__locals__kernel_d54b0be4 d54b0be load on device 'cuda:0' took 0.80 ms  (cached)
+Module mujoco_warp._src.passive c0239e8 load on device 'cuda:0' took 3.39 ms  (cached)
+Module _qfrc_passive_kernel__locals__kernel_976399dd 976399d load on device 'cuda:0' took 0.62 ms  (cached)
+Module _qfrc_smooth__locals__kernel_8b823980 8b82398 load on device 'cuda:0' took 0.60 ms  (cached)
+Module mujoco_warp._src.support 770ef7d load on device 'cuda:0' took 0.72 ms  (cached)
+Module _small_cholesky_factorize_solve_block__locals__kernel_9da335f1 a5c2521 load on device 'cuda:0' took 0.85 ms  (cached)
+Module _solve_init_dof__locals__kernel_021c7a0e 021c7a0 load on device 'cuda:0' took 0.57 ms  (cached)
+Module mujoco_warp._src.solver 6f966b9 load on device 'cuda:0' took 1.95 ms  (cached)
+Module _solve_init_jaref_kernel__locals__kernel_147787f8 147787f load on device 'cuda:0' took 0.62 ms  (cached)
+Module mul_m_kernel__locals___mul_m_f3de1cc7 f3de1cc load on device 'cuda:0' took 0.69 ms  (cached)
+Module _update_constraint_efc__locals__kernel_0539aa50 0539aa5 load on device 'cuda:0' took 0.70 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_dense__locals__kernel_bd7ca2ec bd7ca2e load on device 'cuda:0' took 0.60 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_b20934d7 b20934d load on device 'cuda:0' took 0.62 ms  (cached)
+Module _update_gradient_grad__locals__kernel_c876081d c876081 load on device 'cuda:0' took 0.56 ms  (cached)
+Module _update_gradient_JTDAJ_dense_tiled__locals__kernel_3a22c76a ced4cd3 load on device 'cuda:0' took 1.22 ms  (cached)
+Module _update_gradient_cholesky__locals__kernel_8ccb6386 ab2be5f load on device 'cuda:0' took 29.95 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_9b41a163 14dd0c1 load on device 'cuda:0' took 1.79 ms  (cached)
+Module _solve_done__locals__kernel_ce99440c ce99440 load on device 'cuda:0' took 0.62 ms  (cached)
+Module mujoco_warp._src.forward 0538b10 load on device 'cuda:0' took 4.04 ms  (cached)
+Module _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.63 ms  (cached)
+Module mujoco_warp._src.render_util a841be5 load on device 'cuda:0' took 0.91 ms  (cached)
+Module mujoco_warp._src.bvh 97a6eba load on device 'cuda:0' took 1.65 ms  (cached)
+Module _build_megakernel__locals___render_megakernel_bc77a6a5 633cc4e load on device 'cuda:0' took 2.57 ms  (cached)
+[verify-render] gl_clamp_order=0 implementation=mujoco_warp.render runtime_call=1
+  [baseline] akita_black_bowl             finite=True cpu_std=22.06 mjw_std=22.92 MAE all=33.89 bg=33.66 OBJ=40.18 (obj 3.4% px) vflip=36.06
+  [baseline] basin_faucet_base: ValueError: Error: Error opening file '<home>/workspace/robosuite-master/robosuite/models/assets/textures/ceramic.png'
+  [baseline] basin_faucet_movable: ValueError: Error: Error opening file '<home>/workspace/robosuite-master/robosuite/models/assets/textures/ceramic.png'
+Module _build_megakernel__locals___render_megakernel_f2ba837c e565a27 load on device 'cuda:0' took 2.35 ms  (cached)
+  [baseline] basket                       finite=True cpu_std=35.63 mjw_std=36.90 MAE all=33.29 bg=33.66 OBJ=30.06 (obj 10.3% px) vflip=45.72
+Module _build_megakernel__locals___render_megakernel_8956e1ea a1cc45c load on device 'cuda:0' took 2.39 ms  (cached)
+  [baseline] chefmate_8_frypan            finite=True cpu_std=7.90 mjw_std=13.10 MAE all=32.98 bg=33.66 OBJ=10.75 (obj 3.0% px) vflip=33.61
+  [baseline] glazed_rim_porcelain_ramekin finite=True cpu_std=27.06 mjw_std=25.44 MAE all=32.73 bg=33.66 OBJ=11.93 (obj 4.3% px) vflip=38.07
+Module _primitive_narrowphase__locals__primitive_narrowphase_edb3a351 edb3a35 load on device 'cuda:0' took 2.04 ms  (cached)
+  [asset] ycb_005_tomato_soup_can      finite=True cpu_std=15.69 mjw_std=15.20 MAE all=32.09 bg=33.66 OBJ=12.90 (obj 7.5% px) vflip=33.88
+Module _build_megakernel__locals___render_megakernel_122bf6ed dfc1189 load on device 'cuda:0' took 1778.97 ms  (compiled)
+  [asset] ycb_048_hammer               finite=True cpu_std=7.65 mjw_std=13.30 MAE all=33.42 bg=33.66 OBJ=14.64 (obj 1.3% px) vflip=33.98
+  [asset] ycb_050_medium_clamp         finite=True cpu_std=3.05 mjw_std=12.67 MAE all=32.93 bg=33.65 OBJ=5.94 (obj 2.6% px) vflip=33.01
+Module _build_megakernel__locals___render_megakernel_efec6b88 7d31c6d load on device 'cuda:0' took 1458.62 ms  (compiled)
+  [asset] ycb_059_chain                finite=True cpu_std=10.58 mjw_std=16.03 MAE all=33.63 bg=33.66 OBJ=31.43 (obj 1.5% px) vflip=34.76
+  [asset] ycb_065-b_cups               finite=True cpu_std=16.71 mjw_std=16.27 MAE all=32.05 bg=33.66 OBJ=4.71 (obj 5.6% px) vflip=33.52
+  [asset] ycb_065-g_cups               finite=True cpu_std=15.64 mjw_std=16.52 MAE all=31.98 bg=33.66 OBJ=4.78 (obj 5.8% px) vflip=33.80
+  [asset] ycb_065-h_cups               finite=True cpu_std=15.68 mjw_std=16.00 MAE all=32.28 bg=33.66 OBJ=5.23 (obj 4.8% px) vflip=34.09
+  [asset] ycb_065-j_cups               finite=True cpu_std=18.22 mjw_std=17.89 MAE all=32.23 bg=33.66 OBJ=5.27 (obj 5.1% px) vflip=35.13
+Module _build_megakernel__locals___render_megakernel_04703a7a 9265301 load on device 'cuda:0' took 1330.83 ms  (compiled)
+  [asset] ycb_070-a_colored_wood_blocks finite=True cpu_std=15.09 mjw_std=17.01 MAE all=31.79 bg=33.66 OBJ=11.52 (obj 8.4% px) vflip=34.28
+Module _build_megakernel__locals___render_megakernel_cf3efe02 4472b4f load on device 'cuda:0' took 1398.64 ms  (compiled)
+  [asset] ycb_072-a_toy_airplane       finite=True cpu_std=14.08 mjw_std=16.33 MAE all=32.83 bg=33.66 OBJ=13.40 (obj 4.1% px) vflip=34.91
+  [asset] ycb_077_rubiks_cube          finite=True cpu_std=10.82 mjw_std=14.63 MAE all=32.97 bg=33.66 OBJ=10.70 (obj 3.0% px) vflip=33.79
+  [PASS] simulate akita_black_bowl           64 worlds remained finite for 200 steps
+  [PASS] simulate basket                     64 worlds remained finite for 200 steps
+  [PASS] simulate chefmate_8_frypan          64 worlds remained finite for 200 steps
+  [PASS] simulate glazed_rim_porcelain_ramekin 64 worlds remained finite for 200 steps
+  [PASS] simulate ycb_005_tomato_soup_can    64 worlds remained finite for 200 steps
+  [PASS] simulate ycb_048_hammer             64 worlds remained finite for 200 steps
+  [PASS] simulate ycb_050_medium_clamp       64 worlds remained finite for 200 steps
+  [PASS] simulate ycb_059_chain              64 worlds remained finite for 200 steps
+  [PASS] simulate ycb_065-b_cups             64 worlds remained finite for 200 steps
+  [PASS] simulate ycb_065-g_cups             64 worlds remained finite for 200 steps
+  [PASS] simulate ycb_065-h_cups             64 worlds remained finite for 200 steps
+  [PASS] simulate ycb_065-j_cups             64 worlds remained finite for 200 steps
+  [PASS] simulate ycb_070-a_colored_wood_blocks 64 worlds remained finite for 200 steps
+  [PASS] simulate ycb_072-a_toy_airplane     64 worlds remained finite for 200 steps
+  [PASS] simulate ycb_077_rubiks_cube        64 worlds remained finite for 200 steps
+  [PASS] render ycb_005_tomato_soup_can      both renderers OK; MAE 12.896170442286948 vs baseline max 40.1788908765653
+  [PASS] render ycb_048_hammer               both renderers OK; MAE 14.635220125786166 vs baseline max 40.1788908765653
+  [PASS] render ycb_050_medium_clamp         both renderers OK; MAE 5.93875968992248 vs baseline max 40.1788908765653
+  [PASS] render ycb_059_chain                both renderers OK; MAE 31.434139784946236 vs baseline max 40.1788908765653
+  [PASS] render ycb_065-b_cups               both renderers OK; MAE 4.709017889740781 vs baseline max 40.1788908765653
+  [PASS] render ycb_065-g_cups               both renderers OK; MAE 4.782791185729276 vs baseline max 40.1788908765653
+  [PASS] render ycb_065-h_cups               both renderers OK; MAE 5.231738035264484 vs baseline max 40.1788908765653
+  [PASS] render ycb_065-j_cups               both renderers OK; MAE 5.266988339364696 vs baseline max 40.1788908765653
+  [PASS] render ycb_070-a_colored_wood_blocks both renderers OK; MAE 11.519267822736031 vs baseline max 40.1788908765653
+  [PASS] render ycb_072-a_toy_airplane       both renderers OK; MAE 13.398120672601383 vs baseline max 40.1788908765653
+  [PASS] render ycb_077_rubiks_cube          both renderers OK; MAE 10.703252032520325 vs baseline max 40.1788908765653
+  [PASS] render akita_black_bowl             both renderers OK; MAE 40.1788908765653 vs baseline max 40.1788908765653
+  [PASS] render basket                       both renderers OK; MAE 30.061180185514107 vs baseline max 40.1788908765653
+  [PASS] render chefmate_8_frypan            both renderers OK; MAE 10.74517906336088 vs baseline max 40.1788908765653
+  [PASS] render glazed_rim_porcelain_ramekin both renderers OK; MAE 11.928605200945627 vs baseline max 40.1788908765653
+
+baseline floor (max over 4 LIBERO assets): 40.1788908765653
+wrote <lxc>/horizontal_runs/h1b3-20260918T115524Z/gate8_recover.json

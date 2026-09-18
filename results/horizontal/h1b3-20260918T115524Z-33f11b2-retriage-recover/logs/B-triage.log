@@ -1,0 +1,7 @@
+channels: {'ADMITTED_STANDARD': 55, 'QUARANTINE': 24, 'REJECTED': 6}
+tags: {'C2V_INTERIOR': 27, 'CAP_HIT': 10, 'ARTICULATED_CANDIDATE': 5, 'BBOX_INFLATION': 2}
+transitions: {'QUARANTINE->ADMITTED_STANDARD': 33, 'QUARANTINE->REJECTED': 6}
+B-H1 成立 {'ok': True, 'count': 55}
+B-H2 成立 {'ok': True, 'count': 10}
+B-H3 成立 {'ok': True, 'quarantine': 24, 'rejected': 6}
+B-H4 成立 {'ok': True, 'recovered': 33, 'reverse': 0}
