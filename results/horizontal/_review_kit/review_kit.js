@@ -210,3 +210,113 @@
     });
   });
 })();
+
+/* ---- 图片放大（2026-09-18 负责人要求：复核页的图必须能放大看） ----
+ * 任意 <img>（含 .rk-image）点击后全屏查看：滚轮缩放、拖拽平移、双击在
+ * 「适应窗口」与「1:1 原始像素」之间切换、Esc 或点背景关闭、← → 切换上一张
+ * 下一张。叠加图本身是 1920×1524，缩到 760 宽根本看不清细节，所以默认按
+ * 「适应窗口」打开，并允许放大到原始像素之上。
+ */
+(function () {
+  "use strict";
+
+  var box = null, stage = null, img = null, caption = null;
+  var gallery = [], index = 0;
+  var scale = 1, fitScale = 1, tx = 0, ty = 0, dragging = false, lastX = 0, lastY = 0;
+
+  function apply() {
+    img.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + scale + ")";
+    caption.textContent = (img.dataset.title || "") +
+      "　" + Math.round(scale * 100) + "%　（滚轮缩放 · 拖拽平移 · 双击 1:1 · ← → 换图 · Esc 关闭）";
+  }
+
+  function fit() {
+    var availW = stage.clientWidth - 24, availH = stage.clientHeight - 24;
+    var nw = img.naturalWidth || 1, nh = img.naturalHeight || 1;
+    fitScale = Math.min(availW / nw, availH / nh, 1);
+    scale = fitScale; tx = 0; ty = 0; apply();
+  }
+
+  function show(i) {
+    index = (i + gallery.length) % gallery.length;
+    var src = gallery[index];
+    img.dataset.title = src.alt || src.getAttribute("src") || "";
+    img.src = src.currentSrc || src.src;
+    if (img.complete) { fit(); } else { img.onload = fit; }
+  }
+
+  function build() {
+    box = document.createElement("div");
+    box.className = "rk-lightbox";
+    box.innerHTML =
+      '<div class="rk-lb-stage"><img class="rk-lb-img" alt=""></div>' +
+      '<div class="rk-lb-bar"><button type="button" class="rk-lb-prev">←</button>' +
+      '<span class="rk-lb-caption"></span>' +
+      '<button type="button" class="rk-lb-next">→</button>' +
+      '<button type="button" class="rk-lb-close">关闭</button></div>';
+    document.body.appendChild(box);
+    stage = box.querySelector(".rk-lb-stage");
+    img = box.querySelector(".rk-lb-img");
+    caption = box.querySelector(".rk-lb-caption");
+
+    box.addEventListener("click", function (e) {
+      if (e.target === box || e.target === stage) { close(); }
+    });
+    box.querySelector(".rk-lb-close").addEventListener("click", close);
+    box.querySelector(".rk-lb-prev").addEventListener("click", function () { show(index - 1); });
+    box.querySelector(".rk-lb-next").addEventListener("click", function () { show(index + 1); });
+
+    stage.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+      scale = Math.min(Math.max(scale * factor, fitScale * 0.5), 12);
+      apply();
+    }, { passive: false });
+
+    img.addEventListener("dblclick", function () {
+      scale = Math.abs(scale - 1) < 0.01 ? fitScale : 1;
+      tx = 0; ty = 0; apply();
+    });
+    img.addEventListener("mousedown", function (e) {
+      dragging = true; lastX = e.clientX; lastY = e.clientY; e.preventDefault();
+    });
+    window.addEventListener("mousemove", function (e) {
+      if (!dragging) { return; }
+      tx += e.clientX - lastX; ty += e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY; apply();
+    });
+    window.addEventListener("mouseup", function () { dragging = false; });
+    window.addEventListener("resize", function () { if (box.classList.contains("rk-open")) { fit(); } });
+    window.addEventListener("keydown", function (e) {
+      if (!box.classList.contains("rk-open")) { return; }
+      if (e.key === "Escape") { close(); }
+      else if (e.key === "ArrowLeft") { show(index - 1); }
+      else if (e.key === "ArrowRight") { show(index + 1); }
+      else if (e.key === "+" || e.key === "=") { scale = Math.min(scale * 1.2, 12); apply(); }
+      else if (e.key === "-") { scale = Math.max(scale / 1.2, fitScale * 0.5); apply(); }
+    });
+  }
+
+  function open(i) {
+    if (!box) { build(); }
+    box.classList.add("rk-open");
+    document.body.classList.add("rk-lb-lock");
+    show(i);
+  }
+
+  function close() {
+    box.classList.remove("rk-open");
+    document.body.classList.remove("rk-lb-lock");
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    gallery = Array.prototype.slice.call(document.querySelectorAll("img")).filter(function (node) {
+      return !node.closest(".rk-lightbox");
+    });
+    gallery.forEach(function (node, i) {
+      node.classList.add("rk-zoomable");
+      node.title = "点击放大";
+      node.addEventListener("click", function () { open(i); });
+    });
+  });
+})();
