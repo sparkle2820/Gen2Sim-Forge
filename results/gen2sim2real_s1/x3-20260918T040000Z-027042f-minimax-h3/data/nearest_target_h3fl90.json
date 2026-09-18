@@ -1,0 +1,120 @@
+{
+ "note": "PSNR on 512x320 RGB, black background; gt = MuJoCo renders of G01 at the 16 archived g90 orbit poses (6 deg apart)",
+ "gt_vs_gt0_i1_5_10_15": [
+  33.38657930814043,
+  30.1135524923234,
+  29.74713133413372,
+  30.04023341560211
+ ],
+ "gt_adjacent_6deg_i1_5_10_15": [
+  33.38657930814043,
+  32.48371585598771,
+  32.07590206431063,
+  31.9862580628655
+ ],
+ "gt_12deg_i0_5_10_13": [
+  31.586404208197724,
+  30.9412476387903,
+  30.99589683186981,
+  31.00999878068029
+ ],
+ "h3_frames": [
+  {
+   "frame": 0,
+   "nearest_gt": 0,
+   "psnr_own_target": 37.785717402530786,
+   "psnr_nearest": 37.785717402530786
+  },
+  {
+   "frame": 1,
+   "nearest_gt": 1,
+   "psnr_own_target": 36.8617269295354,
+   "psnr_nearest": 36.8617269295354
+  },
+  {
+   "frame": 2,
+   "nearest_gt": 2,
+   "psnr_own_target": 37.41967603749123,
+   "psnr_nearest": 37.41967603749123
+  },
+  {
+   "frame": 3,
+   "nearest_gt": 3,
+   "psnr_own_target": 36.713722786019204,
+   "psnr_nearest": 36.713722786019204
+  },
+  {
+   "frame": 4,
+   "nearest_gt": 4,
+   "psnr_own_target": 36.23953579236989,
+   "psnr_nearest": 36.23953579236989
+  },
+  {
+   "frame": 5,
+   "nearest_gt": 5,
+   "psnr_own_target": 35.759584159521374,
+   "psnr_nearest": 35.759584159521374
+  },
+  {
+   "frame": 6,
+   "nearest_gt": 6,
+   "psnr_own_target": 35.87366381630895,
+   "psnr_nearest": 35.87366381630895
+  },
+  {
+   "frame": 7,
+   "nearest_gt": 7,
+   "psnr_own_target": 34.211284420675554,
+   "psnr_nearest": 34.211284420675554
+  },
+  {
+   "frame": 8,
+   "nearest_gt": 8,
+   "psnr_own_target": 35.95450249855513,
+   "psnr_nearest": 35.95450249855513
+  },
+  {
+   "frame": 9,
+   "nearest_gt": 10,
+   "psnr_own_target": 33.899156729156445,
+   "psnr_nearest": 34.11781587695996
+  },
+  {
+   "frame": 10,
+   "nearest_gt": 10,
+   "psnr_own_target": 36.5182522897973,
+   "psnr_nearest": 36.5182522897973
+  },
+  {
+   "frame": 11,
+   "nearest_gt": 11,
+   "psnr_own_target": 34.92057154370204,
+   "psnr_nearest": 34.92057154370204
+  },
+  {
+   "frame": 12,
+   "nearest_gt": 12,
+   "psnr_own_target": 35.757801456436994,
+   "psnr_nearest": 35.757801456436994
+  },
+  {
+   "frame": 13,
+   "nearest_gt": 13,
+   "psnr_own_target": 36.591019498003966,
+   "psnr_nearest": 36.591019498003966
+  },
+  {
+   "frame": 14,
+   "nearest_gt": 14,
+   "psnr_own_target": 37.01458506970246,
+   "psnr_nearest": 37.01458506970246
+  },
+  {
+   "frame": 15,
+   "nearest_gt": 15,
+   "psnr_own_target": 37.00550593669253,
+   "psnr_nearest": 37.00550593669253
+  }
+ ],
+ "own_target_is_nearest": 15
+}

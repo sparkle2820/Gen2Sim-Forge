@@ -1,0 +1,39 @@
+{
+ "wall_s": 39.13342094421387,
+ "n_frames": 39,
+ "picked": [
+  0,
+  3,
+  5,
+  8,
+  10,
+  13,
+  15,
+  18,
+  20,
+  23,
+  25,
+  28,
+  30,
+  33,
+  35,
+  38
+ ],
+ "psnr_first_vs_given": 37.785717402530786,
+ "psnr_last_vs_given": 37.00550593669253,
+ "prompt": "Product turntable shot of a single tomato sauce can standing on a black background. The can does not move; the camera slowly orbits a quarter turn around it at constant height, keeping the can centered and fully in frame. Studio lighting, no other objects, no hands, no text overlays.",
+ "size": [
+  512,
+  320
+ ],
+ "length": 39,
+ "accel": "turbo_teacache",
+ "seed": 12345,
+ "job": {
+  "job_id": "57a185575a9447ea",
+  "status": "succeeded",
+  "mode": null,
+  "created_at": 1789719347.9070187
+ },
+ "note": "download link and its token stripped; the mp4 stays in the session scratchpad (h3/out_fl90/h3_fl90.mp4)"
+}
