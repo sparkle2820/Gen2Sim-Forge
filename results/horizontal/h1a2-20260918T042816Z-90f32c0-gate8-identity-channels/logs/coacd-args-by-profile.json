@@ -1,0 +1,51 @@
+{
+  "standard_0.05": [
+    "--threshold",
+    "0.05",
+    "--max-convex-hull",
+    "42",
+    "--mcts-max-depth",
+    "5",
+    "--mcts-nodes",
+    "40",
+    "--mcts-iterations",
+    "250",
+    "--pca",
+    "--seed",
+    "0",
+    "--repair-numerical-convexity"
+  ],
+  "thin_wall_0.01": [
+    "--threshold",
+    "0.01",
+    "--max-convex-hull",
+    "150",
+    "--mcts-max-depth",
+    "5",
+    "--mcts-nodes",
+    "40",
+    "--mcts-iterations",
+    "250",
+    "--pca",
+    "--seed",
+    "0",
+    "--repair-numerical-convexity"
+  ],
+  "complex_rigid_10": [
+    "--threshold",
+    "10",
+    "--max-convex-hull",
+    "80",
+    "--mcts-max-depth",
+    "5",
+    "--mcts-nodes",
+    "40",
+    "--mcts-iterations",
+    "250",
+    "--pca",
+    "--seed",
+    "0",
+    "--repair-numerical-convexity",
+    "--real-metric"
+  ]
+}

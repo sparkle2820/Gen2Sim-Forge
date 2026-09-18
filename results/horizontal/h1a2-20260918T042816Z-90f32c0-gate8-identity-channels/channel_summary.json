@@ -1,0 +1,270 @@
+{
+  "rules": {
+    "INTERACTIVE": "id starts with one of ('037', '059', '050', '051', '052')",
+    "THIN_WALL": "thickness_median/diagonal < 0.02",
+    "COMPLEX_RIGID": "solidity < 0.5 or components >= 3",
+    "SIMPLE_RIGID": "everything else"
+  },
+  "channels": {
+    "COMPLEX_RIGID": {
+      "count": 39,
+      "ids": [
+        "002_master_chef_can",
+        "005_tomato_soup_can",
+        "007_tuna_fish_can",
+        "008_pudding_box",
+        "009_gelatin_box",
+        "010_potted_meat_can",
+        "015_peach",
+        "016_pear",
+        "019_pitcher_base",
+        "022_windex_bottle",
+        "026_sponge",
+        "030_fork",
+        "031_spoon",
+        "032_knife",
+        "035_power_drill",
+        "038_padlock",
+        "040_large_marker",
+        "043_phillips_screwdriver",
+        "044_flat_screwdriver",
+        "048_hammer",
+        "053_mini_soccer_ball",
+        "061_foam_brick",
+        "063-a_marbles",
+        "070-a_colored_wood_blocks",
+        "071-b_nine_hole_peg_test",
+        "071-c_nine_hole_peg_test",
+        "071_nine_hole_peg_test",
+        "072-a_toy_airplane",
+        "072-b_toy_airplane",
+        "072-c_toy_airplane",
+        "072-d_toy_airplane",
+        "072-e_toy_airplane",
+        "073-a_lego_duplo",
+        "073-b_lego_duplo",
+        "073-c_lego_duplo",
+        "073-d_lego_duplo",
+        "073-e_lego_duplo",
+        "073-f_lego_duplo",
+        "077_rubiks_cube"
+      ]
+    },
+    "INTERACTIVE": {
+      "count": 7,
+      "ids": [
+        "037-a_scissors",
+        "037-b_scissors",
+        "037_scissors",
+        "050_medium_clamp",
+        "051_large_clamp",
+        "052_extra_large_clamp",
+        "059_chain"
+      ]
+    },
+    "SIMPLE_RIGID": {
+      "count": 20,
+      "ids": [
+        "003_cracker_box",
+        "004_sugar_box",
+        "006_mustard_bottle",
+        "011_banana",
+        "012_strawberry",
+        "013_apple",
+        "014_lemon",
+        "017_orange",
+        "018_plum",
+        "021_bleach_cleanser",
+        "036_wood_block",
+        "054_softball",
+        "055_baseball",
+        "056_tennis_ball",
+        "057_racquetball",
+        "058_golf_ball",
+        "062_dice",
+        "063-b_marbles",
+        "070-b_colored_wood_blocks",
+        "076_timer"
+      ]
+    },
+    "THIN_WALL": {
+      "count": 19,
+      "ids": [
+        "024_bowl",
+        "025_mug",
+        "027-a_skillet",
+        "027_skillet",
+        "028_skillet_lid",
+        "029_plate",
+        "033_spatula",
+        "042_adjustable_wrench",
+        "065-a_cups",
+        "065-b_cups",
+        "065-c_cups",
+        "065-d_cups",
+        "065-e_cups",
+        "065-f_cups",
+        "065-g_cups",
+        "065-h_cups",
+        "065-i_cups",
+        "065-j_cups",
+        "073-g_lego_duplo"
+      ]
+    }
+  },
+  "causes": {
+    "COACD_REPAIR_REFUSED": {
+      "count": 4,
+      "ids": [
+        "065-a_cups",
+        "065-d_cups",
+        "065-i_cups",
+        "073-f_lego_duplo"
+      ]
+    },
+    "COMPLEX_RIGID": {
+      "count": 37,
+      "ids": [
+        "002_master_chef_can",
+        "005_tomato_soup_can",
+        "007_tuna_fish_can",
+        "008_pudding_box",
+        "009_gelatin_box",
+        "010_potted_meat_can",
+        "015_peach",
+        "016_pear",
+        "019_pitcher_base",
+        "022_windex_bottle",
+        "026_sponge",
+        "030_fork",
+        "031_spoon",
+        "032_knife",
+        "035_power_drill",
+        "038_padlock",
+        "040_large_marker",
+        "043_phillips_screwdriver",
+        "044_flat_screwdriver",
+        "048_hammer",
+        "053_mini_soccer_ball",
+        "061_foam_brick",
+        "063-a_marbles",
+        "070-a_colored_wood_blocks",
+        "071-b_nine_hole_peg_test",
+        "071-c_nine_hole_peg_test",
+        "071_nine_hole_peg_test",
+        "072-a_toy_airplane",
+        "072-b_toy_airplane",
+        "072-c_toy_airplane",
+        "072-d_toy_airplane",
+        "073-a_lego_duplo",
+        "073-b_lego_duplo",
+        "073-c_lego_duplo",
+        "073-d_lego_duplo",
+        "073-e_lego_duplo",
+        "077_rubiks_cube"
+      ]
+    },
+    "INTERACTIVE": {
+      "count": 7,
+      "ids": [
+        "037-a_scissors",
+        "037-b_scissors",
+        "037_scissors",
+        "050_medium_clamp",
+        "051_large_clamp",
+        "052_extra_large_clamp",
+        "059_chain"
+      ]
+    },
+    "MJCF_DEGENERATE_PART": {
+      "count": 1,
+      "ids": [
+        "072-e_toy_airplane"
+      ]
+    },
+    "SIMPLE_RIGID": {
+      "count": 19,
+      "ids": [
+        "003_cracker_box",
+        "004_sugar_box",
+        "006_mustard_bottle",
+        "011_banana",
+        "012_strawberry",
+        "013_apple",
+        "014_lemon",
+        "017_orange",
+        "018_plum",
+        "021_bleach_cleanser",
+        "036_wood_block",
+        "054_softball",
+        "055_baseball",
+        "056_tennis_ball",
+        "057_racquetball",
+        "058_golf_ball",
+        "062_dice",
+        "063-b_marbles",
+        "070-b_colored_wood_blocks"
+      ]
+    },
+    "SOURCE_DEFECT": {
+      "count": 1,
+      "ids": [
+        "076_timer"
+      ]
+    },
+    "THIN_WALL": {
+      "count": 16,
+      "ids": [
+        "024_bowl",
+        "025_mug",
+        "027-a_skillet",
+        "027_skillet",
+        "028_skillet_lid",
+        "029_plate",
+        "033_spatula",
+        "042_adjustable_wrench",
+        "065-b_cups",
+        "065-c_cups",
+        "065-e_cups",
+        "065-f_cups",
+        "065-g_cups",
+        "065-h_cups",
+        "065-j_cups",
+        "073-g_lego_duplo"
+      ]
+    }
+  },
+  "cross_table": {
+    "COMPLEX_RIGID": {
+      "SANITY:c2v_interior": 13,
+      "PASS_CLEAN": 10,
+      "COACD_FAIL:ladder_exhausted": 6,
+      "SANITY:part_cap_hit": 4,
+      "COACD_NA:other": 2,
+      "ERROR:gate_failures": 2,
+      "SANITY:bbox_inflation_abs": 1,
+      "GATE_FAIL:watertight": 1
+    },
+    "INTERACTIVE": {
+      "PASS_CLEAN": 3,
+      "SANITY:part_cap_hit": 2,
+      "COACD_FAIL:ladder_exhausted": 1,
+      "COACD_NA:other": 1
+    },
+    "SIMPLE_RIGID": {
+      "SANITY:c2v_interior": 9,
+      "PASS_CLEAN": 9,
+      "GATE_FAIL:scale": 1,
+      "ERROR:gate_failures": 1
+    },
+    "THIN_WALL": {
+      "COACD_NA:thin_wall": 7,
+      "SANITY:part_cap_hit": 4,
+      "ERROR:gate_failures": 3,
+      "COACD_FAIL:ladder_exhausted": 2,
+      "GATE_FAIL:mass": 1,
+      "COACD_NA:other": 1,
+      "GATE_FAIL:watertight": 1
+    }
+  }
+}

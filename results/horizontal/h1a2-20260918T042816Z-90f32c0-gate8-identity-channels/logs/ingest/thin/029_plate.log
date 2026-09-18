@@ -1,0 +1,22 @@
+
+=== ycb_029_plate ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:249: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 10775 verts / 16384 faces  watertight=False  uv=True  extents=[0.2602, 0.2611, 0.0267]
+  ladder t=0.05 status=NOT_ADJUDICABLE parts=25 sym=REFUSED
+  coacd: 25 parts, OLD surface-Hausdorff 0.02149; SOLID REFUSED (fidelity could not be measured: containment test agrees with)
+  (old tool detail) normalized Hausdorff 0.02149 (7.94 mm)  [src->cand max 4.98 mm p95 3.84 | cand->src max 7.94 mm p95 5.06]
+  compiled: mass 0.0396958 kg  inertia [0.00035208, 0.00018456, 0.00017322]
+  settle: 4460 contacts, resting pen 0.0002 mm, impact 0.868 mm, col/vis offset 0.0206
+  incline: 0.0037 mm below / 16094.8 mm above atan(0.95)
+  [PASS] watertight  25 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.2611 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 1.91e-08
+  [FAIL] coacd       fidelity could not be measured: containment test agrees with known answers only 0.509 of the time (floor 0.9); outward 1.000 inward 0.018. The source is too open for a winding-number inside-test, so over-coverage cannot be separated from under-coverage on it. -- this is 'not adjudicable', NOT 'the asset is bad'
+  [PASS] collision   26 collidable / 1 visual geoms, margin 0, 4460 contacts while settling
+  [PASS] mass        0.0396958 kg, density 40.6 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 16094.8 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1a2-20260918T042816Z/thin/029_plate/identity_ledger.json
+
+ingested 1 / 1;  failures: 0;  rejected: 0
+  ycb_029_plate              gates 1-7: FAIL ['coacd']

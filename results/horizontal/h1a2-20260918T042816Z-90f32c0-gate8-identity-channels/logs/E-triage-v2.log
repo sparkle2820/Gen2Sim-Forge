@@ -1,0 +1,13 @@
+<lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/grouping.py:99: RuntimeWarning: invalid value encountered in cast
+  stacked = np.column_stack(stacked).round().astype(np.int64)
+channels: {'COMPLEX_RIGID': 39, 'INTERACTIVE': 7, 'SIMPLE_RIGID': 20, 'THIN_WALL': 19}
+causes: {'COACD_REPAIR_REFUSED': 4, 'COMPLEX_RIGID': 37, 'INTERACTIVE': 7, 'MJCF_DEGENERATE_PART': 1, 'SIMPLE_RIGID': 19, 'SOURCE_DEFECT': 1, 'THIN_WALL': 16}
+cross table:
+  COMPLEX_RIGID {'SANITY:c2v_interior': 13, 'PASS_CLEAN': 10, 'COACD_FAIL:ladder_exhausted': 6, 'SANITY:part_cap_hit': 4, 'COACD_NA:other': 2, 'ERROR:gate_failures': 2, 'SANITY:bbox_inflation_abs': 1, 'GATE_FAIL:watertight': 1}
+  INTERACTIVE {'PASS_CLEAN': 3, 'SANITY:part_cap_hit': 2, 'COACD_FAIL:ladder_exhausted': 1, 'COACD_NA:other': 1}
+  SIMPLE_RIGID {'SANITY:c2v_interior': 9, 'PASS_CLEAN': 9, 'GATE_FAIL:scale': 1, 'ERROR:gate_failures': 1}
+  THIN_WALL {'COACD_NA:thin_wall': 7, 'SANITY:part_cap_hit': 4, 'ERROR:gate_failures': 3, 'COACD_FAIL:ladder_exhausted': 2, 'GATE_FAIL:mass': 1, 'COACD_NA:other': 1, 'GATE_FAIL:watertight': 1}
+  E-H1 不成立 part_cap_hit / ladder_exhausted 的件壁厚比全部 <= 0.05
+  E-H2 成立 10 只杯子全部落进 THIN_WALL
+  E-H3 不成立 标准入库中 SIMPLE_RIGID >= 15
+  E-H4 成立 003_cracker_box 通道 = SIMPLE_RIGID

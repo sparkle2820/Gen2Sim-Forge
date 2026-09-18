@@ -1,0 +1,5 @@
+
+=== ycb_065-b_cups ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:249: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 8448 verts / 16384 faces  watertight=False  uv=True  extents=[0.061, 0.0609, 0.064]

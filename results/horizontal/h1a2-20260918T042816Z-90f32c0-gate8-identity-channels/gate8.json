@@ -1,0 +1,2236 @@
+{
+  "baseline": [
+    {
+      "body": "akita_black_bowl",
+      "world": "<lxc>/horizontal_runs/h1a2-20260918T042816Z/baseline_worlds/akita_black_bowl_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 1.0,
+      "qvel_absmax": 1.3355123655856005e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 18.82157761719596,
+      "mjwarp_std": 20.707382447518544,
+      "mae_identity": 33.844807942708336,
+      "mae_vflip": 35.38037109375,
+      "mae_object": 40.954394693200655,
+      "mae_background": 33.66597839235808,
+      "object_pixel_fraction": 0.0245361328125,
+      "cpu_mean": 2.6641438802083335,
+      "mjwarp_mean": 35.590250651041664,
+      "cpu_initial_std": 19.038031951766,
+      "role": "baseline"
+    },
+    {
+      "body": "basket",
+      "world": "<lxc>/horizontal_runs/h1a2-20260918T042816Z/baseline_worlds/basket_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999971985816956,
+      "qvel_absmax": 3.7634422369592357e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 37.40107140189953,
+      "mjwarp_std": 38.57137324546757,
+      "mae_identity": 33.271647135416664,
+      "mae_vflip": 46.770182291666664,
+      "mae_object": 30.258802502234133,
+      "mae_background": 33.658654177284944,
+      "object_pixel_fraction": 0.11383056640625,
+      "cpu_mean": 11.666300455729166,
+      "mjwarp_mean": 44.281575520833336,
+      "cpu_initial_std": 37.346789300986565,
+      "role": "baseline"
+    },
+    {
+      "body": "chefmate_8_frypan",
+      "world": "<lxc>/horizontal_runs/h1a2-20260918T042816Z/baseline_worlds/chefmate_8_frypan_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 1.0,
+      "qvel_absmax": 4.861979959969176e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 11.863246312925787,
+      "mjwarp_std": 13.765142541071445,
+      "mae_identity": 31.970194498697918,
+      "mae_vflip": 33.49639892578125,
+      "mae_object": 8.396099939061548,
+      "mae_background": 33.656921735339004,
+      "object_pixel_fraction": 0.0667724609375,
+      "cpu_mean": 2.90252685546875,
+      "mjwarp_mean": 34.354899088541664,
+      "cpu_initial_std": 11.8596161274716,
+      "role": "baseline"
+    },
+    {
+      "body": "glazed_rim_porcelain_ramekin",
+      "world": "<lxc>/horizontal_runs/h1a2-20260918T042816Z/baseline_worlds/glazed_rim_porcelain_ramekin_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 1.0,
+      "qvel_absmax": 3.422946292630513e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 16.387706564601537,
+      "mjwarp_std": 18.445078466820103,
+      "mae_identity": 33.395060221354164,
+      "mae_vflip": 35.75927734375,
+      "mae_object": 17.082706766917294,
+      "mae_background": 33.66426769243496,
+      "object_pixel_fraction": 0.0162353515625,
+      "cpu_mean": 1.9109293619791667,
+      "mjwarp_mean": 35.096883138020836,
+      "cpu_initial_std": 16.332208760141917,
+      "role": "baseline"
+    }
+  ],
+  "assets": [
+    {
+      "body": "ycb_008_pudding_box",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/008_pudding_box/ycb_008_pudding_box_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999858140945435,
+      "qvel_absmax": 0.5002292990684509,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 11.517540311040603,
+      "mjwarp_std": 14.89652985181489,
+      "mae_identity": 33.460693359375,
+      "mae_vflip": 34.497273763020836,
+      "mae_object": 24.65221318879856,
+      "mae_background": 33.66364866271204,
+      "object_pixel_fraction": 0.02252197265625,
+      "cpu_mean": 1.5392252604166667,
+      "mjwarp_mean": 34.358601888020836,
+      "cpu_initial_std": 11.443227742391828,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_009_gelatin_box",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/009_gelatin_box/ycb_009_gelatin_box_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999968409538269,
+      "qvel_absmax": 6.871149253129261e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 11.875140785597832,
+      "mjwarp_std": 15.208089712107183,
+      "mae_identity": 33.527058919270836,
+      "mae_vflip": 34.64453125,
+      "mae_object": 24.552812071330592,
+      "mae_background": 33.662164673812036,
+      "object_pixel_fraction": 0.01483154296875,
+      "cpu_mean": 1.23187255859375,
+      "mjwarp_mean": 34.336690266927086,
+      "cpu_initial_std": 11.851718138636965,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_014_lemon",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/014_lemon/ycb_014_lemon_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9994199275970459,
+      "qvel_absmax": 0.3267069458961487,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 10.229503669742444,
+      "mjwarp_std": 14.710074771008808,
+      "mae_identity": 33.47174072265625,
+      "mae_vflip": 34.479105631510414,
+      "mae_object": 9.16795865633075,
+      "mae_background": 33.66461601558495,
+      "object_pixel_fraction": 0.00787353515625,
+      "cpu_mean": 0.7123209635416666,
+      "mjwarp_mean": 34.130228678385414,
+      "cpu_initial_std": 10.32398474539121,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_016_pear",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/016_pear/ycb_016_pear_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 1.0,
+      "qvel_absmax": 0.1555144041776657,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 7.397068633954448,
+      "mjwarp_std": 13.692535618992869,
+      "mae_identity": 33.422078450520836,
+      "mae_vflip": 34.1455078125,
+      "mae_object": 12.047101449275361,
+      "mae_background": 33.664855967078196,
+      "object_pixel_fraction": 0.01123046875,
+      "cpu_mean": 0.59466552734375,
+      "mjwarp_mean": 33.998270670572914,
+      "cpu_initial_std": 7.474140843296329,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_017_orange",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/017_orange/ycb_017_orange_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9993309378623962,
+      "qvel_absmax": 0.015120445750653744,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 9.875577672641029,
+      "mjwarp_std": 14.382019214255664,
+      "mae_identity": 33.33819580078125,
+      "mae_vflip": 34.391825358072914,
+      "mae_object": 8.500782472613459,
+      "mae_background": 33.66534743264693,
+      "object_pixel_fraction": 0.01300048828125,
+      "cpu_mean": 0.86602783203125,
+      "mjwarp_mean": 34.135660807291664,
+      "cpu_initial_std": 10.010266391788603,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_026_sponge",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/026_sponge/ycb_026_sponge_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999982118606567,
+      "qvel_absmax": 1.2423731277522165e-05,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 15.581739252422192,
+      "mjwarp_std": 18.498408261574156,
+      "mae_identity": 33.552469889322914,
+      "mae_vflip": 35.776957194010414,
+      "mae_object": 24.951026856240127,
+      "mae_background": 33.6646880603475,
+      "object_pixel_fraction": 0.01287841796875,
+      "cpu_mean": 1.61090087890625,
+      "mjwarp_mean": 35.0447998046875,
+      "cpu_initial_std": 15.468342218258119,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_036_wood_block",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/036_wood_block/ycb_036_wood_block_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999998807907104,
+      "qvel_absmax": 2.5977107043217984e-07,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 17.857125541765658,
+      "mjwarp_std": 15.765556856824546,
+      "mae_identity": 31.10986328125,
+      "mae_vflip": 35.1104736328125,
+      "mae_object": 5.0096087851750175,
+      "mae_background": 33.657466336169364,
+      "object_pixel_fraction": 0.08892822265625,
+      "cpu_mean": 5.125406901041667,
+      "mjwarp_mean": 35.865315755208336,
+      "cpu_initial_std": 18.077234829989234,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_040_large_marker",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/040_large_marker/ycb_040_large_marker_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999717473983765,
+      "qvel_absmax": 0.4963182210922241,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 5.86656082896014,
+      "mjwarp_std": 13.623591929902762,
+      "mae_identity": 33.660725911458336,
+      "mae_vflip": 33.916951497395836,
+      "mae_object": 32.90588235294118,
+      "mae_background": 33.66466245372928,
+      "object_pixel_fraction": 0.00518798828125,
+      "cpu_mean": 0.32940673828125,
+      "mjwarp_mean": 33.867045084635414,
+      "cpu_initial_std": 6.191276437686823,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_044_flat_screwdriver",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/044_flat_screwdriver/ycb_044_flat_screwdriver_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9994041323661804,
+      "qvel_absmax": 1.1213308572769165,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 4.047163040919094,
+      "mjwarp_std": 12.615772581270106,
+      "mae_identity": 33.518961588541664,
+      "mae_vflip": 33.629964192708336,
+      "mae_object": 12.5625,
+      "mae_background": 33.663204686987875,
+      "object_pixel_fraction": 0.0068359375,
+      "cpu_mean": 0.2682698567708333,
+      "mjwarp_mean": 33.716593424479164,
+      "cpu_initial_std": 3.936841381028486,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_053_mini_soccer_ball",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/053_mini_soccer_ball/ycb_053_mini_soccer_ball_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.999769926071167,
+      "qvel_absmax": 0.2443077564239502,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 24.084076722118354,
+      "mjwarp_std": 23.493128770687562,
+      "mae_identity": 33.10009765625,
+      "mae_vflip": 38.6519775390625,
+      "mae_object": 18.675338753387532,
+      "mae_background": 33.662671486249394,
+      "object_pixel_fraction": 0.03753662109375,
+      "cpu_mean": 4.25665283203125,
+      "mjwarp_mean": 36.854105631510414,
+      "cpu_initial_std": 24.211546785480213,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_054_softball",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/054_softball/ycb_054_softball_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999768733978271,
+      "qvel_absmax": 0.3107195794582367,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 16.814624733350154,
+      "mjwarp_std": 18.702387944349915,
+      "mae_identity": 33.316914876302086,
+      "mae_vflip": 35.93414306640625,
+      "mae_object": 17.306590257879655,
+      "mae_background": 33.66537781935351,
+      "object_pixel_fraction": 0.02130126953125,
+      "cpu_mean": 2.0516560872395835,
+      "mjwarp_mean": 35.1192626953125,
+      "cpu_initial_std": 16.93051778996351,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_055_baseball",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/055_baseball/ycb_055_baseball_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999821782112122,
+      "qvel_absmax": 0.15542228519916534,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 16.066008859867257,
+      "mjwarp_std": 17.886263044167723,
+      "mae_identity": 33.419392903645836,
+      "mae_vflip": 35.693400065104164,
+      "mae_object": 15.702541106128551,
+      "mae_background": 33.66386155972197,
+      "object_pixel_fraction": 0.01361083984375,
+      "cpu_mean": 1.6772867838541667,
+      "mjwarp_mean": 34.908610026041664,
+      "cpu_initial_std": 16.311929725219144,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_056_tennis_ball",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/056_tennis_ball/ycb_056_tennis_ball_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999585151672363,
+      "qvel_absmax": 0.305677205324173,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 11.543012526132042,
+      "mjwarp_std": 15.4653436901489,
+      "mae_identity": 33.469746907552086,
+      "mae_vflip": 34.602193196614586,
+      "mae_object": 17.314625850340136,
+      "mae_background": 33.66534881805453,
+      "object_pixel_fraction": 0.011962890625,
+      "cpu_mean": 1.0463460286458333,
+      "mjwarp_mean": 34.352925618489586,
+      "cpu_initial_std": 11.566915913760598,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_057_racquetball",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/057_racquetball/ycb_057_racquetball_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9981532096862793,
+      "qvel_absmax": 0.5035147070884705,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 5.94575471315375,
+      "mjwarp_std": 12.81942495719078,
+      "mae_identity": 33.413533528645836,
+      "mae_vflip": 33.512736002604164,
+      "mae_object": 6.1644444444444435,
+      "mae_background": 33.665311486181274,
+      "object_pixel_fraction": 0.0091552734375,
+      "cpu_mean": 0.4705810546875,
+      "mjwarp_mean": 33.866536458333336,
+      "cpu_initial_std": 5.992577624231341,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_058_golf_ball",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/058_golf_ball/ycb_058_golf_ball_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9990293979644775,
+      "qvel_absmax": 0.3191123902797699,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 9.326275685649659,
+      "mjwarp_std": 14.397279259035384,
+      "mae_identity": 33.578043619791664,
+      "mae_vflip": 34.3543701171875,
+      "mae_object": 14.614035087719301,
+      "mae_background": 33.6664213882757,
+      "object_pixel_fraction": 0.004638671875,
+      "cpu_mean": 0.55291748046875,
+      "mjwarp_mean": 34.09771728515625,
+      "cpu_initial_std": 9.510610988771454,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_063-b_marbles",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/063-b_marbles/ycb_063-b_marbles_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9995765089988708,
+      "qvel_absmax": 0.07883699983358383,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 2.717813951546189,
+      "mjwarp_std": 12.392102588744693,
+      "mae_identity": 33.601826985677086,
+      "mae_vflip": 33.672383626302086,
+      "mae_object": 12.986928104575162,
+      "mae_background": 33.66619726933203,
+      "object_pixel_fraction": 0.00311279296875,
+      "cpu_mean": 0.11429850260416667,
+      "mjwarp_mean": 33.683003743489586,
+      "cpu_initial_std": 2.8810146644822563,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_071-c_nine_hole_peg_test",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/071-c_nine_hole_peg_test/ycb_071-c_nine_hole_peg_test_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.999416172504425,
+      "qvel_absmax": 1.3783953189849854,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 0.4349856783522309,
+      "mjwarp_std": 12.267877022651605,
+      "mae_identity": 33.655375162760414,
+      "mae_vflip": 33.65289306640625,
+      "mae_object": 16.4,
+      "mae_background": 33.66591344000652,
+      "object_pixel_fraction": 0.0006103515625,
+      "cpu_mean": 0.009908040364583334,
+      "mjwarp_mean": 33.659749348958336,
+      "cpu_initial_std": 0.43932897580153013,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_072-d_toy_airplane",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/072-d_toy_airplane/ycb_072-d_toy_airplane_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999979138374329,
+      "qvel_absmax": 6.168139861983946e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 2.944492488949636,
+      "mjwarp_std": 12.395256978414773,
+      "mae_identity": 33.577046712239586,
+      "mae_vflip": 33.63043212890625,
+      "mae_object": 11.656565656565657,
+      "mae_background": 33.66570658168893,
+      "object_pixel_fraction": 0.0040283203125,
+      "cpu_mean": 0.14955647786458334,
+      "mjwarp_mean": 33.7022705078125,
+      "cpu_initial_std": 3.11373226891952,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_002_master_chef_can",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999997615814209,
+      "qvel_absmax": 1.8174384877056582e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 15.01248204769007,
+      "mjwarp_std": 17.237285934782484,
+      "mae_identity": 32.68402099609375,
+      "mae_vflip": 34.553609212239586,
+      "mae_object": 13.907521578298397,
+      "mae_background": 33.66185063892635,
+      "object_pixel_fraction": 0.04949951171875,
+      "cpu_mean": 2.7042643229166665,
+      "mjwarp_mean": 34.879740397135414,
+      "cpu_initial_std": 14.746679055595651,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_003_cracker_box",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/003_cracker_box/ycb_003_cracker_box_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999952912330627,
+      "qvel_absmax": 0.10704702138900757,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 15.577886635714512,
+      "mjwarp_std": 16.937113614775875,
+      "mae_identity": 31.039143880208332,
+      "mae_vflip": 33.8541259765625,
+      "mae_object": 10.631494376004285,
+      "mae_background": 33.66372758375239,
+      "object_pixel_fraction": 0.11395263671875,
+      "cpu_mean": 4.375732421875,
+      "mjwarp_mean": 34.348958333333336,
+      "cpu_initial_std": 15.70062867366588,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_004_sugar_box",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/004_sugar_box/ycb_004_sugar_box_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999963045120239,
+      "qvel_absmax": 0.41441288590431213,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 16.0682741753734,
+      "mjwarp_std": 16.827192209236397,
+      "mae_identity": 32.497782389322914,
+      "mae_vflip": 35.668233235677086,
+      "mae_object": 11.935853379152348,
+      "mae_background": 33.65506199901146,
+      "object_pixel_fraction": 0.05328369140625,
+      "cpu_mean": 3.3547566731770835,
+      "mjwarp_mean": 35.2822265625,
+      "cpu_initial_std": 16.092160795388537,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_006_mustard_bottle",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/006_mustard_bottle/ycb_006_mustard_bottle_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999959468841553,
+      "qvel_absmax": 0.3807240426540375,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 16.139491410598605,
+      "mjwarp_std": 17.7294728604254,
+      "mae_identity": 32.845662434895836,
+      "mae_vflip": 35.687784830729164,
+      "mae_object": 10.310104529616726,
+      "mae_background": 33.66384145055872,
+      "object_pixel_fraction": 0.0350341796875,
+      "cpu_mean": 2.48162841796875,
+      "mjwarp_mean": 35.15081787109375,
+      "cpu_initial_std": 16.31837084175172,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_007_tuna_fish_can",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/007_tuna_fish_can/ycb_007_tuna_fish_can_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999991655349731,
+      "qvel_absmax": 6.138112894404912e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 6.828062375554024,
+      "mjwarp_std": 12.997892618287004,
+      "mae_identity": 33.424580891927086,
+      "mae_vflip": 33.849751790364586,
+      "mae_object": 17.039548022598872,
+      "mae_background": 33.66404508298242,
+      "object_pixel_fraction": 0.014404296875,
+      "cpu_mean": 0.77532958984375,
+      "mjwarp_mean": 33.995686848958336,
+      "cpu_initial_std": 6.809135417623323,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_010_potted_meat_can",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/010_potted_meat_can/ycb_010_potted_meat_can_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999971389770508,
+      "qvel_absmax": 1.946334850799758e-05,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 8.305846520463742,
+      "mjwarp_std": 13.375702070997768,
+      "mae_identity": 33.15655517578125,
+      "mae_vflip": 33.80194091796875,
+      "mae_object": 14.068396226415095,
+      "mae_background": 33.66365914786968,
+      "object_pixel_fraction": 0.02587890625,
+      "cpu_mean": 1.16778564453125,
+      "mjwarp_mean": 34.0308837890625,
+      "cpu_initial_std": 8.330318648600187,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_011_banana",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/011_banana/ycb_011_banana_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999969005584717,
+      "qvel_absmax": 0.08769244700670242,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 15.265076047199909,
+      "mjwarp_std": 17.921675819524665,
+      "mae_identity": 33.281840006510414,
+      "mae_vflip": 35.543314615885414,
+      "mae_object": 13.212121212121213,
+      "mae_background": 33.66635564402423,
+      "object_pixel_fraction": 0.018798828125,
+      "cpu_mean": 1.6274007161458333,
+      "mjwarp_mean": 34.813374837239586,
+      "cpu_initial_std": 15.359900436765768,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_012_strawberry",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/012_strawberry/ycb_012_strawberry_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9675186276435852,
+      "qvel_absmax": 1.0665454864501953,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 4.519826198937417,
+      "mjwarp_std": 12.707475806560161,
+      "mae_identity": 33.561136881510414,
+      "mae_vflip": 33.75091552734375,
+      "mae_object": 14.113636363636363,
+      "mae_background": 33.666155293732615,
+      "object_pixel_fraction": 0.00537109375,
+      "cpu_mean": 0.24796549479166666,
+      "mjwarp_mean": 33.74298095703125,
+      "cpu_initial_std": 4.6301947363920934,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_013_apple",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/013_apple/ycb_013_apple_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 1.0,
+      "qvel_absmax": 0.12289972603321075,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 7.860625053542351,
+      "mjwarp_std": 13.526619433584466,
+      "mae_identity": 33.2445068359375,
+      "mae_vflip": 33.907674153645836,
+      "mae_object": 6.683593750000001,
+      "mae_background": 33.66610863095239,
+      "object_pixel_fraction": 0.015625,
+      "cpu_mean": 0.7020263671875,
+      "mjwarp_mean": 33.858479817708336,
+      "cpu_initial_std": 7.902639803654899,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_015_peach",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/015_peach/ycb_015_peach_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9989101886749268,
+      "qvel_absmax": 0.008384482935070992,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 8.683882209214563,
+      "mjwarp_std": 14.131061038382896,
+      "mae_identity": 33.462239583333336,
+      "mae_vflip": 34.292805989583336,
+      "mae_object": 10.02127659574468,
+      "mae_background": 33.66572267027849,
+      "object_pixel_fraction": 0.00860595703125,
+      "cpu_mean": 0.6217854817708334,
+      "mjwarp_mean": 34.051066080729164,
+      "cpu_initial_std": 8.660574188699979,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_018_plum",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/018_plum/ycb_018_plum_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999979734420776,
+      "qvel_absmax": 1.4056840882403776e-05,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 2.782421050960527,
+      "mjwarp_std": 12.358050467351152,
+      "mae_identity": 33.49676513671875,
+      "mae_vflip": 33.561787923177086,
+      "mae_object": 8.151234567901234,
+      "mae_background": 33.66494634226264,
+      "object_pixel_fraction": 0.006591796875,
+      "cpu_mean": 0.19071451822916666,
+      "mjwarp_mean": 33.65606689453125,
+      "cpu_initial_std": 2.8108695849132346,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_019_pitcher_base",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/019_pitcher_base/ycb_019_pitcher_base_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999998211860657,
+      "qvel_absmax": 0.14165809750556946,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 14.964301828787736,
+      "mjwarp_std": 14.35292369971435,
+      "mae_identity": 30.575826009114582,
+      "mae_vflip": 32.519917805989586,
+      "mae_object": 4.024647887323943,
+      "mae_background": 33.65778837420527,
+      "object_pixel_fraction": 0.10400390625,
+      "cpu_mean": 4.412251790364583,
+      "mjwarp_mean": 34.6253662109375,
+      "cpu_initial_std": 14.814066892763805,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_021_bleach_cleanser",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/021_bleach_cleanser/ycb_021_bleach_cleanser_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999715089797974,
+      "qvel_absmax": 0.6517930626869202,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 21.359920320182667,
+      "mjwarp_std": 19.87246834118264,
+      "mae_identity": 32.246358235677086,
+      "mae_vflip": 37.563822428385414,
+      "mae_object": 10.824786324786324,
+      "mae_background": 33.65959661678595,
+      "object_pixel_fraction": 0.0618896484375,
+      "cpu_mean": 4.846842447916667,
+      "mjwarp_mean": 36.63873291015625,
+      "cpu_initial_std": 20.983434906960866,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_022_windex_bottle",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/022_windex_bottle/ycb_022_windex_bottle_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9951350688934326,
+      "qvel_absmax": 1.356425166130066,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 12.396743588124618,
+      "mjwarp_std": 15.320049956044574,
+      "mae_identity": 32.412089029947914,
+      "mae_vflip": 33.798970540364586,
+      "mae_object": 11.816079686944148,
+      "mae_background": 33.66142293001878,
+      "object_pixel_fraction": 0.05718994140625,
+      "cpu_mean": 2.2614339192708335,
+      "mjwarp_mean": 34.197611490885414,
+      "cpu_initial_std": 8.857754710733001,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_035_power_drill",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/035_power_drill/ycb_035_power_drill_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999995231628418,
+      "qvel_absmax": 7.693125553487334e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 10.798582936250511,
+      "mjwarp_std": 15.132339063441709,
+      "mae_identity": 32.794087727864586,
+      "mae_vflip": 33.802591959635414,
+      "mae_object": 10.781701444622794,
+      "mae_background": 33.66419220438637,
+      "object_pixel_fraction": 0.03802490234375,
+      "cpu_mean": 1.4569498697916667,
+      "mjwarp_mean": 33.900126139322914,
+      "cpu_initial_std": 10.855165782686202,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_043_phillips_screwdriver",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/043_phillips_screwdriver/ycb_043_phillips_screwdriver_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.99998939037323,
+      "qvel_absmax": 0.4915548264980316,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 5.093490822131367,
+      "mjwarp_std": 12.68263104496779,
+      "mae_identity": 33.4205322265625,
+      "mae_vflip": 33.608072916666664,
+      "mae_object": 11.306967984934085,
+      "mae_background": 33.66203903663027,
+      "object_pixel_fraction": 0.01080322265625,
+      "cpu_mean": 0.4301554361979167,
+      "mjwarp_mean": 33.736429850260414,
+      "cpu_initial_std": 5.097205967176867,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_061_foam_brick",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/061_foam_brick/ycb_061_foam_brick_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999934434890747,
+      "qvel_absmax": 2.1520365407923236e-05,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 2.920407046889872,
+      "mjwarp_std": 12.469095722446525,
+      "mae_identity": 33.203389485677086,
+      "mae_vflip": 33.242289225260414,
+      "mae_object": 4.407979407979409,
+      "mae_background": 33.665901808785534,
+      "object_pixel_fraction": 0.01580810546875,
+      "cpu_mean": 0.2878824869791667,
+      "mjwarp_mean": 33.426127115885414,
+      "cpu_initial_std": 2.914383611182553,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_070-b_colored_wood_blocks",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/070-b_colored_wood_blocks/ycb_070-b_colored_wood_blocks_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999997019767761,
+      "qvel_absmax": 4.650906703318469e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 1.737804211179429,
+      "mjwarp_std": 12.30143606859324,
+      "mae_identity": 33.59234619140625,
+      "mae_vflip": 33.602396647135414,
+      "mae_object": 5.689922480620155,
+      "mae_background": 33.6657691287763,
+      "object_pixel_fraction": 0.00262451171875,
+      "cpu_mean": 0.06998697916666667,
+      "mjwarp_mean": 33.65411376953125,
+      "cpu_initial_std": 1.7247688096876443,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_071-b_nine_hole_peg_test",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/071-b_nine_hole_peg_test/ycb_071-b_nine_hole_peg_test_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999994039535522,
+      "qvel_absmax": 8.12701000540983e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 18.64038794363141,
+      "mjwarp_std": 18.86632077508154,
+      "mae_identity": 32.8948974609375,
+      "mae_vflip": 36.480794270833336,
+      "mae_object": 11.558289396602229,
+      "mae_background": 33.66255664453579,
+      "object_pixel_fraction": 0.03472900390625,
+      "cpu_mean": 3.0898030598958335,
+      "mjwarp_mean": 35.753173828125,
+      "cpu_initial_std": 18.394526252834563,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_071_nine_hole_peg_test",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/071_nine_hole_peg_test/ycb_071_nine_hole_peg_test_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.999999463558197,
+      "qvel_absmax": 9.801078704185784e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 18.779363508850718,
+      "mjwarp_std": 19.06681733735829,
+      "mae_identity": 32.90087890625,
+      "mae_vflip": 36.538981119791664,
+      "mae_object": 12.469491525423729,
+      "mae_background": 33.664112954286445,
+      "object_pixel_fraction": 0.0360107421875,
+      "cpu_mean": 3.1448160807291665,
+      "mjwarp_mean": 35.7860107421875,
+      "cpu_initial_std": 18.68873933140702,
+      "role": "asset"
+    },
+    {
+      "body": "ycb_072-b_toy_airplane",
+      "world": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/072-b_toy_airplane/ycb_072-b_toy_airplane_world.xml",
+      "finite": true,
+      "nworld": 64,
+      "steps": 200,
+      "qpos_absmax": 0.9999992251396179,
+      "qvel_absmax": 9.17174565984169e-06,
+      "has_texture": true,
+      "has_uv": true,
+      "cpu_std": 11.072393580228375,
+      "mjwarp_std": 14.71294998954152,
+      "mae_identity": 33.201029459635414,
+      "mae_vflip": 34.46185302734375,
+      "mae_object": 8.839869281045752,
+      "mae_background": 33.66467636936601,
+      "object_pixel_fraction": 0.0186767578125,
+      "cpu_mean": 1.1445515950520833,
+      "mjwarp_mean": 34.214070638020836,
+      "cpu_initial_std": 11.075423955007814,
+      "role": "asset"
+    }
+  ],
+  "baseline_mae_max": 40.954394693200655,
+  "simulation_gate": {
+    "akita_black_bowl": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 1.0,
+        "qvel_absmax": 1.3355123655856005e-06
+      }
+    },
+    "basket": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999971985816956,
+        "qvel_absmax": 3.7634422369592357e-06
+      }
+    },
+    "chefmate_8_frypan": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 1.0,
+        "qvel_absmax": 4.861979959969176e-06
+      }
+    },
+    "glazed_rim_porcelain_ramekin": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 1.0,
+        "qvel_absmax": 3.422946292630513e-06
+      }
+    },
+    "ycb_008_pudding_box": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999858140945435,
+        "qvel_absmax": 0.5002292990684509
+      }
+    },
+    "ycb_009_gelatin_box": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999968409538269,
+        "qvel_absmax": 6.871149253129261e-06
+      }
+    },
+    "ycb_014_lemon": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9994199275970459,
+        "qvel_absmax": 0.3267069458961487
+      }
+    },
+    "ycb_016_pear": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 1.0,
+        "qvel_absmax": 0.1555144041776657
+      }
+    },
+    "ycb_017_orange": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9993309378623962,
+        "qvel_absmax": 0.015120445750653744
+      }
+    },
+    "ycb_026_sponge": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999982118606567,
+        "qvel_absmax": 1.2423731277522165e-05
+      }
+    },
+    "ycb_036_wood_block": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999998807907104,
+        "qvel_absmax": 2.5977107043217984e-07
+      }
+    },
+    "ycb_040_large_marker": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999717473983765,
+        "qvel_absmax": 0.4963182210922241
+      }
+    },
+    "ycb_044_flat_screwdriver": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9994041323661804,
+        "qvel_absmax": 1.1213308572769165
+      }
+    },
+    "ycb_053_mini_soccer_ball": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.999769926071167,
+        "qvel_absmax": 0.2443077564239502
+      }
+    },
+    "ycb_054_softball": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999768733978271,
+        "qvel_absmax": 0.3107195794582367
+      }
+    },
+    "ycb_055_baseball": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999821782112122,
+        "qvel_absmax": 0.15542228519916534
+      }
+    },
+    "ycb_056_tennis_ball": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999585151672363,
+        "qvel_absmax": 0.305677205324173
+      }
+    },
+    "ycb_057_racquetball": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9981532096862793,
+        "qvel_absmax": 0.5035147070884705
+      }
+    },
+    "ycb_058_golf_ball": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9990293979644775,
+        "qvel_absmax": 0.3191123902797699
+      }
+    },
+    "ycb_063-b_marbles": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9995765089988708,
+        "qvel_absmax": 0.07883699983358383
+      }
+    },
+    "ycb_071-c_nine_hole_peg_test": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.999416172504425,
+        "qvel_absmax": 1.3783953189849854
+      }
+    },
+    "ycb_072-d_toy_airplane": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999979138374329,
+        "qvel_absmax": 6.168139861983946e-06
+      }
+    },
+    "ycb_002_master_chef_can": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999997615814209,
+        "qvel_absmax": 1.8174384877056582e-06
+      }
+    },
+    "ycb_003_cracker_box": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999952912330627,
+        "qvel_absmax": 0.10704702138900757
+      }
+    },
+    "ycb_004_sugar_box": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999963045120239,
+        "qvel_absmax": 0.41441288590431213
+      }
+    },
+    "ycb_006_mustard_bottle": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999959468841553,
+        "qvel_absmax": 0.3807240426540375
+      }
+    },
+    "ycb_007_tuna_fish_can": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999991655349731,
+        "qvel_absmax": 6.138112894404912e-06
+      }
+    },
+    "ycb_010_potted_meat_can": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999971389770508,
+        "qvel_absmax": 1.946334850799758e-05
+      }
+    },
+    "ycb_011_banana": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999969005584717,
+        "qvel_absmax": 0.08769244700670242
+      }
+    },
+    "ycb_012_strawberry": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9675186276435852,
+        "qvel_absmax": 1.0665454864501953
+      }
+    },
+    "ycb_013_apple": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 1.0,
+        "qvel_absmax": 0.12289972603321075
+      }
+    },
+    "ycb_015_peach": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9989101886749268,
+        "qvel_absmax": 0.008384482935070992
+      }
+    },
+    "ycb_018_plum": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999979734420776,
+        "qvel_absmax": 1.4056840882403776e-05
+      }
+    },
+    "ycb_019_pitcher_base": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999998211860657,
+        "qvel_absmax": 0.14165809750556946
+      }
+    },
+    "ycb_021_bleach_cleanser": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999715089797974,
+        "qvel_absmax": 0.6517930626869202
+      }
+    },
+    "ycb_022_windex_bottle": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9951350688934326,
+        "qvel_absmax": 1.356425166130066
+      }
+    },
+    "ycb_035_power_drill": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999995231628418,
+        "qvel_absmax": 7.693125553487334e-06
+      }
+    },
+    "ycb_043_phillips_screwdriver": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.99998939037323,
+        "qvel_absmax": 0.4915548264980316
+      }
+    },
+    "ycb_061_foam_brick": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999934434890747,
+        "qvel_absmax": 2.1520365407923236e-05
+      }
+    },
+    "ycb_070-b_colored_wood_blocks": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999997019767761,
+        "qvel_absmax": 4.650906703318469e-06
+      }
+    },
+    "ycb_071-b_nine_hole_peg_test": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999994039535522,
+        "qvel_absmax": 8.12701000540983e-06
+      }
+    },
+    "ycb_071_nine_hole_peg_test": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.999999463558197,
+        "qvel_absmax": 9.801078704185784e-06
+      }
+    },
+    "ycb_072-b_toy_airplane": {
+      "passed": true,
+      "detail": "64 worlds remained finite for 200 steps",
+      "measured": {
+        "finite": true,
+        "nworld": 64,
+        "steps": 200,
+        "qpos_absmax": 0.9999992251396179,
+        "qvel_absmax": 9.17174565984169e-06
+      }
+    }
+  },
+  "render_gate": {
+    "ycb_008_pudding_box": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 24.65221318879856 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 11.517540311040603,
+        "mjwarp_image_std": 14.89652985181489,
+        "render_mae": 24.65221318879856,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_009_gelatin_box": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 24.552812071330592 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 11.875140785597832,
+        "mjwarp_image_std": 15.208089712107183,
+        "render_mae": 24.552812071330592,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_014_lemon": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 9.16795865633075 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 10.229503669742444,
+        "mjwarp_image_std": 14.710074771008808,
+        "render_mae": 9.16795865633075,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_016_pear": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 12.047101449275361 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 7.397068633954448,
+        "mjwarp_image_std": 13.692535618992869,
+        "render_mae": 12.047101449275361,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_017_orange": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 8.500782472613459 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 9.875577672641029,
+        "mjwarp_image_std": 14.382019214255664,
+        "render_mae": 8.500782472613459,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_026_sponge": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 24.951026856240127 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 15.581739252422192,
+        "mjwarp_image_std": 18.498408261574156,
+        "render_mae": 24.951026856240127,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_036_wood_block": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 5.0096087851750175 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 17.857125541765658,
+        "mjwarp_image_std": 15.765556856824546,
+        "render_mae": 5.0096087851750175,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_040_large_marker": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 32.90588235294118 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 5.86656082896014,
+        "mjwarp_image_std": 13.623591929902762,
+        "render_mae": 32.90588235294118,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_044_flat_screwdriver": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 12.5625 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 4.047163040919094,
+        "mjwarp_image_std": 12.615772581270106,
+        "render_mae": 12.5625,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_053_mini_soccer_ball": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 18.675338753387532 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 24.084076722118354,
+        "mjwarp_image_std": 23.493128770687562,
+        "render_mae": 18.675338753387532,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_054_softball": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 17.306590257879655 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 16.814624733350154,
+        "mjwarp_image_std": 18.702387944349915,
+        "render_mae": 17.306590257879655,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_055_baseball": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 15.702541106128551 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 16.066008859867257,
+        "mjwarp_image_std": 17.886263044167723,
+        "render_mae": 15.702541106128551,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_056_tennis_ball": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 17.314625850340136 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 11.543012526132042,
+        "mjwarp_image_std": 15.4653436901489,
+        "render_mae": 17.314625850340136,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_057_racquetball": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 6.1644444444444435 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 5.94575471315375,
+        "mjwarp_image_std": 12.81942495719078,
+        "render_mae": 6.1644444444444435,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_058_golf_ball": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 14.614035087719301 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 9.326275685649659,
+        "mjwarp_image_std": 14.397279259035384,
+        "render_mae": 14.614035087719301,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_063-b_marbles": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 12.986928104575162 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 2.717813951546189,
+        "mjwarp_image_std": 12.392102588744693,
+        "render_mae": 12.986928104575162,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_071-c_nine_hole_peg_test": {
+      "passed": false,
+      "detail": "cpu render has pixel std 0.4350 < 1.0: the object is a flat patch, which is what a missing UV or a failed material bind looks like",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 0.4349856783522309,
+        "mjwarp_image_std": 12.267877022651605,
+        "render_mae": 16.4,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_072-d_toy_airplane": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 11.656565656565657 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 2.944492488949636,
+        "mjwarp_image_std": 12.395256978414773,
+        "render_mae": 11.656565656565657,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_002_master_chef_can": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 13.907521578298397 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 15.01248204769007,
+        "mjwarp_image_std": 17.237285934782484,
+        "render_mae": 13.907521578298397,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_003_cracker_box": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 10.631494376004285 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 15.577886635714512,
+        "mjwarp_image_std": 16.937113614775875,
+        "render_mae": 10.631494376004285,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_004_sugar_box": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 11.935853379152348 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 16.0682741753734,
+        "mjwarp_image_std": 16.827192209236397,
+        "render_mae": 11.935853379152348,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_006_mustard_bottle": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 10.310104529616726 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 16.139491410598605,
+        "mjwarp_image_std": 17.7294728604254,
+        "render_mae": 10.310104529616726,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_007_tuna_fish_can": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 17.039548022598872 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 6.828062375554024,
+        "mjwarp_image_std": 12.997892618287004,
+        "render_mae": 17.039548022598872,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_010_potted_meat_can": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 14.068396226415095 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 8.305846520463742,
+        "mjwarp_image_std": 13.375702070997768,
+        "render_mae": 14.068396226415095,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_011_banana": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 13.212121212121213 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 15.265076047199909,
+        "mjwarp_image_std": 17.921675819524665,
+        "render_mae": 13.212121212121213,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_012_strawberry": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 14.113636363636363 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 4.519826198937417,
+        "mjwarp_image_std": 12.707475806560161,
+        "render_mae": 14.113636363636363,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_013_apple": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 6.683593750000001 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 7.860625053542351,
+        "mjwarp_image_std": 13.526619433584466,
+        "render_mae": 6.683593750000001,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_015_peach": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 10.02127659574468 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 8.683882209214563,
+        "mjwarp_image_std": 14.131061038382896,
+        "render_mae": 10.02127659574468,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_018_plum": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 8.151234567901234 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 2.782421050960527,
+        "mjwarp_image_std": 12.358050467351152,
+        "render_mae": 8.151234567901234,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_019_pitcher_base": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 4.024647887323943 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 14.964301828787736,
+        "mjwarp_image_std": 14.35292369971435,
+        "render_mae": 4.024647887323943,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_021_bleach_cleanser": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 10.824786324786324 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 21.359920320182667,
+        "mjwarp_image_std": 19.87246834118264,
+        "render_mae": 10.824786324786324,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_022_windex_bottle": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 11.816079686944148 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 12.396743588124618,
+        "mjwarp_image_std": 15.320049956044574,
+        "render_mae": 11.816079686944148,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_035_power_drill": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 10.781701444622794 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 10.798582936250511,
+        "mjwarp_image_std": 15.132339063441709,
+        "render_mae": 10.781701444622794,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_043_phillips_screwdriver": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 11.306967984934085 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 5.093490822131367,
+        "mjwarp_image_std": 12.68263104496779,
+        "render_mae": 11.306967984934085,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_061_foam_brick": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 4.407979407979409 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 2.920407046889872,
+        "mjwarp_image_std": 12.469095722446525,
+        "render_mae": 4.407979407979409,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_070-b_colored_wood_blocks": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 5.689922480620155 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 1.737804211179429,
+        "mjwarp_image_std": 12.30143606859324,
+        "render_mae": 5.689922480620155,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_071-b_nine_hole_peg_test": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 11.558289396602229 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 18.64038794363141,
+        "mjwarp_image_std": 18.86632077508154,
+        "render_mae": 11.558289396602229,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_071_nine_hole_peg_test": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 12.469491525423729 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 18.779363508850718,
+        "mjwarp_image_std": 19.06681733735829,
+        "render_mae": 12.469491525423729,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "ycb_072-b_toy_airplane": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 8.839869281045752 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 11.072393580228375,
+        "mjwarp_image_std": 14.71294998954152,
+        "render_mae": 8.839869281045752,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "akita_black_bowl": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 40.954394693200655 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 18.82157761719596,
+        "mjwarp_image_std": 20.707382447518544,
+        "render_mae": 40.954394693200655,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "basket": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 30.258802502234133 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 37.40107140189953,
+        "mjwarp_image_std": 38.57137324546757,
+        "render_mae": 30.258802502234133,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "chefmate_8_frypan": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 8.396099939061548 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 11.863246312925787,
+        "mjwarp_image_std": 13.765142541071445,
+        "render_mae": 8.396099939061548,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    },
+    "glazed_rim_porcelain_ramekin": {
+      "passed": true,
+      "detail": "both renderers OK; MAE 17.082706766917294 vs baseline max 40.954394693200655",
+      "measured": {
+        "has_texture": true,
+        "has_uv": true,
+        "cpu_image_std": 16.387706564601537,
+        "mjwarp_image_std": 18.445078466820103,
+        "render_mae": 17.082706766917294,
+        "baseline_mae_max": 40.954394693200655,
+        "baseline_assets": [
+          "akita_black_bowl",
+          "basket",
+          "chefmate_8_frypan",
+          "glazed_rim_porcelain_ramekin"
+        ]
+      }
+    }
+  },
+  "errors": [
+    [
+      "<lxc>/horizontal_runs/h1a2-20260918T042816Z/baseline_worlds/basin_faucet_base_world.xml",
+      "ValueError: Error: Error opening file '<home>/workspace/robosuite-master/robosuite/models/assets/textures/ceramic.png'"
+    ],
+    [
+      "<lxc>/horizontal_runs/h1a2-20260918T042816Z/baseline_worlds/basin_faucet_movable_world.xml",
+      "ValueError: Error: Error opening file '<home>/workspace/robosuite-master/robosuite/models/assets/textures/ceramic.png'"
+    ]
+  ],
+  "gate_baseline": true,
+  "gate_suite": {
+    "version": 3,
+    "semantic_sha256": "78867a9669f87b86be9fdbc760ac2dd4fe8ce8849c2228a5b3619d0bf128ef57"
+  },
+  "rig": {
+    "nworld": 64,
+    "steps": 200,
+    "mujoco_version": "3.13.0",
+    "mujoco_warp_version": "3.13.0",
+    "warp_version": "1.17.0",
+    "mjwarp_gl_clamp_order": 0,
+    "renderer": {
+      "implementation": "mujoco_warp.render",
+      "source_path": "<lxc>/miniconda3/envs/openvla-oft-mj313/lib/python3.10/site-packages/mujoco_warp/_src/render.py",
+      "source_sha256": "f80fed92e354ea5365ba14b1c66aa772087f4f39b07314cd46f7d348392a49ab"
+    },
+    "renderer_runtime_calls": {
+      "stock": 86,
+      "gl_clamp": 0
+    }
+  }
+}

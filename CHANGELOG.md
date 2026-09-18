@@ -2,6 +2,15 @@
 
 ## 2026-09-16
 
+### H1a-2 — gate 8 on the release set, one merged identity ledger, revised triage, two producer channels
+
+- Ran gate 8 (MJWarp parallel stepping + CPU/MJWarp render MAE) over release-001's 39 assets with LIBERO baselines: all 39 step `finite=True`, 38 PASS / 1 FAIL (`071-c_nine_hole_peg_test`), floor 40.954 measured from `akita_black_bowl` in the same run.
+- Merged the 85 per-asset H1b-2 ledgers into one fail-closed ledger: 79 merged, 6 INCOMPLETE (the six assets that never produced a manifest). Exactly one duplicate group — `037-a_scissors` and `037_scissors` share a geometry hash, visual sha and collision hash and differ only in MJCF — and the second is `REFUSED`, not silently accepted.
+- Revised triage splits cause from symptom and adds a prefilter: COMPLEX_RIGID 39 / SIMPLE_RIGID 20 / THIN_WALL 19 / INTERACTIVE 7. E-H2 and E-H4 hold; E-H1 (only 12/19 at thickness ratio ≤0.05) and E-H3 (9/22 SIMPLE_RIGID) fail, both with sensitivity tables.
+- Added `--coacd-profile {standard,thin_wall,complex_rigid}` to the YCB importer with `standard` byte-identical to the previous argument list (asserted by test). Thin-wall data: 8 assets reach the 0.01 rung and its median hull count is 150, so the current 42 cap does bind that class.
+- The complex-rigid data is degenerate: `--real-metric` takes its threshold in the mesh's own units (metres for YCB), so 20/10/5 returns exactly one hull for all 12 assets; the usable order is 0.02/0.01/0.005.
+- Review page with gate-8, duplicate-group and channel sections: `horizontal_review/h1a2-20260918T042816Z/index.html`; evidence: `results/horizontal/h1a2-20260918T042816Z-90f32c0-gate8-identity-channels/`.
+
 ### H0y — interpreter-independent gate hash, structured import rejections, review kit, release-001
 
 - Reverted `5ad4a27` and replaced the `ast.dump`-based gate-suite hash with a canonical AST form (`pipeline/assets/gate_suite_hash.py`, scheme `canonical-ast-v1`); the frozen v3 value `78867a96…` is identical on Python 3.10.20 and 3.13.13, and `b1a490d..HEAD` plus the pre-patch worktree all canonicalise to `a28ecd2c035cae45…`.

@@ -1,0 +1,20 @@
+033_spatula	thin_wall	0	26	ingested 1 / 1;  failures: 0;  rejected: 0
+029_plate	thin_wall	0	54	ingested 1 / 1;  failures: 0;  rejected: 0
+027_skillet	thin_wall	0	64	ingested 1 / 1;  failures: 0;  rejected: 0
+027-a_skillet	thin_wall	0	70	ingested 1 / 1;  failures: 0;  rejected: 0
+024_bowl	thin_wall	0	105	ingested 1 / 1;  failures: 0;  rejected: 0
+<lxc>/horizontal_runs/h1a2-20260918T042816Z/ingest_one.sh: line 8: 577365 Killed                  timeout 5400 nice -n 10 env -u PYTHONPATH <lxc>/venvs/cwmj-assets/bin/python pipeline/assets/ingest_ycb.py --ycb-root "$WORK/in/$id" --work "$WORK" --registry "$REG/$id/registry.json" --identity-ledger "$REG/$id/identity_ledger.json" --coacd-profile "$profile" --out "$REG/$id/manifest.json" > "$RUN/logs/ingest/$CH/$id.log" 2>&1
+065-b_cups	thin_wall	137	441	
+<lxc>/horizontal_runs/h1a2-20260918T042816Z/ingest_one.sh: line 8: 577024 Killed                  timeout 5400 nice -n 10 env -u PYTHONPATH <lxc>/venvs/cwmj-assets/bin/python pipeline/assets/ingest_ycb.py --ycb-root "$WORK/in/$id" --work "$WORK" --registry "$REG/$id/registry.json" --identity-ledger "$REG/$id/identity_ledger.json" --coacd-profile "$profile" --out "$REG/$id/manifest.json" > "$RUN/logs/ingest/$CH/$id.log" 2>&1
+065-a_cups	thin_wall	137	508	
+025_mug	thin_wall	0	1074	ingested 1 / 1;  failures: 0;  rejected: 0
+065-c_cups	thin_wall	0	1416	ingested 1 / 1;  failures: 0;  rejected: 0
+065-e_cups	thin_wall	0	1526	ingested 1 / 1;  failures: 0;  rejected: 0
+<lxc>/horizontal_runs/h1a2-20260918T042816Z/ingest_one.sh: line 8: 577619 Killed                  timeout 5400 nice -n 10 env -u PYTHONPATH <lxc>/venvs/cwmj-assets/bin/python pipeline/assets/ingest_ycb.py --ycb-root "$WORK/in/$id" --work "$WORK" --registry "$REG/$id/registry.json" --identity-ledger "$REG/$id/identity_ledger.json" --coacd-profile "$profile" --out "$REG/$id/manifest.json" > "$RUN/logs/ingest/$CH/$id.log" 2>&1
+065-d_cups	thin_wall	137	1746	
+065-g_cups	thin_wall	0	1297	ingested 1 / 1;  failures: 0;  rejected: 0
+073-g_lego_duplo	thin_wall	0	61	ingested 1 / 1;  failures: 0;  rejected: 0
+065-f_cups	thin_wall	0	1529	ingested 1 / 1;  failures: 0;  rejected: 0
+065-h_cups	thin_wall	0	975	ingested 1 / 1;  failures: 0;  rejected: 0
+065-i_cups	thin_wall	0	719	ingested 1 / 1;  failures: 0;  rejected: 0
+065-j_cups	thin_wall	0	589	ingested 1 / 1;  failures: 0;  rejected: 0

@@ -1,0 +1,25 @@
+
+=== ycb_065-i_cups ===
+<lxc>/cwmj-horizontal/pipeline/assets/ingest_ycb.py:249: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dest)
+  mesh: 8401 verts / 16384 faces  watertight=False  uv=True  extents=[0.0982, 0.098, 0.0756]
+<lxc>/venvs/cwmj-assets/lib/python3.13/site-packages/trimesh/triangles.py:659: RuntimeWarning: invalid value encountered in divide
+  v = (d1[is_ab] / (d1[is_ab] - d3[is_ab])).reshape((-1, 1))
+  ladder t=0.05 status=FAIL parts=96 sym=0.01707
+  ladder t=0.01 status=FAIL parts=150 sym=0.01377
+  coacd: 150 parts, OLD surface-Hausdorff 0.01601; SOLID under 0.00237 over 0.01377 sym 0.01377
+  (old tool detail) normalized Hausdorff 0.01601 (2.53 mm)  [src->cand max 2.53 mm p95 1.31 | cand->src max 2.17 mm p95 1.16]
+  compiled: mass 0.00898128 kg  inertia [1.396e-05, 1.248e-05, 1.244e-05]
+  settle: 4603 contacts, resting pen 0.0002 mm, impact 1.035 mm, col/vis offset 0.0049
+  incline: 0.0037 mm below / 15763.9 mm above atan(0.95)
+  [PASS] watertight  150 parts all watertight and convex
+  [PASS] scale       longest bbox edge 0.0982 m in [0.0316, 0.88]
+  [PASS] frame       up axis -> z, circumradius round-trip residual 1.58e-09
+  [FAIL] coacd       150 parts > cap 42
+  [PASS] collision   151 collidable / 1 visual geoms, margin 0, 4603 contacts while settling
+  [PASS] mass        0.00898128 kg, density 19.0 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15763.9 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1a2-20260918T042816Z/thin/065-i_cups/identity_ledger.json
+
+ingested 1 / 1;  failures: 0;  rejected: 0
+  ycb_065-i_cups             gates 1-7: FAIL ['coacd']
