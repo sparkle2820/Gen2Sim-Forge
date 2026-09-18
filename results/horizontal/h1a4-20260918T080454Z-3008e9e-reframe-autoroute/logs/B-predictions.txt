@@ -1,0 +1,6 @@
+B-H1: 4 件可加载的基线全部被取景（camera_fit_skipped 不出现在这 4 件上）
+B-H2: 39 件的物体像素占比全部 >= 1%（必要时靠兜底重渲达成），且最小值高于上轮的 0.055%
+B-H3: 39 件的 cpu_image_std 全部 >= 1.0
+B-H4: 044_flat_screwdriver 与 071-c_nine_hole_peg_test 都 PASS
+B-H5: 新的 floor 与 40.954 不同（基线这次被取景了）
+B-H6: 39 件中门禁 8 FAIL <= 2 件

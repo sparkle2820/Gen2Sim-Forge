@@ -1,0 +1,50 @@
+{
+  "065-b_cups": {
+    "rc": "0",
+    "seconds": 638.0,
+    "peak_kb": 35390816,
+    "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+    "triggered": true,
+    "reason": "part_cap_hit",
+    "thickness_ratio": 0.016602244676215645,
+    "routed_to": "thin_wall",
+    "standard_part_count": 42,
+    "standard_status": "PASS",
+    "routed_part_count": 72,
+    "routed_status": "FAIL",
+    "standard_profile": "standard",
+    "attempts": "t=0.05 PASS parts=42 [standard]; t=0.05 FAIL parts=72 [thin_wall]; t=0.01 REPAIR_REFUSED parts=0 [thin_wall]"
+  },
+  "050_medium_clamp": {
+    "rc": "0",
+    "seconds": 159.0,
+    "peak_kb": 4918068,
+    "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+    "triggered": true,
+    "reason": "part_cap_hit",
+    "thickness_ratio": 0.05128847872247237,
+    "routed_to": "complex_rigid",
+    "standard_part_count": 42,
+    "standard_status": "PASS",
+    "routed_part_count": 24,
+    "routed_status": "FAIL",
+    "standard_profile": "standard",
+    "attempts": "t=0.05 PASS parts=42 [standard]; t=0.02 FAIL parts=2 [complex_rigid]; t=0.01 FAIL parts=6 [complex_rigid]; t=0.005 FAIL parts=24 [complex_rigid]"
+  },
+  "008_pudding_box": {
+    "rc": "0",
+    "seconds": 23.0,
+    "peak_kb": 2689576,
+    "ingested": "ingested 1 / 1;  failures: 0;  rejected: 0",
+    "triggered": false,
+    "reason": null,
+    "thickness_ratio": null,
+    "routed_to": null,
+    "standard_part_count": 2,
+    "standard_status": "PASS",
+    "routed_part_count": null,
+    "routed_status": null,
+    "standard_profile": "standard",
+    "attempts": "t=0.05 PASS parts=2 [standard]"
+  }
+}

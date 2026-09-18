@@ -1,0 +1,4 @@
+008_pudding_box        rc=0 triggered=False -> None | std=2/PASS routed=None/None | peak=2.56 GiB | 23s
+050_medium_clamp       rc=0 triggered=True -> complex_rigid | std=42/PASS routed=24/FAIL | peak=4.69 GiB | 159s
+065-b_cups             rc=0 triggered=True -> thin_wall | std=42/PASS routed=72/FAIL | peak=33.75 GiB | 638s
+attempts: {"008_pudding_box": "t=0.05 PASS parts=2 [standard]", "050_medium_clamp": "t=0.05 PASS parts=42 [standard]; t=0.02 FAIL parts=2 [complex_rigid]; t=0.01 FAIL parts=6 [complex_rigid]; t=0.005 FAIL parts=24 [complex_rigid]", "065-b_cups": "t=0.05 PASS parts=42 [standard]; t=0.05 FAIL parts=72 [thin_wall]; t=0.01 REPAIR_REFUSED parts=0 [thin_wall]"}

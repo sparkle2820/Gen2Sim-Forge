@@ -2,6 +2,14 @@
 
 ## 2026-09-16
 
+### H1a-4 — field-of-view framing with a true AABB, routing by result, gate 8 re-run
+
+- `fit_probe_camera` now sizes the probe camera from the field of view (`--camera-fill 0.5`, `distance = diag / (2*fill*tan(fovy/2))`) using each geom's true `geom_aabb` corners instead of `geom_rbound`. `--camera-fit` is kept but deprecated and refused alongside `--camera-fill`.
+- The body lookup falls back to the world child that carries geoms, so the four loadable LIBERO baselines are now framed too (`camera_body_lookup=fallback` on all four), and the floor moves from 40.954 to **40.179**. A post-render segmentation check halves the distance once when the object covers <1% of the frame; it fired only for `044_flat_screwdriver`.
+- Gate 8 over the same 39 assets: **39 PASS / 0 FAIL** (H1a-3 had 1 FAIL), minimum object coverage 1.459% and minimum `cpu_std` 5.204. `044_flat_screwdriver` and `071-c_nine_hole_peg_test` both pass; B-H1–B-H6 all hold.
+- `--auto-route` re-runs the standard ladder once in `thin_wall` or `complex_rigid` when it hits the 42-hull cap or exhausts, decided by the RESULT (thickness ratio <0.02 picks thin wall) rather than by any descriptor. End-to-end: `065-b_cups` → thin_wall (72 hulls FAIL), `050_medium_clamp` → complex_rigid (24 hulls FAIL), `008_pudding_box` untouched at 2 hulls.
+- ycb-release-001 is updated from this run: **39 assets** in `assets` (`044_flat_screwdriver` reinstated from holds), 5 holds, `gate8: VERIFIED (H1a-4)`, and 273/273 stamp checks pass.
+
 ### H1a-3 — adaptive probe camera, corrected complex-rigid units, concavity proxy, release-001 signed
 
 - Added `--camera-fit K` to the render gate: the probe camera moves to `max(K * object_diagonal, 0.08) m` along its original direction and `K=0` leaves every byte untouched (tested). `071-c_nine_hole_peg_test` goes from `cpu_std` 0.435 to 1.330 and PASSes; `044_flat_screwdriver` becomes the new and only FAIL at 0.934, so 3 of the 5 camera predictions hold.

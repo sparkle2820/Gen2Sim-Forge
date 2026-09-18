@@ -1,0 +1,30 @@
+  [PASS] collision   73 collidable / 1 visual geoms, margin 0, 4447 contacts while settling
+  [PASS] mass        0.00387358 kg, density 25.9 kg/m^3, inertia realizable
+  [PASS] friction    mu=(0.95, 0.3, 0.1) from libero_convention; incline probe 0.004 mm below / 15542.7 mm above atan(mu)
+identity ledger: <lxc>/embodied-data/registry/ycb-h1a4-20260918T080454Z/065-b_cups/identity_ledger.json
+
+ingested 1 / 1;  failures: 0;  rejected: 0
+  ycb_065-b_cups             gates 1-7: FAIL ['coacd']
+	Command being timed: "env -u PYTHONPATH <lxc>/venvs/cwmj-assets/bin/python pipeline/assets/ingest_ycb.py --ycb-root <lxc>/embodied-data/derived/ycb/h1a4-20260918T080454Z/in/065-b_cups --work <lxc>/embodied-data/derived/ycb/h1a4-20260918T080454Z --registry <lxc>/embodied-data/registry/ycb-h1a4-20260918T080454Z/065-b_cups/registry.json --identity-ledger <lxc>/embodied-data/registry/ycb-h1a4-20260918T080454Z/065-b_cups/identity_ledger.json --auto-route --out <lxc>/embodied-data/registry/ycb-h1a4-20260918T080454Z/065-b_cups/manifest.json"
+	User time (seconds): 2870.94
+	System time (seconds): 24.78
+	Percent of CPU this job got: 454%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:37.31
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 35390816
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 8609384
+	Voluntary context switches: 11462
+	Involuntary context switches: 183638
+	Swaps: 0
+	File system inputs: 398201
+	File system outputs: 28756
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
