@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import pathlib
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,11 +41,26 @@ def test_thin_wall_profile_changes_only_threshold_and_cap():
 
 
 def test_complex_rigid_profile_adds_the_real_metric_flag():
-    args = IY.coacd_args_for(10, "complex_rigid")
-    assert args[:4] == ["--threshold", "10", "--max-convex-hull", "80"]
+    # Metres, not millimetres: --real-metric thresholds use the mesh's own
+    # units and the YCB meshes are in metres (H1a-2 used 20/10/5 and got one
+    # hull for every asset).
+    args = IY.coacd_args_for(0.01, "complex_rigid")
+    assert args[:4] == ["--threshold", "0.01", "--max-convex-hull", "80"]
     assert args[4:len(FROZEN_STANDARD_005)] == FROZEN_STANDARD_005[4:]
     assert args[-1] == "--real-metric"
-    assert IY.COACD_PROFILES["complex_rigid"]["ladder"] == (20, 10, 5)
+    assert IY.COACD_PROFILES["complex_rigid"]["ladder"] == (0.02, 0.01, 0.005)
+
+
+def test_cache_dir_is_unique_per_profile_but_standard_is_unchanged():
+    work, oid, threshold = pathlib.Path("/tmp/w"), "003_cracker_box", 0.05
+    standard = IY.coacd_cache_dir(work, oid, threshold)
+    # the historical path, byte for byte
+    assert standard == work / "coacd" / oid / "t0.05"
+    assert IY.coacd_cache_dir(work, oid, threshold, "standard") == standard
+    paths = {IY.coacd_cache_dir(work, oid, threshold, p)
+             for p in ("standard", "thin_wall", "complex_rigid")}
+    assert len(paths) == 3
+    assert standard in paths
 
 
 def test_only_the_three_declared_profiles_exist():

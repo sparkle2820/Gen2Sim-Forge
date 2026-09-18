@@ -181,12 +181,78 @@ def mjwarp_step_and_render(model, data, nworld, steps, width=128, height=128,
             "qvel_absmax": float(np.abs(qvel).max())}, img[0]
 
 
+def fit_probe_camera(model, data, body_name, k):
+    """Move the `probe` camera so its distance scales with the object.
+
+    This is DEVICE, not criterion: `check_render`'s thresholds are untouched and
+    K=0 returns an empty dict without touching a single byte of `model.cam_pos`,
+    so the previous behaviour is exactly reproducible.
+
+    The AABB is taken over the geoms of `body_name` and its descendants, from
+    `geom_xpos ± geom_rbound` on the initial state, with the `_floor` plane
+    excluded -- including it would make every object look the size of the room.
+    Only the distance along the original direction changes; `cam_quat` and any
+    `xyaxes` are left alone, so the camera keeps looking where it looked.
+    """
+    import mujoco
+    if not k:
+        return {}
+    info = {"camera_fit": float(k)}
+    bid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, body_name)
+    if bid < 0:
+        info["camera_fit_skipped"] = f"no body named {body_name!r}"
+        return info
+
+    def in_subtree(b):
+        while b > 0:
+            if b == bid:
+                return True
+            b = int(model.body_parentid[b])
+        return False
+
+    lo = np.full(3, np.inf)
+    hi = np.full(3, -np.inf)
+    n_used = 0
+    for gid in range(model.ngeom):
+        if not in_subtree(int(model.geom_bodyid[gid])):
+            continue
+        name = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, gid)
+        if name == "_floor":
+            continue
+        pos = np.asarray(data.geom_xpos[gid], dtype=float)
+        r = float(model.geom_rbound[gid])
+        lo = np.minimum(lo, pos - r)
+        hi = np.maximum(hi, pos + r)
+        n_used += 1
+    if not n_used or not np.all(np.isfinite(lo)):
+        info["camera_fit_skipped"] = "no geoms in the subtree"
+        return info
+    center = 0.5 * (lo + hi)
+    diag = float(np.linalg.norm(hi - lo))
+    cid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_CAMERA, "probe")
+    if cid < 0:
+        info["camera_fit_skipped"] = "no camera named 'probe'"
+        return info
+    p0 = np.asarray(model.cam_pos[cid], dtype=float).copy()
+    direction = p0 - center
+    norm = float(np.linalg.norm(direction))
+    if norm <= 0:
+        info["camera_fit_skipped"] = "camera sits at the object centre"
+        return info
+    p_new = center + direction / norm * max(float(k) * diag, 0.08)
+    model.cam_pos[cid] = p_new
+    info.update({"camera_fit_diag": diag, "camera_fit_geoms": n_used,
+                 "camera_fit_p0": p0.tolist(), "camera_fit_p_new": p_new.tolist()})
+    return info
+
+
 def measure_one(world_xml, body, nworld, steps, out_png=None,
-                gl_clamp_order=None):
+                gl_clamp_order=None, camera_fit=0.0):
     import mujoco
     model = mujoco.MjModel.from_xml_path(world_xml)
     data = mujoco.MjData(model)
     mujoco.mj_forward(model, data)
+    camera_info = fit_probe_camera(model, data, body, camera_fit)
     cpu = cpu_render(model, data)
     sim, warp_img = mjwarp_step_and_render(
         model, data, nworld, steps, gl_clamp_order=gl_clamp_order)
@@ -244,7 +310,7 @@ def measure_one(world_xml, body, nworld, steps, out_png=None,
             Image.fromarray(np.concatenate([cpu_after, warp_after], axis=1)).save(out_png)
         except Exception:
             pass
-    return {"body": body, "world": world_xml, **sim,
+    return {"body": body, "world": world_xml, **sim, **camera_info,
             "has_texture": bool(has_texture), "has_uv": bool(has_uv),
             "cpu_std": float(cpu_after.std()), "mjwarp_std": float(warp_after.std()),
             "mae_identity": mae_id, "mae_vflip": mae_vflip,
@@ -266,6 +332,8 @@ def main():
     ap.add_argument("--png-dir", default="")
     ap.add_argument("--gate-baseline", action="store_true",
                     help="also adjudicate each baseline row against this run's floor")
+    ap.add_argument("--camera-fit", type=float, default=0.0,
+                    help="probe-camera distance = max(K*object_diagonal, 0.08) m; 0 keeps the world file camera untouched")
     a = ap.parse_args()
     if not a.worlds and not a.baseline:
         ap.error("provide --worlds and/or --baseline")
@@ -293,7 +361,7 @@ def main():
                     os.makedirs(a.png_dir, exist_ok=True)
                 r = measure_one(
                     w, body_of(w), a.nworld, a.steps, png,
-                    gl_clamp_order=gl_clamp_order)
+                    gl_clamp_order=gl_clamp_order, camera_fit=a.camera_fit)
                 r["role"] = label
                 sink.append(r)
                 print(f"  [{label}] {r['body']:<28} finite={r['finite']} "
@@ -348,6 +416,7 @@ def main():
                "simulation_gate": simulation_verdicts,
                "render_gate": verdicts, "errors": errors,
                "gate_baseline": a.gate_baseline,
+               "camera_fit": a.camera_fit,
                "gate_suite": {"version": suite["version"],
                               "semantic_sha256": suite["actual_semantic_sha256"]},
                "rig": {"nworld": a.nworld, "steps": a.steps,

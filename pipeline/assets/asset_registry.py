@@ -1274,6 +1274,7 @@ def record_ingested_asset_identity(
     object_id_namespace: Optional[str] = None,
     canonical_object_id: Optional[str] = None,
     source_object_id: Optional[str] = None,
+    object_id_alias_of: Optional[str] = None,
 ) -> list[IdentityVerdict]:
     """Record one importer result in the unified identity ledger.
 
@@ -1282,6 +1283,11 @@ def record_ingested_asset_identity(
     A collision scheme and its CoACD derivation are separate claims: the former
     may be shared by multiple visual families, while the latter remains tied to
     the visual input that produced it.
+
+    ``object_id_alias_of`` is the caller's explicit acknowledgement that a new
+    canonical id is really the SAME object as one already in this geometry
+    family. Without it the ledger refuses the second id (fail closed); with it,
+    the id is recorded as an alias instead of a second asset.
     """
     obj = {
         "record_id": f"{record_prefix}:object",
@@ -1295,6 +1301,7 @@ def record_ingested_asset_identity(
         ("object_id_namespace", object_id_namespace),
         ("canonical_object_id", canonical_object_id),
         ("source_object_id", source_object_id),
+        ("object_id_alias_of", object_id_alias_of),
     ):
         if value is not None:
             obj[key] = value

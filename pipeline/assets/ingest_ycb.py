@@ -119,7 +119,12 @@ COACD_PROFILES = {
                  "real_metric": False},
     "thin_wall": {"ladder": (0.05, 0.01), "max_convex_hull": 150,
                   "real_metric": False},
-    "complex_rigid": {"ladder": (20, 10, 5), "max_convex_hull": 80,
+    # Fallback: the complex-rigid thresholds are in METRES, because that is the
+    # unit the YCB meshes are in: --real-metric takes its threshold in the
+    # mesh's own units, not millimetres. H1a-2 wrote 20/10/5 (i.e. twenty
+    # METRES) and every complex-rigid asset came back as a single hull, so that
+    # data is void; 0.02/0.01/0.005 is the same intent expressed in metres.
+    "complex_rigid": {"ladder": (0.02, 0.01, 0.005), "max_convex_hull": 80,
                       "real_metric": True},
 }
 
@@ -379,12 +384,25 @@ def compiled_mesh_extents(model, mesh_name: str) -> np.ndarray:
 
 
 
+def coacd_cache_dir(work: Path, ycb_id: str, threshold: float,
+                    profile: str = "standard") -> Path:
+    """Where a rung's decomposition is cached.
+
+    The threshold alone is NOT a unique key: `standard` at 0.05 (cap 42) and
+    `thin_wall` at 0.05 (cap 150) are different decompositions of the same
+    asset, and a bare `t0.05` lets whichever ran first satisfy the other.
+    `standard` keeps the historical path so existing caches stay valid.
+    """
+    suffix = "" if profile == "standard" else f"-{profile}"
+    return work / "coacd" / ycb_id / f"t{threshold:g}{suffix}"
+
+
 def _run_one_coacd(threshold: float, obj: Path, work: Path, ycb_id: str,
                    profile: str = "standard") -> dict:
     import coacd_solid_metrics as CSM
     from coacd_surface_metrics import measure_surface_hausdorff
 
-    root = work / "coacd" / ycb_id / f"t{threshold:g}"
+    root = coacd_cache_dir(work, ycb_id, threshold, profile)
     if not (root / "index.json").is_file():
         if root.exists():
             # A directory left behind by an interrupted run carries no index.json;
