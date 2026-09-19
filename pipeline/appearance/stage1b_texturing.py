@@ -144,7 +144,10 @@ def weld_for_cumesh(mesh):
     bounds_before = np.asarray(mesh.bounds, dtype=np.float64).copy()
 
     welded = mesh.copy()
-    welded.merge_vertices()
+    # merge by POSITION: a plain `merge_vertices()` keeps the vertices an exporter
+    # duplicated along each UV seam, and `manifold_edge_count` below then reports a
+    # closed mesh as open.  See `pipeline/assets/mesh_weld.py` for the measurement.
+    welded.merge_vertices(merge_tex=True, merge_norm=True)
 
     after = {
         "vertices": int(len(welded.vertices)),

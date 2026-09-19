@@ -52,9 +52,12 @@ def shape_stats(mesh) -> Dict[str, float]:
 
     m = mesh
     if not isinstance(m, trimesh.Trimesh):
-        m = trimesh.load(m, force="mesh", process=False)
-        if isinstance(m, trimesh.Scene):
-            m = trimesh.util.concatenate(tuple(m.geometry.values()))
+        # weld by position on load: the `is_watertight` test below picks mesh volume or
+        # convex-hull volume, and under a plain `merge_vertices()` every UV-seamed export
+        # fails it -- 0 of 40 LIBERO meshes read as watertight that way, 26 of 40 under
+        # this weld.  Falling back to the hull for a closed mesh is a silent 换分母.
+        from mesh_weld import load_welded
+        m = load_welded(m, concatenate_scene=True)
     v = np.asarray(m.vertices, dtype=np.float64)
     if len(v) < 4:
         raise ValueError("degenerate mesh: fewer than 4 vertices")

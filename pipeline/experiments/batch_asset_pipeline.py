@@ -241,6 +241,7 @@ def stage_physics(run_dir: Path, inventory_path: Path, ids, force: bool) -> int:
     inventory = {e["id"]: e for e in
                  json.loads(inventory_path.read_text(encoding="utf-8"))["assets"]}
     from libero_asset_mass import simulated_mass_kg
+    import mesh_weld
 
     def one(aid):
         imp_row = require_stage(run_dir, "import", aid)
@@ -248,11 +249,17 @@ def stage_physics(run_dir: Path, inventory_path: Path, ids, force: bool) -> int:
         out_dir = run_dir / "physics" / aid
         out_dir.mkdir(parents=True, exist_ok=True)
 
-        raw = trimesh.load(canonical, process=False, force="mesh")
-        raw.merge_vertices()
+        # `mesh_weld.load_welded` merges by POSITION.  A plain `merge_vertices()` keeps
+        # the vertices an exporter duplicated along every UV seam, so a closed mesh
+        # reports itself open: 0 of 40 LIBERO meshes read as watertight that way against
+        # 26 of 40 under this weld (`w5e…/data/libero47_weld.json`).  Everything below
+        # decides from `is_watertight` and `euler_number`, so the weld comes first.
+        raw = mesh_weld.load_welded(canonical)
         rec = {"source": str(canonical),
                "raw": {"faces": int(len(raw.faces)), "watertight": bool(raw.is_watertight),
-                       "euler": int(raw.euler_number)},
+                       "euler": int(raw.euler_number),
+                       **{k: v for k, v in mesh_weld.topology(raw).items()
+                          if k in ("boundary_edges", "nonmanifold_edges")}},
                "extents_mm": [float(v) * 1000 for v in (raw.bounds[1] - raw.bounds[0])]}
 
         wt, fill_info = watertight(raw, VOXEL_DIV)

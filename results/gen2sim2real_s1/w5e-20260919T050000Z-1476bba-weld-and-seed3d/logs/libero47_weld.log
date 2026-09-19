@@ -1,0 +1,46 @@
+found 40 candidate object meshes under 3 roots
+alphabet_soup                default: wt=False euler     35 boundary   2545 | position: wt=False euler      1 boundary      3  V 8237->6932
+chocolate_pudding            default: wt=False euler     33 boundary   2136 | position: wt=True  euler      2 boundary      0  V 10128->9029
+ketchup                      default: wt=False euler     16 boundary   1445 | position: wt=False euler      1 boundary      3  V 8506->7770
+macaroni_and_cheese          default: wt=False euler     11 boundary   1898 | position: wt=True  euler      2 boundary      0  V 11049->10091
+milk                         default: wt=False euler     39 boundary   2084 | position: wt=True  euler      2 boundary      0  V 8388->7309
+new_salad_dressing           default: wt=False euler     19 boundary   1846 | position: wt=True  euler      2 boundary      0  V 10747->9807
+orange_juice                 default: wt=False euler     44 boundary   2248 | position: wt=True  euler      2 boundary      0  V 11134->9968
+salad_dressing               default: wt=False euler     19 boundary   1846 | position: wt=True  euler      2 boundary      0  V 10747->9807
+tomato_sauce                 default: wt=False euler     69 boundary   3718 | position: wt=True  euler      2 boundary      0  V 16222->14296
+bbq_sauce                    default: wt=False euler     13 boundary   1334 | position: wt=True  euler      2 boundary      0  V 8725->8047
+butter                       default: wt=False euler     22 boundary   1639 | position: wt=False euler      1 boundary      3  V 8039->7200
+cream_cheese                 default: wt=False euler     11 boundary   1389 | position: wt=False euler      1 boundary      3  V 8824->8121
+popcorn                      default: wt=False euler     15 boundary   1840 | position: wt=True  euler      2 boundary      0  V 9926->8993
+akita_black_bowl             default: wt=False euler      2 boundary    566 | position: wt=True  euler      2 boundary      0  V 21546->21263
+basin_faucet_base            default: wt=False euler     51 boundary    676 | position: wt=False euler     -5 boundary    168  V 846->536
+basin_faucet_movable         default: wt=False euler     14 boundary    268 | position: wt=False euler      0 boundary     56  V 364->244
+basket                       default: wt=False euler    383 boundary  13146 | position: wt=True  euler    -52 boundary      0  V 40151->33143
+chefmate_8_frypan            default: wt=False euler      6 boundary    638 | position: wt=True  euler     -2 boundary      0  V 4985->4658
+glazed_rim_porcelain_ramekin default: wt=False euler      1 boundary    332 | position: wt=True  euler      2 boundary      0  V 8304->8139
+plate                        default: wt=False euler      3 boundary    312 | position: wt=False euler      4 boundary      0  V 1890->1733
+red_bowl                     default: wt=False euler      1 boundary    402 | position: wt=True  euler      2 boundary      0  V 7217->7017
+simple_rack                  default: wt=False euler     43 boundary   1834 | position: wt=True  euler     30 boundary      0  V 1834->904
+white_bowl                   default: wt=False euler      1 boundary    402 | position: wt=True  euler      2 boundary      0  V 7217->7017
+black_book                   default: wt=False euler     26 boundary   1092 | position: wt=False euler     26 boundary   1092  V 2912->2912
+bowl_drainer                 default: wt=False euler   -320 boundary   6760 | position: wt=True  euler     -6 boundary      0  V 10458->7392
+desk_caddy                   default: wt=False euler      5 boundary   1366 | position: wt=True  euler      2 boundary      0  V 13173->12487
+dining_set_group             default: wt=False euler      2 boundary    224 | position: wt=True  euler      6 boundary      0  V 922->814
+moka_pot                     default: wt=False euler     21 boundary    525 | position: wt=False euler      6 boundary    137  V 1002->793
+porcelain_mug                default: wt=False euler      1 boundary    472 | position: wt=True  euler      0 boundary      0  V 8559->8322
+red_coffee_mug               default: wt=False euler      1 boundary    386 | position: wt=True  euler      0 boundary      0  V 5806->5612
+white_storage_box            default: wt=False euler     -4 boundary    128 | position: wt=True  euler      8 boundary      0  V 284->232
+white_yellow_mug             default: wt=False euler      2 boundary    424 | position: wt=True  euler      0 boundary      0  V 4441->4227
+wine_bottle                  default: wt=False euler     10 boundary    320 | position: wt=True  euler      2 boundary      0  V 616->448
+wine_rack                    default: wt=False euler     14 boundary    647 | position: wt=False euler      6 boundary      7  V 639->311
+wine_rack_stand              default: wt=False euler      5 boundary    174 | position: wt=False euler      5 boundary    126  V 284->260
+wooden_cabinet_base          default: wt=False euler     42 boundary    244 | position: wt=False euler     27 boundary      0  V 263->96
+wooden_shelf                 default: wt=False euler     30 boundary    148 | position: wt=False euler     13 boundary      0  V 159->64
+wooden_tray                  default: wt=False euler     15 boundary    210 | position: wt=True  euler     30 boundary      0  V 210->120
+wooden_two_layer_shelf       default: wt=False euler     13 boundary     86 | position: wt=True  euler     10 boundary      0  V 86->40
+yellow_book                  default: wt=False euler     26 boundary   1092 | position: wt=False euler     26 boundary   1092  V 2912->2912
+
+=== watertight under the DEFAULT weld:  0 of 40
+=== watertight under the POSITION weld: 26 of 40
+=== closed genus-0 (Euler 2) under the position weld: 15 of 40
+wrote /root/libero47_weld.json

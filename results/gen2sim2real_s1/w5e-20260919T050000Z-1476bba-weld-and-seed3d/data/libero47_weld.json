@@ -1,0 +1,808 @@
+{
+ "n": 40,
+ "watertight_default_weld": 0,
+ "watertight_position_weld": 26,
+ "euler2_position_weld": 15,
+ "rows": [
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/alphabet_soup/textured.obj",
+   "name": "alphabet_soup",
+   "default_weld": {
+    "vertices": 8237,
+    "faces": 13859,
+    "watertight": false,
+    "euler": 35,
+    "boundary_edges": 2545,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 6932,
+    "faces": 13859,
+    "watertight": false,
+    "euler": 1,
+    "boundary_edges": 3,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/chocolate_pudding/textured.obj",
+   "name": "chocolate_pudding",
+   "default_weld": {
+    "vertices": 10128,
+    "faces": 18054,
+    "watertight": false,
+    "euler": 33,
+    "boundary_edges": 2136,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 9029,
+    "faces": 18054,
+    "watertight": true,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/ketchup/textured.obj",
+   "name": "ketchup",
+   "default_weld": {
+    "vertices": 8506,
+    "faces": 15535,
+    "watertight": false,
+    "euler": 16,
+    "boundary_edges": 1445,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 7770,
+    "faces": 15535,
+    "watertight": false,
+    "euler": 1,
+    "boundary_edges": 3,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/macaroni_and_cheese/textured.obj",
+   "name": "macaroni_and_cheese",
+   "default_weld": {
+    "vertices": 11049,
+    "faces": 20178,
+    "watertight": false,
+    "euler": 11,
+    "boundary_edges": 1898,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 10091,
+    "faces": 20178,
+    "watertight": true,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/milk/textured.obj",
+   "name": "milk",
+   "default_weld": {
+    "vertices": 8388,
+    "faces": 14614,
+    "watertight": false,
+    "euler": 39,
+    "boundary_edges": 2084,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 7309,
+    "faces": 14614,
+    "watertight": true,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/new_salad_dressing/textured.obj",
+   "name": "new_salad_dressing",
+   "default_weld": {
+    "vertices": 10747,
+    "faces": 19610,
+    "watertight": false,
+    "euler": 19,
+    "boundary_edges": 1846,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 9807,
+    "faces": 19610,
+    "watertight": true,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/orange_juice/textured.obj",
+   "name": "orange_juice",
+   "default_weld": {
+    "vertices": 11134,
+    "faces": 19932,
+    "watertight": false,
+    "euler": 44,
+    "boundary_edges": 2248,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 9968,
+    "faces": 19932,
+    "watertight": true,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/salad_dressing/textured.obj",
+   "name": "salad_dressing",
+   "default_weld": {
+    "vertices": 10747,
+    "faces": 19610,
+    "watertight": false,
+    "euler": 19,
+    "boundary_edges": 1846,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 9807,
+    "faces": 19610,
+    "watertight": true,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/textured.obj",
+   "name": "tomato_sauce",
+   "default_weld": {
+    "vertices": 16222,
+    "faces": 28588,
+    "watertight": false,
+    "euler": 69,
+    "boundary_edges": 3718,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 14296,
+    "faces": 28588,
+    "watertight": true,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/bbq_sauce/bbq_sauce.obj",
+   "name": "bbq_sauce",
+   "default_weld": {
+    "vertices": 8725,
+    "faces": 16090,
+    "watertight": false,
+    "euler": 13,
+    "boundary_edges": 1334,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 8047,
+    "faces": 16090,
+    "watertight": true,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/butter/butter.obj",
+   "name": "butter",
+   "default_weld": {
+    "vertices": 8039,
+    "faces": 14395,
+    "watertight": false,
+    "euler": 22,
+    "boundary_edges": 1639,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 7200,
+    "faces": 14395,
+    "watertight": false,
+    "euler": 1,
+    "boundary_edges": 3,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.obj",
+   "name": "cream_cheese",
+   "default_weld": {
+    "vertices": 8824,
+    "faces": 16237,
+    "watertight": false,
+    "euler": 11,
+    "boundary_edges": 1389,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 8121,
+    "faces": 16237,
+    "watertight": false,
+    "euler": 1,
+    "boundary_edges": 3,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/popcorn/popcorn.obj",
+   "name": "popcorn",
+   "default_weld": {
+    "vertices": 9926,
+    "faces": 17982,
+    "watertight": false,
+    "euler": 15,
+    "boundary_edges": 1840,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 8993,
+    "faces": 17982,
+    "watertight": true,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/akita_black_bowl.obj",
+   "name": "akita_black_bowl",
+   "default_weld": {
+    "vertices": 21546,
+    "faces": 42522,
+    "watertight": false,
+    "euler": 2,
+    "boundary_edges": 566,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 21263,
+    "faces": 42522,
+    "watertight": true,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basin_faucet_base/basin_faucet_base.obj",
+   "name": "basin_faucet_base",
+   "default_weld": {
+    "vertices": 846,
+    "faces": 914,
+    "watertight": false,
+    "euler": 51,
+    "boundary_edges": 676,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 536,
+    "faces": 914,
+    "watertight": false,
+    "euler": -5,
+    "boundary_edges": 168,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basin_faucet_movable/basin_faucet_movable.obj",
+   "name": "basin_faucet_movable",
+   "default_weld": {
+    "vertices": 364,
+    "faces": 432,
+    "watertight": false,
+    "euler": 14,
+    "boundary_edges": 268,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 244,
+    "faces": 432,
+    "watertight": false,
+    "euler": 0,
+    "boundary_edges": 56,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/basket/basket.obj",
+   "name": "basket",
+   "default_weld": {
+    "vertices": 40151,
+    "faces": 66390,
+    "watertight": false,
+    "euler": 383,
+    "boundary_edges": 13146,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 33143,
+    "faces": 66390,
+    "watertight": true,
+    "euler": -52,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/chefmate_8_frypan/chefmate_8_frypan.obj",
+   "name": "chefmate_8_frypan",
+   "default_weld": {
+    "vertices": 4985,
+    "faces": 9320,
+    "watertight": false,
+    "euler": 6,
+    "boundary_edges": 638,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 4658,
+    "faces": 9320,
+    "watertight": true,
+    "euler": -2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/glazed_rim_porcelain_ramekin.obj",
+   "name": "glazed_rim_porcelain_ramekin",
+   "default_weld": {
+    "vertices": 8304,
+    "faces": 16274,
+    "watertight": false,
+    "euler": 1,
+    "boundary_edges": 332,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 8139,
+    "faces": 16274,
+    "watertight": true,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/plate/model.obj",
+   "name": "plate",
+   "default_weld": {
+    "vertices": 1890,
+    "faces": 3464,
+    "watertight": false,
+    "euler": 3,
+    "boundary_edges": 312,
+    "nonmanifold_edges": 2
+   },
+   "position_weld": {
+    "vertices": 1733,
+    "faces": 3464,
+    "watertight": false,
+    "euler": 4,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 3
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/red_bowl/model.obj",
+   "name": "red_bowl",
+   "default_weld": {
+    "vertices": 7217,
+    "faces": 14030,
+    "watertight": false,
+    "euler": 1,
+    "boundary_edges": 402,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 7017,
+    "faces": 14030,
+    "watertight": true,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/simple_rack/simple_rack.obj",
+   "name": "simple_rack",
+   "default_weld": {
+    "vertices": 1834,
+    "faces": 1748,
+    "watertight": false,
+    "euler": 43,
+    "boundary_edges": 1834,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 904,
+    "faces": 1748,
+    "watertight": true,
+    "euler": 30,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_scanned_objects/white_bowl/model.obj",
+   "name": "white_bowl",
+   "default_weld": {
+    "vertices": 7217,
+    "faces": 14030,
+    "watertight": false,
+    "euler": 1,
+    "boundary_edges": 402,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 7017,
+    "faces": 14030,
+    "watertight": true,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/black_book/black_book.obj",
+   "name": "black_book",
+   "default_weld": {
+    "vertices": 2912,
+    "faces": 4680,
+    "watertight": false,
+    "euler": 26,
+    "boundary_edges": 1092,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 2912,
+    "faces": 4680,
+    "watertight": false,
+    "euler": 26,
+    "boundary_edges": 1092,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/bowl_drainer/bowl_drainer.obj",
+   "name": "bowl_drainer",
+   "default_weld": {
+    "vertices": 10458,
+    "faces": 14796,
+    "watertight": false,
+    "euler": -320,
+    "boundary_edges": 6760,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 7392,
+    "faces": 14796,
+    "watertight": true,
+    "euler": -6,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/desk_caddy/desk_caddy.obj",
+   "name": "desk_caddy",
+   "default_weld": {
+    "vertices": 13173,
+    "faces": 24970,
+    "watertight": false,
+    "euler": 5,
+    "boundary_edges": 1366,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 12487,
+    "faces": 24970,
+    "watertight": true,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/dining_set_group/dining_set_utensils.obj",
+   "name": "dining_set_group",
+   "default_weld": {
+    "vertices": 922,
+    "faces": 1616,
+    "watertight": false,
+    "euler": 2,
+    "boundary_edges": 224,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 814,
+    "faces": 1616,
+    "watertight": true,
+    "euler": 6,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/moka_pot/moka_pot_body.obj",
+   "name": "moka_pot",
+   "default_weld": {
+    "vertices": 1002,
+    "faces": 1437,
+    "watertight": false,
+    "euler": 21,
+    "boundary_edges": 525,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 793,
+    "faces": 1437,
+    "watertight": false,
+    "euler": 6,
+    "boundary_edges": 137,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug.obj",
+   "name": "porcelain_mug",
+   "default_weld": {
+    "vertices": 8559,
+    "faces": 16644,
+    "watertight": false,
+    "euler": 1,
+    "boundary_edges": 472,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 8322,
+    "faces": 16644,
+    "watertight": true,
+    "euler": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/red_coffee_mug/red_coffee_mug.obj",
+   "name": "red_coffee_mug",
+   "default_weld": {
+    "vertices": 5806,
+    "faces": 11224,
+    "watertight": false,
+    "euler": 1,
+    "boundary_edges": 386,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 5612,
+    "faces": 11224,
+    "watertight": true,
+    "euler": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/white_storage_box/white_storage_box.obj",
+   "name": "white_storage_box",
+   "default_weld": {
+    "vertices": 284,
+    "faces": 448,
+    "watertight": false,
+    "euler": -4,
+    "boundary_edges": 128,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 232,
+    "faces": 448,
+    "watertight": true,
+    "euler": 8,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/white_yellow_mug/white_yellow_mug.obj",
+   "name": "white_yellow_mug",
+   "default_weld": {
+    "vertices": 4441,
+    "faces": 8454,
+    "watertight": false,
+    "euler": 2,
+    "boundary_edges": 424,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 4227,
+    "faces": 8454,
+    "watertight": true,
+    "euler": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle_red_cork.obj",
+   "name": "wine_bottle",
+   "default_weld": {
+    "vertices": 616,
+    "faces": 892,
+    "watertight": false,
+    "euler": 10,
+    "boundary_edges": 320,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 448,
+    "faces": 892,
+    "watertight": true,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack/wine_rack_planes.obj",
+   "name": "wine_rack",
+   "default_weld": {
+    "vertices": 639,
+    "faces": 603,
+    "watertight": false,
+    "euler": 14,
+    "boundary_edges": 647,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 311,
+    "faces": 603,
+    "watertight": false,
+    "euler": 6,
+    "boundary_edges": 7,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack_stand/wine_rack_stand.obj",
+   "name": "wine_rack_stand",
+   "default_weld": {
+    "vertices": 284,
+    "faces": 384,
+    "watertight": false,
+    "euler": 5,
+    "boundary_edges": 174,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 260,
+    "faces": 384,
+    "watertight": false,
+    "euler": 5,
+    "boundary_edges": 126,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_cabinet_base/wooden_cabinet_base.obj",
+   "name": "wooden_cabinet_base",
+   "default_weld": {
+    "vertices": 263,
+    "faces": 198,
+    "watertight": false,
+    "euler": 42,
+    "boundary_edges": 244,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 96,
+    "faces": 198,
+    "watertight": false,
+    "euler": 27,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 34
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_shelf/wooden_shelf.obj",
+   "name": "wooden_shelf",
+   "default_weld": {
+    "vertices": 159,
+    "faces": 110,
+    "watertight": false,
+    "euler": 30,
+    "boundary_edges": 148,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 64,
+    "faces": 110,
+    "watertight": false,
+    "euler": 13,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 8
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_tray/wooden_tray.obj",
+   "name": "wooden_tray",
+   "default_weld": {
+    "vertices": 210,
+    "faces": 180,
+    "watertight": false,
+    "euler": 15,
+    "boundary_edges": 210,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 120,
+    "faces": 180,
+    "watertight": true,
+    "euler": 30,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/wooden_two_layer_shelf/wooden_two_layer_shelf.obj",
+   "name": "wooden_two_layer_shelf",
+   "default_weld": {
+    "vertices": 86,
+    "faces": 60,
+    "watertight": false,
+    "euler": 13,
+    "boundary_edges": 86,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 40,
+    "faces": 60,
+    "watertight": true,
+    "euler": 10,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  {
+   "path": "/root/openvla-oft/LIBERO/libero/libero/assets/turbosquid_objects/yellow_book/yellow_book.obj",
+   "name": "yellow_book",
+   "default_weld": {
+    "vertices": 2912,
+    "faces": 4680,
+    "watertight": false,
+    "euler": 26,
+    "boundary_edges": 1092,
+    "nonmanifold_edges": 0
+   },
+   "position_weld": {
+    "vertices": 2912,
+    "faces": 4680,
+    "watertight": false,
+    "euler": 26,
+    "boundary_edges": 1092,
+    "nonmanifold_edges": 0
+   }
+  }
+ ]
+}
