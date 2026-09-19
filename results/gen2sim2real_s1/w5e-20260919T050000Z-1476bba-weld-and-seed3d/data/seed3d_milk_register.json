@@ -1,0 +1,116 @@
+{
+ "rows": [
+  {
+   "tag": "sd42",
+   "file": "/root/seed3d_milk/milk_seed42.glb",
+   "align_s": 38.4,
+   "icp_cost": 1.6783664300299963e-09,
+   "metres_per_unit_box": 0.19849233775877012,
+   "raw_watertight": true,
+   "raw_euler": 2,
+   "raw_faces": 999742,
+   "aligned_extents_mm": [
+    74.4874108967924,
+    198.70877734923164,
+    75.99830784980614
+   ],
+   "benchmark_extents_mm": [
+    72.1546,
+    190.3578,
+    73.26214
+   ],
+   "bench_to_gen_mm": {
+    "mean": 2.230553493419204,
+    "p99": 13.08768170858533,
+    "max": 15.820914740540818
+   },
+   "gen_to_bench_mm": {
+    "mean": 2.4928471162881882,
+    "p99": 9.550512539160486,
+    "max": 14.65012879512991
+   }
+  },
+  {
+   "tag": "sd43",
+   "file": "/root/seed3d_milk/milk_seed43.glb",
+   "align_s": 38.3,
+   "icp_cost": 7.34898774707199e-09,
+   "metres_per_unit_box": 0.19270033098290404,
+   "raw_watertight": true,
+   "raw_euler": 2,
+   "raw_faces": 999572,
+   "aligned_extents_mm": [
+    72.58912999937098,
+    192.97113778942204,
+    74.40907500433411
+   ],
+   "benchmark_extents_mm": [
+    72.1546,
+    190.3578,
+    73.26214
+   ],
+   "bench_to_gen_mm": {
+    "mean": 5.879006065021586,
+    "p99": 29.18156003495019,
+    "max": 35.400175922796315
+   },
+   "gen_to_bench_mm": {
+    "mean": 3.803358086074174,
+    "p99": 21.67516532217227,
+    "max": 29.287967020852573
+   }
+  },
+  {
+   "tag": "sd44",
+   "file": "/root/seed3d_milk/milk_seed44.glb",
+   "align_s": 37.2,
+   "icp_cost": 2.689905100290904e-09,
+   "metres_per_unit_box": 0.19451284439928657,
+   "raw_watertight": true,
+   "raw_euler": 2,
+   "raw_faces": 999788,
+   "aligned_extents_mm": [
+    75.47144713615731,
+    195.44217410764625,
+    75.86386079403444
+   ],
+   "benchmark_extents_mm": [
+    72.1546,
+    190.3578,
+    73.26214
+   ],
+   "bench_to_gen_mm": {
+    "mean": 1.1485336087893079,
+    "p99": 5.274716854928057,
+    "max": 8.897969148143831
+   },
+   "gen_to_bench_mm": {
+    "mean": 2.5144852897339076,
+    "p99": 9.0917940520872,
+    "max": 19.142215756304164
+   }
+  }
+ ],
+ "arms": [
+  [
+   "benchmark",
+   "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/milk/textured.obj",
+   0.01
+  ],
+  [
+   "sd42",
+   "/root/seed3d_milk/milk_seed42.glb",
+   0.19849233775877012
+  ],
+  [
+   "sd43",
+   "/root/seed3d_milk/milk_seed43.glb",
+   0.19270033098290404
+  ],
+  [
+   "sd44",
+   "/root/seed3d_milk/milk_seed44.glb",
+   0.19451284439928657
+  ]
+ ]
+}

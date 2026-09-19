@@ -1,0 +1,254 @@
+[
+ {
+  "tag": "benchmark",
+  "source": "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/milk/textured.obj",
+  "raw": {
+   "faces": 14614,
+   "watertight": true,
+   "euler": 2,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0
+  },
+  "debris_path_considered": false,
+  "repair": {
+   "applied": false,
+   "why": "already watertight as loaded"
+  },
+  "coacd": {
+   "hulls": 2,
+   "seconds": 2.8
+  },
+  "final": {
+   "faces": 14614,
+   "watertight": true,
+   "euler": 2,
+   "volume_cm3": 796.3023198138824,
+   "mass_kg": 0.07963023198138823
+  },
+  "extents_mm": [
+   72.1546,
+   190.3578,
+   73.26214
+  ],
+  "total_s": 3.7
+ },
+ {
+  "tag": "t2_42",
+  "source": "/root/w5d_trellis_milk/milk_seed42.glb",
+  "raw": {
+   "faces": 936396,
+   "watertight": false,
+   "euler": -20,
+   "boundary_edges": 6,
+   "nonmanifold_edges": 224
+  },
+  "debris_path_considered": false,
+  "repair": {
+   "applied": true,
+   "voxel_div": 128,
+   "pitch_m": 0.001735259942657598,
+   "shell": false,
+   "volume_fraction_of_bbox": 0.536152709478169
+  },
+  "coacd": {
+   "hulls": 11,
+   "seconds": 33.3
+  },
+  "final": {
+   "faces": 132540,
+   "watertight": true,
+   "euler": 2,
+   "volume_cm3": 563.0909898060177,
+   "mass_kg": 0.05630909898060177
+  },
+  "extents_mm": [
+   74.61617753427672,
+   76.35143747693432,
+   199.5548934056238
+  ],
+  "total_s": 38.6
+ },
+ {
+  "tag": "t2_43",
+  "source": "/root/w5d_trellis_milk/milk_seed43.glb",
+  "raw": {
+   "faces": 932336,
+   "watertight": false,
+   "euler": 268,
+   "boundary_edges": 6,
+   "nonmanifold_edges": 866
+  },
+  "debris_path_considered": false,
+  "repair": {
+   "applied": true,
+   "voxel_div": 128,
+   "pitch_m": 0.0017444635954213979,
+   "shell": false,
+   "volume_fraction_of_bbox": 0.8672512474193838
+  },
+  "coacd": {
+   "hulls": 2,
+   "seconds": 3.9
+  },
+  "final": {
+   "faces": 47416,
+   "watertight": true,
+   "euler": 18,
+   "volume_cm3": 869.0441047757937,
+   "mass_kg": 0.08690441047757938
+  },
+  "extents_mm": [
+   200.61331347346075,
+   75.01193460312011,
+   71.52300741227732
+  ],
+  "total_s": 8.9
+ },
+ {
+  "tag": "t2_44",
+  "source": "/root/w5d_trellis_milk/milk_seed44.glb",
+  "raw": {
+   "faces": 941705,
+   "watertight": false,
+   "euler": 73,
+   "boundary_edges": 9,
+   "nonmanifold_edges": 905
+  },
+  "debris_path_considered": false,
+  "repair": {
+   "applied": true,
+   "voxel_div": 128,
+   "pitch_m": 0.0017436017259924508,
+   "shell": false,
+   "volume_fraction_of_bbox": 0.8542434545915939
+  },
+  "coacd": {
+   "hulls": 2,
+   "seconds": 3.6
+  },
+  "final": {
+   "faces": 45294,
+   "watertight": true,
+   "euler": 2,
+   "volume_cm3": 838.564463051793,
+   "mass_kg": 0.0838564463051793
+  },
+  "extents_mm": [
+   200.51419848913181,
+   74.97487421767539,
+   68.00046731370558
+  ],
+  "total_s": 8.6
+ },
+ {
+  "tag": "hy_42",
+  "source": "/root/hy3d_milk/milk_seed42.glb",
+  "raw": {
+   "faces": 511356,
+   "watertight": false,
+   "euler": 3,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 2
+  },
+  "debris_path_considered": true,
+  "debris": {
+   "components": 2,
+   "kept": 1,
+   "dropped_faces": 2,
+   "dropped_fraction": 3.911169517909245e-06
+  },
+  "repair": {
+   "applied": false,
+   "why": "watertight after dropping 2 debris faces"
+  },
+  "coacd": {
+   "hulls": 1,
+   "seconds": 2.8
+  },
+  "final": {
+   "faces": 511354,
+   "watertight": true,
+   "euler": 2,
+   "volume_cm3": 796.9717852081907,
+   "mass_kg": 0.07969717852081908
+  },
+  "extents_mm": [
+   192.23042954558522,
+   75.75755112891922,
+   67.93396393653487
+  ],
+  "total_s": 4.8
+ },
+ {
+  "tag": "hy_43",
+  "source": "/root/hy3d_milk/milk_seed43.glb",
+  "raw": {
+   "faces": 531216,
+   "watertight": true,
+   "euler": 0,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0
+  },
+  "debris_path_considered": false,
+  "repair": {
+   "applied": false,
+   "why": "already watertight as loaded"
+  },
+  "coacd": {
+   "hulls": 2,
+   "seconds": 28.4
+  },
+  "final": {
+   "faces": 531216,
+   "watertight": true,
+   "euler": 0,
+   "volume_cm3": 773.6818472523495,
+   "mass_kg": 0.07736818472523495
+  },
+  "extents_mm": [
+   194.08647874190532,
+   73.05266354696099,
+   68.6156736281687
+  ],
+  "total_s": 30.1
+ },
+ {
+  "tag": "hy_44",
+  "source": "/root/hy3d_milk/milk_seed44.glb",
+  "raw": {
+   "faces": 492692,
+   "watertight": false,
+   "euler": 3,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 2
+  },
+  "debris_path_considered": true,
+  "debris": {
+   "components": 2,
+   "kept": 1,
+   "dropped_faces": 2,
+   "dropped_fraction": 4.059331184594027e-06
+  },
+  "repair": {
+   "applied": false,
+   "why": "watertight after dropping 2 debris faces"
+  },
+  "coacd": {
+   "hulls": 1,
+   "seconds": 2.8
+  },
+  "final": {
+   "faces": 492690,
+   "watertight": true,
+   "euler": 2,
+   "volume_cm3": 728.5872302648028,
+   "mass_kg": 0.07285872302648028
+  },
+  "extents_mm": [
+   184.9298563826294,
+   69.30358494877076,
+   69.51527508553596
+  ],
+  "total_s": 4.8
+ }
+]

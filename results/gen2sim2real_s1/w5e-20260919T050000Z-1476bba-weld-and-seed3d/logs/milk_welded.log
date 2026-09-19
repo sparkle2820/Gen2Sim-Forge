@@ -1,0 +1,36 @@
+arms: ['benchmark', 't2_42', 't2_43', 't2_44', 'hy_42', 'hy_43', 'hy_44']
+
+t2_42      raw   936396 faces  wt=False euler=-20    boundary=6      nonmanifold=224  
+           voxel repair 1/128 -> wt=True euler=2
+t2_42      ->  132540 faces  vol  563.09 cm^3  mass 0.05631 kg  11 hulls  39s
+
+t2_43      raw   932336 faces  wt=False euler=268    boundary=6      nonmanifold=866  
+           voxel repair 1/128 -> wt=True euler=18
+t2_43      ->   47416 faces  vol  869.04 cm^3  mass 0.08690 kg  2 hulls  9s
+
+t2_44      raw   941705 faces  wt=False euler=73     boundary=9      nonmanifold=905  
+           voxel repair 1/128 -> wt=True euler=2
+t2_44      ->   45294 faces  vol  838.56 cm^3  mass 0.08386 kg  2 hulls  9s
+
+hy_42      raw   511356 faces  wt=False euler=3      boundary=0      nonmanifold=2    
+           debris: 2 components, dropped 2 faces (0.0004%) -> watertight
+hy_42      ->  511354 faces  vol  796.97 cm^3  mass 0.07970 kg  1 hulls  5s
+
+hy_43      raw   531216 faces  wt=True  euler=0      boundary=0      nonmanifold=0    
+hy_43      ->  531216 faces  vol  773.68 cm^3  mass 0.07737 kg  2 hulls  30s
+
+hy_44      raw   492692 faces  wt=False euler=3      boundary=0      nonmanifold=2    
+           debris: 2 components, dropped 2 faces (0.0004%) -> watertight
+hy_44      ->  492690 faces  vol  728.59 cm^3  mass 0.07286 kg  1 hulls  5s
+
+arm         repaired  volume_cm3    mass_kg   hulls   euler
+benchmark         no      796.30    0.07963       2       2
+t2_42            yes      563.09    0.05631      11       2
+t2_43            yes      869.04    0.08690       2      18
+t2_44            yes      838.56    0.08386       2       2
+hy_42             no      796.97    0.07970       1       2
+hy_43             no      773.68    0.07737       2       0
+hy_44             no      728.59    0.07286       1       2
+TRELLIS.2  survived 3/3, volume spread 305.95 cm^3 = 40.4% of mean 756.90 cm^3
+Hunyuan3D  survived 3/3, volume spread 68.38 cm^3 = 8.9% of mean 766.41 cm^3
+=== MILK WELD RERUN DONE

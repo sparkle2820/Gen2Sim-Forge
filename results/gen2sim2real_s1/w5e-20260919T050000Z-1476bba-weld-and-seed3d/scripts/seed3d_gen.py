@@ -125,9 +125,32 @@ def main() -> int:
         ext = (re.search(r"\.(glb|obj|zip|usdz?|fbx)", u, re.I) or [".bin"])[0]
         dst = os.path.join(args.out, "%s_seed%s%s"
                            % (args.name, args.seed if args.seed is not None else "x", ext))
-        with urllib.request.urlopen(u, timeout=600) as r, open(dst, "wb") as f:
-            f.write(r.read())
-        print("downloaded %s (%.1f MB)" % (dst, os.path.getsize(dst) / 1e6), flush=True)
+        # retry and verify: two of the first three downloads wrote a zero-byte file while
+        # the task itself had succeeded, and the step that consumed them only checked that
+        # the path existed.  A download is done when it has bytes and the archive opens.
+        for attempt in range(1, 5):
+            try:
+                with urllib.request.urlopen(u, timeout=900) as r, open(dst, "wb") as f:
+                    f.write(r.read())
+            except Exception as exc:  # noqa: BLE001
+                print("  attempt %d failed: %s" % (attempt, exc), flush=True)
+                continue
+            size = os.path.getsize(dst)
+            if size == 0:
+                print("  attempt %d wrote 0 bytes" % attempt, flush=True)
+                continue
+            if ext.lower() == ".zip":
+                import zipfile
+                if not zipfile.is_zipfile(dst):
+                    print("  attempt %d: not a readable zip (%d bytes)" % (attempt, size),
+                          flush=True)
+                    continue
+            print("downloaded %s (%.1f MB) on attempt %d" % (dst, size / 1e6, attempt),
+                  flush=True)
+            break
+        else:
+            print("DOWNLOAD FAILED for task %s after 4 attempts" % job, flush=True)
+            return 1
     return 0
 
 

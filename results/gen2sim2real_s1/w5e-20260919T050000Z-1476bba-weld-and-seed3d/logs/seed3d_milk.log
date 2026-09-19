@@ -1,0 +1,32 @@
+derived /root/seed3d_register_milk.py
+=== register Seed3D milk
+sd42     icp 1.68e-09  scale 0.198492 m/unit  raw wt=True  euler=2        bench->gen 2.23/13.09 mm  gen->bench 2.49/9.55 mm
+sd43     icp 7.35e-09  scale 0.192700 m/unit  raw wt=True  euler=2        bench->gen 5.88/29.18 mm  gen->bench 3.80/21.68 mm
+sd44     icp 2.69e-09  scale 0.194513 m/unit  raw wt=True  euler=2        bench->gen 1.15/5.27 mm  gen->bench 2.51/9.09 mm
+
+ARMS=[["benchmark", "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/milk/textured.obj", 0.01], ["sd42", "/root/seed3d_milk/milk_seed42.glb", 0.19849233775877012], ["sd43", "/root/seed3d_milk/milk_seed43.glb", 0.19270033098290404], ["sd44", "/root/seed3d_milk/milk_seed44.glb", 0.19451284439928657]]
+wrote /root/seed3d_milk/register.json
+
+=== conditional S2, ten arms, milk
+added: ['sd42', 'sd43', 'sd44']
+
+sd_43      raw   999572 faces  wt=True  euler=2      boundary=0      nonmanifold=0    
+sd_43      ->  999572 faces  vol  738.67 cm^3  mass 0.07387 kg  2 hulls  17s
+
+sd_44      raw   999788 faces  wt=True  euler=2      boundary=0      nonmanifold=0    
+sd_44      ->  999788 faces  vol  786.84 cm^3  mass 0.07868 kg  3 hulls  124s
+
+arm         repaired  volume_cm3    mass_kg   hulls   euler
+benchmark         no      796.30    0.07963       2       2
+t2_42            yes      563.09    0.05631      11       2
+t2_43            yes      869.04    0.08690       2      18
+t2_44            yes      838.56    0.08386       2       2
+hy_42             no      796.97    0.07970       1       2
+hy_43             no      773.68    0.07737       2       0
+hy_44             no      728.59    0.07286       1       2
+sd_42             no      791.23    0.07912       2       2
+sd_43             no      738.67    0.07387       2       2
+sd_44             no      786.84    0.07868       3       2
+TRELLIS.2  survived 3/3, volume spread 305.95 cm^3 = 40.4% of mean 756.90 cm^3
+Hunyuan3D  survived 3/3, volume spread 68.38 cm^3 = 8.9% of mean 766.41 cm^3
+=== SEED3D MILK DONE
