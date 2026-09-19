@@ -1,0 +1,34 @@
+libEGL warning: pci id for fd 3: 10de:2204, driver (null)
+
+pci id for fd 4: 10de:2204, driver (null)
+pci id for fd 5: 10de:2204, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 3: 10de:2204, driver (null)
+
+pci id for fd 4: 10de:2204, driver (null)
+pci id for fd 5: 10de:2204, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 3: 10de:2204, driver (null)
+
+libEGL warning: pci id for fd 3: 10de:2204, driver (null)
+
+pci id for fd 4: 10de:2204, driver (null)
+pci id for fd 5: 10de:2204, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 3: 10de:2204, driver (null)
+
+pci id for fd 4: 10de:2204, driver (null)
+pci id for fd 5: 10de:2204, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 3: 10de:2204, driver (null)
+
+benchmark rendered; can axis [ 0.01  -1.     0.004]
+trellis2_42  best azimuth  278.6 deg  PSNR 14.43 dB (unaligned 14.45, gain -0.02)
+trellis2_43  best azimuth  347.1 deg  PSNR 15.87 dB (unaligned 15.79, gain +0.08)
+trellis2_44  best azimuth    0.0 deg  PSNR 15.14 dB (unaligned 15.14, gain +0.00)
+seed3d_42    best azimuth    2.1 deg  PSNR 15.13 dB (unaligned 14.98, gain +0.15)
+seed3d_43    best azimuth  295.7 deg  PSNR 14.61 dB (unaligned 14.23, gain +0.38)
+seed3d_44    best azimuth  336.4 deg  PSNR 15.06 dB (unaligned 14.52, gain +0.54)
+trellis2   aligned mean 15.15 dB over 3 seeds (spread 1.43)
+seed3d     aligned mean 14.93 dB over 3 seeds (spread 0.52)
+wrote /root/appearance_az/appearance_aligned.png
