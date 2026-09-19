@@ -1,0 +1,38 @@
+[
+ {
+  "tag": "benchmark",
+  "faces": 28588,
+  "bbox_diag_m": 0.12731692879216103,
+  "edge_len_mean_mm": 1.698791311740442,
+  "edge_len_vs_pixel": 5.604065050106014,
+  "dihedral_deg_mean": 4.376027596783313,
+  "dihedral_deg_p99": 47.97929475324217,
+  "one_ring_offset_mean_um": 25.03289058432932,
+  "one_ring_offset_p99_um": 135.5918957144747,
+  "offset_over_edge": 0.014735706741213949
+ },
+ {
+  "tag": "hunyuan3d",
+  "faces": 1091500,
+  "bbox_diag_m": 0.13665774332834954,
+  "edge_len_mean_mm": 0.2557531104509593,
+  "edge_len_vs_pixel": 0.7860242952447427,
+  "dihedral_deg_mean": 1.313260431622458,
+  "dihedral_deg_p99": 15.747014306267644,
+  "one_ring_offset_mean_um": 3.169920910769388,
+  "one_ring_offset_p99_um": 31.782970898558695,
+  "offset_over_edge": 0.012394456924414304
+ },
+ {
+  "tag": "seed3d",
+  "faces": 1000000,
+  "bbox_diag_m": 0.12544133415824726,
+  "edge_len_mean_mm": 0.24248518434882868,
+  "edge_len_vs_pixel": 0.8118837232552841,
+  "dihedral_deg_mean": 1.199204723385605,
+  "dihedral_deg_p99": 13.975589179971848,
+  "one_ring_offset_mean_um": 1.1350028378717276,
+  "one_ring_offset_p99_um": 8.105728504224405,
+  "offset_over_edge": 0.004680710043872049
+ }
+]
