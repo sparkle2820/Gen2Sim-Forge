@@ -1,0 +1,64 @@
+{
+ "model": "tencent/Hunyuan3D-2.1 (shape only)",
+ "weights": "/root/hy3d_weights",
+ "image": "/root/w5d_input/milk_az035.png",
+ "octree_resolution": 384,
+ "num_inference_steps": 50,
+ "mc_algo": "mc",
+ "matte": "alpha where max(RGB) < 250, matching w5_render_input.py's white skybox",
+ "opaque_fraction": 0.1706780327690972,
+ "load_s": 26.6,
+ "runs": [
+  {
+   "seed": 42,
+   "seconds": 73.0,
+   "vram_mib": 9394,
+   "vertices": 255679,
+   "faces": 511356,
+   "watertight": false,
+   "euler": 3,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 2,
+   "extents": [
+    1.9928004145622253,
+    0.7853578627109528,
+    0.7042528688907623
+   ],
+   "path": "/root/hy3d_milk/milk_seed42.glb"
+  },
+  {
+   "seed": 43,
+   "seconds": 73.2,
+   "vram_mib": 9394,
+   "vertices": 265608,
+   "faces": 531216,
+   "watertight": true,
+   "euler": 0,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0,
+   "extents": [
+    1.9939374923706055,
+    0.7505027949810028,
+    0.7049196064472198
+   ],
+   "path": "/root/hy3d_milk/milk_seed43.glb"
+  },
+  {
+   "seed": 44,
+   "seconds": 73.3,
+   "vram_mib": 9394,
+   "vertices": 246347,
+   "faces": 492692,
+   "watertight": false,
+   "euler": 3,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 2,
+   "extents": [
+    1.991256058216095,
+    0.7462352812290192,
+    0.7485146820545197
+   ],
+   "path": "/root/hy3d_milk/milk_seed44.glb"
+  }
+ ]
+}

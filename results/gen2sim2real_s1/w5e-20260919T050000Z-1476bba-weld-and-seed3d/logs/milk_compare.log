@@ -1,0 +1,49 @@
+derived both registration scripts
+=== register Hunyuan3D milk
+hy42     icp 1.10e-09  scale 0.096462 m/unit  raw wt=False euler=3        bench->gen 1.34/4.42 mm  gen->bench 2.38/5.46 mm
+hy43     icp 1.02e-09  scale 0.097338 m/unit  raw wt=True  euler=0        bench->gen 1.35/6.10 mm  gen->bench 2.29/6.12 mm
+hy44     icp 5.36e-09  scale 0.092871 m/unit  raw wt=False euler=3        bench->gen 6.87/31.00 mm  gen->bench 3.17/15.89 mm
+
+ARMS=[["benchmark", "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/milk/textured.obj", 0.01], ["hy42", "/root/hy3d_milk/milk_seed42.glb", 0.09646245963262409], ["hy43", "/root/hy3d_milk/milk_seed43.glb", 0.09733829645339313], ["hy44", "/root/hy3d_milk/milk_seed44.glb", 0.09287095731339663]]
+wrote /root/hy3d_milk/register.json
+=== register TRELLIS.2 milk
+t242     icp 2.03e-09  scale 0.195819 m/unit  raw wt=False euler=3235     bench->gen 1.05/6.31 mm  gen->bench 2.65/10.45 mm
+t243     icp 2.44e-09  scale 0.198786 m/unit  raw wt=False euler=2308     bench->gen 1.80/10.79 mm  gen->bench 2.75/10.60 mm
+t244     icp 2.48e-09  scale 0.199110 m/unit  raw wt=False euler=1470     bench->gen 2.37/14.32 mm  gen->bench 2.84/7.99 mm
+
+ARMS=[["benchmark", "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/milk/textured.obj", 0.01], ["t242", "/root/w5d_trellis_milk/milk_seed42.glb", 0.19581901572243618], ["t243", "/root/w5d_trellis_milk/milk_seed43.glb", 0.19878581993313457], ["t244", "/root/w5d_trellis_milk/milk_seed44.glb", 0.1991104162210603]]
+wrote /root/w5d_trellis_milk/register.json
+
+=== conditional S2, 7 arms, milk
+arms: ['benchmark', 't2_42', 't2_43', 't2_44', 'hy_42', 'hy_43', 'hy_44']
+
+t2_43      raw   932336 faces  wt=False euler=2308   boundary=254532 nonmanifold=5    
+           voxel repair 1/128 -> wt=True euler=18
+t2_43      ->   47416 faces  vol  869.04 cm^3  mass 0.08690 kg  2 hulls  9s
+
+t2_44      raw   941705 faces  wt=False euler=1470   boundary=158737 nonmanifold=0    
+           voxel repair 1/128 -> wt=True euler=2
+t2_44      ->   45294 faces  vol  838.56 cm^3  mass 0.08386 kg  2 hulls  9s
+
+hy_42      raw   511356 faces  wt=False euler=3      boundary=0      nonmanifold=2    
+           debris: 2 components, dropped 2 faces (0.0004%) -> watertight
+hy_42      ->  511354 faces  vol  796.97 cm^3  mass 0.07970 kg  1 hulls  5s
+
+hy_43      raw   531216 faces  wt=True  euler=0      boundary=0      nonmanifold=0    
+hy_43      ->  531216 faces  vol  773.68 cm^3  mass 0.07737 kg  2 hulls  30s
+
+hy_44      raw   492692 faces  wt=False euler=3      boundary=0      nonmanifold=2    
+           debris: 2 components, dropped 2 faces (0.0004%) -> watertight
+hy_44      ->  492690 faces  vol  728.59 cm^3  mass 0.07286 kg  1 hulls  5s
+
+arm         repaired  volume_cm3    mass_kg   hulls   euler
+benchmark        yes      856.76    0.08568       3      -6
+t2_42            yes      563.09    0.05631      11       2
+t2_43            yes      869.04    0.08690       2      18
+t2_44            yes      838.56    0.08386       2       2
+hy_42             no      796.97    0.07970       1       2
+hy_43             no      773.68    0.07737       2       0
+hy_44             no      728.59    0.07286       1       2
+TRELLIS.2  survived 3/3, volume spread 305.95 cm^3 = 40.4% of mean 756.90 cm^3
+Hunyuan3D  survived 3/3, volume spread 68.38 cm^3 = 8.9% of mean 766.41 cm^3
+=== MILK COMPARE DONE

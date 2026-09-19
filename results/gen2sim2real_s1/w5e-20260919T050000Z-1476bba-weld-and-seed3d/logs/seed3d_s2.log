@@ -1,0 +1,46 @@
+derived /root/seed3d_register.py
+=== register Seed3D
+sd42     icp 1.14e-09  scale 0.081878 m/unit  raw wt=True  euler=2        bench->gen 1.37/4.36 mm  gen->bench 1.25/4.08 mm
+sd43     icp 1.23e-09  scale 0.081272 m/unit  raw wt=True  euler=2        bench->gen 1.27/4.41 mm  gen->bench 1.17/4.42 mm
+sd44     icp 2.08e-09  scale 0.083036 m/unit  raw wt=True  euler=2        bench->gen 1.67/5.24 mm  gen->bench 1.48/5.25 mm
+
+ARMS=[["benchmark", "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/textured.obj", 0.01], ["sd42", "/root/seed3d_gen/tomato_sauce_seed42.glb", 0.08187826483649277], ["sd43", "/root/seed3d_gen/tomato_sauce_seed43.glb", 0.08127206781489678], ["sd44", "/root/seed3d_gen/tomato_sauce_seed44.glb", 0.08303623221443895]]
+wrote /root/seed3d_gen/register.json
+
+=== conditional S2, all three generators, welded loader
+arms now include: ['sd42', 'sd43', 'sd44']
+hy_42      raw  1091500 faces  wt=False euler=4      boundary=0      nonmanifold=6    
+           debris: 7 components, dropped 38 faces (0.0035%) -> watertight
+hy_42      -> 1091462 faces  vol  236.28 cm^3  mass 0.02363 kg  1 hulls  10s
+
+hy_43      raw  1171158 faces  wt=False euler=-3     boundary=0      nonmanifold=2    
+           debris: 2 components, dropped 2 faces (0.0002%) -> watertight
+hy_43      -> 1171156 faces  vol  239.32 cm^3  mass 0.02393 kg  1 hulls  12s
+
+hy_44      raw  1106586 faces  wt=False euler=6      boundary=0      nonmanifold=16   
+           debris: 13 components, dropped 16 faces (0.0014%) -> watertight
+hy_44      -> 1106570 faces  vol  237.69 cm^3  mass 0.02377 kg  1 hulls  10s
+
+sd_42      raw  1000000 faces  wt=True  euler=2      boundary=0      nonmanifold=0    
+sd_42      -> 1000000 faces  vol  243.69 cm^3  mass 0.02437 kg  1 hulls  16s
+
+sd_43      raw   999996 faces  wt=True  euler=2      boundary=0      nonmanifold=0    
+sd_43      ->  999996 faces  vol  240.67 cm^3  mass 0.02407 kg  1 hulls  16s
+
+sd_44      raw   999982 faces  wt=True  euler=2      boundary=0      nonmanifold=0    
+sd_44      ->  999982 faces  vol  244.19 cm^3  mass 0.02442 kg  1 hulls  16s
+
+arm         repaired  volume_cm3    mass_kg   hulls   euler
+benchmark         no      236.98    0.02370       1       2
+t2_42            yes      188.24    0.01882       8      52
+t2_43            yes      260.56    0.02606       1     146
+t2_44            yes      251.34    0.02513       2     106
+hy_42             no      236.28    0.02363       1      -2
+hy_43             no      239.32    0.02393       1      -4
+hy_44             no      237.69    0.02377       1      -4
+sd_42             no      243.69    0.02437       1       2
+sd_43             no      240.67    0.02407       1       2
+sd_44             no      244.19    0.02442       1       2
+TRELLIS.2  survived 3/3, volume spread 72.33 cm^3 = 31.0% of mean 233.38 cm^3
+Hunyuan3D  survived 3/3, volume spread 3.05 cm^3 = 1.3% of mean 237.76 cm^3
+=== SEED3D S2 DONE

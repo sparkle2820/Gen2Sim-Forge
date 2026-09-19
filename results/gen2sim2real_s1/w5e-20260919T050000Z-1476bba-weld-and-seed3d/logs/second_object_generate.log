@@ -1,0 +1,45 @@
+=== A1. derive the milk variants of the W5 scripts
+derived both scripts
+
+=== A2. render the milk input view
+libEGL warning: pci id for fd 3: 10de:2204, driver (null)
+
+az= 35.0 -> milk_az035.png  object covers 17.1% of the frame
+wrote /root/w5d_input/render.json
+
+=== B1. Hunyuan3D: tomato_sauce re-run with the fixed matte
+pipeline loaded in 31.4 s, vram 7670 MiB
+
+seed 42   72.7s  1385800 faces  wt=False euler=5      boundary=0      nonmanifold=4
+
+seed 43   72.8s  2056368 faces  wt=False euler=6      boundary=0      nonmanifold=6
+
+seed 44   73.0s  1376060 faces  wt=False euler=9      boundary=0      nonmanifold=12
+
+boundary edges: [0, 0, 0]
+wrote /root/hy3d_gen_v2/generate.json
+
+=== B2. Hunyuan3D: milk
+pipeline loaded in 26.6 s, vram 7670 MiB
+
+seed 42   73.0s   511356 faces  wt=False euler=3      boundary=0      nonmanifold=2
+
+seed 43   73.2s   531216 faces  wt=True  euler=0      boundary=0      nonmanifold=0
+
+seed 44   73.3s   492692 faces  wt=False euler=3      boundary=0      nonmanifold=2
+
+boundary edges: [0, 0, 0]
+wrote /root/hy3d_milk/generate.json
+
+=== B3. TRELLIS.2: milk
+   "webp_error": "TypeError: function takes exactly 9 arguments (11 given)",
+   "texture_format": "png",
+   "glb_bytes": 50245056,
+   "path": "/root/w5d_trellis_milk/milk_seed44.glb"
+  }
+ ],
+ "peak_nvidia_smi_mib": 5100,
+ "load_s": 92.0,
+ "peak_torch_allocated_mib": 3588.9
+}
+=== ALL GENERATED

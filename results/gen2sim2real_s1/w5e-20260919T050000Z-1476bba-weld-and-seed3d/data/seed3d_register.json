@@ -1,0 +1,116 @@
+{
+ "rows": [
+  {
+   "tag": "sd42",
+   "file": "/root/seed3d_gen/tomato_sauce_seed42.glb",
+   "align_s": 155.6,
+   "icp_cost": 1.1406335180969585e-09,
+   "metres_per_unit_box": 0.08187826483649277,
+   "raw_watertight": true,
+   "raw_euler": 2,
+   "raw_faces": 1000000,
+   "aligned_extents_mm": [
+    64.36957591699439,
+    82.08714862663226,
+    71.06038489226455
+   ],
+   "benchmark_extents_mm": [
+    66.46979999999999,
+    82.84671,
+    70.19821000000002
+   ],
+   "bench_to_gen_mm": {
+    "mean": 1.37419128202873,
+    "p99": 4.360957493402483,
+    "max": 4.806391020156821
+   },
+   "gen_to_bench_mm": {
+    "mean": 1.2471995435803307,
+    "p99": 4.080214405440684,
+    "max": 4.670375225698061
+   }
+  },
+  {
+   "tag": "sd43",
+   "file": "/root/seed3d_gen/tomato_sauce_seed43.glb",
+   "align_s": 156.2,
+   "icp_cost": 1.225086746553289e-09,
+   "metres_per_unit_box": 0.08127206781489678,
+   "raw_watertight": true,
+   "raw_euler": 2,
+   "raw_faces": 999996,
+   "aligned_extents_mm": [
+    70.71784748778136,
+    81.39428159890294,
+    65.90962851324896
+   ],
+   "benchmark_extents_mm": [
+    66.46979999999999,
+    82.84671,
+    70.19821000000002
+   ],
+   "bench_to_gen_mm": {
+    "mean": 1.2736363087046447,
+    "p99": 4.409232581604826,
+    "max": 4.878709037878473
+   },
+   "gen_to_bench_mm": {
+    "mean": 1.169062071616054,
+    "p99": 4.417399241035701,
+    "max": 5.215132909352601
+   }
+  },
+  {
+   "tag": "sd44",
+   "file": "/root/seed3d_gen/tomato_sauce_seed44.glb",
+   "align_s": 152.2,
+   "icp_cost": 2.0799376158769963e-09,
+   "metres_per_unit_box": 0.08303623221443895,
+   "raw_watertight": true,
+   "raw_euler": 2,
+   "raw_faces": 999982,
+   "aligned_extents_mm": [
+    64.2784102165089,
+    83.30390143130792,
+    70.23295403386628
+   ],
+   "benchmark_extents_mm": [
+    66.46979999999999,
+    82.84671,
+    70.19821000000002
+   ],
+   "bench_to_gen_mm": {
+    "mean": 1.6651964801362138,
+    "p99": 5.244674473290054,
+    "max": 5.509742170647028
+   },
+   "gen_to_bench_mm": {
+    "mean": 1.477500248432298,
+    "p99": 5.2545394779394154,
+    "max": 5.691497904253751
+   }
+  }
+ ],
+ "arms": [
+  [
+   "benchmark",
+   "/root/openvla-oft/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/textured.obj",
+   0.01
+  ],
+  [
+   "sd42",
+   "/root/seed3d_gen/tomato_sauce_seed42.glb",
+   0.08187826483649277
+  ],
+  [
+   "sd43",
+   "/root/seed3d_gen/tomato_sauce_seed43.glb",
+   0.08127206781489678
+  ],
+  [
+   "sd44",
+   "/root/seed3d_gen/tomato_sauce_seed44.glb",
+   0.08303623221443895
+  ]
+ ]
+}
