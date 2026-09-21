@@ -1,0 +1,416 @@
+{
+ "akita_black_bowl": {
+  "new": {
+   "settled_tight": true,
+   "settled_loose": true,
+   "steps": 107,
+   "linear_mps": 0.0003045335084414158,
+   "angular_dps": 0.1688936683596315,
+   "drift_mm": 0.27337769959848734,
+   "tilt_deg": 0.7022808320793877,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": true,
+   "settled_loose": true,
+   "steps": 109,
+   "linear_mps": 0.0003082623875966377,
+   "angular_dps": 0.16934587138721124,
+   "drift_mm": 1.6028700643334604,
+   "tilt_deg": 0.002291545961986827,
+   "worst_body": "probe"
+  },
+  "hulls": 48
+ },
+ "alphabet_soup": {
+  "new": {
+   "settled_tight": false,
+   "settled_loose": false,
+   "steps": 197,
+   "linear_mps": 0.0007227849170436193,
+   "angular_dps": 1.1661077595539604,
+   "drift_mm": 36.15988718921557,
+   "tilt_deg": 5.220745064970962,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": false,
+   "settled_loose": false,
+   "steps": 91,
+   "linear_mps": 9.873817675252738e-05,
+   "angular_dps": 0.1570794526323579,
+   "drift_mm": 34.733785060342015,
+   "tilt_deg": 2.7819586681971256,
+   "worst_body": "probe"
+  },
+  "hulls": 49
+ },
+ "basket": {
+  "new": {
+   "settled_tight": true,
+   "settled_loose": true,
+   "steps": 168,
+   "linear_mps": 0.0003327108336691315,
+   "angular_dps": 0.17535936907564745,
+   "drift_mm": 0.2772624293695721,
+   "tilt_deg": 1.035818243768165,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": false,
+   "settled_loose": true,
+   "steps": 111,
+   "linear_mps": 0.0003050018774491954,
+   "angular_dps": 0.03346041987194443,
+   "drift_mm": 4.588251903464935,
+   "tilt_deg": 0.27437049692876864,
+   "worst_body": "probe"
+  },
+  "hulls": 150
+ },
+ "black_book": {
+  "new": {
+   "settled_tight": true,
+   "settled_loose": true,
+   "steps": 201,
+   "linear_mps": 0.0002925975022766834,
+   "angular_dps": 0.10296707709013629,
+   "drift_mm": 1.7780249166564164,
+   "tilt_deg": 0.00837371016933984,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": true,
+   "settled_loose": true,
+   "steps": 178,
+   "linear_mps": 0.0002977491658683844,
+   "angular_dps": 0.09970370894596944,
+   "drift_mm": 0.35474797490571724,
+   "tilt_deg": 0.0019410661671492551,
+   "worst_body": "probe"
+  },
+  "hulls": 13
+ },
+ "butter": {
+  "new": {
+   "settled_tight": false,
+   "settled_loose": true,
+   "steps": 158,
+   "linear_mps": 0.00031327232585307127,
+   "angular_dps": 0.7432368511269979,
+   "drift_mm": 9.3330037389293,
+   "tilt_deg": 0.4576037894088308,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": false,
+   "settled_loose": true,
+   "steps": 103,
+   "linear_mps": 0.00028914107465123905,
+   "angular_dps": 0.09137772193558373,
+   "drift_mm": 8.705879862128137,
+   "tilt_deg": 0.0015563804154482142,
+   "worst_body": "probe"
+  },
+  "hulls": 1
+ },
+ "chefmate_8_frypan": {
+  "new": {
+   "settled_tight": true,
+   "settled_loose": true,
+   "steps": 119,
+   "linear_mps": 0.0005835500950160843,
+   "angular_dps": 2.2982097126894474,
+   "drift_mm": 0.7747779721003725,
+   "tilt_deg": 2.1933478483860274,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": true,
+   "settled_loose": true,
+   "steps": 108,
+   "linear_mps": 0.00031375025038603803,
+   "angular_dps": 0.0878136769297057,
+   "drift_mm": 0.8187843107431912,
+   "tilt_deg": 0.005665551214307115,
+   "worst_body": "probe"
+  },
+  "hulls": 20
+ },
+ "chocolate_pudding": {
+  "new": {
+   "settled_tight": false,
+   "settled_loose": false,
+   "steps": 142,
+   "linear_mps": 0.00044894723646566367,
+   "angular_dps": 1.806589567704776,
+   "drift_mm": 14.71601873087527,
+   "tilt_deg": 0.9633109776435266,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": false,
+   "settled_loose": false,
+   "steps": 101,
+   "linear_mps": 0.00031687654179764316,
+   "angular_dps": 0.02396312708607784,
+   "drift_mm": 13.079906224982075,
+   "tilt_deg": 0.00040754972420145846,
+   "worst_body": "probe"
+  },
+  "hulls": 2
+ },
+ "cream_cheese": {
+  "new": {
+   "settled_tight": false,
+   "settled_loose": false,
+   "steps": 138,
+   "linear_mps": 0.00035321422734936917,
+   "angular_dps": 0.5073881940744637,
+   "drift_mm": 10.064530889838014,
+   "tilt_deg": 0.416892256556433,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": false,
+   "settled_loose": true,
+   "steps": 103,
+   "linear_mps": 0.00030445632485059194,
+   "angular_dps": 0.07888302074899692,
+   "drift_mm": 8.932105579193262,
+   "tilt_deg": 0.0013437081752390961,
+   "worst_body": "probe"
+  },
+  "hulls": 2
+ },
+ "ketchup": {
+  "new": {
+   "settled_tight": false,
+   "settled_loose": false,
+   "steps": 111,
+   "linear_mps": 0.0008564056011965294,
+   "angular_dps": 2.2838329473507444,
+   "drift_mm": 21.901536093589275,
+   "tilt_deg": 0.9295209324826018,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": false,
+   "settled_loose": false,
+   "steps": 121,
+   "linear_mps": 0.0003777549410241601,
+   "angular_dps": 1.2108951372676113,
+   "drift_mm": 17.69327067496384,
+   "tilt_deg": 1.2278303789205967,
+   "worst_body": "probe"
+  },
+  "hulls": 2
+ },
+ "milk": {
+  "new": {
+   "settled_tight": false,
+   "settled_loose": false,
+   "steps": 106,
+   "linear_mps": 0.0008467834777911786,
+   "angular_dps": 1.8242993476735188,
+   "drift_mm": 26.984972167063585,
+   "tilt_deg": 0.38398036803396074,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": false,
+   "settled_loose": false,
+   "steps": 91,
+   "linear_mps": 0.00031516809406735287,
+   "angular_dps": 0.11363890402691292,
+   "drift_mm": 26.273808321790813,
+   "tilt_deg": 0.002651026564131666,
+   "worst_body": "probe"
+  },
+  "hulls": 18
+ },
+ "moka_pot": {
+  "new": {
+   "settled_tight": false,
+   "settled_loose": false,
+   "steps": 1141,
+   "linear_mps": 0.00021071627042933063,
+   "angular_dps": 0.30339176514679744,
+   "drift_mm": 121.41783341919356,
+   "tilt_deg": 91.29613405816043,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": false,
+   "settled_loose": false,
+   "steps": 324,
+   "linear_mps": 7.069210688824933e-05,
+   "angular_dps": 0.06056708274803668,
+   "drift_mm": 66.14030081882272,
+   "tilt_deg": 0.001039102507403728,
+   "worst_body": "probe"
+  },
+  "hulls": 20
+ },
+ "orange_juice": {
+  "new": {
+   "settled_tight": false,
+   "settled_loose": false,
+   "steps": 247,
+   "linear_mps": 0.0002757842519734848,
+   "angular_dps": 0.5982327755588959,
+   "drift_mm": 27.127202386130733,
+   "tilt_deg": 0.6525782719213696,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": false,
+   "settled_loose": false,
+   "steps": 91,
+   "linear_mps": 0.0003151852507495772,
+   "angular_dps": 0.11365325840426585,
+   "drift_mm": 26.273808561325314,
+   "tilt_deg": 0.0026512716807075825,
+   "worst_body": "probe"
+  },
+  "hulls": 9
+ },
+ "plate": {
+  "new": {
+   "settled_tight": true,
+   "settled_loose": true,
+   "steps": 107,
+   "linear_mps": 0.0002898760727212673,
+   "angular_dps": 0.06693230538940219,
+   "drift_mm": 0.07744957390828781,
+   "tilt_deg": 0.8529556751614213,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": false,
+   "settled_loose": true,
+   "steps": 104,
+   "linear_mps": 0.00030800584645083697,
+   "angular_dps": 0.02036897870462758,
+   "drift_mm": 2.5063495284252166,
+   "tilt_deg": 0.0013438660264840161,
+   "worst_body": "probe"
+  },
+  "hulls": 21
+ },
+ "porcelain_mug": {
+  "new": {
+   "settled_tight": true,
+   "settled_loose": true,
+   "steps": 122,
+   "linear_mps": 0.0004481376958473468,
+   "angular_dps": 1.1892601699834573,
+   "drift_mm": 0.36990664642283927,
+   "tilt_deg": 0.5807979483642556,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": false,
+   "settled_loose": true,
+   "steps": 105,
+   "linear_mps": 0.00028873902740359446,
+   "angular_dps": 0.17620518006910427,
+   "drift_mm": 2.4026097935958033,
+   "tilt_deg": 0.004356699170070726,
+   "worst_body": "probe"
+  },
+  "hulls": 63
+ },
+ "red_coffee_mug": {
+  "new": {
+   "settled_tight": true,
+   "settled_loose": true,
+   "steps": 121,
+   "linear_mps": 0.0001248600231342277,
+   "angular_dps": 0.17733225041929154,
+   "drift_mm": 0.6754877351067912,
+   "tilt_deg": 0.8150718794460691,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": true,
+   "settled_loose": true,
+   "steps": 103,
+   "linear_mps": 0.00031211359200865026,
+   "angular_dps": 0.03799874752006293,
+   "drift_mm": 1.8315640015345904,
+   "tilt_deg": 0.0015201244968379966,
+   "worst_body": "probe"
+  },
+  "hulls": 53
+ },
+ "tomato_sauce": {
+  "new": {
+   "settled_tight": false,
+   "settled_loose": false,
+   "steps": 184,
+   "linear_mps": 0.0008576499329911852,
+   "angular_dps": 1.4315056329780194,
+   "drift_mm": 34.99898999146384,
+   "tilt_deg": 5.762776326808141,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": false,
+   "settled_loose": false,
+   "steps": 112,
+   "linear_mps": 0.00014191630607324906,
+   "angular_dps": 0.2344997292716689,
+   "drift_mm": 33.960457554162275,
+   "tilt_deg": 2.9665213706481577,
+   "worst_body": "probe"
+  },
+  "hulls": 60
+ },
+ "white_yellow_mug": {
+  "new": {
+   "settled_tight": true,
+   "settled_loose": true,
+   "steps": 104,
+   "linear_mps": 0.00029292790704639016,
+   "angular_dps": 0.24156807640709477,
+   "drift_mm": 0.47644706267504133,
+   "tilt_deg": 0.6767642645663897,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": true,
+   "settled_loose": true,
+   "steps": 107,
+   "linear_mps": 0.00029707507264570434,
+   "angular_dps": 0.13408363613494562,
+   "drift_mm": 0.09487895499303275,
+   "tilt_deg": 0.0024640774207766625,
+   "worst_body": "probe"
+  },
+  "hulls": 48
+ },
+ "wine_bottle": {
+  "new": {
+   "settled_tight": false,
+   "settled_loose": false,
+   "steps": null,
+   "linear_mps": 0.0025184469621638583,
+   "angular_dps": 7.078285701588598,
+   "drift_mm": 30.76809517735722,
+   "tilt_deg": 90.05262195945583,
+   "worst_body": "probe"
+  },
+  "old": {
+   "settled_tight": true,
+   "settled_loose": true,
+   "steps": 211,
+   "linear_mps": 0.00039319291249418123,
+   "angular_dps": 0.03128982931302041,
+   "drift_mm": 1.134827182597258,
+   "tilt_deg": 0.005134879198966809,
+   "worst_body": "probe"
+  },
+  "hulls": 2
+ }
+}
