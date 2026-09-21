@@ -1,0 +1,224 @@
+{
+ "butter": {
+  "thickness_ratio": 0.19821052106505535,
+  "protocol_target": "complex_rigid",
+  "rungs": {
+   "complex_rigid@0.02": {
+    "hulls": 1,
+    "settled_tight": false,
+    "settled_loose": false,
+    "steps": null,
+    "linear_mps": 0.023548503477251487,
+    "angular_dps": 59.91098693515912,
+    "drift_mm": 9.546496724748687,
+    "tilt_deg": 0.6640039660774135,
+    "worst_body": "obj"
+   },
+   "complex_rigid@0.01": {
+    "hulls": 1,
+    "settled_tight": false,
+    "settled_loose": false,
+    "steps": null,
+    "linear_mps": 0.023548503477251487,
+    "angular_dps": 59.91098693515912,
+    "drift_mm": 9.546496724748687,
+    "tilt_deg": 0.6640039660774135,
+    "worst_body": "obj"
+   },
+   "complex_rigid@0.005": {
+    "hulls": 1,
+    "settled_tight": false,
+    "settled_loose": false,
+    "steps": null,
+    "linear_mps": 0.023548503477251487,
+    "angular_dps": 59.91098693515912,
+    "drift_mm": 9.546496724748687,
+    "tilt_deg": 0.6640039660774135,
+    "worst_body": "obj"
+   },
+   "thin_wall@0.05": {
+    "hulls": 1,
+    "settled_tight": false,
+    "settled_loose": false,
+    "steps": null,
+    "linear_mps": 0.023548503477251487,
+    "angular_dps": 59.91098693515912,
+    "drift_mm": 9.546496724748687,
+    "tilt_deg": 0.6640039660774135,
+    "worst_body": "obj"
+   },
+   "thin_wall@0.01": {
+    "hulls": 150,
+    "settled_tight": true,
+    "settled_loose": true,
+    "steps": 107,
+    "linear_mps": 0.00015404773239682983,
+    "angular_dps": 0.04213223117299078,
+    "drift_mm": 9.355683486152163,
+    "tilt_deg": 0.4320060923079509,
+    "worst_body": "obj"
+   }
+  }
+ },
+ "ketchup": {
+  "thickness_ratio": 0.2539374912267186,
+  "protocol_target": "complex_rigid",
+  "rungs": {
+   "complex_rigid@0.02": {
+    "hulls": 1,
+    "settled_tight": true,
+    "settled_loose": true,
+    "steps": null,
+    "linear_mps": 0.0004783259106579391,
+    "angular_dps": 1.1877534006335715,
+    "drift_mm": 21.915748164589367,
+    "tilt_deg": 0.6721431235603975,
+    "worst_body": "obj"
+   },
+   "thin_wall@0.05": {
+    "hulls": 2,
+    "settled_tight": false,
+    "settled_loose": false,
+    "steps": null,
+    "linear_mps": 0.013275337276325488,
+    "angular_dps": 35.344824731735415,
+    "drift_mm": 21.295704373332452,
+    "tilt_deg": 1.7925728790251614,
+    "worst_body": "obj"
+   },
+   "thin_wall@0.01": {
+    "hulls": 150,
+    "settled_tight": true,
+    "settled_loose": true,
+    "steps": 93,
+    "linear_mps": 0.0002748716474517788,
+    "angular_dps": 0.7282190111689244,
+    "drift_mm": 21.918600277638475,
+    "tilt_deg": 0.5721470334931706,
+    "worst_body": "obj"
+   }
+  }
+ },
+ "cream_cheese": {
+  "thickness_ratio": 0.1955867875152606,
+  "protocol_target": "complex_rigid",
+  "rungs": {
+   "complex_rigid@0.02": {
+    "hulls": 1,
+    "settled_tight": false,
+    "settled_loose": false,
+    "steps": null,
+    "linear_mps": 0.014397410482945355,
+    "angular_dps": 36.75694785188867,
+    "drift_mm": 9.697331891843456,
+    "tilt_deg": 0.4012687132826428,
+    "worst_body": "obj"
+   },
+   "complex_rigid@0.01": {
+    "hulls": 1,
+    "settled_tight": false,
+    "settled_loose": false,
+    "steps": null,
+    "linear_mps": 0.014397410482945355,
+    "angular_dps": 36.75694785188867,
+    "drift_mm": 9.697331891843456,
+    "tilt_deg": 0.4012687132826428,
+    "worst_body": "obj"
+   },
+   "complex_rigid@0.005": {
+    "hulls": 1,
+    "settled_tight": false,
+    "settled_loose": false,
+    "steps": null,
+    "linear_mps": 0.014397410482945355,
+    "angular_dps": 36.75694785188867,
+    "drift_mm": 9.697331891843456,
+    "tilt_deg": 0.4012687132826428,
+    "worst_body": "obj"
+   },
+   "thin_wall@0.05": {
+    "hulls": 2,
+    "settled_tight": false,
+    "settled_loose": false,
+    "steps": null,
+    "linear_mps": 0.0039424130883352415,
+    "angular_dps": 23.424017622259328,
+    "drift_mm": 10.00620333452079,
+    "tilt_deg": 0.31943418641230803,
+    "worst_body": "obj"
+   },
+   "thin_wall@0.01": {
+    "hulls": 150,
+    "settled_tight": true,
+    "settled_loose": true,
+    "steps": 108,
+    "linear_mps": 0.00014878925288881433,
+    "angular_dps": 0.03259882948325506,
+    "drift_mm": 10.049813045857105,
+    "tilt_deg": 0.40895254353392624,
+    "worst_body": "obj"
+   }
+  }
+ },
+ "moka_pot": {
+  "thickness_ratio": 0.29655875224450545,
+  "protocol_target": "complex_rigid",
+  "rungs": {
+   "complex_rigid@0.02": {
+    "hulls": 5,
+    "settled_tight": false,
+    "settled_loose": false,
+    "steps": null,
+    "linear_mps": 9.400571426393639e-05,
+    "angular_dps": 0.07765782590019267,
+    "drift_mm": 122.25193342399034,
+    "tilt_deg": 91.30308914141139,
+    "worst_body": "obj"
+   },
+   "complex_rigid@0.01": {
+    "hulls": 7,
+    "settled_tight": false,
+    "settled_loose": false,
+    "steps": 1069,
+    "linear_mps": 5.366341275763847e-05,
+    "angular_dps": 0.051924630379270385,
+    "drift_mm": 122.15746072401618,
+    "tilt_deg": 91.2977258009407,
+    "worst_body": "obj"
+   },
+   "complex_rigid@0.005": {
+    "hulls": 18,
+    "settled_tight": false,
+    "settled_loose": false,
+    "steps": 533,
+    "linear_mps": 0.00027631616821450426,
+    "angular_dps": 0.22183559625766222,
+    "drift_mm": 105.54337200226004,
+    "tilt_deg": 65.46368160256013,
+    "worst_body": "obj"
+   },
+   "thin_wall@0.05": {
+    "hulls": 20,
+    "settled_tight": false,
+    "settled_loose": false,
+    "steps": 530,
+    "linear_mps": 0.0002663954304945821,
+    "angular_dps": 0.2482276664444891,
+    "drift_mm": 105.4888702025696,
+    "tilt_deg": 65.47379232280505,
+    "worst_body": "obj"
+   },
+   "thin_wall@0.01": {
+    "hulls": 150,
+    "settled_tight": true,
+    "settled_loose": true,
+    "steps": 393,
+    "linear_mps": 0.00012077250415687693,
+    "angular_dps": 0.10156101710686913,
+    "drift_mm": 67.8109398654188,
+    "tilt_deg": 0.3028188739304752,
+    "worst_body": "obj"
+   }
+  }
+ }
+}

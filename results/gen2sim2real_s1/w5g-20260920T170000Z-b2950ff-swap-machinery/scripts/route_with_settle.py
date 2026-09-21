@@ -79,20 +79,24 @@ def route(profile: str, rungs: List[Rung], thickness_ratio: Optional[float],
     if not (hit_cap or exhausted):
         return out
 
-    # 失稳而非撞上限时，thin_wall（更细）未必对症——它解决的是"块数不够"。
-    # 倾角倒退与落定失败更像支撑面问题，complex_rigid 的米制细阈值更可能有效。
-    if hit_cap:
+    # 落定失败一律走 thin_wall，**不看 thickness_ratio**。
+    # 实测（route_retry.json）：被落定门禁拒的 4 件里，complex_rigid 三级只救回 1 件，
+    # thin_wall@0.01(cap 150) 救回 4/4；且这 4 件 thickness_ratio 都在 0.196-0.297，
+    # 远高于横向 0.02 的分界，按该分界会被送去错误的目标。
+    # 机制：摇晃就是块数不够——1 块凸包的近似底面不平，150 块才够稳。
+    settle_only = (not hit_cap) and all(r.coacd_passed and not r.ok for r in rungs)
+    if settle_only:
+        target, reason = "thin_wall", "ladder_exhausted_settle"
+    elif hit_cap:
         target = ("thin_wall" if (thickness_ratio is not None
                                   and thickness_ratio < THIN_WALL_RATIO)
                   else "complex_rigid")
         reason = "part_cap_hit"
     else:
-        settle_only = all(r.coacd_passed and not r.ok for r in rungs)
-        target = "complex_rigid" if settle_only else (
-            "thin_wall" if (thickness_ratio is not None
-                            and thickness_ratio < THIN_WALL_RATIO)
-            else "complex_rigid")
-        reason = "ladder_exhausted_settle" if settle_only else "ladder_exhausted"
+        target = ("thin_wall" if (thickness_ratio is not None
+                                  and thickness_ratio < THIN_WALL_RATIO)
+                  else "complex_rigid")
+        reason = "ladder_exhausted"
     out.update({"triggered": True, "reason": reason, "routed_to": target})
     return out
 
@@ -103,15 +107,17 @@ if __name__ == "__main__":
         ("basket 撞满 42 上限、门禁都过",
          "standard", [Rung(0.05, 42, True, True)], 0.015,
          dict(triggered=True, reason="part_cap_hit", routed_to="thin_wall")),
+        # 实测：thickness_ratio 0.198 远高于 0.02 分界，但 thin_wall@0.01 才救得回来
         ("butter 1 块凸包、coacd 过但落定挂",
          "standard", [Rung(0.05, 1, True, False), Rung(0.03, 1, True, False),
-                      Rung(0.02, 2, True, False)], 0.35,
+                      Rung(0.02, 2, True, False)], 0.198,
          dict(triggered=True, reason="ladder_exhausted_settle",
-              routed_to="complex_rigid")),
-        ("wine_bottle 2 块、倾角相对基线倒退 90 度",
-         "standard", [Rung(0.05, 2, True, True, tilt_regressed=True)], 0.30,
+              routed_to="thin_wall")),
+        # moka_pot 取代 wine_bottle：后者的 90 度倾角已证实是 plane 测试台伪影
+        ("moka_pot 20 块、倒地并滑走 105 mm",
+         "standard", [Rung(0.05, 20, True, False)], 0.297,
          dict(triggered=True, reason="ladder_exhausted_settle",
-              routed_to="complex_rigid")),
+              routed_to="thin_wall")),
         ("plate 21 块、全过，不分流",
          "standard", [Rung(0.05, 21, True, True)], 0.05,
          dict(triggered=False, reason=None, routed_to=None)),
