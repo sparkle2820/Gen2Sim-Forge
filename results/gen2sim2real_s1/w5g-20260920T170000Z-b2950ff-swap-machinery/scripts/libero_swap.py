@@ -61,16 +61,54 @@ def backup_once():
     return True
 
 
-def restore():
+def restore(full=False):
+    """把资产回滚到备份状态。
+
+    默认增量：只看本工具会改的文件（对象目录下的 *.xml 与 visual/*.msh），
+    先按 size+mtime 粗筛再按内容确认，并清掉本工具新增的 collision_coacd/ 目录。
+    全树比对留给 --full：一次约 70 分钟，只在怀疑状态不一致时用。
+    """
+    import shutil as _sh
     if not os.path.exists(BACKUP):
         sys.exit("没有备份可恢复")
-    for root, _, files in os.walk(BACKUP):
-        for f in files:
-            src = os.path.join(root, f)
-            dst = os.path.join(ASSETS, os.path.relpath(src, BACKUP))
-            if not os.path.exists(dst) or open(src, "rb").read() != open(dst, "rb").read():
-                shutil.copy2(src, dst)
-    print("已从备份恢复")
+
+    if full:
+        n = 0
+        for root, _, files in os.walk(BACKUP):
+            for f in files:
+                src = os.path.join(root, f)
+                dst = os.path.join(ASSETS, os.path.relpath(src, BACKUP))
+                if (not os.path.exists(dst)
+                        or open(src, "rb").read() != open(dst, "rb").read()):
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    _sh.copy2(src, dst); n += 1
+        print(f"全树回滚完成，替换 {n} 个文件")
+        return
+
+    restored = removed = 0
+    for name in CATS:
+        try:
+            d = object_dir(name)
+        except FileNotFoundError:
+            continue
+        rel_dir = os.path.relpath(d, ASSETS)
+        bdir = os.path.join(BACKUP, rel_dir)
+        # 1) 回滚 XML 与 visual/*.msh
+        for pat in ("*.xml", os.path.join("visual", "*.msh")):
+            for src in glob.glob(os.path.join(bdir, pat)):
+                dst = os.path.join(d, os.path.relpath(src, bdir))
+                if not os.path.exists(dst):
+                    _sh.copy2(src, dst); restored += 1; continue
+                a, b = os.stat(src), os.stat(dst)
+                if a.st_size == b.st_size and abs(a.st_mtime - b.st_mtime) < 1e-6:
+                    continue
+                if open(src, "rb").read() != open(dst, "rb").read():
+                    _sh.copy2(src, dst); restored += 1
+        # 2) 清掉本工具新增的目录
+        coacd = os.path.join(d, "collision_coacd")
+        if os.path.isdir(coacd) and not os.path.isdir(os.path.join(bdir, "collision_coacd")):
+            _sh.rmtree(coacd); removed += 1
+    print(f"增量回滚完成：替换 {restored} 个文件，清理 {removed} 个 collision_coacd 目录")
 
 
 def identity_msh(names):
@@ -95,10 +133,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["identity-msh", "scan", "restore"])
     ap.add_argument("--objects", default="all")
+    ap.add_argument("--full", action="store_true",
+                    help="全树比对回滚（约 70 分钟），只在怀疑状态不一致时用")
     a = ap.parse_args()
 
     if a.mode == "restore":
-        restore(); return
+        restore(full=a.full); return
 
     names = CATS if a.objects == "all" else a.objects.split(",")
 
