@@ -175,6 +175,29 @@ n=3，2/3 与 3/3 不显著，不作为效应量。
 白底（`max(RGB) < 250` 判物体）与 w5e 轮修正过的抠图口径一致——
 早先用 `> 8` 假设黑底，99.94 % 像素被判为不透明。
 
+## 8. 落定门禁接进分流协议
+
+横向 `route_after_ladder` 的两个触发器里，`ladder_exhausted` 需要一道会判 FAIL 的门禁。
+横向七道 CPU 门禁没有「能不能停下来」这一项，所以「凸包数很少却失稳」的对象
+（`butter` 1 块、`wine_bottle` 2 块、`moka_pot` 20 块）永远不会被分流——
+本轮实测里它们正是失败的主力。`route_with_settle.py` 补上这一环。
+
+四例自检全过，每例对应一个真实对象：
+
+| 情形 | 触发 | 分流到 |
+|---|---|---|
+| `basket` 撞满 42 上限、门禁都过 | `part_cap_hit` | `thin_wall` |
+| `butter` 1 块凸包、coacd 过但落定挂 | `ladder_exhausted_settle` | `complex_rigid` |
+| `wine_bottle` 倾角相对基线倒退 90° | `ladder_exhausted_settle` | `complex_rigid` |
+| `plate` 21 块全过 | 不触发 | — |
+
+**一处推理（非实测，已在代码注释标明）**：失稳触发时分流到 `complex_rigid` 而非 `thin_wall`。
+`thin_wall` 解决的是「块数不够」；落定失败与倾角倒退更像支撑面问题，
+`complex_rigid` 的米制细阈值（0.02 → 0.01 → 0.005 m）更可能对症。**待 M1.2 用数据验证。**
+
+本模块只**决定**不执行：候选仍由横向 `coacd_asset_pipeline` 产出，
+保持「生产管线产出、门禁裁决」的分工不变。
+
 ## 5. 待办
 
 - 落定判据分离线速度/角速度，接成门禁，使"阶梯全 FAIL"分支可触发
