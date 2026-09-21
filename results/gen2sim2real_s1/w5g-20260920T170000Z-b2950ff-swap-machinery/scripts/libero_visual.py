@@ -18,6 +18,36 @@ import numpy as np
 import trimesh
 
 
+def align_axes(mesh: trimesh.Trimesh, target_extents):
+    """按包围盒边长排序配对主轴，把 mesh 转到与 target 同序。
+
+    为什么需要：生成器的规范朝向不保证与 LIBERO 的物体坐标系一致。
+    实测 milk 生成件 2.53:1:1.01（X 最长）对目标 1:2.64:1.02（Y 最长），
+    不置换直接等比缩放会把物体压到 1/6.7。
+
+    只按边长排序，不做语义对齐（杯把朝向等仍需上游 S1 规范化）。
+    返回 (转过的 mesh, 轴置换, 是否发生了置换)。
+    """
+    src_ext = np.asarray(mesh.extents, float)
+    tgt_ext = np.asarray(target_extents, float)
+    # src 的第 i 长的轴，应当搬到 tgt 的第 i 长的轴上
+    src_order = np.argsort(-src_ext)      # 从长到短的轴下标
+    tgt_order = np.argsort(-tgt_ext)
+    perm = np.zeros(3, dtype=int)
+    for rank in range(3):
+        perm[tgt_order[rank]] = src_order[rank]
+    if tuple(perm) == (0, 1, 2):
+        return mesh, perm, False
+    R = np.zeros((3, 3))
+    for out_axis, in_axis in enumerate(perm):
+        R[out_axis, in_axis] = 1.0
+    if np.linalg.det(R) < 0:              # 置换是奇排列时补一个反射，保持右手系
+        R[2, :] *= -1.0
+    T = np.eye(4); T[:3, :3] = R
+    m = mesh.copy(); m.apply_transform(T)
+    return m, perm, True
+
+
 def normalize_to(mesh: trimesh.Trimesh, target_extents, *, per_axis=True):
     """把 mesh 平移到原点并缩放到 target_extents（原 msh 单位）。
 
@@ -55,8 +85,30 @@ def mesh_to_msh_arrays(mesh: trimesh.Trimesh):
     return V, N, np.asarray(uv, np.float32), F
 
 
-def replace_visual(src_mesh_path, target_msh_path, *, per_axis=True, backup_dir=None):
-    """用 src 的几何覆盖 target_msh，包围盒对齐到 target 原有的包围盒。"""
+MAX_FACES = 40000
+"""视觉网格的面数上限。
+
+生成件 52.4-68.2 万面是 LIBERO 原件（1.46 万）的 36-46 倍。实测抽稀到 40k
+花 0.4 s，把 CoACD 从 303.9 s 降到 55.9 s，凸包数不变——抽稀不是质量妥协，
+是必经步骤。40k 的依据：Hunyuan3D 纹理栈自己的输出就是 40k 面，
+且 LIBERO 视觉网格在 0.35-6.6 万面区间内。
+"""
+
+
+def decimate(mesh, max_faces=MAX_FACES):
+    """面数超限则抽稀。trimesh 5.1 的第一个位置参数是 percent，必须用 face_count=。"""
+    if max_faces is None or len(mesh.faces) <= max_faces:
+        return mesh, len(mesh.faces)
+    before = len(mesh.faces)
+    return mesh.simplify_quadric_decimation(face_count=max_faces), before
+
+
+def replace_visual(src_mesh_path, target_msh_path, *, per_axis=True, backup_dir=None,
+                   max_faces=MAX_FACES):
+    """用 src 的几何覆盖 target_msh，包围盒对齐到 target 原有的包围盒。
+
+    超过 max_faces 先抽稀——见 MAX_FACES 的说明。传 None 可关闭。
+    """
     import sys
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from msh_io import read_msh, write_msh
@@ -66,6 +118,8 @@ def replace_visual(src_mesh_path, target_msh_path, *, per_axis=True, backup_dir=
     target_center = (old["vert"].max(0) + old["vert"].min(0)) / 2
 
     src = trimesh.load(src_mesh_path, force="mesh", process=False)
+    src, faces_before = decimate(src, max_faces)
+    src, perm, permuted = align_axes(src, target_ext)
     m = normalize_to(src, target_ext, per_axis=per_axis)
     m.apply_translation(target_center)
 
@@ -78,5 +132,8 @@ def replace_visual(src_mesh_path, target_msh_path, *, per_axis=True, backup_dir=
                 f.write(g.read())
     write_msh(target_msh_path, V, N, uv, F)
     return dict(vertices=len(V), faces=len(F),
+                faces_before_decimation=faces_before,
+                decimated=bool(faces_before != len(src.faces)),
+                axis_permutation=[int(x) for x in perm], axes_permuted=bool(permuted),
                 target_extents=target_ext.tolist(),
                 src_extents=src.extents.tolist())
