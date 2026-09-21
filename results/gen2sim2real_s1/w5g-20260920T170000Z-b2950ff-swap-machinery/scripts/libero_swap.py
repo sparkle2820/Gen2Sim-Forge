@@ -93,8 +93,11 @@ def restore(full=False):
             continue
         rel_dir = os.path.relpath(d, ASSETS)
         bdir = os.path.join(BACKUP, rel_dir)
-        # 1) 回滚 XML 与 visual/*.msh
-        for pat in ("*.xml", os.path.join("visual", "*.msh")):
+        # 1) 回滚 XML、visual/*.msh 与贴图
+        #    贴图是 C6（第一次替换贴图的轮次）暴露出来的缺口：
+        #    此前只回滚前两类，跑完 restore 后 18 件贴图仍是生成版。
+        for pat in ("*.xml", os.path.join("visual", "*.msh"),
+                    "*.png", "*.jpg", "*.jpeg"):
             for src in glob.glob(os.path.join(bdir, pat)):
                 dst = os.path.join(d, os.path.relpath(src, bdir))
                 if not os.path.exists(dst):
