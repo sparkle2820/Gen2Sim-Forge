@@ -1,0 +1,248 @@
+
+<!-- multi-object spec for m08_master_chef_can_x8: copies=8 span=[0.1279, 0.1253, 0.1424] -->
+<mujoco model="MuJoCo Model">
+  <compiler angle="radian" meshdir="../../extracted/002_master_chef_can/002_master_chef_can/google_16k/" texturedir="../../extracted/002_master_chef_can/002_master_chef_can/google_16k/"/>
+
+  <option impratio="20" cone="elliptic"/>
+
+  <default>
+    <default class="c1_main"/>
+    <default class="c2_main"/>
+    <default class="c3_main"/>
+    <default class="c4_main"/>
+    <default class="c5_main"/>
+    <default class="c6_main"/>
+    <default class="c7_main"/>
+  </default>
+
+  <asset>
+    <texture type="2d" colorspace="linear" name="ycb_002_master_chef_can_tex" file="texture_map.png"/>
+    <texture type="2d" colorspace="linear" name="c1_ycb_002_master_chef_can_tex" file="texture_map.png"/>
+    <texture type="2d" colorspace="linear" name="c2_ycb_002_master_chef_can_tex" file="texture_map.png"/>
+    <texture type="2d" colorspace="linear" name="c3_ycb_002_master_chef_can_tex" file="texture_map.png"/>
+    <texture type="2d" colorspace="linear" name="c4_ycb_002_master_chef_can_tex" file="texture_map.png"/>
+    <texture type="2d" colorspace="linear" name="c5_ycb_002_master_chef_can_tex" file="texture_map.png"/>
+    <texture type="2d" colorspace="linear" name="c6_ycb_002_master_chef_can_tex" file="texture_map.png"/>
+    <texture type="2d" colorspace="linear" name="c7_ycb_002_master_chef_can_tex" file="texture_map.png"/>
+    <material name="ycb_002_master_chef_can_mat" texture="ycb_002_master_chef_can_tex" specular="0.3" shininess="0.3"/>
+    <material name="c1_ycb_002_master_chef_can_mat" texture="c1_ycb_002_master_chef_can_tex" specular="0.3" shininess="0.3"/>
+    <material name="c2_ycb_002_master_chef_can_mat" texture="c2_ycb_002_master_chef_can_tex" specular="0.3" shininess="0.3"/>
+    <material name="c3_ycb_002_master_chef_can_mat" texture="c3_ycb_002_master_chef_can_tex" specular="0.3" shininess="0.3"/>
+    <material name="c4_ycb_002_master_chef_can_mat" texture="c4_ycb_002_master_chef_can_tex" specular="0.3" shininess="0.3"/>
+    <material name="c5_ycb_002_master_chef_can_mat" texture="c5_ycb_002_master_chef_can_tex" specular="0.3" shininess="0.3"/>
+    <material name="c6_ycb_002_master_chef_can_mat" texture="c6_ycb_002_master_chef_can_tex" specular="0.3" shininess="0.3"/>
+    <material name="c7_ycb_002_master_chef_can_mat" texture="c7_ycb_002_master_chef_can_tex" specular="0.3" shininess="0.3"/>
+    <mesh name="ycb_002_master_chef_can_vis" file="textured.obj"/>
+    <mesh name="ycb_002_master_chef_can_col000" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_000.obj"/>
+    <mesh name="ycb_002_master_chef_can_col001" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_001.obj"/>
+    <mesh name="ycb_002_master_chef_can_col002" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_002.obj"/>
+    <mesh name="ycb_002_master_chef_can_col003" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_003.obj"/>
+    <mesh name="ycb_002_master_chef_can_col004" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_004.obj"/>
+    <mesh name="ycb_002_master_chef_can_col005" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_005.obj"/>
+    <mesh name="ycb_002_master_chef_can_col006" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_006.obj"/>
+    <mesh name="ycb_002_master_chef_can_col007" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_007.obj"/>
+    <mesh name="c1_ycb_002_master_chef_can_vis" file="textured.obj"/>
+    <mesh name="c1_ycb_002_master_chef_can_col000" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_000.obj"/>
+    <mesh name="c1_ycb_002_master_chef_can_col001" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_001.obj"/>
+    <mesh name="c1_ycb_002_master_chef_can_col002" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_002.obj"/>
+    <mesh name="c1_ycb_002_master_chef_can_col003" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_003.obj"/>
+    <mesh name="c1_ycb_002_master_chef_can_col004" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_004.obj"/>
+    <mesh name="c1_ycb_002_master_chef_can_col005" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_005.obj"/>
+    <mesh name="c1_ycb_002_master_chef_can_col006" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_006.obj"/>
+    <mesh name="c1_ycb_002_master_chef_can_col007" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_007.obj"/>
+    <mesh name="c2_ycb_002_master_chef_can_vis" file="textured.obj"/>
+    <mesh name="c2_ycb_002_master_chef_can_col000" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_000.obj"/>
+    <mesh name="c2_ycb_002_master_chef_can_col001" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_001.obj"/>
+    <mesh name="c2_ycb_002_master_chef_can_col002" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_002.obj"/>
+    <mesh name="c2_ycb_002_master_chef_can_col003" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_003.obj"/>
+    <mesh name="c2_ycb_002_master_chef_can_col004" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_004.obj"/>
+    <mesh name="c2_ycb_002_master_chef_can_col005" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_005.obj"/>
+    <mesh name="c2_ycb_002_master_chef_can_col006" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_006.obj"/>
+    <mesh name="c2_ycb_002_master_chef_can_col007" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_007.obj"/>
+    <mesh name="c3_ycb_002_master_chef_can_vis" file="textured.obj"/>
+    <mesh name="c3_ycb_002_master_chef_can_col000" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_000.obj"/>
+    <mesh name="c3_ycb_002_master_chef_can_col001" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_001.obj"/>
+    <mesh name="c3_ycb_002_master_chef_can_col002" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_002.obj"/>
+    <mesh name="c3_ycb_002_master_chef_can_col003" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_003.obj"/>
+    <mesh name="c3_ycb_002_master_chef_can_col004" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_004.obj"/>
+    <mesh name="c3_ycb_002_master_chef_can_col005" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_005.obj"/>
+    <mesh name="c3_ycb_002_master_chef_can_col006" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_006.obj"/>
+    <mesh name="c3_ycb_002_master_chef_can_col007" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_007.obj"/>
+    <mesh name="c4_ycb_002_master_chef_can_vis" file="textured.obj"/>
+    <mesh name="c4_ycb_002_master_chef_can_col000" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_000.obj"/>
+    <mesh name="c4_ycb_002_master_chef_can_col001" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_001.obj"/>
+    <mesh name="c4_ycb_002_master_chef_can_col002" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_002.obj"/>
+    <mesh name="c4_ycb_002_master_chef_can_col003" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_003.obj"/>
+    <mesh name="c4_ycb_002_master_chef_can_col004" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_004.obj"/>
+    <mesh name="c4_ycb_002_master_chef_can_col005" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_005.obj"/>
+    <mesh name="c4_ycb_002_master_chef_can_col006" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_006.obj"/>
+    <mesh name="c4_ycb_002_master_chef_can_col007" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_007.obj"/>
+    <mesh name="c5_ycb_002_master_chef_can_vis" file="textured.obj"/>
+    <mesh name="c5_ycb_002_master_chef_can_col000" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_000.obj"/>
+    <mesh name="c5_ycb_002_master_chef_can_col001" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_001.obj"/>
+    <mesh name="c5_ycb_002_master_chef_can_col002" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_002.obj"/>
+    <mesh name="c5_ycb_002_master_chef_can_col003" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_003.obj"/>
+    <mesh name="c5_ycb_002_master_chef_can_col004" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_004.obj"/>
+    <mesh name="c5_ycb_002_master_chef_can_col005" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_005.obj"/>
+    <mesh name="c5_ycb_002_master_chef_can_col006" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_006.obj"/>
+    <mesh name="c5_ycb_002_master_chef_can_col007" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_007.obj"/>
+    <mesh name="c6_ycb_002_master_chef_can_vis" file="textured.obj"/>
+    <mesh name="c6_ycb_002_master_chef_can_col000" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_000.obj"/>
+    <mesh name="c6_ycb_002_master_chef_can_col001" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_001.obj"/>
+    <mesh name="c6_ycb_002_master_chef_can_col002" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_002.obj"/>
+    <mesh name="c6_ycb_002_master_chef_can_col003" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_003.obj"/>
+    <mesh name="c6_ycb_002_master_chef_can_col004" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_004.obj"/>
+    <mesh name="c6_ycb_002_master_chef_can_col005" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_005.obj"/>
+    <mesh name="c6_ycb_002_master_chef_can_col006" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_006.obj"/>
+    <mesh name="c6_ycb_002_master_chef_can_col007" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_007.obj"/>
+    <mesh name="c7_ycb_002_master_chef_can_vis" file="textured.obj"/>
+    <mesh name="c7_ycb_002_master_chef_can_col000" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_000.obj"/>
+    <mesh name="c7_ycb_002_master_chef_can_col001" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_001.obj"/>
+    <mesh name="c7_ycb_002_master_chef_can_col002" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_002.obj"/>
+    <mesh name="c7_ycb_002_master_chef_can_col003" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_003.obj"/>
+    <mesh name="c7_ycb_002_master_chef_can_col004" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_004.obj"/>
+    <mesh name="c7_ycb_002_master_chef_can_col005" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_005.obj"/>
+    <mesh name="c7_ycb_002_master_chef_can_col006" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_006.obj"/>
+    <mesh name="c7_ycb_002_master_chef_can_col007" file="../../../../coacd/002_master_chef_can/t0.05/assets/textured-2d179b0ae1/part_007.obj"/>
+  </asset>
+
+  <worldbody>
+    <geom name="_floor" size="2 2 0.1" type="plane" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998"/>
+    <camera name="probe" quat="0.798636 0.464471 0.19239 0.330806" pos="0.45 -0.45 0.35"/>
+    <light pos="0 0 2" diffuse="0.8 0.8 0.8"/>
+    <body name="ycb_002_master_chef_can" pos="0 0 0.020187">
+      <joint name="ycb_002_master_chef_can_joint" type="free"/>
+      <geom name="ycb_002_master_chef_can_vis" type="mesh" contype="0" conaffinity="0" group="1" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="0" material="ycb_002_master_chef_can_mat" mesh="ycb_002_master_chef_can_vis"/>
+      <geom name="ycb_002_master_chef_can_col000" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="ycb_002_master_chef_can_col000"/>
+      <geom name="ycb_002_master_chef_can_col001" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="ycb_002_master_chef_can_col001"/>
+      <geom name="ycb_002_master_chef_can_col002" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="ycb_002_master_chef_can_col002"/>
+      <geom name="ycb_002_master_chef_can_col003" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="ycb_002_master_chef_can_col003"/>
+      <geom name="ycb_002_master_chef_can_col004" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="ycb_002_master_chef_can_col004"/>
+      <geom name="ycb_002_master_chef_can_col005" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="ycb_002_master_chef_can_col005"/>
+      <geom name="ycb_002_master_chef_can_col006" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="ycb_002_master_chef_can_col006"/>
+      <geom name="ycb_002_master_chef_can_col007" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="ycb_002_master_chef_can_col007"/>
+      <site name="bottom_site" size="0.002" pos="0 0 -0.000187" rgba="1 0 0 0"/>
+      <site name="top_site" size="0.002" pos="0 0 0.13999" rgba="0 1 0 0"/>
+      <site name="horizontal_radius_site" size="0.002" pos="0.068313 0 0" rgba="0 0 1 0"/>
+    </body>
+    <frame name="copy1_root">
+      <body name="c1_ycb_002_master_chef_can" pos="0.191835 0 0.020187">
+        <joint name="c1_ycb_002_master_chef_can_joint" type="free"/>
+        <geom name="c1_ycb_002_master_chef_can_vis" type="mesh" contype="0" conaffinity="0" group="1" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="0" material="c1_ycb_002_master_chef_can_mat" mesh="c1_ycb_002_master_chef_can_vis"/>
+        <geom name="c1_ycb_002_master_chef_can_col000" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c1_ycb_002_master_chef_can_col000"/>
+        <geom name="c1_ycb_002_master_chef_can_col001" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c1_ycb_002_master_chef_can_col001"/>
+        <geom name="c1_ycb_002_master_chef_can_col002" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c1_ycb_002_master_chef_can_col002"/>
+        <geom name="c1_ycb_002_master_chef_can_col003" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c1_ycb_002_master_chef_can_col003"/>
+        <geom name="c1_ycb_002_master_chef_can_col004" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c1_ycb_002_master_chef_can_col004"/>
+        <geom name="c1_ycb_002_master_chef_can_col005" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c1_ycb_002_master_chef_can_col005"/>
+        <geom name="c1_ycb_002_master_chef_can_col006" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c1_ycb_002_master_chef_can_col006"/>
+        <geom name="c1_ycb_002_master_chef_can_col007" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c1_ycb_002_master_chef_can_col007"/>
+        <site name="c1_bottom_site" size="0.002" pos="0 0 -0.000187" rgba="1 0 0 0"/>
+        <site name="c1_top_site" size="0.002" pos="0 0 0.13999" rgba="0 1 0 0"/>
+        <site name="c1_horizontal_radius_site" size="0.002" pos="0.068313 0 0" rgba="0 0 1 0"/>
+      </body>
+    </frame>
+    <frame name="copy2_root">
+      <body name="c2_ycb_002_master_chef_can" pos="0.383671 0 0.020187">
+        <joint name="c2_ycb_002_master_chef_can_joint" type="free"/>
+        <geom name="c2_ycb_002_master_chef_can_vis" type="mesh" contype="0" conaffinity="0" group="1" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="0" material="c2_ycb_002_master_chef_can_mat" mesh="c2_ycb_002_master_chef_can_vis"/>
+        <geom name="c2_ycb_002_master_chef_can_col000" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c2_ycb_002_master_chef_can_col000"/>
+        <geom name="c2_ycb_002_master_chef_can_col001" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c2_ycb_002_master_chef_can_col001"/>
+        <geom name="c2_ycb_002_master_chef_can_col002" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c2_ycb_002_master_chef_can_col002"/>
+        <geom name="c2_ycb_002_master_chef_can_col003" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c2_ycb_002_master_chef_can_col003"/>
+        <geom name="c2_ycb_002_master_chef_can_col004" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c2_ycb_002_master_chef_can_col004"/>
+        <geom name="c2_ycb_002_master_chef_can_col005" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c2_ycb_002_master_chef_can_col005"/>
+        <geom name="c2_ycb_002_master_chef_can_col006" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c2_ycb_002_master_chef_can_col006"/>
+        <geom name="c2_ycb_002_master_chef_can_col007" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c2_ycb_002_master_chef_can_col007"/>
+        <site name="c2_bottom_site" size="0.002" pos="0 0 -0.000187" rgba="1 0 0 0"/>
+        <site name="c2_top_site" size="0.002" pos="0 0 0.13999" rgba="0 1 0 0"/>
+        <site name="c2_horizontal_radius_site" size="0.002" pos="0.068313 0 0" rgba="0 0 1 0"/>
+      </body>
+    </frame>
+    <frame name="copy3_root">
+      <body name="c3_ycb_002_master_chef_can" pos="0 0.191835 0.020187">
+        <joint name="c3_ycb_002_master_chef_can_joint" type="free"/>
+        <geom name="c3_ycb_002_master_chef_can_vis" type="mesh" contype="0" conaffinity="0" group="1" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="0" material="c3_ycb_002_master_chef_can_mat" mesh="c3_ycb_002_master_chef_can_vis"/>
+        <geom name="c3_ycb_002_master_chef_can_col000" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c3_ycb_002_master_chef_can_col000"/>
+        <geom name="c3_ycb_002_master_chef_can_col001" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c3_ycb_002_master_chef_can_col001"/>
+        <geom name="c3_ycb_002_master_chef_can_col002" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c3_ycb_002_master_chef_can_col002"/>
+        <geom name="c3_ycb_002_master_chef_can_col003" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c3_ycb_002_master_chef_can_col003"/>
+        <geom name="c3_ycb_002_master_chef_can_col004" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c3_ycb_002_master_chef_can_col004"/>
+        <geom name="c3_ycb_002_master_chef_can_col005" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c3_ycb_002_master_chef_can_col005"/>
+        <geom name="c3_ycb_002_master_chef_can_col006" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c3_ycb_002_master_chef_can_col006"/>
+        <geom name="c3_ycb_002_master_chef_can_col007" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c3_ycb_002_master_chef_can_col007"/>
+        <site name="c3_bottom_site" size="0.002" pos="0 0 -0.000187" rgba="1 0 0 0"/>
+        <site name="c3_top_site" size="0.002" pos="0 0 0.13999" rgba="0 1 0 0"/>
+        <site name="c3_horizontal_radius_site" size="0.002" pos="0.068313 0 0" rgba="0 0 1 0"/>
+      </body>
+    </frame>
+    <frame name="copy4_root">
+      <body name="c4_ycb_002_master_chef_can" pos="0.191835 0.191835 0.020187">
+        <joint name="c4_ycb_002_master_chef_can_joint" type="free"/>
+        <geom name="c4_ycb_002_master_chef_can_vis" type="mesh" contype="0" conaffinity="0" group="1" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="0" material="c4_ycb_002_master_chef_can_mat" mesh="c4_ycb_002_master_chef_can_vis"/>
+        <geom name="c4_ycb_002_master_chef_can_col000" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c4_ycb_002_master_chef_can_col000"/>
+        <geom name="c4_ycb_002_master_chef_can_col001" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c4_ycb_002_master_chef_can_col001"/>
+        <geom name="c4_ycb_002_master_chef_can_col002" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c4_ycb_002_master_chef_can_col002"/>
+        <geom name="c4_ycb_002_master_chef_can_col003" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c4_ycb_002_master_chef_can_col003"/>
+        <geom name="c4_ycb_002_master_chef_can_col004" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c4_ycb_002_master_chef_can_col004"/>
+        <geom name="c4_ycb_002_master_chef_can_col005" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c4_ycb_002_master_chef_can_col005"/>
+        <geom name="c4_ycb_002_master_chef_can_col006" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c4_ycb_002_master_chef_can_col006"/>
+        <geom name="c4_ycb_002_master_chef_can_col007" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c4_ycb_002_master_chef_can_col007"/>
+        <site name="c4_bottom_site" size="0.002" pos="0 0 -0.000187" rgba="1 0 0 0"/>
+        <site name="c4_top_site" size="0.002" pos="0 0 0.13999" rgba="0 1 0 0"/>
+        <site name="c4_horizontal_radius_site" size="0.002" pos="0.068313 0 0" rgba="0 0 1 0"/>
+      </body>
+    </frame>
+    <frame name="copy5_root">
+      <body name="c5_ycb_002_master_chef_can" pos="0.383671 0.191835 0.020187">
+        <joint name="c5_ycb_002_master_chef_can_joint" type="free"/>
+        <geom name="c5_ycb_002_master_chef_can_vis" type="mesh" contype="0" conaffinity="0" group="1" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="0" material="c5_ycb_002_master_chef_can_mat" mesh="c5_ycb_002_master_chef_can_vis"/>
+        <geom name="c5_ycb_002_master_chef_can_col000" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c5_ycb_002_master_chef_can_col000"/>
+        <geom name="c5_ycb_002_master_chef_can_col001" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c5_ycb_002_master_chef_can_col001"/>
+        <geom name="c5_ycb_002_master_chef_can_col002" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c5_ycb_002_master_chef_can_col002"/>
+        <geom name="c5_ycb_002_master_chef_can_col003" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c5_ycb_002_master_chef_can_col003"/>
+        <geom name="c5_ycb_002_master_chef_can_col004" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c5_ycb_002_master_chef_can_col004"/>
+        <geom name="c5_ycb_002_master_chef_can_col005" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c5_ycb_002_master_chef_can_col005"/>
+        <geom name="c5_ycb_002_master_chef_can_col006" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c5_ycb_002_master_chef_can_col006"/>
+        <geom name="c5_ycb_002_master_chef_can_col007" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c5_ycb_002_master_chef_can_col007"/>
+        <site name="c5_bottom_site" size="0.002" pos="0 0 -0.000187" rgba="1 0 0 0"/>
+        <site name="c5_top_site" size="0.002" pos="0 0 0.13999" rgba="0 1 0 0"/>
+        <site name="c5_horizontal_radius_site" size="0.002" pos="0.068313 0 0" rgba="0 0 1 0"/>
+      </body>
+    </frame>
+    <frame name="copy6_root">
+      <body name="c6_ycb_002_master_chef_can" pos="0 0.383671 0.020187">
+        <joint name="c6_ycb_002_master_chef_can_joint" type="free"/>
+        <geom name="c6_ycb_002_master_chef_can_vis" type="mesh" contype="0" conaffinity="0" group="1" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="0" material="c6_ycb_002_master_chef_can_mat" mesh="c6_ycb_002_master_chef_can_vis"/>
+        <geom name="c6_ycb_002_master_chef_can_col000" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c6_ycb_002_master_chef_can_col000"/>
+        <geom name="c6_ycb_002_master_chef_can_col001" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c6_ycb_002_master_chef_can_col001"/>
+        <geom name="c6_ycb_002_master_chef_can_col002" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c6_ycb_002_master_chef_can_col002"/>
+        <geom name="c6_ycb_002_master_chef_can_col003" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c6_ycb_002_master_chef_can_col003"/>
+        <geom name="c6_ycb_002_master_chef_can_col004" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c6_ycb_002_master_chef_can_col004"/>
+        <geom name="c6_ycb_002_master_chef_can_col005" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c6_ycb_002_master_chef_can_col005"/>
+        <geom name="c6_ycb_002_master_chef_can_col006" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c6_ycb_002_master_chef_can_col006"/>
+        <geom name="c6_ycb_002_master_chef_can_col007" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c6_ycb_002_master_chef_can_col007"/>
+        <site name="c6_bottom_site" size="0.002" pos="0 0 -0.000187" rgba="1 0 0 0"/>
+        <site name="c6_top_site" size="0.002" pos="0 0 0.13999" rgba="0 1 0 0"/>
+        <site name="c6_horizontal_radius_site" size="0.002" pos="0.068313 0 0" rgba="0 0 1 0"/>
+      </body>
+    </frame>
+    <frame name="copy7_root">
+      <body name="c7_ycb_002_master_chef_can" pos="0.191835 0.383671 0.020187">
+        <joint name="c7_ycb_002_master_chef_can_joint" type="free"/>
+        <geom name="c7_ycb_002_master_chef_can_vis" type="mesh" contype="0" conaffinity="0" group="1" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="0" material="c7_ycb_002_master_chef_can_mat" mesh="c7_ycb_002_master_chef_can_vis"/>
+        <geom name="c7_ycb_002_master_chef_can_col000" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c7_ycb_002_master_chef_can_col000"/>
+        <geom name="c7_ycb_002_master_chef_can_col001" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c7_ycb_002_master_chef_can_col001"/>
+        <geom name="c7_ycb_002_master_chef_can_col002" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c7_ycb_002_master_chef_can_col002"/>
+        <geom name="c7_ycb_002_master_chef_can_col003" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c7_ycb_002_master_chef_can_col003"/>
+        <geom name="c7_ycb_002_master_chef_can_col004" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c7_ycb_002_master_chef_can_col004"/>
+        <geom name="c7_ycb_002_master_chef_can_col005" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c7_ycb_002_master_chef_can_col005"/>
+        <geom name="c7_ycb_002_master_chef_can_col006" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c7_ycb_002_master_chef_can_col006"/>
+        <geom name="c7_ycb_002_master_chef_can_col007" type="mesh" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" rgba="0.8 0.8 0.8 0.3" density="100" mesh="c7_ycb_002_master_chef_can_col007"/>
+        <site name="c7_bottom_site" size="0.002" pos="0 0 -0.000187" rgba="1 0 0 0"/>
+        <site name="c7_top_site" size="0.002" pos="0 0 0.13999" rgba="0 1 0 0"/>
+        <site name="c7_horizontal_radius_site" size="0.002" pos="0.068313 0 0" rgba="0 0 1 0"/>
+      </body>
+    </frame>
+  </worldbody>
+</mujoco>

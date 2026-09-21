@@ -1,0 +1,48 @@
+ccd guard: {'installed': True, 'retries': 0, 'failures': 0}
+Warp 1.17.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.2
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 3090" (24 GiB, sm_86, mempool enabled)
+   Kernel cache:
+     <relay>/.cache/warp/1.17.0
+Module mujoco_warp._src.smooth 8c63ed1 load on device 'cuda:0' took 7.33 ms  (cached)
+Module _nxn_broadphase__locals__kernel_04e59282 04e5928 load on device 'cuda:0' took 0.30 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_38097672 3809767 load on device 'cuda:0' took 1.72 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_38097672 2eab82f load on device 'cuda:0' took 1.71 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_e0b93006 e0b9300 load on device 'cuda:0' took 1.84 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_e0b93006 75766e0 load on device 'cuda:0' took 1.72 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_edb3a351 edb3a35 load on device 'cuda:0' took 0.75 ms  (cached)
+Module mujoco_warp._src.constraint 8d4d513 load on device 'cuda:0' took 0.25 ms  (cached)
+Module _friction_dof__locals__kernel_f5f6cb7e f5f6cb7 load on device 'cuda:0' took 0.38 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_3fb01e2e 3fb01e2 load on device 'cuda:0' took 0.33 ms  (cached)
+Module _efc_contact_init__locals__kernel_473c42e6 473c42e load on device 'cuda:0' took 0.28 ms  (cached)
+Module _efc_contact_jac_dense__locals__kernel_b0c1fdf8 5fcbd59 load on device 'cuda:0' took 0.34 ms  (cached)
+Module _efc_contact_update__locals__kernel_73455435 7345543 load on device 'cuda:0' took 0.32 ms  (cached)
+Module mujoco_warp._src.forward e25d035 load on device 'cuda:0' took 2.07 ms  (cached)
+Module mujoco_warp._src.passive c0239e8 load on device 'cuda:0' took 1.22 ms  (cached)
+Module _qfrc_passive_kernel__locals__kernel_976399dd 976399d load on device 'cuda:0' took 0.24 ms  (cached)
+Module mujoco_warp._src.forward 0538b10 load on device 'cuda:0' took 1.55 ms  (cached)
+Module _qfrc_smooth__locals__kernel_8b823980 8b82398 load on device 'cuda:0' took 0.25 ms  (cached)
+Module mujoco_warp._src.support 770ef7d load on device 'cuda:0' took 0.28 ms  (cached)
+Module _small_cholesky_factorize_solve_block__locals__kernel_9da335f1 a5c2521 load on device 'cuda:0' took 0.33 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_356fa5d5 6e9036b load on device 'cuda:0' took 23.71 ms  (cached)
+Module _solve_init_dof__locals__kernel_021c7a0e 021c7a0 load on device 'cuda:0' took 0.30 ms  (cached)
+Module mujoco_warp._src.solver 6f966b9 load on device 'cuda:0' took 0.74 ms  (cached)
+Module _solve_init_jaref_kernel__locals__kernel_70ea9525 70ea952 load on device 'cuda:0' took 0.28 ms  (cached)
+Module mul_m_kernel__locals___mul_m_f3de1cc7 f3de1cc load on device 'cuda:0' took 0.29 ms  (cached)
+Module _update_constraint_efc__locals__kernel_0539aa50 0539aa5 load on device 'cuda:0' took 0.53 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_dense__locals__kernel_bd7ca2ec bd7ca2e load on device 'cuda:0' took 0.26 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_b20934d7 b20934d load on device 'cuda:0' took 0.24 ms  (cached)
+Module _update_gradient_grad__locals__kernel_c876081d c876081 load on device 'cuda:0' took 0.24 ms  (cached)
+Module _update_gradient_JTDAJ_dense_tiled__locals__kernel_7d4c7731 85daa65 load on device 'cuda:0' took 0.61 ms  (cached)
+Module _update_gradient_cholesky__locals__kernel_e4b47356 613d3bb load on device 'cuda:0' took 24.57 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_f405cf4e bd6a3fb load on device 'cuda:0' took 0.55 ms  (cached)
+Module _update_constraint_efc__locals__kernel_e953547e e953547 load on device 'cuda:0' took 0.30 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_dense__locals__kernel_d92a3413 d92a341 load on device 'cuda:0' took 0.28 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_e9f8c963 e9f8c96 load on device 'cuda:0' took 0.33 ms  (cached)
+Module _update_gradient_grad__locals__kernel_87959044 8795904 load on device 'cuda:0' took 0.27 ms  (cached)
+Module _update_gradient_cholesky__locals__kernel_472e9ed5 a4e6cbe load on device 'cuda:0' took 24.75 ms  (cached)
+Module _solve_done__locals__kernel_ee21dcc3 ee21dcc load on device 'cuda:0' took 0.31 ms  (cached)
+Module _next_time_builder__locals___next_time_6a85bd47 6a85bd4 load on device 'cuda:0' took 0.68 ms  (cached)
+{"rows": 360, "wall_s": 546.48, "pose_mode": "inject", "nworld_max": 5, "overflow_max": 0, "pass": 106, "fail": 254}

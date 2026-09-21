@@ -1,0 +1,5 @@
+=== A) 同配置 + warp.deterministic=True, 跑两遍（bowl, inject 18 位姿）
+ccd guard: {'installed': True, 'retries': 0, 'failures': 0}
+ccd guard: {'installed': True, 'retries': 0, 'failures': 0}
+=== B) group 模式（nworld=1）跑两遍
+{"rows": 18, "wall_s": 134.86, "pose_mode": "group", "nworld_max": 1, "overflow_max": 0, "pass": 11, "fail": 7}

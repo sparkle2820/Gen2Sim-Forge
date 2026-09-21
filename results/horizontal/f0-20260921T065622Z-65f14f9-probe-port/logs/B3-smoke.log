@@ -1,0 +1,8 @@
+[bench] start smoke_1part_std world=<relay>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/053_mini_soccer_ball/ycb_053_mini_soccer_ball_world.xml
+[bench] done smoke_1part_std step_ms=2.7711 steps_per_s=23095.47 peak=1000 contact=ncollision:64.0 finite=True wall=19.219s
+[bench] start smoke_42part_std world=<relay>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml
+[bench] done smoke_42part_std step_ms=2.684 steps_per_s=23844.95 peak=998 contact=ncollision:768.0 finite=True wall=2.357s
+[bench] start smoke_1part_std world=<relay>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/053_mini_soccer_ball/ycb_053_mini_soccer_ball_world.xml
+[bench] done smoke_1part_std step_ms=2.967 steps_per_s=21570.61 peak=999 contact=ncollision:64.0 finite=True wall=3.722s
+[bench] start smoke_42part_std world=<relay>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml
+[bench] done smoke_42part_std step_ms=2.9485 steps_per_s=21705.7 peak=1018 contact=ncollision:768.0 finite=True wall=2.548s

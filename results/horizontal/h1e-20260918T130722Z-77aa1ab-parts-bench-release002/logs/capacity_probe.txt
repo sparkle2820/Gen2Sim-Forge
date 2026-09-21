@@ -1,0 +1,64 @@
+Warp 1.17.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.3
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 3090" (24 GiB, sm_86, mempool enabled)
+   Kernel cache:
+     <lxc>/.cache/warp/1.17.0
+Module mujoco_warp._src.smooth 8c63ed1 load on device 'cuda:0' took 11.36 ms  (cached)
+Module _nxn_broadphase__locals__kernel_04e59282 04e5928 load on device 'cuda:0' took 0.64 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_17210ec6 17210ec load on device 'cuda:0' took 1.41 ms  (cached)
+Module mujoco_warp._src.constraint 8d4d513 load on device 'cuda:0' took 0.50 ms  (cached)
+Module _friction_dof__locals__kernel_f5f6cb7e f5f6cb7 load on device 'cuda:0' took 0.73 ms  (cached)
+Module _efc_contact_init__locals__kernel_377ad1ea 377ad1e load on device 'cuda:0' took 0.60 ms  (cached)
+Module _efc_contact_jac_dense__locals__kernel_6b457580 747ee66 load on device 'cuda:0' took 0.68 ms  (cached)
+Module _efc_contact_update__locals__kernel_d54b0be4 d54b0be load on device 'cuda:0' took 0.74 ms  (cached)
+Module mujoco_warp._src.passive c0239e8 load on device 'cuda:0' took 3.15 ms  (cached)
+Module _qfrc_passive_kernel__locals__kernel_976399dd 976399d load on device 'cuda:0' took 0.53 ms  (cached)
+Module _qfrc_smooth__locals__kernel_8b823980 8b82398 load on device 'cuda:0' took 0.52 ms  (cached)
+Module mujoco_warp._src.support 770ef7d load on device 'cuda:0' took 0.66 ms  (cached)
+Module _small_cholesky_factorize_solve_block__locals__kernel_9da335f1 a5c2521 load on device 'cuda:0' took 0.73 ms  (cached)
+Module _solve_init_dof__locals__kernel_021c7a0e 021c7a0 load on device 'cuda:0' took 0.49 ms  (cached)
+Module mujoco_warp._src.solver 6f966b9 load on device 'cuda:0' took 1.77 ms  (cached)
+Module _solve_init_jaref_kernel__locals__kernel_147787f8 147787f load on device 'cuda:0' took 0.54 ms  (cached)
+Module mul_m_kernel__locals___mul_m_f3de1cc7 f3de1cc load on device 'cuda:0' took 0.63 ms  (cached)
+Module _update_constraint_efc__locals__kernel_0539aa50 0539aa5 load on device 'cuda:0' took 0.58 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_dense__locals__kernel_bd7ca2ec bd7ca2e load on device 'cuda:0' took 0.54 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_b20934d7 b20934d load on device 'cuda:0' took 0.50 ms  (cached)
+Module _update_gradient_grad__locals__kernel_c876081d c876081 load on device 'cuda:0' took 0.51 ms  (cached)
+Module _update_gradient_JTDAJ_dense_tiled__locals__kernel_3a22c76a ced4cd3 load on device 'cuda:0' took 1.13 ms  (cached)
+Module _update_gradient_cholesky__locals__kernel_8ccb6386 ab2be5f load on device 'cuda:0' took 27.12 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_9b41a163 14dd0c1 load on device 'cuda:0' took 1.70 ms  (cached)
+Module _solve_done__locals__kernel_ce99440c ce99440 load on device 'cuda:0' took 0.59 ms  (cached)
+Module mujoco_warp._src.forward 0538b10 load on device 'cuda:0' took 3.88 ms  (cached)
+Module _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.60 ms  (cached)
+{"label": "cups_x1", "copies": 1, "nconmax_per_world": 512, "nworld": 64, "ngeom": 44, "status": "PASS", "seconds": 1.587, "naccdmax": 2097152}
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:814)
+{"label": "cups_x4", "copies": 4, "nconmax_per_world": 512, "nworld": 64, "ngeom": 173, "status": "ERROR", "error": "RuntimeError: Failed to allocate 1711276032 bytes on device 'cuda:0'", "seconds": 1.064}
+Module ccd_kernel_builder__locals__ccd_kernel_2d0ee825 2d0ee82 load on device 'cuda:0' took 6.11 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_2d0ee825 8d4f536 load on device 'cuda:0' took 5.89 ms  (cached)
+Module _solve_init_jaref_kernel__locals__kernel_77d0f31f 77d0f31 load on device 'cuda:0' took 0.65 ms  (cached)
+Module _update_gradient_JTDAJ_dense_tiled__locals__kernel_cc7198ff ccced72 load on device 'cuda:0' took 1.28 ms  (cached)
+Module _update_gradient_cholesky__locals__kernel_f857d70d 73e7d2f load on device 'cuda:0' took 31.11 ms  (cached)
+{"label": "cups_x4", "copies": 4, "nconmax_per_world": 384, "nworld": 64, "ngeom": 173, "status": "PASS", "seconds": 10.716, "naccdmax": 1572864}
+Module _update_gradient_JTDAJ_dense_tiled__locals__kernel_7766249b 7d2b415 load on device 'cuda:0' took 1.34 ms  (cached)
+{"label": "cups_x4", "copies": 4, "nconmax_per_world": 256, "nworld": 64, "ngeom": 173, "status": "PASS", "seconds": 7.104, "naccdmax": 1048576}
+Module _update_gradient_JTDAJ_dense_tiled__locals__kernel_02cedd54 5fc8367 load on device 'cuda:0' took 1.37 ms  (cached)
+{"label": "cups_x4", "copies": 4, "nconmax_per_world": 128, "nworld": 64, "ngeom": 173, "status": "PASS", "seconds": 3.646, "naccdmax": 524288}
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:814)
+{"label": "wood_blocks_x8", "copies": 8, "nconmax_per_world": 512, "nworld": 64, "ngeom": 649, "status": "ERROR", "error": "RuntimeError: Failed to allocate 1912602624 bytes on device 'cuda:0'", "seconds": 1.767}
+Module _friction_dof__locals__kernel_4b6af960 4b6af96 load on device 'cuda:0' took 0.91 ms  (cached)
+Module _efc_contact_init__locals__kernel_bcc508cc bcc508c load on device 'cuda:0' took 0.73 ms  (cached)
+Module _efc_contact_jac_sparse__locals__kernel_f32c37f4 f32c37f load on device 'cuda:0' took 0.67 ms  (cached)
+Module _solve_init_dof__locals__kernel_f4ab7de9 f4ab7de load on device 'cuda:0' took 0.56 ms  (cached)
+Module _solve_init_jaref_kernel__locals__kernel_b67245f6 b67245f load on device 'cuda:0' took 0.70 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_sparse__locals__kernel_801f2ee2 801f2ee load on device 'cuda:0' took 0.67 ms  (cached)
+Module _update_gradient_init_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.59 ms  (cached)
+Module _JTDACJ_sparse__locals__kernel_4b7e942f 4b7e942 load on device 'cuda:0' took 0.68 ms  (cached)
+Module _JTDACJ_sparse__locals__kernel_9b5b9d63 90a6b05 load on device 'cuda:0' took 0.83 ms  (cached)
+Module _update_gradient_cholesky_blocked__locals__kernel_397671be 9b49029 load on device 'cuda:0' took 59.42 ms  (cached)
+Module _linesearch_jv_fused_kernel__locals__kernel_5deeeb20 5deeeb2 load on device 'cuda:0' took 0.68 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_cc8eb44d e489b3e load on device 'cuda:0' took 1.78 ms  (cached)
+{"label": "wood_blocks_x8", "copies": 8, "nconmax_per_world": 384, "nworld": 64, "ngeom": 649, "status": "PASS", "seconds": 11.706, "naccdmax": 1572864}
+{"label": "wood_blocks_x8", "copies": 8, "nconmax_per_world": 256, "nworld": 64, "ngeom": 649, "status": "PASS", "seconds": 7.729, "naccdmax": 1048576}
+{"label": "wood_blocks_x8", "copies": 8, "nconmax_per_world": 128, "nworld": 64, "ngeom": 649, "status": "PASS", "seconds": 4.371, "naccdmax": 524288}

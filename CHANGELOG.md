@@ -1,5 +1,28 @@
 # CHANGELOG
 
+## 2026-09-21
+
+### F0 — functional-gate probe port: relay 3090 environment, batch MJWarp port, CPU alignment
+
+- **The port calls the vertical's modules, it does not re-implement them.** `probe_batch.py` imports `grasp_harness.build_scene()` and `physics_acceptance.grasp_outcome()` and reads `DT/SETTLE/CLOSE/LIFT/HOLD/LIFT_M` from the module. Both files are vendored byte-identical under `vendored/` with their provenance, because `grasp_harness.py` is not in this repository at all (it exists only in a colleague's read-only working copy, in two different versions) and the repository's `physics_acceptance.py` is a strict subset of the colleague's (missing `NOT_APPLICABLE` and `cavity_floor_z`, which the harness imports).
+- **Alignment with the CPU harness is good:** 52 of 54 asset-pose trials agree (17/18, 17/18, 18/18), and on the 15 poses where both engines PASS the object rise differs by at most 0.58 mm. The two disagreements sit on threshold conditions (finger contacts 2 -> 1 at close; slip on the tolerance line).
+- **Reproducibility does not hold (C-H1 fails):** the same configuration run twice differs on all 18 poses (rise deltas 0.0002-0.44 mm) and one pose flips PASS -> FAIL. `warp.config.deterministic = RUN_TO_RUN` is not a remedy out of the box — the CCD kernel raises `Deterministic scatter buffer overflow`. The paired design has to either beat that noise floor or pin down a deterministic kernel path.
+- **Throughput meets the card's target:** a 1900-step batch at `nworld=64` takes 9.1 s (< 15 s). Grouping follows the card's escape hatch: azimuth lives in the MJCF (hand pose and finger travel) so one model is compiled per azimuth, while the grasp height is injected as initial state (lift and finger joint `qpos` plus per-world `ctrl`), verified equivalent against a directly compiled CPU model.
+- **Difficulty scan:** 360 trials (3 assets x 24 azimuths x 5 heights); success rates 30.8% / 57.5% / 0.0%, with 22 of 24 azimuths inside the 20-80% band. The port only reports the candidate region; F1 picks the set.
+- **Two MJWarp traps found and worked around (both recorded):** `put_data(nconmax/njmax)` is *per world*, not a total (H1e's benchmark multiplied it by `nworld`, inflating capacity 64x — which is what produced its multi-object step cost and its 1.7-1.9 GB allocation failure); and `d.contact` holds the valid entries in the first `d.ncollision` slots tagged with `contact.worldid`, so reshaping by world silently mis-attributes contacts.
+- `pipeline/env/` is untouched; all new code lives in the results directory.
+
+## 2026-09-18
+
+### H1e — part-count cap benchmark (MJWarp/GPU0), release-002 signed, rejection triage
+
+- **42 is not a cost knee.** With `nworld=64`, one object at 1→150 collision parts costs 4.02–5.79 ms/step (1.44x across the whole range) at a flat 944 MiB peak, so a cap anywhere in that band is defensible on cost grounds. B-H1 fails (non-monotone), B-H2 holds (42→80 = 1.037x), B-H3 holds (944 MiB < 8 GiB), B-H4 fails (8 copies = 76–91x one object, not 4–8x).
+- **The real step is multi-object, and it is a capacity artefact:** 4 copies ≈ 8 copies ≈ 330–390 ms/step, nearly independent of copy count and part count, and linear in `nconmax`. Gate 8's `nconmax = nworld x 512` cannot even allocate in that regime (1.7–1.9 GB single allocation fails while GPU0 is 23 GB free); 384/256/128 all run. This card used `nconmax = nworld x 256` across the board.
+- **No quarantined asset is blocked by the part cap:** every one of the 24 has a ≤42-part standard product, and v3's reasons are THIN_WALL / COMPLEX_RIGID / INTERACTIVE / SIMPLE_RIGID. Raising the cap buys geometry quality for the 10 `CAP_HIT` assets, not new admissions.
+- **release-002 signed** by script-parsing the owner's verdicts file (`status: SIGNED`, 44 assets = release-001's 39 + 5 released, 11 holds = 5 carried + 6 kept, `005`/`070-a`/`072-a`/`077` tagged `HOLD_PENDING_H4`, 308/308 stamp checks pass, 44+11 = 55 = triage v3's ADMITTED_STANDARD).
+- **Rejections:** 4 assets are `COACD_REPAIR_REFUSED` (not 3) and `073-f_lego_duplo` is one of them; the only violation is `surface_gap_over_scale`, 0.0108–0.0158. Raising that limit to 0.01 recovers nothing, to 0.02 recovers all four with a worst-case 0.33 mm gap. `072-e_toy_airplane` fails on the same 4-vertex degenerate sliver in both runs; dropping it moves bilateral p95 by ≤0.0005 mm. `076_timer`'s local tarball is a 45-byte empty gzip — unrecoverable locally.
+- `pipeline/` is untouched; the base is `77aa1ab` (the card's stated `594c429` does not exist in the repository).
+
 ## 2026-09-16
 
 ### H1b-3 — triage v3, recovery of the cap-hit assets, `048_hammer` diagnosis, release-002 draft

@@ -1,0 +1,88 @@
+[bench] start p01_soccer_ball_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/053_mini_soccer_ball/ycb_053_mini_soccer_ball_world.xml
+[bench] done p01_soccer_ball_std step_ms=4.183 steps_per_s=15300.19 peak=1232 contact=ncollision:64.0 finite=True wall=5.195s
+[bench] start p02_sugar_box_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/004_sugar_box/ycb_004_sugar_box_world.xml
+[bench] done p02_sugar_box_std step_ms=5.2876 steps_per_s=12103.83 peak=1232 contact=ncollision:64.0 finite=True wall=5.905s
+[bench] start p08_master_chef_can_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can_world.xml
+[bench] done p08_master_chef_can_std step_ms=4.107 steps_per_s=15583.22 peak=1232 contact=ncollision:320.0 finite=True wall=5.09s
+[bench] start p08_toy_airplane_b_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/072-b_toy_airplane/ycb_072-b_toy_airplane_world.xml
+[bench] done p08_toy_airplane_b_std step_ms=4.1766 steps_per_s=15323.47 peak=1232 contact=ncollision:448.0 finite=True wall=5.111s
+[bench] start p20_windex_bottle_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/022_windex_bottle/ycb_022_windex_bottle_world.xml
+[bench] done p20_windex_bottle_std step_ms=5.8013 steps_per_s=11032.02 peak=1232 contact=ncollision:856.0 finite=True wall=6.162s
+[bench] start p20_scissors_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/037_scissors/ycb_037_scissors_world.xml
+[bench] done p20_scissors_std step_ms=4.266 steps_per_s=15002.25 peak=1232 contact=ncollision:1216.0 finite=True wall=5.194s
+[bench] start p42_cups_b_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml
+[bench] done p42_cups_b_std step_ms=4.2015 steps_per_s=15232.56 peak=1232 contact=ncollision:768.0 finite=True wall=5.188s
+[bench] start p42_tomato_soup_can_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/005_tomato_soup_can/ycb_005_tomato_soup_can_world.xml
+[bench] done p42_tomato_soup_can_std step_ms=4.1645 steps_per_s=15368.15 peak=1232 contact=ncollision:896.0 finite=True wall=5.127s
+[bench] start p72_cups_b_thin_h1a4 world=<lxc>/embodied-data/derived/ycb/h1a4-20260918T080454Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml
+[bench] done p72_cups_b_thin_h1a4 step_ms=4.246 steps_per_s=15072.89 peak=1232 contact=ncollision:1280.0 finite=True wall=5.22s
+[bench] start p80_colored_wood_blocks_complex world=<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml
+[bench] done p80_colored_wood_blocks_complex step_ms=4.3361 steps_per_s=14759.97 peak=1232 contact=ncollision:1920.0 finite=True wall=5.208s
+[bench] start p80_toy_airplane_a_complex world=<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/072-a_toy_airplane/ycb_072-a_toy_airplane_world.xml
+[bench] done p80_toy_airplane_a_complex step_ms=4.1092 steps_per_s=15574.69 peak=1232 contact=ncollision:960.0 finite=True wall=5.11s
+[bench] start p150_cups_a_thin_h1a3 world=<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/thin/mjcf/065-a_cups/ycb_065-a_cups_world.xml
+[bench] done p150_cups_a_thin_h1a3 step_ms=4.2432 steps_per_s=15082.87 peak=1232 contact=ncollision:1920.0 finite=True wall=5.227s
+[bench] start p150_cups_d_thin_h1a3 world=<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/thin/mjcf/065-d_cups/ycb_065-d_cups_world.xml
+[bench] done p150_cups_d_thin_h1a3 step_ms=4.1894 steps_per_s=15276.59 peak=1232 contact=ncollision:2688.0 finite=True wall=5.185s
+[bench] start m08_master_chef_can_x1 world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can_world.xml
+[bench] done m08_master_chef_can_x1 step_ms=4.0836 steps_per_s=15672.62 peak=1232 contact=ncollision:320.0 finite=True wall=5.07s
+[bench] start m08_master_chef_can_x4 world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can_world.xml
+[bench] ERROR m08_master_chef_can_x4: RuntimeError: Failed to allocate 847249408 bytes on device 'cuda:0'
+[bench] start m08_master_chef_can_x8 world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can_world.xml
+[bench] ERROR m08_master_chef_can_x8: RuntimeError: Failed to allocate 847249408 bytes on device 'cuda:0'
+[bench] start m42_cups_b_x1 world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml
+[bench] done m42_cups_b_x1 step_ms=4.3527 steps_per_s=14703.38 peak=1232 contact=ncollision:768.0 finite=True wall=5.24s
+[bench] start m42_cups_b_x4 world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml
+[bench] ERROR m42_cups_b_x4: RuntimeError: Failed to allocate 1711276032 bytes on device 'cuda:0'
+[bench] start m42_cups_b_x8 world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml
+[bench] ERROR m42_cups_b_x8: RuntimeError: Failed to allocate 1711276032 bytes on device 'cuda:0'
+[bench] start m80_colored_wood_blocks_x1 world=<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml
+[bench] done m80_colored_wood_blocks_x1 step_ms=4.3964 steps_per_s=14557.4 peak=1232 contact=ncollision:1920.0 finite=True wall=5.245s
+[bench] start m80_colored_wood_blocks_x4 world=<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml
+[bench] ERROR m80_colored_wood_blocks_x4: RuntimeError: Failed to allocate 1912602624 bytes on device 'cuda:0'
+[bench] start m80_colored_wood_blocks_x8 world=<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml
+[bench] ERROR m80_colored_wood_blocks_x8: RuntimeError: Failed to allocate 1912602624 bytes on device 'cuda:0'
+[bench] start p01_soccer_ball_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/053_mini_soccer_ball/ycb_053_mini_soccer_ball_world.xml
+[bench] done p01_soccer_ball_std step_ms=4.2992 steps_per_s=14886.56 peak=944 contact=ncollision:64.0 finite=True wall=5.521s
+[bench] start p02_sugar_box_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/004_sugar_box/ycb_004_sugar_box_world.xml
+[bench] done p02_sugar_box_std step_ms=5.1307 steps_per_s=12473.99 peak=944 contact=ncollision:64.0 finite=True wall=5.399s
+[bench] start p08_master_chef_can_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can_world.xml
+[bench] done p08_master_chef_can_std step_ms=4.0242 steps_per_s=15903.75 peak=944 contact=ncollision:320.0 finite=True wall=4.629s
+[bench] start p08_toy_airplane_b_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/072-b_toy_airplane/ycb_072-b_toy_airplane_world.xml
+[bench] done p08_toy_airplane_b_std step_ms=4.1977 steps_per_s=15246.5 peak=944 contact=ncollision:448.0 finite=True wall=4.692s
+[bench] start p20_windex_bottle_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/022_windex_bottle/ycb_022_windex_bottle_world.xml
+[bench] done p20_windex_bottle_std step_ms=5.7948 steps_per_s=11044.35 peak=944 contact=ncollision:861.0 finite=True wall=5.717s
+[bench] start p20_scissors_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/037_scissors/ycb_037_scissors_world.xml
+[bench] done p20_scissors_std step_ms=4.3321 steps_per_s=14773.52 peak=944 contact=ncollision:1216.0 finite=True wall=4.854s
+[bench] start p42_cups_b_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml
+[bench] done p42_cups_b_std step_ms=4.159 steps_per_s=15388.27 peak=944 contact=ncollision:768.0 finite=True wall=4.729s
+[bench] start p42_tomato_soup_can_std world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/005_tomato_soup_can/ycb_005_tomato_soup_can_world.xml
+[bench] done p42_tomato_soup_can_std step_ms=4.1769 steps_per_s=15322.2 peak=944 contact=ncollision:896.0 finite=True wall=4.742s
+[bench] start p72_cups_b_thin_h1a4 world=<lxc>/embodied-data/derived/ycb/h1a4-20260918T080454Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml
+[bench] done p72_cups_b_thin_h1a4 step_ms=4.1603 steps_per_s=15383.39 peak=944 contact=ncollision:1280.0 finite=True wall=4.743s
+[bench] start p80_colored_wood_blocks_complex world=<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml
+[bench] done p80_colored_wood_blocks_complex step_ms=4.3312 steps_per_s=14776.34 peak=944 contact=ncollision:1920.0 finite=True wall=4.787s
+[bench] start p80_toy_airplane_a_complex world=<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/072-a_toy_airplane/ycb_072-a_toy_airplane_world.xml
+[bench] done p80_toy_airplane_a_complex step_ms=4.1789 steps_per_s=15315.19 peak=944 contact=ncollision:960.0 finite=True wall=4.711s
+[bench] start p150_cups_a_thin_h1a3 world=<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/thin/mjcf/065-a_cups/ycb_065-a_cups_world.xml
+[bench] done p150_cups_a_thin_h1a3 step_ms=4.2542 steps_per_s=15044.08 peak=944 contact=ncollision:1920.0 finite=True wall=4.729s
+[bench] start p150_cups_d_thin_h1a3 world=<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/thin/mjcf/065-d_cups/ycb_065-d_cups_world.xml
+[bench] done p150_cups_d_thin_h1a3 step_ms=4.2738 steps_per_s=14974.96 peak=944 contact=ncollision:2688.0 finite=True wall=4.794s
+[bench] start m08_master_chef_can_x1 world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can_world.xml
+[bench] done m08_master_chef_can_x1 step_ms=4.1496 steps_per_s=15423.18 peak=944 contact=ncollision:320.0 finite=True wall=4.66s
+[bench] start m08_master_chef_can_x4 world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can_world.xml
+[bench] done m08_master_chef_can_x4 step_ms=386.5695 steps_per_s=165.56 peak=15710 contact=ncollision:1280.0 finite=True wall=241.588s
+[bench] start m08_master_chef_can_x8 world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/002_master_chef_can/ycb_002_master_chef_can_world.xml
+[bench] done m08_master_chef_can_x8 step_ms=381.9895 steps_per_s=167.54 peak=15710 contact=ncollision:2560.0 finite=True wall=241.723s
+[bench] start m42_cups_b_x1 world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml
+[bench] done m42_cups_b_x1 step_ms=4.1057 steps_per_s=15588.26 peak=944 contact=ncollision:768.0 finite=True wall=4.727s
+[bench] start m42_cups_b_x4 world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml
+[bench] done m42_cups_b_x4 step_ms=332.7399 steps_per_s=192.34 peak=13854 contact=ncollision:3072.0 finite=True wall=209.334s
+[bench] start m42_cups_b_x8 world=<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml
+[bench] done m42_cups_b_x8 step_ms=345.6882 steps_per_s=185.14 peak=13886 contact=ncollision:6144.0 finite=True wall=216.465s
+[bench] start m80_colored_wood_blocks_x1 world=<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml
+[bench] done m80_colored_wood_blocks_x1 step_ms=4.2254 steps_per_s=15146.32 peak=944 contact=ncollision:1920.0 finite=True wall=4.769s
+[bench] start m80_colored_wood_blocks_x4 world=<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml
+[bench] done m80_colored_wood_blocks_x4 step_ms=329.2867 steps_per_s=194.36 peak=13694 contact=ncollision:7680.0 finite=True wall=207.174s
+[bench] start m80_colored_wood_blocks_x8 world=<lxc>/embodied-data/derived/ycb/h1a3-20260918T061744Z/complex/mjcf/070-a_colored_wood_blocks/ycb_070-a_colored_wood_blocks_world.xml
+[bench] done m80_colored_wood_blocks_x8 step_ms=330.1237 steps_per_s=193.87 peak=13726 contact=ncollision:15360.0 finite=True wall=209.112s

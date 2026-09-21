@@ -1,0 +1,30 @@
+### H1e D3：076_timer 源包核验（只读，不下载）
+UTC: 2026-09-18T14:11:59Z
+
+## 1) 源包字节数与类型
+-rw-r--r-- 1 root root 45 Sep 16 16:23 <lxc>/embodied-data/archives/ycb/google_16k/076_timer_google_16k.tgz
+size_bytes=45 mtime=2026-09-16 16:23:03.264289322 +0000
+<lxc>/embodied-data/archives/ycb/google_16k/076_timer_google_16k.tgz: gzip compressed data, last modified: Wed Apr 27 07:10:29 2016, from Unix, original size modulo 2^32 10240
+sha256: f7ae19926b6cf6b4821ff66812413dd37dc084a513c5526efea0ed9e8c9be555
+
+## 2) tar tzf 列表（期望 textured.obj）
+tar_rc=0
+
+## 3) 与同目录正常包对比（同一目录、同一命名规则）
+002_master_chef_can        11741544 bytes  entries=7  textured.obj=1
+065-a_cups                  6515156 bytes  entries=7  textured.obj=1
+076_timer                        45 bytes  entries=0  textured.obj=0
+
+## 4) 本地 YCB 清单里 076_timer 的其它分辨率/格式（只读清单，不下载）
+google_16k
+-- 本地是否存在其它格式目录/包 --
+<lxc>/embodied-data/archives/ycb/google_16k/076_timer_google_16k.tgz 45 bytes
+
+## 5) 管道里取源包的 URL 规则（只读代码）
+80:YCB_URL = "https://ycb-benchmarks.s3.amazonaws.com/data/google/"
+674:            upstream_url=YCB_URL + tgz.name, archive_sha256=archive_sha,
+2:"""Ingest YCB google_16k meshes into the MJCF asset library, gated.
+71:# The `google_16k` variant is a Google-scanner reconstruction decimated to ~16k
+522:    ycb_id = tgz.name.replace("_google_16k.tgz", "")
+747:    tgzs = sorted(Path(a.ycb_root).expanduser().glob("*_google_16k.tgz"))
+771:        ycb_id = t.name.replace("_google_16k.tgz", "")

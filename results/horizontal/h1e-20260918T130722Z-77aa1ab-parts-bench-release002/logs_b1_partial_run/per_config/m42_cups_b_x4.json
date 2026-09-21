@@ -1,0 +1,14 @@
+[
+  {
+    "label": "m42_cups_b_x4",
+    "asset_id": "065-b_cups",
+    "tier": "standard",
+    "tier_cap": 42,
+    "copies": 4,
+    "world_xml": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups_world.xml",
+    "obj_xml": "<lxc>/embodied-data/derived/ycb/h1b2-20260916T160041Z/mjcf/065-b_cups/ycb_065-b_cups.xml",
+    "source_dir": "h1b2-20260916T160041Z/mjcf/065-b_cups",
+    "status": "ERROR",
+    "error": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+  }
+]
