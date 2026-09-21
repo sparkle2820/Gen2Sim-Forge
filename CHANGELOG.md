@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-09-21
+
+### F0 — functional-gate probe port: relay 3090 environment, batch MJWarp port, CPU alignment
+
+- **The port calls the vertical's modules, it does not re-implement them.** `probe_batch.py` imports `grasp_harness.build_scene()` and `physics_acceptance.grasp_outcome()` and reads `DT/SETTLE/CLOSE/LIFT/HOLD/LIFT_M` from the module. Both files are vendored byte-identical under `vendored/` with their provenance, because `grasp_harness.py` is not in this repository at all (it exists only in a colleague's read-only working copy, in two different versions) and the repository's `physics_acceptance.py` is a strict subset of the colleague's (missing `NOT_APPLICABLE` and `cavity_floor_z`, which the harness imports).
+- **Alignment with the CPU harness is good:** 52 of 54 asset-pose trials agree (17/18, 17/18, 18/18), and on the 15 poses where both engines PASS the object rise differs by at most 0.58 mm. The two disagreements sit on threshold conditions (finger contacts 2 -> 1 at close; slip on the tolerance line).
+- **Reproducibility does not hold (C-H1 fails):** the same configuration run twice differs on all 18 poses (rise deltas 0.0002-0.44 mm) and one pose flips PASS -> FAIL. `warp.config.deterministic = RUN_TO_RUN` is not a remedy out of the box — the CCD kernel raises `Deterministic scatter buffer overflow`. The paired design has to either beat that noise floor or pin down a deterministic kernel path.
+- **Throughput meets the card's target:** a 1900-step batch at `nworld=64` takes 9.1 s (< 15 s). Grouping follows the card's escape hatch: azimuth lives in the MJCF (hand pose and finger travel) so one model is compiled per azimuth, while the grasp height is injected as initial state (lift and finger joint `qpos` plus per-world `ctrl`), verified equivalent against a directly compiled CPU model.
+- **Difficulty scan:** 360 trials (3 assets x 24 azimuths x 5 heights); success rates 30.8% / 57.5% / 0.0%, with 22 of 24 azimuths inside the 20-80% band. The port only reports the candidate region; F1 picks the set.
+- **Two MJWarp traps found and worked around (both recorded):** `put_data(nconmax/njmax)` is *per world*, not a total (H1e's benchmark multiplied it by `nworld`, inflating capacity 64x — which is what produced its multi-object step cost and its 1.7-1.9 GB allocation failure); and `d.contact` holds the valid entries in the first `d.ncollision` slots tagged with `contact.worldid`, so reshaping by world silently mis-attributes contacts.
+- `pipeline/env/` is untouched; all new code lives in the results directory.
+
 ## 2026-09-18
 
 ### H1e — part-count cap benchmark (MJWarp/GPU0), release-002 signed, rejection triage

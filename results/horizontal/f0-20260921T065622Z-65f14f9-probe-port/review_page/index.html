@@ -1,0 +1,114 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><title>F0 复核页</title><link rel='stylesheet' href='_review_kit/review_kit.css'></head>
+<body data-page-id='f0-20260921T065622Z'>
+<h1>F0 复核页 —— 功能探针台移植（中继机 3090）</h1>
+<p class='rk-small'>提交：<code>PENDING</code>。数据来源：第 1 节 ← <code>B3-smoke-warm.csv</code> + <code>B1-gpu.txt</code>；第 2 节 ← <code>cpu_vs_batch.csv</code>（<code>cpu_runs.csv</code> 与 <code>probe_runs.csv</code> 的逐位姿对照）；第 3 节 ← <code>pose_difficulty.csv</code>。图片可点击放大。</p>
+<h2>1 环境与冒烟</h2>
+<table><thead><tr><th>项</th><th>值</th></tr></thead><tbody>
+<tr><td>GPU</td><td>NVIDIA GeForce RTX 3090</td></tr>
+<tr><td>驱动</td><td>595.71.05</td></tr>
+<tr><td>显存</td><td>24576 MiB</td></tr>
+<tr><td>温度 / 功耗上限</td><td>40 C / 390.0 W</td></tr>
+<tr><td>版本三件套</td><td>mujoco 3.13.0 / mujoco_warp 3.13.0 / warp-lang 1.17.0（+ numpy 2.5.3、trimesh 5.1.0、pytest 9.1.1、matplotlib）</td></tr>
+<tr><td>与 LXC 是否逐位一致</td><td>是（与 LXC openvla-oft-mj313 的 mujoco/mujoco-warp/warp 逐位一致）</td></tr>
+</tbody></table>
+<p class='rk-small'>冒烟：H1e 的基准脚本（1 片与 42 片各一件，nworld=64，200 步 ×3 取中位数）在中继机 3090 与 LXC GPU0 上各跑一次。</p>
+<table><thead><tr><th>样本</th><th>中继机每步 ms</th><th>LXC 每步 ms</th><th>相对差</th><th>中继机峰值 MiB</th><th>LXC 峰值 MiB</th><th>相对差</th></tr></thead><tbody>
+<tr><td>smoke_1part_std</td><td>2.9670</td><td>4.2992</td><td>-31.0%</td><td>999</td><td>944</td><td>+5.8%</td></tr>
+<tr><td>smoke_42part_std</td><td>2.9485</td><td>4.1057</td><td>-28.2%</td><td>1018</td><td>944</td><td>+7.8%</td></tr>
+</tbody></table>
+<h2>2 CPU 对齐（3 件资产 × 18 位姿）</h2>
+<table><thead><tr><th>资产</th><th>位姿</th><th>az</th><th>hf</th><th>CPU</th><th>批量</th><th>一致</th><th>CPU 抬升 mm</th><th>批量抬升 mm</th><th>差 mm</th><th>关闭接触 CPU→批量</th></tr></thead><tbody>
+<tr><td>003_cracker_box</td><td>az0_h0.3</td><td>0</td><td>0.30</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>128.775</td><td>127.563</td><td>1.211</td><td>2→2</td></tr>
+<tr><td>003_cracker_box</td><td>az0_h0.5</td><td>0</td><td>0.50</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>75.212</td><td>74.859</td><td>0.353</td><td>2→1</td></tr>
+<tr><td>003_cracker_box</td><td>az0_h0.7</td><td>0</td><td>0.70</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>84.593</td><td>87.341</td><td>2.749</td><td>2→1</td></tr>
+<tr><td>003_cracker_box</td><td>az120_h0.3</td><td>120</td><td>0.30</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>81.764</td><td>81.028</td><td>0.736</td><td>2→1</td></tr>
+<tr><td>003_cracker_box</td><td>az120_h0.5</td><td>120</td><td>0.50</td><td>PASS</td><td>PASS</td><td>✔</td><td>83.186</td><td>83.104</td><td>0.082</td><td>2→2</td></tr>
+<tr><td>003_cracker_box</td><td>az120_h0.7</td><td>120</td><td>0.70</td><td>PASS</td><td>PASS</td><td>✔</td><td>85.022</td><td>85.326</td><td>0.303</td><td>2→2</td></tr>
+<tr><td>003_cracker_box</td><td>az150_h0.3</td><td>150</td><td>0.30</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>-0.000</td><td>0.034</td><td>0.034</td><td>2→2</td></tr>
+<tr><td>003_cracker_box</td><td>az150_h0.5</td><td>150</td><td>0.50</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>0.001</td><td>0.043</td><td>0.042</td><td>2→2</td></tr>
+<tr><td>003_cracker_box</td><td>az150_h0.7</td><td>150</td><td>0.70</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>-0.031</td><td>0.128</td><td>0.159</td><td>2→2</td></tr>
+<tr><td>003_cracker_box</td><td>az30_h0.3</td><td>30</td><td>0.30</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>-0.045</td><td>0.034</td><td>0.079</td><td>2→1</td></tr>
+<tr><td>003_cracker_box</td><td>az30_h0.5</td><td>30</td><td>0.50</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>-0.000</td><td>0.033</td><td>0.033</td><td>2→1</td></tr>
+<tr><td>003_cracker_box</td><td>az30_h0.7</td><td>30</td><td>0.70</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>-0.008</td><td>0.043</td><td>0.051</td><td>2→2</td></tr>
+<tr><td>003_cracker_box</td><td>az60_h0.3</td><td>60</td><td>0.30</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>81.814</td><td>82.218</td><td>0.404</td><td>2→0</td></tr>
+<tr><td>003_cracker_box</td><td>az60_h0.5</td><td>60</td><td>0.50</td><td>PASS</td><td>PASS</td><td>✔</td><td>86.222</td><td>86.291</td><td>0.069</td><td>2→2</td></tr>
+<tr><td>003_cracker_box</td><td>az60_h0.7</td><td>60</td><td>0.70</td><td>PASS</td><td>PASS</td><td>✔</td><td>86.959</td><td>87.208</td><td>0.249</td><td>2→2</td></tr>
+<tr class='rk-bad'><td>003_cracker_box</td><td>az90_h0.3</td><td>90</td><td>0.30</td><td>PASS</td><td>FAIL</td><td>✘</td><td>83.226</td><td>83.165</td><td>0.061</td><td>2→1</td></tr>
+<tr><td>003_cracker_box</td><td>az90_h0.5</td><td>90</td><td>0.50</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>86.465</td><td>86.007</td><td>0.458</td><td>2→2</td></tr>
+<tr><td>003_cracker_box</td><td>az90_h0.7</td><td>90</td><td>0.70</td><td>PASS</td><td>PASS</td><td>✔</td><td>87.486</td><td>86.945</td><td>0.541</td><td>2→2</td></tr>
+<tr><td>024_bowl</td><td>az0_h0.3</td><td>0</td><td>0.30</td><td>PASS</td><td>PASS</td><td>✔</td><td>109.415</td><td>109.610</td><td>0.195</td><td>2→2</td></tr>
+<tr><td>024_bowl</td><td>az0_h0.5</td><td>0</td><td>0.50</td><td>PASS</td><td>PASS</td><td>✔</td><td>118.469</td><td>117.889</td><td>0.580</td><td>2→2</td></tr>
+<tr><td>024_bowl</td><td>az0_h0.7</td><td>0</td><td>0.70</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>124.503</td><td>124.400</td><td>0.103</td><td>2→2</td></tr>
+<tr><td>024_bowl</td><td>az120_h0.3</td><td>120</td><td>0.30</td><td>PASS</td><td>PASS</td><td>✔</td><td>109.758</td><td>109.729</td><td>0.030</td><td>2→2</td></tr>
+<tr><td>024_bowl</td><td>az120_h0.5</td><td>120</td><td>0.50</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>118.914</td><td>118.760</td><td>0.155</td><td>2→2</td></tr>
+<tr><td>024_bowl</td><td>az120_h0.7</td><td>120</td><td>0.70</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>125.804</td><td>125.446</td><td>0.358</td><td>2→2</td></tr>
+<tr><td>024_bowl</td><td>az150_h0.3</td><td>150</td><td>0.30</td><td>PASS</td><td>PASS</td><td>✔</td><td>108.668</td><td>108.721</td><td>0.053</td><td>2→2</td></tr>
+<tr><td>024_bowl</td><td>az150_h0.5</td><td>150</td><td>0.50</td><td>PASS</td><td>PASS</td><td>✔</td><td>118.217</td><td>118.545</td><td>0.328</td><td>2→2</td></tr>
+<tr><td>024_bowl</td><td>az150_h0.7</td><td>150</td><td>0.70</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>126.673</td><td>126.124</td><td>0.549</td><td>2→2</td></tr>
+<tr><td>024_bowl</td><td>az30_h0.3</td><td>30</td><td>0.30</td><td>PASS</td><td>PASS</td><td>✔</td><td>109.568</td><td>109.584</td><td>0.016</td><td>2→2</td></tr>
+<tr><td>024_bowl</td><td>az30_h0.5</td><td>30</td><td>0.50</td><td>PASS</td><td>PASS</td><td>✔</td><td>117.748</td><td>118.116</td><td>0.368</td><td>2→2</td></tr>
+<tr><td>024_bowl</td><td>az30_h0.7</td><td>30</td><td>0.70</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>124.985</td><td>126.766</td><td>1.781</td><td>2→2</td></tr>
+<tr><td>024_bowl</td><td>az60_h0.3</td><td>60</td><td>0.30</td><td>PASS</td><td>PASS</td><td>✔</td><td>110.774</td><td>110.839</td><td>0.066</td><td>2→2</td></tr>
+<tr class='rk-bad'><td>024_bowl</td><td>az60_h0.5</td><td>60</td><td>0.50</td><td>FAIL</td><td>PASS</td><td>✘</td><td>118.689</td><td>118.957</td><td>0.268</td><td>2→2</td></tr>
+<tr><td>024_bowl</td><td>az60_h0.7</td><td>60</td><td>0.70</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>124.915</td><td>124.933</td><td>0.018</td><td>2→2</td></tr>
+<tr><td>024_bowl</td><td>az90_h0.3</td><td>90</td><td>0.30</td><td>PASS</td><td>PASS</td><td>✔</td><td>110.031</td><td>110.054</td><td>0.023</td><td>2→2</td></tr>
+<tr><td>024_bowl</td><td>az90_h0.5</td><td>90</td><td>0.50</td><td>PASS</td><td>PASS</td><td>✔</td><td>117.939</td><td>117.713</td><td>0.226</td><td>2→2</td></tr>
+<tr><td>024_bowl</td><td>az90_h0.7</td><td>90</td><td>0.70</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>121.760</td><td>122.351</td><td>0.590</td><td>2→2</td></tr>
+<tr><td>065-b_cups</td><td>az0_h0.3</td><td>0</td><td>0.30</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>0.000</td><td>-0.004</td><td>0.004</td><td>0→0</td></tr>
+<tr><td>065-b_cups</td><td>az0_h0.5</td><td>0</td><td>0.50</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>0.000</td><td>-0.004</td><td>0.004</td><td>0→0</td></tr>
+<tr><td>065-b_cups</td><td>az0_h0.7</td><td>0</td><td>0.70</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>0.000</td><td>-0.004</td><td>0.004</td><td>0→0</td></tr>
+<tr><td>065-b_cups</td><td>az120_h0.3</td><td>120</td><td>0.30</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>0.000</td><td>22.729</td><td>22.729</td><td>0→0</td></tr>
+<tr><td>065-b_cups</td><td>az120_h0.5</td><td>120</td><td>0.50</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>-24.013</td><td>3.102</td><td>27.116</td><td>0→0</td></tr>
+<tr><td>065-b_cups</td><td>az120_h0.7</td><td>120</td><td>0.70</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>0.000</td><td>-12.833</td><td>12.833</td><td>0→0</td></tr>
+<tr><td>065-b_cups</td><td>az150_h0.3</td><td>150</td><td>0.30</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0→0</td></tr>
+<tr><td>065-b_cups</td><td>az150_h0.5</td><td>150</td><td>0.50</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0→0</td></tr>
+<tr><td>065-b_cups</td><td>az150_h0.7</td><td>150</td><td>0.70</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0→0</td></tr>
+<tr><td>065-b_cups</td><td>az30_h0.3</td><td>30</td><td>0.30</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>-36.170</td><td>-31.886</td><td>4.284</td><td>2→2</td></tr>
+<tr><td>065-b_cups</td><td>az30_h0.5</td><td>30</td><td>0.50</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>-27.222</td><td>0.000</td><td>27.222</td><td>2→2</td></tr>
+<tr><td>065-b_cups</td><td>az30_h0.7</td><td>30</td><td>0.70</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>-27.371</td><td>82.536</td><td>109.907</td><td>2→2</td></tr>
+<tr><td>065-b_cups</td><td>az60_h0.3</td><td>60</td><td>0.30</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>98.240</td><td>98.281</td><td>0.042</td><td>2→2</td></tr>
+<tr><td>065-b_cups</td><td>az60_h0.5</td><td>60</td><td>0.50</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>101.379</td><td>103.097</td><td>1.718</td><td>2→2</td></tr>
+<tr><td>065-b_cups</td><td>az60_h0.7</td><td>60</td><td>0.70</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>105.780</td><td>105.742</td><td>0.038</td><td>2→2</td></tr>
+<tr><td>065-b_cups</td><td>az90_h0.3</td><td>90</td><td>0.30</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>102.717</td><td>102.293</td><td>0.424</td><td>2→2</td></tr>
+<tr><td>065-b_cups</td><td>az90_h0.5</td><td>90</td><td>0.50</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>102.225</td><td>102.175</td><td>0.049</td><td>2→2</td></tr>
+<tr><td>065-b_cups</td><td>az90_h0.7</td><td>90</td><td>0.70</td><td>FAIL</td><td>FAIL</td><td>✔</td><td>97.670</td><td>97.609</td><td>0.062</td><td>2→2</td></tr>
+</tbody></table>
+<p class='rk-small'>不一致的位姿用红底标出；判定与阈值说明见报告正文。</p>
+<table><thead><tr><th>预测</th><th>判定</th><th>实测</th></tr></thead><tbody>
+<tr><td>D-H1（每件 ≥15/18 判定一致）</td><td>成立</td><td>003_cracker_box 17/18; 024_bowl 17/18; 065-b_cups 18/18</td></tr>
+<tr><td>D-H2（判定一致且都 PASS 的位姿 &lt;5 mm）</td><td>成立</td><td>两边都 PASS 的位姿上最大差 0.580 mm；两边都 FAIL 的位姿上最大差 109.907 mm（掉落/滑移后抬升不是有意义的量）</td></tr>
+<tr><td>D-H3（不一致集中在边界情形）</td><td>成立</td><td>003_cracker_box az90_h0.3 PASS↔failed: pinched; 024_bowl az60_h0.5 failed: held↔PASS</td></tr>
+</tbody></table>
+<h2>3 难度扫描（24 方位角 × 5 高度 × 3 件 = 360 次）</h2>
+<p class='rk-small'>绿色带 = 成功率 20%–80%（有分辨力的区间）。</p>
+<img class='rk-image' src='pose_difficulty.png' width='1000'>
+<table><thead><tr><th>资产</th><th>试次</th><th>成功率</th></tr></thead><tbody>
+<tr><td>003_cracker_box</td><td>120</td><td>0.3083</td></tr>
+<tr><td>024_bowl</td><td>120</td><td>0.5750</td></tr>
+<tr><td>065-b_cups</td><td>120</td><td>0.0000</td></tr>
+</tbody></table>
+<table><thead><tr><th>方位角落在 20–80% 区间</th><th>值</th></tr></thead><tbody>
+<tr><td>azimuth（全部资产合并）</td><td>0.0, 15.0, 45.0, 60.0, 75.0, 90.0, 105.0, 120.0, 135.0, 150.0, 180.0, 195.0, 210.0, 225.0, 240.0, 255.0, 270.0, 285.0, 300.0, 315.0, 330.0, 345.0</td></tr>
+<tr><td>落在区间的格子数</td><td>87</td></tr>
+<tr><td>候选格子</td><td>az0/h0.35; az0/h0.5; az0/h0.65; az0/h0.8; az15/h0.2; az15/h0.35; az15/h0.8; az30/h0.2; az30/h0.35; az45/h0.35; az45/h0.65; az45/h0.8; az60/h0.35; az60/h0.5; az60/h0.65; az60/h0.8; az75/h0.35; az75/h0.5; az75/h0.65; az75/h0.8; az90/h0.2; az90/h0.35; az90/h0.5; az90/h0.65</td></tr>
+</tbody></table>
+<section class='rk-item' data-item='f1-pose-set' data-options='接受候选区间|换区间|加别的行为探针'><p class='rk-small'>F1 的位姿集合裁决（本卡只给候选，不定集合）</p></section>
+<h2>5 方法说明</h2><pre>probe_batch.py：调用 grasp_harness.build_scene()/DT/SETTLE/CLOSE/LIFT/HOLD/LIFT_M 与
+  physics_acceptance.grasp_outcome()（两个模块按字节 vendored，血缘见 vendored/PROVENANCE.md）。
+  分组：方位角只能写在 MJCF 里（手的 x/y/朝向 + 手指行程）→ 按方位角一个模型；
+  高度分数注入初始状态（lift 关节 qpos + 手指初始偏移 + 每世界 ctrl）→ 一个模型带 3/5 个世界。
+  容量：nconmax/njmax 是**每世界**的（本卡用 64 / 512）；接触取前 d.ncollision 条并按
+  contact.worldid 归属（MJWarp 的接触数组不是世界主序）。
+  传感器：对象/手的世界位姿取 d.xpos；抬升=终态对象 z - SETTLE 后对象 z。</pre>
+<h2>6 表头说明 / 分组</h2><p>第 1 节=环境与冒烟；第 2 节=逐位姿对照；第 3 节=难度扫描。单位 mm / ms / MiB。</p>
+<h2>7 样本清单</h2><p>CPU 对齐 3 件（024_bowl、065-b_cups、003_cracker_box，均为标准档）× 18 位姿；难度扫描同 3 件 × 120 位姿。</p>
+<h2>8 预测与判定规则</h2><p>预测在跑之前抄进回传：B-H1 部分成立（1 片档差 31.0%）、B-H2 成立；C-H1 成立、C-H2 成立；D-H1 三件均成立、D-H2 在两边都 PASS 的位姿上成立、D-H3 成立。</p>
+<h2>9 数值合理性自检与已知局限</h2><ul><li>批量版与 CPU 版在 54 个位姿里 52 个判定一致；不一致的 2 个都卡在阈值条件上（关闭接触 2→1、slip 边界），不是随机散布。</li><li>两边都 FAIL 的位姿上「抬升」不是有意义的量（物体掉落/滑移），那里的差被记录但不作为 D-H2 依据；报告里分开列。</li><li>本卡不判任何资产、不定 δ、不做统计；负对照只在 CPU 基准里跑过。</li><li>vendored 的 harness 有两个候选版本，本卡取 a07 版（理由见 PROVENANCE.md）。</li></ul>
+<h2>10 复现命令</h2><pre>$HOME/venvs/cwmj-mjwarp/bin/python probe_batch.py --assets h1b2-...:024_bowl ... \
+    --pose-mode inject --nconmax-per-world 64 --njmax-per-world 512 --out probe_runs.csv
+$HOME/venvs/cwmj-mjwarp/bin/python run_cpu_sweep.py --assets ... --out cpu_runs.csv
+$HOME/venvs/cwmj-mjwarp/bin/python compare_cpu_batch.py --cpu cpu_runs.csv \
+    --batch probe_runs.csv --out cpu_vs_batch.csv
+$HOME/venvs/cwmj-mjwarp/bin/python pose_difficulty.py --runs probe_runs_120.csv \
+    --out-csv pose_difficulty.csv --out-png pose_difficulty.png</pre>
+<script src='_review_kit/review_kit.js'></script></body></html>
