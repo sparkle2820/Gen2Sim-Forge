@@ -30,7 +30,9 @@ def build_probe(xml):
     if a is not None:
         m.append(a)
     wb = ET.SubElement(m, "worldbody")
-    ET.SubElement(wb, "geom", {"type": "plane", "size": "2 2 0.1", "pos": "0 0 0",
+    # 地面用 box 而非 plane：LIBERO 的桌子是 box，二者的接触处理不同，
+    # 实测会把判定翻过来（butter 0.3->59.9 deg/s，wine_bottle 倾角 90->0 度）。
+    ET.SubElement(wb, "geom", {"type": "box", "size": "1 1 0.2", "pos": "0 0 -0.2",
                                "friction": "0.95 0.3 0.1"})
     th = np.radians(TILT0)
     body = ET.SubElement(wb, "body", {"name": "probe", "pos": f"0 0 {DROP_H}",
@@ -54,7 +56,7 @@ def run(xml):
     model = mujoco.MjModel.from_xml_string(s)
     data = mujoco.MjData(model)
     return SG.measure(model, data, lambda: mujoco.mj_step(model, data),
-                      max_steps=1500, level="tight")
+                      max_steps=1500)
 
 
 out = {}
@@ -73,16 +75,14 @@ for name in CATS:
         continue
     mn = mujoco.MjModel.from_xml_path(xml)
     nh = int((mn.geom_group == 0).sum())
-    verdict = ("tight" if rn.settled_tight else
-               "loose" if rn.settled_loose else "**拒收**")
-    ov = ("tight" if ro.settled_tight else
-          "loose" if ro.settled_loose else "拒收")
+    verdict = "过" if rn.settled_loose else "**拒收**"
+    ov = "过" if ro.settled_loose else "拒收"
     print(f"{name:22s} {nh:4d} | {rn.linear_mps:9.4f} {rn.angular_dps:8.1f} "
           f"{rn.drift_mm:7.1f} {rn.tilt_deg:6.1f} {verdict:>10s} | {ov:>6s}")
     out[name] = {"new": rn.as_dict(), "old": ro.as_dict(), "hulls": nh}
 
-json.dump(out, open("/root/settle_gate_report.json", "w"), indent=1, ensure_ascii=False)
+json.dump(out, open("/root/settle_gate_report_box.json", "w"), indent=1, ensure_ascii=False)
 n_rej = sum(1 for v in out.values() if not v["new"]["settled_loose"])
 n_rej_old = sum(1 for v in out.values() if not v["old"]["settled_loose"])
 print(f"\n新碰撞体拒收 {n_rej}/{len(out)}    原碰撞体拒收 {n_rej_old}/{len(out)}")
-print("写入 /root/settle_gate_report.json")
+print("写入 /root/settle_gate_report_box.json")
