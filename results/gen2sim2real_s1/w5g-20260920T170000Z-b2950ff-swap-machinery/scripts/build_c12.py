@@ -1,48 +1,32 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""C12：按**实测内部净空**逐档路由的碰撞体。
+"""C12：按**净空收敛**逐档路由的碰撞体。
 
 与 C11 的区别：C11 用「原件基元数」当预算——那是诊断，工厂里没有原件可抄。
-C12 只用**可在工厂内部测得的量**：把候选分解与原视觉网格的内部净空相比，
-不达标就换下一档。符合横向「route on result, not on descriptors」的原则
-（他们测过：最好的描述子只覆盖 19 件里的 12 件）。
+与 C12 第一版的区别：第一版以「视觉网格自身净空」为门禁基准，
+已被 §37 否掉（密封空壳会漏出假内腔、扁平敞口件上判据不适配）。
 
-判据：净空损失 <= TOL 即通过。原件不参与判定（工厂没有原件），
-基准取**视觉网格本身**的净空——它才是资产的真实内腔。
+本版**不需要任何真值**：沿阶梯从粗到细跑，当相邻两档的可达净空之差
+小于容差时即判收敛，取**较粗**的那一档（更省机时、块更少）。
+理由：若再细一档也不再改变净空，说明粗档已经贴合到位。
 
-阶梯从粗到细：块越多越能贴合薄壁，但机时也越贵，所以先便宜的。
+符合横向「route on result, not on descriptors」（他们实测最好的描述子
+只覆盖 19 件里的 12 件）。
+
+净空用 v2 判据（clearance2.py）：只在从顶部可达的高度上量。
 """
 import os, sys, glob, json, time
 import numpy as np, trimesh
-import xml.etree.ElementTree as ET
 if os.environ.get("OMP_NUM_THREADS") != "1":
     sys.exit("必须 OMP_NUM_THREADS=1")
 sys.path.insert(0, "/root")
 import libero_collision as LC
 from libero_swap import CATS, object_dir, ASSETS, BACKUP
+from clearance2 import clearance
 
-TOL = 0.10          # 净空损失容差
-NZ, NA, NR = 20, 16, 50
+TOL_REL = 0.05      # 相邻两档净空相对变化 < 5% 即判收敛
+TOL_ABS = 0.002     # 或绝对变化 < 2 mm（净空本身很小的件）
 LADDER = [("standard", 0.05, 42), ("mid", 0.02, 80), ("thin_wall", 0.01, 150)]
-
-def clearance_of(meshes):
-    lo = np.min([m.bounds[0] for m in meshes], axis=0)
-    hi = np.max([m.bounds[1] for m in meshes], axis=0)
-    c = (lo + hi) / 2.0
-    R = float(max(hi[0]-lo[0], hi[1]-lo[1])) / 2.0
-    zs = np.linspace(lo[2]+(hi[2]-lo[2])*0.05, hi[2]-(hi[2]-lo[2])*0.05, NZ)
-    ang = np.linspace(0, 2*np.pi, NA, endpoint=False); rs = np.linspace(0, R, NR)
-    best = 0.0
-    for z in zs:
-        pts = np.array([[c[0]+r*np.cos(a), c[1]+r*np.sin(a), z] for a in ang for r in rs])
-        solid = np.zeros(len(pts), bool)
-        for m in meshes:
-            try: solid |= m.contains(pts)
-            except Exception: pass
-        solid = solid.reshape(NA, NR)
-        per = [rs[np.argmax(solid[k])] if solid[k].any() else rs[-1] for k in range(NA)]
-        best = max(best, float(min(per)))
-    return best
 
 def decompose(vis, thr, cap):
     import coacd
@@ -55,57 +39,55 @@ def decompose(vis, thr, cap):
     return [trimesh.Trimesh(vertices=np.asarray(V), faces=np.asarray(F), process=False)
             for V, F in parts]
 
-CHOSEN = {}
+CH = {}
 def routed_parts(mesh, threshold, seed):
-    """LC.rewrite 会调它；此处返回已选定档位的分解。"""
-    thr, cap = CHOSEN["thr"], CHOSEN["cap"]
     import coacd
     mesh.merge_vertices(merge_tex=True, merge_norm=True)
     cm = coacd.Mesh(np.asarray(mesh.vertices, float), np.asarray(mesh.faces, np.int32))
-    return coacd.run_coacd(cm, threshold=thr, seed=seed, real_metric=False, merge=True,
-                           max_convex_hull=cap, mcts_max_depth=5, mcts_nodes=40,
+    return coacd.run_coacd(cm, threshold=CH["thr"], seed=seed, real_metric=False, merge=True,
+                           max_convex_hull=CH["cap"], mcts_max_depth=5, mcts_nodes=40,
                            mcts_iterations=250, pca=True,
                            preprocess_resolution=50, resolution=2000)
 LC.coacd_parts = routed_parts
 
-rows = []
-t00 = time.time()
 targets = []
 for name in CATS:
     for x in sorted(glob.glob(os.path.join(object_dir(name), "*.xml"))):
         targets.append((name, x))
 
+rows = []; t00 = time.time()
 for name, x in targets:
     bx = os.path.join(BACKUP, os.path.relpath(x, ASSETS))
     vis = LC.visual_mesh_of(bx)
     if vis is None:
         print(f"{os.path.basename(x)}: 无视觉 mesh，跳过"); continue
-    ref = clearance_of([vis])          # 基准＝视觉网格自己的内腔
-    pick, tried = None, []
-    for tag, thr, cap in LADDER:
+    tried, pick, prev = [], None, None
+    for k, (tag, thr, cap) in enumerate(LADDER):
         t0 = time.time()
         hulls = decompose(vis, thr, cap)
-        cl = clearance_of(hulls)
-        loss = (ref - cl) / ref if ref > 1e-6 else 0.0
+        cl, reach = clearance(hulls)
         tried.append(dict(tag=tag, thr=thr, cap=cap, hulls=len(hulls),
-                          mm=round(cl*1000, 1), loss=round(loss, 4),
+                          mm=round(cl*1000, 1), reach=round(reach, 3),
                           sec=round(time.time()-t0, 1)))
         print(f"  {os.path.basename(x):28s} {tag:10s} {len(hulls):4d} 块  "
-              f"净空 {cl*1000:6.1f}/{ref*1000:6.1f} mm  损失 {loss*100:+5.1f}%  "
-              f"{time.time()-t0:5.0f}s", flush=True)
-        if ref < 1e-6 or loss <= TOL:
-            pick = (tag, thr, cap); break
+              f"净空 {cl*1000:6.1f} mm (可达 {reach*100:3.0f}%)  {time.time()-t0:5.0f}s", flush=True)
+        if prev is not None:
+            d = abs(cl - prev[0])
+            if d < TOL_ABS or (prev[0] > 1e-6 and d / max(cl, prev[0]) < TOL_REL):
+                pick = prev[1]                      # 收敛 → 取较粗的上一档
+                print(f"     ↳ 收敛（Δ{d*1000:.1f} mm）→ 取较粗档 {pick[0]}")
+                break
+        prev = (cl, (tag, thr, cap))
     if pick is None:
-        pick = (LADDER[-1][0], LADDER[-1][1], LADDER[-1][2])
-        print(f"  {os.path.basename(x):28s} 阶梯用尽 → 取最细档 {pick[0]}")
-    CHOSEN["thr"], CHOSEN["cap"] = pick[1], pick[2]
+        pick = LADDER[-1]
+        print(f"     ↳ 阶梯用尽未收敛 → 取最细档 {pick[0]}")
+    CH["thr"], CH["cap"] = pick[1], pick[2]
     n = LC.rewrite(x, threshold=pick[1], seed=0, dry=False)
     rows.append(dict(xml=os.path.basename(x), obj=name, chosen=pick[0],
-                     thr=pick[1], cap=pick[2], hulls=n,
-                     ref_mm=round(ref*1000, 1), tried=tried))
+                     thr=pick[1], cap=pick[2], hulls=n, tried=tried))
     json.dump(rows, open("/root/c12_build.json", "w"), ensure_ascii=False, indent=1)
 
-print(f"\n总耗时 {time.time()-t00:.0f}s")
 from collections import Counter
+print(f"\n总耗时 {time.time()-t00:.0f}s")
 print("档位分布:", dict(Counter(r["chosen"] for r in rows)))
 print(f"凸包总数 {sum(r['hulls'] for r in rows)}（原始同口径 293，C2 458）")
