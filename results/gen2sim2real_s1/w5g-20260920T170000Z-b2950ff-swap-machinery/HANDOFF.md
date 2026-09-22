@@ -109,7 +109,7 @@
 **所以不必等碰撞体做到完美——每场景只换 1–2 件的规模现在就能投产。**
 见 `decision.md` §40、`figs/fig_perobj_q.png`。
 
-## 四个已知坑（都踩过，别再踩）
+## 五个已知坑（都踩过，别再踩）
 
 **坑 0（2026-09-22 新增，险些毁掉一次评测）：`import` 一个脚本就等于跑它。**
 本仓库的 `preserve_mass.py`、`libero_collision.py` 等主逻辑写在模块顶层，
@@ -120,6 +120,19 @@
 （实测 18 个 XML 的 mtime 全部停在评测启动之前）。
 **若残差非零，它会在评测中途改写 XML，那一局直接作废**——与当初污染 C1 是同一机制。
 要看模块接口用 `grep -nE "^def |^class "`，不要 import。
+
+**坑 0b（2026-09-22 新增）：`wine_bottle_red_main.xml` 是孤儿，且引用一个不存在的贴图。**
+`mj_load_check.py` 会报
+`FAIL wine_bottle_red_main.xml  ValueError: Error opening file 'template.png'`。
+**这是 LIBERO 资产自带的缺陷，不是替换造成的**——`template.png` 在
+`/root/libero_asset_backup` 里**也不存在**。
+该 XML 不被任何 bddl/场景引用（`turbosquid_objects.py:99` 只注册
+`wine_bottle` → `wine_bottle.xml`），基线/C2/C6/C11 都在该缺陷下完成了 30/30。
+
+我为 D3a 加的加载自检守卫因此**误杀了一次评测**（好在是在评测启动前）。
+跑加载自检时要把这个孤儿排除：
+`grep -E "^\s+(OK|FAIL)" | grep -v wine_bottle_red_main | grep -c FAIL`
+（见 `scripts/relaunch_d3a.sh`）。
 
 ### 原有三条
 
