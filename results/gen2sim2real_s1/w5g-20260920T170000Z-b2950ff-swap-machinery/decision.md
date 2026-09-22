@@ -1337,6 +1337,71 @@ v2（`scripts/clearance2.py`）：先沿中心竖线自顶向下判可达——
 `scripts/cap_sweep.py` 正在测（basket / bowl / plate 六档），
 若不单调，收敛式路由同样不成立。
 
+## 38. 确定性免费证明：45/45 未受影响的集逐集复现，配对框架成立，D1 不用跑
+
+§33 的配对分析把条件之间的差异全部归给资产改动。若同样资产重跑会给出不同的
+30-向量，部分翻转就是运行噪声，McNemar 的 p 值全偏乐观。
+原计划跑 D1（还原后重跑基线，约 25 min GPU）来验。**结果不用跑——已有数据里就有答案。**
+
+### 方法：单件替换条件的「未受影响任务」
+
+C3 只换 `tomato_sauce`、C5 只换 `milk`。
+这些条件在**不含该件的场景**里用的资产与基线**完全相同**，
+若评测确定性，那些集必须逐集一致。
+
+关键是要按**场景实际含有的物体**判定，不能按任务名猜
+（`scripts/scene_objs.py` 从 bddl 取清单，`scripts/free_det2.py` 按场景名与评测任务序对应）：
+
+| 评测序 | bddl 场景 | 含 CATS 件 |
+|---|---|---|
+| T1 | `LIVING_ROOM_SCENE2` …tomato_sauce | alphabet_soup, basket, butter, cream_cheese, ketchup, **milk**, orange_juice, tomato_sauce |
+| T2 | `LIVING_ROOM_SCENE2` …cream_cheese_box | 同上（同一场景） |
+| T3 | `KITCHEN_SCENE3` | chefmate_8_frypan, moka_pot |
+| T4 | `KITCHEN_SCENE4` | akita_black_bowl, wine_bottle |
+| T5 | `LIVING_ROOM_SCENE5` | plate, porcelain_mug, red_coffee_mug, white_yellow_mug |
+| T6 | `STUDY_SCENE1` | black_book, white_yellow_mug |
+| T7 | `LIVING_ROOM_SCENE6` | chocolate_pudding, plate, porcelain_mug, red_coffee_mug |
+| T8 | `LIVING_ROOM_SCENE1` | alphabet_soup, basket, cream_cheese, ketchup, tomato_sauce |
+| T9 | `KITCHEN_SCENE8` | moka_pot |
+| T10 | `KITCHEN_SCENE6` | porcelain_mug, white_yellow_mug |
+
+### 结果
+
+| 条件 | 只换 | 受影响任务 | 未受影响集数 | 不一致 |
+|---|---|---|---:|---:|
+| C3 | `tomato_sauce` | T1, T2, T8 | 21 | **0** |
+| C5 | `milk` | T1, T2 | 24 | **0** |
+
+**45/45 未受影响的集逐集完全复现**，两个独立条件互相印证。
+
+代码侧一致：`run_libero_eval.py` 有 `seed: int = 7` 与 `set_seed_everywhere(cfg.seed)`，
+动作预测无采样（无 `temperature`/`do_sample`），`env.set_init_state()` 精确设定初始状态。
+
+### 结论
+
+1. **评测对同样资产是确定性的**；
+2. **条件之间的每一次翻转都是真实的资产效应**，不是运行噪声；
+3. **§33 的配对框架成立**，McNemar 作为对「抽到哪 30 个初始状态」的随机化检验有效；
+4. **D1 取消**，省下约 25 min GPU。
+
+### 两条附带更正
+
+**其一**：此前说「C3/C5 是单件烟测，30 局里只有 3 局受影响」是错的。
+按场景清单，C3 影响 **9 集**（T1/T2/T8 都含 tomato_sauce）、C5 影响 **6 集**（T1/T2）。
+
+**其二**：C5 的 2 次翻转全在 T2，而 `milk` 在该场景里**只是干扰物**，
+任务（cream_cheese + butter → basket）根本不涉及它。
+**换一个任务不涉及的干扰物，也会改变成功率。**
+这与「策略看整幅图像、任何像素改动都可能改变动作」相容，
+但 2 集远在检出下限以下，**记作线索不作结论**。
+
+### 方法教训
+
+要验的量常常已经在已有数据里，只是需要**正确的对应关系**才能取出来。
+第一版 `free_det.py` 按 bddl 文件字母序编号，与评测任务序错位，
+且忽略了场景含任务名未提的干扰物，得出「噪声底 6.7 %」的错误结论；
+修正映射后才看出是 0。**先核对应关系，再读数。**
+
 ## 5. 待办
 
 - 落定判据分离线速度/角速度，接成门禁，使"阶梯全 FAIL"分支可触发
