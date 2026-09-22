@@ -1,0 +1,90 @@
+[
+ {
+  "label": "纹理效应",
+  "a": "baseline",
+  "b": "C8",
+  "delta": -2,
+  "worse": 3,
+  "better": 1,
+  "flips": 4,
+  "p": 0.625,
+  "sig": "不可分辨"
+ },
+ {
+  "label": "碰撞体(C10)",
+  "a": "baseline",
+  "b": "C10",
+  "delta": -6,
+  "worse": 6,
+  "better": 0,
+  "flips": 6,
+  "p": 0.03125,
+  "sig": "显著"
+ },
+ {
+  "label": "碰撞体(工厂)",
+  "a": "baseline",
+  "b": "C2",
+  "delta": -9,
+  "worse": 9,
+  "better": 0,
+  "flips": 9,
+  "p": 0.00390625,
+  "sig": "显著"
+ },
+ {
+  "label": "选择性平面化增益",
+  "a": "C2",
+  "b": "C10",
+  "delta": 3,
+  "worse": 2,
+  "better": 5,
+  "flips": 7,
+  "p": 0.453125,
+  "sig": "不可分辨"
+ },
+ {
+  "label": "几何类型(网格 vs OBB)",
+  "a": "C2",
+  "b": "C9",
+  "delta": -1,
+  "worse": 6,
+  "better": 5,
+  "flips": 11,
+  "p": 1.0,
+  "sig": "不可分辨"
+ },
+ {
+  "label": "平面化 vs 同分解OBB",
+  "a": "C10",
+  "b": "C9",
+  "delta": -4,
+  "worse": 5,
+  "better": 1,
+  "flips": 6,
+  "p": 0.21875,
+  "sig": "不可分辨"
+ },
+ {
+  "label": "生成几何+纹理叠加",
+  "a": "C2",
+  "b": "C6",
+  "delta": -9,
+  "worse": 11,
+  "better": 2,
+  "flips": 13,
+  "p": 0.0224609375,
+  "sig": "显著"
+ },
+ {
+  "label": "仅主件替换",
+  "a": "C6",
+  "b": "C7",
+  "delta": -2,
+  "worse": 5,
+  "better": 3,
+  "flips": 8,
+  "p": 0.7265625,
+  "sig": "不可分辨"
+ }
+]
