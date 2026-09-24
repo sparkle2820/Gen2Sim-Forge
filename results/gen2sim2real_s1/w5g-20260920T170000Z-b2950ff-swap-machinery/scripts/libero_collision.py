@@ -62,10 +62,16 @@ def visual_mesh_of(xml_path):
 
 
 def coacd_parts(mesh, threshold, seed):
+    """参数取自横向已验证的 41 资产统一扫描口径（见本文件头部注释），
+    不是工厂当前那组未经验证的 real_metric 参数。"""
     import coacd
     mesh.merge_vertices(merge_tex=True, merge_norm=True)
     cm = coacd.Mesh(np.asarray(mesh.vertices, float), np.asarray(mesh.faces, np.int32))
-    return coacd.run_coacd(cm, threshold=threshold, seed=seed)
+    return coacd.run_coacd(cm, threshold=threshold, seed=seed,
+                           real_metric=False, merge=True,
+                           max_convex_hull=42, mcts_max_depth=5,
+                           mcts_nodes=40, mcts_iterations=250, pca=True,
+                           preprocess_resolution=50, resolution=2000)
 
 
 def rewrite(xml_path, threshold, seed, dry):
@@ -127,18 +133,26 @@ def rewrite(xml_path, threshold, seed, dry):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--objects", default="all")
-    ap.add_argument("--threshold", type=float, default=0.05)
+    ap.add_argument("--threshold", type=float, default=0.05,
+                    help="归一化阈值（real_metric=False）；横向扫描区间 0.04-0.12")
+    ap.add_argument("--threshold-json", default="",
+                    help="按对象给阈值的 JSON：{对象名: 阈值}；缺的对象回落到 --threshold")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
     sys.path.insert(0, "/root")
     from libero_swap import CATS, object_dir
     names = CATS if a.objects == "all" else a.objects.split(",")
+    per_obj = {}
+    if a.threshold_json:
+        import json
+        per_obj = json.load(open(a.threshold_json))
     total = 0
     for name in names:
-        print(name)
+        th = float(per_obj.get(name, a.threshold))
+        print(f"{name}  (threshold={th:g})")
         for xml in sorted(glob.glob(os.path.join(object_dir(name), "*.xml"))):
-            r = rewrite(xml, a.threshold, a.seed, a.dry)
+            r = rewrite(xml, th, a.seed, a.dry)
             total += r or 0
     print("凸包总数:", total)
 

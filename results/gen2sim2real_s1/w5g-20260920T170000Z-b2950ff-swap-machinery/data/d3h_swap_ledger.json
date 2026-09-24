@@ -1,0 +1,124 @@
+[
+ {
+  "obj": "akita_black_bowl",
+  "texture_swapped": true,
+  "yaw": 10,
+  "offset": [
+   0.00022432993953451844,
+   0.0,
+   -0.0008712081763443125
+  ],
+  "score": 0.00958,
+  "worst": 0.01007,
+  "flat": true,
+  "generator": "hunyuan3d-2.1",
+  "n_parts": 1,
+  "removed_geoms": [],
+  "written": "visual/akita_black_bowl_vis.msh",
+  "faces": 40000,
+  "faces_before_decimation": 40000,
+  "src": "/root/m1_painted/akita_black_bowl/akita_black_bowl_textured.obj"
+ },
+ {
+  "obj": "moka_pot",
+  "texture_swapped": true,
+  "yaw": 270,
+  "offset": [
+   0.0,
+   0.0,
+   -0.05360416250094302
+  ],
+  "score": 0.00887,
+  "worst": 0.07907,
+  "flat": false,
+  "generator": "hunyuan3d-2.1",
+  "n_parts": 2,
+  "removed_geoms": [
+   "moka_pot_handle_vis"
+  ],
+  "written": "visual/moka_pot_body_vis.msh",
+  "faces": 40000,
+  "faces_before_decimation": 40000,
+  "src": "/root/m1_painted/moka_pot/moka_pot_textured.obj"
+ },
+ {
+  "obj": "plate",
+  "texture_swapped": true,
+  "yaw": 30,
+  "offset": [
+   -0.0013440478878769466,
+   0.0,
+   0.0
+  ],
+  "score": 0.00849,
+  "worst": 0.00905,
+  "flat": true,
+  "generator": "hunyuan3d-2.1",
+  "n_parts": 1,
+  "removed_geoms": [],
+  "written": "visual/model_vis.msh",
+  "faces": 40000,
+  "faces_before_decimation": 40000,
+  "src": "/root/m1_painted/plate/plate_textured.obj"
+ },
+ {
+  "obj": "red_coffee_mug",
+  "texture_swapped": true,
+  "yaw": 0,
+  "offset": [
+   0.0,
+   0.0,
+   0.001087886500275373
+  ],
+  "score": 0.01177,
+  "worst": 0.06419,
+  "flat": false,
+  "generator": "hunyuan3d-2.1",
+  "n_parts": 1,
+  "removed_geoms": [],
+  "written": "visual/red_coffee_mug_vis.msh",
+  "faces": 40000,
+  "faces_before_decimation": 40000,
+  "src": "/root/m1_az125_painted/red_coffee_mug/red_coffee_mug_textured.obj"
+ },
+ {
+  "obj": "tomato_sauce",
+  "texture_swapped": true,
+  "yaw": 270,
+  "offset": [
+   0.0,
+   0.0,
+   0.04088370377181949
+  ],
+  "score": 0.01525,
+  "worst": 0.09906,
+  "flat": false,
+  "generator": "hunyuan3d-2.1",
+  "n_parts": 1,
+  "removed_geoms": [],
+  "written": "visual/textured_vis.msh",
+  "faces": 40000,
+  "faces_before_decimation": 40000,
+  "src": "/root/m1_painted/tomato_sauce/tomato_sauce_textured.obj"
+ },
+ {
+  "obj": "white_yellow_mug",
+  "texture_swapped": true,
+  "yaw": 0,
+  "offset": [
+   -0.00043518245392838717,
+   0.0,
+   -0.0007948329432006102
+  ],
+  "score": 0.01104,
+  "worst": 0.06276,
+  "flat": false,
+  "generator": "hunyuan3d-2.1",
+  "n_parts": 1,
+  "removed_geoms": [],
+  "written": "visual/white_yellow_mug_vis.msh",
+  "faces": 40000,
+  "faces_before_decimation": 40000,
+  "src": "/root/m1_az125_painted/white_yellow_mug/white_yellow_mug_textured.obj"
+ }
+]

@@ -2,6 +2,47 @@
 
 写给接手的人（可能是横向同事，也可能是明天的自己）。
 
+## ⚠ 2026-09-24 更新：生成件的摆放修了，旧的全量件结论要重读
+
+`decision.md` §52–§55。要点：
+
+1. **`align_axes` 有实错**：D2a 子集 6 件里 plate 倒扣、white_yellow_mug 侧躺、
+   moka_pot 与 tomato_sauce 偏航 180°。**C6/C7/D3a/D4c 的生成件全带着这些错。**
+   新代码 `libero_visual.replace_object_visual()`：上轴按生成器约定（Hunyuan3D 2.1 是 +y），
+   偏航与包围盒内平移对原件配准，多部件整件只写一次。旧函数保留只为复现旧条件。
+2. **D3r（同 6 件全量、新摆放）= 24/30**，q̂ 0.331 → 0.162，与「仅碰撞体」的 D2a 不可分辨。
+   §49「全量件每件贵四倍、不能投产」撤回。
+3. **两只杯子的生成件没有把手**：M1 只喂了 `az035` 一张输入图，把手被杯身挡住。
+   改用 `az125` 重新生成后把手就有了（`/root/m1_az125_painted/`）。D3h 检验它值多少。
+4. **GPU1 现在被 Robbyant 挑战赛的评测占着**（2026-09-24 15:16 起）。本线评测改用 GPU0，
+   D3h 的逐集确定性核对同时充当换卡核对。
+5. **D3h = 27/30**，q̂ = 0.081，与 D2a（仅碰撞体）同一个数；T10 0 → 3/3，抽帧证实策略重新捏杯把（§56）。
+6. **⚠ 贴图管线的错（§58）**：`mesh_to_msh_arrays` 写 msh 时 V 没翻、UV 接缝被焊死，
+   **C6/D3a/D3r/D3h 的生成贴图在 MuJoCo 里都是乱的**（D3r/D3h 已渲染证实，其余同代码推断）。
+   已修：`uv_fix=True` 为 `replace_object_visual` 默认；复现 D3r/D3h 用 `build_d3r.py --legacy-uv`。
+7. **Seed3D 已开通会员可直接用**（到限额再报）。D2a 子集 6 件已生成（14.4 元），
+   100 万面须先用 pymeshlab 保 UV 抽稀（`seed3d_decimate.py`；pymeshlab 在 `/root/pylibs_pml`，`--target` 安装）。
+8. **2026-09-24 收工时 D3t → D3s 仍在跑**（`/root/d3ts_chain.sh`，GPU0，约 95 min）。
+   D3t = D3h 只修贴图；D3s = Seed3D，参照 D3t；预先登记在 §59。
+   **明天先读结果**：`/root/d3t_chain.log`、`/root/d3s_chain.log` 末尾是判读输出；
+   链结束会自动还原资产，用 `count_prims.py` 核 18/18。然后写 §60 判读。
+
+### 盒子清理（2026-09-24，用户逐项拍板）
+
+LingBot-VA、TurboVLA 安装与训练产物、HF 数据集缓存的重复副本、两份 MJWarp/MuJoCo 混域数据集、
+重复的 Hunyuan 上色权重、openvla-7b 基座与 7 月 spatial 微调：共约 484 GB，清单在 `/root/removed_manifests/`。
+**保留**：`/root/turbovla_assets/weights/openvla-7b-oft-finetuned-*`（本线评测用 libero-10 那份）、
+`mjwarp_domain_dataset_official`（单域，不满足删除条件）、LIBERO 原始 hdf5、HF `physical-intelligence/libero`。
+
+### 今天新踩的两个坑
+
+- **`pgrep -f 模式` 会匹配到 ssh 远端命令行自己**：`ssh lxc 'pgrep -f "[d]3h_chain" || 启动…'`
+  里整条命令都含 `d3h_chain` 字样，pgrep 命中自己，于是「已在跑」、没启动。
+  判断要用 `ps -eo args | grep "^bash /root/xxx.sh"` 这种锚定行首的写法。
+- **评测崩了判读脚本仍会写矩阵**：D3h 第一次 OOM 0 集，旧判读把空列表写进了
+  `paired_matrix.json`。新判读（`d3h_verdict.py`）不足 30 集直接退出；旧的 `d3a/d4c/d3r_verdict.py`
+  仍是旧写法，复用前先改。
+
 ## 盒子当前状态（2026-09-21 04:5x UTC）
 
 - **LIBERO 资产：原始状态。** 62 个文件逐字节核验 0 不一致，`collision_coacd/` 残留 0。

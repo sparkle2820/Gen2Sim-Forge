@@ -1,0 +1,118 @@
+[
+ {
+  "obj": "akita_black_bowl",
+  "texture_swapped": true,
+  "yaw": 10,
+  "offset": [
+   0.00022432993953451844,
+   0.0,
+   -0.0008712081763443125
+  ],
+  "score": 0.00958,
+  "worst": 0.01007,
+  "flat": true,
+  "generator": "hunyuan3d-2.1",
+  "n_parts": 1,
+  "removed_geoms": [],
+  "written": "visual/akita_black_bowl_vis.msh",
+  "faces": 40000,
+  "faces_before_decimation": 40000
+ },
+ {
+  "obj": "moka_pot",
+  "texture_swapped": true,
+  "yaw": 270,
+  "offset": [
+   0.0,
+   0.0,
+   -0.05360416250094302
+  ],
+  "score": 0.00887,
+  "worst": 0.07907,
+  "flat": false,
+  "generator": "hunyuan3d-2.1",
+  "n_parts": 2,
+  "removed_geoms": [
+   "moka_pot_handle_vis"
+  ],
+  "written": "visual/moka_pot_body_vis.msh",
+  "faces": 40000,
+  "faces_before_decimation": 40000
+ },
+ {
+  "obj": "plate",
+  "texture_swapped": true,
+  "yaw": 30,
+  "offset": [
+   -0.0013440478878769466,
+   0.0,
+   0.0
+  ],
+  "score": 0.00849,
+  "worst": 0.00905,
+  "flat": true,
+  "generator": "hunyuan3d-2.1",
+  "n_parts": 1,
+  "removed_geoms": [],
+  "written": "visual/model_vis.msh",
+  "faces": 40000,
+  "faces_before_decimation": 40000
+ },
+ {
+  "obj": "red_coffee_mug",
+  "texture_swapped": true,
+  "yaw": 50,
+  "offset": [
+   -0.01761418479432917,
+   0.0,
+   0.0008193597192606983
+  ],
+  "score": 0.01534,
+  "worst": 0.01616,
+  "flat": true,
+  "generator": "hunyuan3d-2.1",
+  "n_parts": 1,
+  "removed_geoms": [],
+  "written": "visual/red_coffee_mug_vis.msh",
+  "faces": 40000,
+  "faces_before_decimation": 40000
+ },
+ {
+  "obj": "tomato_sauce",
+  "texture_swapped": true,
+  "yaw": 270,
+  "offset": [
+   0.0,
+   0.0,
+   0.04088370377181949
+  ],
+  "score": 0.01525,
+  "worst": 0.09906,
+  "flat": false,
+  "generator": "hunyuan3d-2.1",
+  "n_parts": 1,
+  "removed_geoms": [],
+  "written": "visual/textured_vis.msh",
+  "faces": 40000,
+  "faces_before_decimation": 40000
+ },
+ {
+  "obj": "white_yellow_mug",
+  "texture_swapped": true,
+  "yaw": 345,
+  "offset": [
+   -0.019271018732317055,
+   0.0004178358365204953,
+   0.0
+  ],
+  "score": 0.01735,
+  "worst": 0.01816,
+  "flat": true,
+  "generator": "hunyuan3d-2.1",
+  "n_parts": 1,
+  "removed_geoms": [],
+  "written": "visual/white_yellow_mug_vis.msh",
+  "faces": 40000,
+  "faces_before_decimation": 40000
+ }
+]
