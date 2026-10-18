@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "checkpoint_files": 129,
+  "recovered_source_identities": {
+    "/root/gen2sim2real_proprio_20261018/run01/paired_runner.py": "588c2cdb9008366a5bae6fd6fff5e041cc204fcb5889b4e405394eb1f502033e",
+    "/root/gen2sim2real_proprio_20261018/run01/state_capture.py": "cc55f23eab9e74e1eb65a9f8852a21f00c52dbf7d41be66d5b0087cb7470563d",
+    "/root/gen2sim2real_proprio_20261018/run01/gs_service.py": "1d4f0fb3592d42691e25c35300cb8f8b3f59967cd7a8109f705cf7d219dc70a9",
+    "/root/gen2sim2real_proprio_20261018/run01/pipeline/_modpath.py": "c03225c45d1836473c2da83faa0ae57b6d57134db6a629c5bb92e5b93a1bd353",
+    "/root/gen2sim2real_proprio_20261018/run01/pipeline/policies/openvla_oft_policy.py": "33cc587cdbbb7cd8008d27f8a835fa84218920f0f2f1af451998adaa53ff8e5b",
+    "/root/gen2sim2real_proprio_20261018/run01/pipeline/env/image_orientation.py": "50c8c99ce584f6aa371494f02ba78b88e1e987139953643176e2bec7edc7a194",
+    "/root/gen2sim2real_proprio_20261018/run01/pipeline/appearance/scene_composition.py": "1aca7e935f4ce098dc112b42514e9b963e456bde3c1565d8f9403bbc8f6bbfa2",
+    "/root/gen2sim2real_proprio_20261018/run01/pipeline/eval/episode_trace.py": "b307a89a3772d0abb2a8e247b547c2fc854c80ab1d0238c28f5344e30f2607f3",
+    "/root/openvla-oft/LIBERO/libero/libero/envs/bddl_base_domain.py": "b1f88442bcbd877591c3a189b9ab680018157915185dcebb74471db0bea7bd8f",
+    "/root/openvla-oft/LIBERO/libero/libero/envs/objects/site_object.py": "4907bf2550945c395b85fd92725763ada4da533ad50966eb179e637dabeeebf6"
+  },
+  "task_BDDL_lf_sha256": "2e661058917f683a25bce480015197f0a2c1911bcbc2b9dd9d947199069c9618",
+  "task_BDDL_matches_previous_frozen_task": true,
+  "captured_original_predicate_calls": 24792,
+  "captured_original_predicate_disagreements": 0,
+  "decoded_videos": 20
+}

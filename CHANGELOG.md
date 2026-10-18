@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-10-18 · 官方proprio配对验收与离线动作头试点
+
+- 官方body四元数输入下完成20回合、10完整状态配对，G01/A08的native/GS四组均5/5；6,198控制步与24,792次原始区域判据独立复算差异0，权重129文件、BDDL及20视频检查通过。[面板](results/gen2sim2real_s1/proprio-contract-20261018/README.md)。
+- 离线48窗按轨迹分24训练/24开发，原生/高斯各完成100次冻结特征动作头更新；权重实际重载。固定训练集L1下降，开发L1上升；保留完整数据、代码、预测及远端权重定位，结论限定执行试点。[训练试点](results/gen2sim2real_s1/offline-head-pilot-20261018/README.md)。
+- 刷新阶段交付README的身份记录并检查其全部70成员；历史源码、分数及视频保持原件。
+
 The only history-bearing working document (see `CLAUDE.md`, "Working
 documents"). Each round adds its new changes and removes entries confirmed
 obsolete. Durable evidence lives in `results/*/decision.md` and the `docs`

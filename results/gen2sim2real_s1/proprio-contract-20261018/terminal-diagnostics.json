@@ -1,0 +1,987 @@
+{
+  "status": "PASS",
+  "episodes": 20,
+  "scope": "Terminal reference-point diagnostics. Original labels are authoritative; local OBB is auxiliary. Frozen end holds contain no physics evolution.",
+  "records": [
+    {
+      "asset": "G01",
+      "state_id": 15,
+      "arm": "native",
+      "success": true,
+      "controls": 304,
+      "terminal_gripper_env_action": -1.0,
+      "time_s": 15.700000000001912,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.01726097308064672,
+            0.25639120945473587,
+            0.49263908620049646
+          ],
+          "official_lower_margin_mm": [
+            42.28913629809626,
+            55.90446103628211,
+            68.37992151573962
+          ],
+          "official_upper_margin_mm": [
+            83.00495383462656,
+            62.35297159288322,
+            81.18419352022343
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.02033141129688143,
+            0.2696031674072371,
+            0.5717960931781091
+          ],
+          "official_lower_margin_mm": [
+            39.218698081861554,
+            69.11641898878335,
+            147.53692849335226
+          ],
+          "official_upper_margin_mm": [
+            86.07539205086127,
+            49.14101364038198,
+            2.0271865426108038
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    },
+    {
+      "asset": "G01",
+      "state_id": 15,
+      "arm": "gs",
+      "success": true,
+      "controls": 242,
+      "terminal_gripper_env_action": 1.0,
+      "time_s": 12.600000000000877,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.01694214975219076,
+            0.267849786636213,
+            0.49216916204523975
+          ],
+          "official_lower_margin_mm": [
+            52.21642586942511,
+            56.522126758912385,
+            67.90995403468958
+          ],
+          "official_upper_margin_mm": [
+            82.47054991351581,
+            50.91557341667069,
+            81.65411990780791
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.011104118239965993,
+            0.26084802577645055,
+            0.5708779271024071
+          ],
+          "official_lower_margin_mm": [
+            58.054457381649875,
+            49.52036589914993,
+            146.61871909185697
+          ],
+          "official_upper_margin_mm": [
+            76.63251840129104,
+            57.91733427643314,
+            2.9453548506405136
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    },
+    {
+      "asset": "G01",
+      "state_id": 16,
+      "arm": "gs",
+      "success": true,
+      "controls": 270,
+      "terminal_gripper_env_action": -1.0,
+      "time_s": 14.000000000001345,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.01272915459607235,
+            0.2831705916773199,
+            0.492740239448491
+          ],
+          "official_lower_margin_mm": [
+            48.0749573283885,
+            82.1327281396213,
+            68.481023774012
+          ],
+          "official_upper_margin_mm": [
+            74.08502416424233,
+            39.359592992104176,
+            81.08303473585543
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.012684650801563578,
+            0.252745374831786,
+            0.5701885785283272
+          ],
+          "official_lower_margin_mm": [
+            48.11946112289727,
+            51.7075112940874,
+            145.92936285384818
+          ],
+          "official_upper_margin_mm": [
+            74.04052036973354,
+            69.78480983763808,
+            3.63469565601926
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    },
+    {
+      "asset": "G01",
+      "state_id": 16,
+      "arm": "native",
+      "success": true,
+      "controls": 251,
+      "terminal_gripper_env_action": -1.0,
+      "time_s": 13.050000000001027,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.017864434705528964,
+            0.26716785160023543,
+            0.49217014081282456
+          ],
+          "official_lower_margin_mm": [
+            42.939706803127265,
+            66.13000160526003,
+            67.91090806323919
+          ],
+          "official_upper_margin_mm": [
+            79.22029387219914,
+            55.36229436828805,
+            81.65315555659063
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.02449437948675466,
+            0.27448015031489376,
+            0.5736206932064015
+          ],
+          "official_lower_margin_mm": [
+            36.30976202190157,
+            73.44230031991836,
+            149.36146045681613
+          ],
+          "official_upper_margin_mm": [
+            85.85023865342484,
+            48.049995653629715,
+            0.20260316301368153
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": false
+        }
+      }
+    },
+    {
+      "asset": "G01",
+      "state_id": 17,
+      "arm": "native",
+      "success": true,
+      "controls": 259,
+      "terminal_gripper_env_action": 1.0,
+      "time_s": 13.450000000001161,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.030454894663992,
+            0.26302533228106556,
+            0.49216439797409656
+          ],
+          "official_lower_margin_mm": [
+            43.6713592561873,
+            44.94075042272497,
+            67.90525496436362
+          ],
+          "official_upper_margin_mm": [
+            94.60777156510169,
+            57.83238179880418,
+            81.65884096537374
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.014359002233370027,
+            0.25458087422780173,
+            0.5717636543189294
+          ],
+          "official_lower_margin_mm": [
+            59.76725168680927,
+            36.496292369461145,
+            147.50451130919646
+          ],
+          "official_upper_margin_mm": [
+            78.51187913447971,
+            66.27683985206801,
+            2.0595846205408996
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    },
+    {
+      "asset": "G01",
+      "state_id": 17,
+      "arm": "gs",
+      "success": true,
+      "controls": 285,
+      "terminal_gripper_env_action": -1.0,
+      "time_s": 14.750000000001595,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.017399317810812973,
+            0.24698069916586976,
+            0.492203538279946
+          ],
+          "official_lower_margin_mm": [
+            39.49706190680019,
+            45.857043707444284,
+            67.94436033591612
+          ],
+          "official_upper_margin_mm": [
+            83.60907407439669,
+            74.67640496528979,
+            81.61974190687593
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.02418933522811535,
+            0.2661192073136001,
+            0.570826968682497
+          ],
+          "official_lower_margin_mm": [
+            32.707044489497825,
+            64.99555185517464,
+            146.56779073846715
+          ],
+          "official_upper_margin_mm": [
+            90.39909149169907,
+            55.53789681755944,
+            2.996311504324889
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    },
+    {
+      "asset": "G01",
+      "state_id": 18,
+      "arm": "gs",
+      "success": true,
+      "controls": 452,
+      "terminal_gripper_env_action": -1.0,
+      "time_s": 23.099999999998076,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.0003733021451549969,
+            0.2482118236483509,
+            0.49250285253280623
+          ],
+          "official_lower_margin_mm": [
+            62.09169280137039,
+            48.54651013175923,
+            68.24367217065897
+          ],
+          "official_upper_margin_mm": [
+            60.068334677123,
+            72.94582711214606,
+            81.32033206204792
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.01999073070467995,
+            0.2823625949196232,
+            0.5702262407536562
+          ],
+          "official_lower_margin_mm": [
+            42.47426424184544,
+            82.69728140303151,
+            145.96706039150897
+          ],
+          "official_upper_margin_mm": [
+            79.68576323664794,
+            38.79505584087378,
+            3.596943841197908
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    },
+    {
+      "asset": "G01",
+      "state_id": 18,
+      "arm": "native",
+      "success": true,
+      "controls": 462,
+      "terminal_gripper_env_action": -1.0,
+      "time_s": 23.5999999999978,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.00899549282605868,
+            0.2843265572543694,
+            0.4933278369185874
+          ],
+          "official_lower_margin_mm": [
+            53.46960327178741,
+            84.66112378096796,
+            69.06862776414403
+          ],
+          "official_upper_margin_mm": [
+            68.69041552607538,
+            36.83112692464058,
+            80.49545939939307
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.02942865668378016,
+            0.27137501076791987,
+            0.5712234091573428
+          ],
+          "official_lower_margin_mm": [
+            33.03643941406594,
+            71.70957729451844,
+            146.96420000289945
+          ],
+          "official_upper_margin_mm": [
+            89.12357938379687,
+            49.78267341109011,
+            2.5998871606376373
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    },
+    {
+      "asset": "G01",
+      "state_id": 19,
+      "arm": "native",
+      "success": true,
+      "controls": 279,
+      "terminal_gripper_env_action": -1.0,
+      "time_s": 14.450000000001495,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.012278427108276396,
+            0.2970302731059192,
+            0.49265634574107536
+          ],
+          "official_lower_margin_mm": [
+            50.560960533135884,
+            94.23443487777597,
+            68.39716807564162
+          ],
+          "official_upper_margin_mm": [
+            71.59902458107747,
+            27.257853483347695,
+            81.1669157914941
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.015771630394654054,
+            0.26397342016223,
+            0.5694293778660304
+          ],
+          "official_lower_margin_mm": [
+            47.06775724675823,
+            61.17758193408682,
+            145.17020020059667
+          ],
+          "official_upper_margin_mm": [
+            75.09222786745514,
+            60.314706427036846,
+            4.3938836665390335
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    },
+    {
+      "asset": "G01",
+      "state_id": 19,
+      "arm": "gs",
+      "success": true,
+      "controls": 278,
+      "terminal_gripper_env_action": -1.0,
+      "time_s": 14.400000000001478,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            0.0003858168098291964,
+            0.2993188910647284,
+            0.492169759281258
+          ],
+          "official_lower_margin_mm": [
+            63.225212900025085,
+            96.52301381187681,
+            67.91057416577905
+          ],
+          "official_upper_margin_mm": [
+            58.93480629160657,
+            24.969237503448984,
+            81.65351212232713
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.03109131014784778,
+            0.2504675233821145,
+            0.5673196343747476
+          ],
+          "official_lower_margin_mm": [
+            31.748085942348105,
+            47.67164612926286,
+            143.0604492592687
+          ],
+          "official_upper_margin_mm": [
+            90.41193324928354,
+            73.82060518606292,
+            6.5036370288374945
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    },
+    {
+      "asset": "A08",
+      "state_id": 15,
+      "arm": "gs",
+      "success": true,
+      "controls": 242,
+      "terminal_gripper_env_action": 1.0,
+      "time_s": 12.600000000000877,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.019911586063991106,
+            0.26700823338929497,
+            0.49213962222803004
+          ],
+          "official_lower_margin_mm": [
+            54.15950157332807,
+            50.105970671325856,
+            67.88045330677939
+          ],
+          "official_upper_margin_mm": [
+            84.23616060417818,
+            52.51016946983028,
+            81.6836540882821
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.029162686670613315,
+            0.26228802146213265,
+            0.5729382582061824
+          ],
+          "official_lower_margin_mm": [
+            44.90840096670586,
+            45.38575874416353,
+            148.67908928493173
+          ],
+          "official_upper_margin_mm": [
+            93.4872612108004,
+            57.230381396992605,
+            0.8850181101297538
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    },
+    {
+      "asset": "A08",
+      "state_id": 15,
+      "arm": "native",
+      "success": true,
+      "controls": 336,
+      "terminal_gripper_env_action": -1.0,
+      "time_s": 17.30000000000129,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.022562996053174165,
+            0.2541551250455206,
+            0.49371091761230584
+          ],
+          "official_lower_margin_mm": [
+            33.53148929369601,
+            56.14872651236433,
+            69.45172010363171
+          ],
+          "official_upper_margin_mm": [
+            89.50781318569372,
+            64.45295370191879,
+            80.11237404266774
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.021626813719332633,
+            0.26088999045272987,
+            0.5726350409663783
+          ],
+          "official_lower_margin_mm": [
+            34.46767162753754,
+            62.883591919573576,
+            148.37584345770415
+          ],
+          "official_upper_margin_mm": [
+            88.57163085185219,
+            57.71808829470954,
+            1.1882506885952937
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    },
+    {
+      "asset": "A08",
+      "state_id": 16,
+      "arm": "native",
+      "success": true,
+      "controls": 259,
+      "terminal_gripper_env_action": -1.0,
+      "time_s": 13.450000000001161,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.013233031117521037,
+            0.265675454672509,
+            0.49381569578444284
+          ],
+          "official_lower_margin_mm": [
+            47.57107323180422,
+            64.63747085409679,
+            69.55651815736186
+          ],
+          "official_upper_margin_mm": [
+            74.58899393379782,
+            56.85470909191609,
+            80.00758826710918
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.012949814958297157,
+            0.28556547270378435,
+            0.5734975891177347
+          ],
+          "official_lower_margin_mm": [
+            47.854289391028104,
+            84.52748888537212,
+            149.23841149065376
+          ],
+          "official_upper_margin_mm": [
+            74.30577777457394,
+            36.96469106064077,
+            0.32569493381728876
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": false
+        }
+      }
+    },
+    {
+      "asset": "A08",
+      "state_id": 16,
+      "arm": "gs",
+      "success": true,
+      "controls": 253,
+      "terminal_gripper_env_action": -1.0,
+      "time_s": 13.15000000000106,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.020843250056579655,
+            0.27231658248923657,
+            0.4925828555070135
+          ],
+          "official_lower_margin_mm": [
+            39.95324508757626,
+            71.27853229106182,
+            68.32379193319166
+          ],
+          "official_upper_margin_mm": [
+            82.20640478583759,
+            50.213951683709844,
+            81.24041508438413
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.025194586951594072,
+            0.2520343279924963,
+            0.5701516159273965
+          ],
+          "official_lower_margin_mm": [
+            35.60190819256185,
+            50.99627779432156,
+            145.89255235357467
+          ],
+          "official_upper_margin_mm": [
+            86.557741680852,
+            70.4962061804501,
+            3.6716546640011005
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    },
+    {
+      "asset": "A08",
+      "state_id": 17,
+      "arm": "gs",
+      "success": true,
+      "controls": 246,
+      "terminal_gripper_env_action": -1.0,
+      "time_s": 12.800000000000944,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.03016693183297812,
+            0.26801211958054433,
+            0.4921158513202828
+          ],
+          "official_lower_margin_mm": [
+            50.424815098888395,
+            44.46467927521491,
+            67.8566403416479
+          ],
+          "official_upper_margin_mm": [
+            92.78004638862218,
+            51.325746684634744,
+            81.70744365123839
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.033043459150003084,
+            0.26611574154371714,
+            0.5706100084792152
+          ],
+          "official_lower_margin_mm": [
+            47.548287781863436,
+            42.56830123838773,
+            146.35079750058028
+          ],
+          "official_upper_margin_mm": [
+            95.65657370564715,
+            53.222124721461924,
+            3.213286492306011
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    },
+    {
+      "asset": "A08",
+      "state_id": 17,
+      "arm": "native",
+      "success": true,
+      "controls": 337,
+      "terminal_gripper_env_action": -1.0,
+      "time_s": 17.350000000001263,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.015648284836247417,
+            0.2577081355964084,
+            0.49217870263559055
+          ],
+          "official_lower_margin_mm": [
+            40.399492240773604,
+            56.64374172244951,
+            67.91964257637245
+          ],
+          "official_upper_margin_mm": [
+            82.58442656328967,
+            64.0143745012492,
+            81.64448714521394
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.02406986155634222,
+            0.29522060245646414,
+            0.5708743347987798
+          ],
+          "official_lower_margin_mm": [
+            31.977915520678803,
+            94.15620858250523,
+            146.6152747395617
+          ],
+          "official_upper_margin_mm": [
+            91.00600328338447,
+            26.50190764119348,
+            2.9488549820246845
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    },
+    {
+      "asset": "A08",
+      "state_id": 18,
+      "arm": "native",
+      "success": true,
+      "controls": 450,
+      "terminal_gripper_env_action": -1.0,
+      "time_s": 22.99999999999813,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.012423084237514169,
+            0.2865460811599962,
+            0.4933587780845007
+          ],
+          "official_lower_margin_mm": [
+            50.0420031803814,
+            86.88069644619839,
+            69.09959799254307
+          ],
+          "official_upper_margin_mm": [
+            72.11795241523627,
+            34.611588219042474,
+            80.4645149294283
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.016832596278064108,
+            0.26255443933167494,
+            0.5715122264602953
+          ],
+          "official_lower_margin_mm": [
+            45.632491139831465,
+            62.889054617877136,
+            147.2530463683377
+          ],
+          "official_upper_margin_mm": [
+            76.52746445578622,
+            58.60323004736373,
+            2.311066553633667
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    },
+    {
+      "asset": "A08",
+      "state_id": 18,
+      "arm": "gs",
+      "success": true,
+      "controls": 449,
+      "terminal_gripper_env_action": -1.0,
+      "time_s": 22.94999999999816,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.005628037172238765,
+            0.2655100295506923,
+            0.49217013594678066
+          ],
+          "official_lower_margin_mm": [
+            56.8370523894636,
+            65.84453288179488,
+            67.91090499972418
+          ],
+          "official_upper_margin_mm": [
+            65.32298172525215,
+            55.64773905610404,
+            81.65315027404324
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.025173395028156315,
+            0.26682392471081445,
+            0.5729311060796161
+          ],
+          "official_lower_margin_mm": [
+            37.29169453354606,
+            67.15842804191702,
+            148.6718751325596
+          ],
+          "official_upper_margin_mm": [
+            84.86833958116969,
+            54.33384389598189,
+            0.8921801412078434
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    },
+    {
+      "asset": "A08",
+      "state_id": 19,
+      "arm": "gs",
+      "success": true,
+      "controls": 261,
+      "terminal_gripper_env_action": -1.0,
+      "time_s": 13.550000000001194,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            -0.02459782710726523,
+            0.2825661661802539,
+            0.4922862488973325
+          ],
+          "official_lower_margin_mm": [
+            38.24157830192473,
+            79.77027864337136,
+            68.02714564727353
+          ],
+          "official_upper_margin_mm": [
+            83.91862390649923,
+            41.721978085173696,
+            81.53677573430052
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.02950955567576902,
+            0.25171151867669034,
+            0.5698461191591568
+          ],
+          "official_lower_margin_mm": [
+            33.32984973342094,
+            48.91563113980782,
+            145.58701590909783
+          ],
+          "official_upper_margin_mm": [
+            88.83035247500302,
+            72.57662558873723,
+            3.9769054724762
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    },
+    {
+      "asset": "A08",
+      "state_id": 19,
+      "arm": "native",
+      "success": true,
+      "controls": 283,
+      "terminal_gripper_env_action": -1.0,
+      "time_s": 14.650000000001562,
+      "objects": {
+        "alphabet_soup_1": {
+          "body_position_m": [
+            0.004736072577857,
+            0.2953850070103503,
+            0.4922760170691156
+          ],
+          "official_lower_margin_mm": [
+            67.57550768401165,
+            92.58917920047655,
+            68.01679864132865
+          ],
+          "official_upper_margin_mm": [
+            54.5845229018913,
+            28.903093064483297,
+            81.54725943648766
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        },
+        "tomato_sauce_1": {
+          "body_position_m": [
+            -0.02385057158345598,
+            0.24299618406726117,
+            0.5641641290550445
+          ],
+          "official_lower_margin_mm": [
+            38.98886352269867,
+            40.20035625738741,
+            139.90491062725758
+          ],
+          "official_upper_margin_mm": [
+            83.17116706320427,
+            81.29191600757244,
+            9.659147450558736
+          ],
+          "original_region_inside": true,
+          "strict_local_OBB_inside": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "assets": {
+    "G01": {
+      "pairs": 5,
+      "native_successes": 5,
+      "GS_successes": 5,
+      "both_success": 5,
+      "native_only": 0,
+      "GS_only": 0,
+      "both_fail": 0
+    },
+    "A08": {
+      "pairs": 5,
+      "native_successes": 5,
+      "GS_successes": 5,
+      "both_success": 5,
+      "native_only": 0,
+      "GS_only": 0,
+      "both_fail": 0
+    }
+  },
+  "scope": "One CPU task, five developmental initial states per asset; paired observation intervention, original predicates and horizon."
+}

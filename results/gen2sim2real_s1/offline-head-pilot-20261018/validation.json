@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "paired_windows": 48,
+  "train_windows": 24,
+  "development_windows": 24,
+  "image_hashes_verified": 192,
+  "finite_gradient_steps": 200,
+  "prediction_metrics_recomputed": [
+    {
+      "head": "initial",
+      "target": "native",
+      "normalized_L1": 0.09129349330794953,
+      "gripper_accuracy": 0.953125
+    },
+    {
+      "head": "initial",
+      "target": "gs",
+      "normalized_L1": 0.09604324560080256,
+      "gripper_accuracy": 0.9427083333333334
+    },
+    {
+      "head": "native",
+      "target": "native",
+      "normalized_L1": 0.09344434906684217,
+      "gripper_accuracy": 0.953125
+    },
+    {
+      "head": "native",
+      "target": "gs",
+      "normalized_L1": 0.09852560636188303,
+      "gripper_accuracy": 0.9427083333333334
+    },
+    {
+      "head": "gs",
+      "target": "native",
+      "normalized_L1": 0.09402284531721047,
+      "gripper_accuracy": 0.953125
+    },
+    {
+      "head": "gs",
+      "target": "gs",
+      "normalized_L1": 0.09868991084485537,
+      "gripper_accuracy": 0.9427083333333334
+    }
+  ],
+  "normalization_max_abs": 2.384185791015625e-07,
+  "state_time_contract": "time_s = 0.25 + 0.05 * frame_id; qpos = source_states[1:66]",
+  "domain_changed_windows": {
+    "main": 48,
+    "wrist": 39
+  },
+  "checkpoint_validation": "Remote independent reload PASS; local evidence contains predictions and checkpoint locators",
+  "interpretation": "Both final heads increase development L1 versus initialization; training execution passes, benefit is unsupported",
+  "scope": "One seed; original physics; frozen VLM and proprio projector; action head only; pretrained source exposure inherited"
+}
