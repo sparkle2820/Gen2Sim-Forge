@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-10-18 · 论文同步与仿真研究版封存
+
+- 35页论文同步官方body姿态面板，G01/A08 native/GS四组各5/5，6,198控制步与24,792原始谓词；记录动作回放明确来源与工程范围。补充48窗动作头试点的开发L1上升结果，8图13表。[最终交付](results/gen2sim2real_s1/manuscript-final-20261018/README.md)。
+- 范例封面、样式、页面几何及35页逐页检查通过；56文件精简科学图源约2.9MB，解包复算与R图、终态拼图复画通过。PDF/DOCX与科学源包在本机桌面和仓库之间逐字节一致。
+- 当前论文范围的私有仿真研究版封存；公开25资产HOLD、训练收益与同策略真机迁移保持独立验收范围。[范围合同](results/gen2sim2real_s1/manuscript-final-20261018/closure-scope.json)。
+
 ## 2026-10-18 · 官方proprio配对验收与离线动作头试点
 
 - 官方body四元数输入下完成20回合、10完整状态配对，G01/A08的native/GS四组均5/5；6,198控制步与24,792次原始区域判据独立复算差异0，权重129文件、BDDL及20视频检查通过。[面板](results/gen2sim2real_s1/proprio-contract-20261018/README.md)。

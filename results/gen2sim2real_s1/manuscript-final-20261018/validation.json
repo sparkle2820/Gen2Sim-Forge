@@ -1,0 +1,237 @@
+{
+  "status": "PASS",
+  "pages": 35,
+  "figures": 8,
+  "tables": 13,
+  "cover_exact": true,
+  "styles_exact": true,
+  "section_exact": true,
+  "source_panel_episodes": 20,
+  "recorded_action_replays": 4,
+  "render_backend": "Microsoft Word native PDF export plus PDFium page images",
+  "packaged_renderer_error": "FileNotFoundError: LibreOffice soffice.exe was not found on PATH",
+  "docx": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\closure-20261015\\manuscript\\output\\暑研论文_生成资产与高斯混合仿真_闭环验证版.docx",
+  "pdf": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\closure-20261015\\manuscript\\output\\暑研论文_生成资产与高斯混合仿真_闭环验证版.pdf",
+  "docx_sha256": "9063fa6deac3fc29b00295860799d4552be0d01dc90147db7f381e7b6978bb14",
+  "pdf_sha256": "3cf37bbcbe6d3b9172d71294e2b3f11d2466ac95035c9fefd75a61794501803d",
+  "pages_metadata": [
+    {
+      "page": 1,
+      "characters": 277,
+      "first": "ZJUI 学院 2026 年暑期科研项目总结材料\n中文论文题目：生成资产与 Gaussian Splatting\n支撑视觉语言动作模型的混合仿真\n英文论文题目：",
+      "last": "昱翔 3250116146\n指导教师：张寅\n指导教师所在学院：人工智能学院\n暑期研究起止日期：2026 年 6 月 15 日至 2026 年 8 月 15 日\n"
+    },
+    {
+      "page": 2,
+      "characters": 500,
+      "first": "摘要\n三维生成资产进入机器人仿真，需要视觉网格、碰撞代理、物性与任务场景遵守一\n致的接口。我们围绕资产、benchmark、物理引擎和环境搭建MuJoCo/Mu",
+      "last": "广、训练收益与真实迁移需要对应实验。\n关键词：生成资产；Gaussian Splatting；MuJoCo Warp；CoACD；机器人仿真；视觉\n语言动作模型"
+    },
+    {
+      "page": 3,
+      "characters": 1539,
+      "first": "Abstract\nGenerated three-dimensional assets require visual meshes, collision pro",
+      "last": "n Splatting; MuJoCo Warp; CoACD; robot simulation;\nvision language action models"
+    },
+    {
+      "page": 4,
+      "characters": 1120,
+      "first": "1 引言\n视觉语言动作模型把相机图像、语言指令与机器人状态映射为动作，仿真环境为它\n们提供任务、观测与物理交互。RT-1、RT-2、OpenVLA和连续动作模型",
+      "last": " Policy展示不同的观测与动作接口 [17,5,18]。本\n文将策略作为benchmark任务的执行器，主资产验证固定OpenVLA-OFT检查点；实验干预"
+    },
+    {
+      "page": 5,
+      "characters": 1103,
+      "first": "集中于资产、场景装配、物理推进和观测输出。观测预处理、动作归一化、执行时域和控\n制器保持各条件的实际配置。\nLIBERO 以多任务操作评估知识迁移 [19]。L",
+      "last": "\n接触仍由collision mesh与引擎推进。生成资产的主面板来自官方CPU原生评测，Gaussian\nSplatting采用独立观测与闭环协议。[S05]"
+    },
+    {
+      "page": 6,
+      "characters": 922,
+      "first": "表1 本研究与相近工作的评测对象\n工作 评测对象与参照 主要诊断或验证产物 对应证据范围\nEmbodiedGen\nV2\n生成资产与可执行世界\n多阶段质量标签、功",
+      "last": "、纹理、凸分解、尺度、物体帧和物性；benchmark接口提供\n任务装配、初态、动作时域及成功定义。MuJoCo/MuJoCo Warp接口将CPU编译模型和任"
+    },
+    {
+      "page": 7,
+      "characters": 945,
+      "first": "务语义连接到GPU并行状态，环境接口再把相机图像、遮挡及proprio传给策略。各运行条\n件以资产manifest、任务初态索引和执行配置配对，功能探针与冻结策",
+      "last": "策略约定。源记录中的质量膨胀、任务槽位错配、重\n置游标重叠和求解器覆盖问题构成反向验证案例，用于检查相同名称下是否仍是相同实验\n条件。[S01、S02、S08]"
+    },
+    {
+      "page": 8,
+      "characters": 651,
+      "first": "CPU 参照具有两种用途：在受控短轨迹中比较数值状态，在指定状态上验证 GPU 任\n务谓词。二者分别检验动力学与任务语义。谓词一致性说明 GPU 实现复现了参考",
+      "last": "LLIS.2的生成对象用于另列的探索分支。它们负责\nGen2Sim2Real的资产供给。已测Hunyuan和Seed输出按上轴约定转入MuJoCo +z，再依据"
+    },
+    {
+      "page": 9,
+      "characters": 1223,
+      "first": "输入相机和参考网格配准偏航、尺度与平移。多部件原对象采用一次完整视觉写入，保持\n同一任务对象的mesh和material绑定。[S03、S04、S05]\n视觉网",
+      "last": "和qacc，策略每次消费两路256×256图像及proprio，\n输出八个七维环境动作。proprio的位置来自末端site，姿态来自官方末端body四元数，夹"
+    },
+    {
+      "page": 10,
+      "characters": 1046,
+      "first": "爪来自对应关节位置；四元数按官方符号转换为轴角。20个仿真状态的对照与官方提取逐\n值一致，最大差为0。物理、渲染和策略输入分别保存身份与逐控制步记录。[S13、",
+      "last": "待十步使物体沉降，每次执行八个动作后重新查询策略。cap300 评测固定 seed=7\n和初态索引 0–9；资产装配结束与实验结束均执行校核。[S04、S06]"
+    },
+    {
+      "page": 11,
+      "characters": 1165,
+      "first": "4.2 任务面板与对照\n主矩阵包含 LIBERO-10 的十个任务，每个任务三个固定初始状态，共三十个 task\n×state 单元、二十二个条件、六百六十个二",
+      "last": "与稳定性属于\n独立行为定义。记录动作回放使用初态15，执行独立冻结记录中的四条完整动作序列，并\n比较新进程内的状态、相机样本与原始标签时间线。[S14、S15]"
+    },
+    {
+      "page": 12,
+      "characters": 1186,
+      "first": "4.3 几何与系统指标\n早期 CoACD 统一扫描覆盖四十一件资产和七个阈值，共二百八十七点，凸包上限\n为二十。生成后的误差采用双向 sampled surfa",
+      "last": "固定任务为簇，每簇保留五个成对初态，按任务有放回重采样10,000\n次，随机种子7，取成对成功率差的2.5%与97.5%分位。该区间定义为固定十任务面板的95%"
+    },
+    {
+      "page": 13,
+      "characters": 979,
+      "first": "任务构成敏感性区间，描述任务权重变化下的结果范围；总体置信推断和非劣效判定分别\n需要目标任务分布与预设容差。资产版本不同的两批结果各自计数。[S12]\n高斯面板",
+      "last": ".639×10⁻ ⁷；qvel\n4.494×10⁻ ⁵\n捕获执行与普通\n执行\n专家终态 5 demos×8 worlds 官方终态成功 40/40 指定演示回放"
+    },
+    {
+      "page": 14,
+      "characters": 855,
+      "first": "验证对象 测量设置 结果 解释范围\nGPU 谓词对\nCPU\n40任务，4,163演示状态 FP=0，FN=0，正样本289 参考标签一致性\n谓词扰动检查 8,0",
+      "last": "运行收益\n对象或场景 条件与单位 结果 实证结论\n41资产统一扫\n描\n7阈值，cap20，287点\n287/287生成，88点\ncap命中\n生成覆盖与参数上\n限"
+    },
+    {
+      "page": 15,
+      "characters": 908,
+      "first": "对象或场景 条件与单位 结果 实证结论\n黑碗候选 匹配 bare 与 frozen 全环 1.249×与1.019× 两层收益不同\nfrypan候选 匹配 ba",
+      "last": "变了 A04 与 A07 的计数，表明探针也需要物理合同。\nfrictionless 负控保留成功，其原配置与 MuJoCo 摩擦合成规则使区分能力不足。该集合"
+    },
+    {
+      "page": 16,
+      "characters": 312,
+      "first": "的结论是探针验证边界，不能用上述成功数为资产功能签发背书。早期含角度单位问题的\n抓取计数仅保留于来源记录。[S05]\n5.4 开发面板的六件修正与十八件替换\n冻",
+      "last": "向的 Hunyuan3D 2.1 条件 D3t 为 29/30。同样输入对象和正确处理\n路径的 Seed3D 2.0 条件 D3s 也为 29/30。[S04]"
+    },
+    {
+      "page": 17,
+      "characters": 370,
+      "first": "图2把接口诊断与下游标签连接。a，moka_pot 的原网格、旧轴配对和配准后点云分别为\n灰、红、蓝；b，红杯的 az035 与 az125 参考视图改变把手可",
+      "last": "/0\nD2a 六件原视觉重建CoACD碰撞 27/30 3/1\nD3a 六件旧完整替换 19/30 11/1\nD3r 六件姿态与整件装配修正 24/30 6/1"
+    },
+    {
+      "page": 18,
+      "characters": 1071,
+      "first": "条件 干预范围 成功数 相对原件损失/改善\nD3h 六件修正输入视角 27/30 3/1\nD3t 六件正确UV的Hunyuan完整替换 29/30 1/1\nD3",
+      "last": " 10.819、6.086 和 39.854 mm；\n参考底面掩膜的 529 点上分别为 11.337、6.028 和 34.945 mm。差值中位由逐点相减得"
+    },
+    {
+      "page": 19,
+      "characters": 666,
+      "first": "到，独立表面中位的相减属于另一统计量。射线首命中包含壁角，结果描述支撑几何的结\n构变化。[S06]\n图3的 a–d 为原视觉 OV、原碰撞 OC、生成视觉 GV",
+      "last": "立、稳定停留与整网格包含均不是该函数的条件。篮子直立时，x/y 半宽为\n61.08 mm，z 相对 body 为 −7.64 至 141.34 mm。[S07]"
+    },
+    {
+      "page": 20,
+      "characters": 547,
+      "first": "图4的 a–c 比较旋转盒投影（蓝色）与部署实现区域（红色虚线），黄色点为原函数输\n入。yaw=0°、x=55 mm 时两种检查均为 True；yaw=10°、",
+      "last": "=9/10 与 K=3/10 是有效的官方计数；实际物\n理失败、阈值越界和旋转误拒的分量，需要同一步的参考点、site 旋转及每轴余量确定。\n[S06、S07]"
+    },
+    {
+      "page": 21,
+      "characters": 791,
+      "first": "5.6 横向接入与工厂规模\n横向资产接入建立了从外部来源到身份账本、分诊和签发的路径。YCB 初批八十五\n件，经分诊和后续复核，现场 release-002 含",
+      "last": "分点；40对双成功，4对仅O成功，2\n对仅候选成功，4对双失败。任务构成敏感性区间跨过零，结果的解释范围由固定十任务、\n五初态和联合资产干预共同确定。[S12]"
+    },
+    {
+      "page": 22,
+      "characters": 430,
+      "first": "表8 冻结重建资产的新初态验证\n条件 官方成功数 成功率 配对协议\n原LIBERO资产O 44/50 88.0% 十任务，官方初态10–14\nD3t_rebui",
+      "last": "。T1从4/5到5/5，T3与T4各从5/5到4/5，T9从3/5到2/5；\nT7两臂均4/5，但包含一次损失和一次改善。每任务五对的计数展示异质性，支持把逐局"
+    },
+    {
+      "page": 23,
+      "characters": 492,
+      "first": "配对与总体比例一起检查。开发面板29/30与新增42/50分别绑定原D3t和冻结重建版本，资\n产装配字段一致性支持流程衔接，两个版本的成功数保持分列。[S12]",
+      "last": "均为0。全部回合在原始首次done\n处终止，两个目标参考点同时进入原始区域。图7展示初态18的全部四臂终态；该配对中\n的两臂各自在自己的终止时刻采样。[S14]"
+    },
+    {
+      "page": 24,
+      "characters": 252,
+      "first": "表9 单任务共同初态的native与GS观测结果\n资产 native GS 双成功 仅native 双失败\nG01 5/5 5/5 5 0 0\nA08 5/5 ",
+      "last": "01的\nnative/GS分别在462与452控制步成功，A08分别在450与449控制步成功；冻结尾帧属于录\n像显示，稳定性由持续物理轨迹另行度量。[S14]"
+    },
+    {
+      "page": 25,
+      "characters": 916,
+      "first": "5.9 离线动作头训练的可执行性与开发表现\n两臂各完成100次有限非零梯度更新，保存权重经独立进程重载，六组开发预测的L1\n复算一致。表10显示，两种观测下的最",
+      "last": "态响应\n六件处理组合在开发面板中匹配原件计数，冻结重建资产在新初态上保留了大部分\n成功，同时表现出小幅净损失与任务间方向差异。两组结果支持资产处理流程在固定任务"
+    },
+    {
+      "page": 26,
+      "characters": 1033,
+      "first": "内继续运行，十八件条件及单篮子压力实验则限定了扩大替换的适用范围。视觉形状、接\n触代理、物性和任务判定仍共同影响完整操作链。[S04、S06、S12]\n新增初态",
+      "last": "作头试点中，训练拟合改善与开发误差上升同时出现，训练收益需要\n更充分的数据和共同目标闭环对照。[S16]两类目标与本文的仿真资产保真度实验保持各自\n的验证单位。"
+    },
+    {
+      "page": 27,
+      "characters": 1304,
+      "first": "结论\n本文围绕资产、benchmark、物理引擎和环境搭建生成资产与Gaussian Splatting支撑的\n混合仿真管线。CoACD将视觉形状连接到接触代理",
+      "last": " Robot Learning, 2025: 2679-2713.\nhttps://proceedings.mlr.press/v270/kim25c.html"
+    },
+    {
+      "page": 28,
+      "characters": 2096,
+      "first": "[4] Moo Jin Kim; Chelsea Finn; Percy Liang. Fine-Tuning Vision-Language-Action M",
+      "last": " in Robotic Manipulation[EB/OL]. arXiv, 2025.\nhttps://arxiv.org/abs/2512.19562v1"
+    },
+    {
+      "page": 29,
+      "characters": 2270,
+      "first": "[14] Lian Ruan; Jade Yang; Sherphylan Gao; et al. X2Real: an eXtensive simulatio",
+      "last": "dering[J]. ACM Transactions on Graphics, 2023, 42(4): 1-14.\nDOI: 10.1145/3592433"
+    },
+    {
+      "page": 30,
+      "characters": 656,
+      "first": "[24] M. Nomaan Qureshi; Sparsh Garg; Francisco Yandun; et al. SplatSim: Zero-Sho",
+      "last": "eady 3D Content Generation[EB/OL]. arXiv, 2026.\nhttps://arxiv.org/abs/2605.13862"
+    },
+    {
+      "page": 31,
+      "characters": 877,
+      "first": "附录 A 完整冻结面板\n附录采用原矩阵的二十二个条件，包含各条件成功计数和每任务分布。总计六百六\n十个标签属于同一三十单元面板上的不同干预；候选选择与处理修正使",
+      "last": "D3r 六件上轴与配准修正 24/30 2 3 2 3 3 3 3 3 2 0\nD3h D3r加把手可见输入 27/30 2 3 2 3 3 3 3 3 2 3"
+    },
+    {
+      "page": 32,
+      "characters": 1039,
+      "first": "条件 处理内容 成功数 T1至T10每任务计数\nD3t Hunyuan，正确UV处理 29/30 3 3 3 2 3 3 3 3 3 3\nD3s Seed3D，",
+      "last": "初态验证、共享状态高斯闭环和记录动作迁移回放。配套\nsource-map.md 给出每个 S 编号的原始文件、版本与行号；source-data 保存图表消费的"
+    },
+    {
+      "page": 33,
+      "characters": 1003,
+      "first": "数据与统计输出，R 脚本保留图的全部条件和导出尺寸。正文和附录共同覆盖结论改变的\n正向、负向与边界结果。\n附录 D 渲染闭环与生成来源实验\n表D1的渲染试点各有",
+      "last": "nyuan 62.2/63.8、Seed3D 6.8；十八件 C6r 因而采用\n十七件 Hunyuan 和一件 Seed3D 黑书的混合配置。[S03、S04]"
+    },
+    {
+      "page": 34,
+      "characters": 722,
+      "first": "CoACD autofit 支线以四种资产的实测阈值曲线建立目标毫米误差到候选参数的逆\n查，来源 SHA、MJCF scale、hull cap、vertex ",
+      "last": "机样本逐像素一致。本\n机与目标运行时均通过新进程解包加载。回放检验资产迁移和执行一致性，策略任务结果\n的统计单位为第5.8节的20个正式回合。[S14、S15]"
+    },
+    {
+      "page": 35,
+      "characters": 189,
+      "first": "附录 F 离线动作头训练曲线\n图8左侧为FP32训练小批次L1，细线显示每次更新，粗线为十次更新的后向移动均值；中、\n右侧分别为共同native和GS目标上的B",
+      "last": "eed=7，VLM与proprio投影器冻结。虚线水平基准对应初始化；两臂最终开发L1均上升。\n曲线反映动作模仿误差，任务成功标签由独立策略回合产生。[S16]"
+    }
+  ],
+  "pages_of_interest": [
+    14,
+    23,
+    24,
+    26,
+    33,
+    34
+  ]
+}

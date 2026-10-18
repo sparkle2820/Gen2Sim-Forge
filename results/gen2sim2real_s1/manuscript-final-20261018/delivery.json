@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "pages": 35,
+  "figures": 8,
+  "tables": 13,
+  "visual_review_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "template_fidelity": {
+    "cover_exact": true,
+    "styles_exact": true,
+    "section_exact": true
+  },
+  "packet_files": 56,
+  "packet_checks": [
+    {
+      "exit": 0,
+      "stdout": "null device \n          1 \nnull device \n          1 \nnull device \n          1 \nPASS: R measured paired-outcome figures\n",
+      "stderr": "During startup - Warning messages:\n1: Setting LC_COLLATE=C.UTF-8 failed \n2: Setting LC_CTYPE=C.UTF-8 failed \n3: Setting LC_MONETARY=C.UTF-8 failed \n4: Setting LC_TIME=C.UTF-8 failed \n"
+    },
+    {
+      "exit": 0,
+      "stdout": "PASS: four measured terminal views\n",
+      "stderr": ""
+    },
+    {
+      "exit": 0,
+      "stdout": "PASS: six development prediction metrics and200 finite nonzero gradient updates\n",
+      "stderr": ""
+    },
+    {
+      "exit": 0,
+      "stdout": "null device \n          1 \nnull device \n          1 \nnull device \n          1 \nPASS: paper-size action-head plot from measured CSV\n",
+      "stderr": "During startup - Warning messages:\n1: Setting LC_COLLATE=C.UTF-8 failed \n2: Setting LC_CTYPE=C.UTF-8 failed \n3: Setting LC_MONETARY=C.UTF-8 failed \n4: Setting LC_TIME=C.UTF-8 failed \n"
+    }
+  ],
+  "generated_figures_match": true,
+  "artifacts": [
+    {
+      "path": "C:\\Users\\admin\\Desktop\\暑研论文_生成资产与高斯混合仿真_闭环验证版.pdf",
+      "bytes": 4317548,
+      "sha256": "3cf37bbcbe6d3b9172d71294e2b3f11d2466ac95035c9fefd75a61794501803d"
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\暑研论文_生成资产与高斯混合仿真_闭环验证版.docx",
+      "bytes": 2188894,
+      "sha256": "9063fa6deac3fc29b00295860799d4552be0d01dc90147db7f381e7b6978bb14"
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\实验数据_分析代码_图源_闭环验证版.zip",
+      "bytes": 2865010,
+      "sha256": "6d9d784b9c1eee3d988fa5c37b7bd3183565db4e0d04d8ecd89a999278e1339e"
+    }
+  ]
+}

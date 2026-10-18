@@ -28,9 +28,11 @@ the code, runtime configuration, and failure modes can be audited together.
 
 ## 当前Gen2Sim2Real交付
 
+[35页最终论文、56文件科学图源与仿真研究版封存范围](results/gen2sim2real_s1/manuscript-final-20261018/README.md)。当前论文范围的私有仿真研究原型已封存。
+
 [高斯面板末端proprio参考帧合同与修正协议](results/gen2sim2real_s1/proprio-contract-20261018/README.md)。 官方body姿态面板20回合完成、四组各5/5；[离线动作头试点](results/gen2sim2real_s1/offline-head-pilot-20261018/README.md)报告训练链路及开发L1上升的结果。
 
-[代码、32页论文、评测数据、视频与可回放研究包](results/gen2sim2real_s1/closure-20261018/README.md)。正式策略面板与记录动作回放采用独立证据单位。
+[阶段归档源码、评测数据、视频与可回放研究包](results/gen2sim2real_s1/closure-20261018/README.md)。正式策略面板与记录动作回放采用独立证据单位。
 
 ## Key features
 

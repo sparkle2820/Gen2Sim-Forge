@@ -1,0 +1,38 @@
+{
+  "status": "ACCEPTED_RESEARCH_SCOPE",
+  "simulation_research_prototype": {
+    "status": "CLOSED",
+    "scope": "Measured generated-asset assembly, benchmark interventions, hybrid-physics interface tests, two-asset single-task CPU Gaussian policy panel, private asset replay and bounded offline-head execution pilot",
+    "paper_pages": 35,
+    "figures": 8,
+    "tables": 13,
+    "source_packet_files": 56,
+    "evidence": [
+      "delivery.json",
+      "../proprio-20261018/validation.json",
+      "../research-20261018/validation.json",
+      "../release-20261016/shared-state/validation.json"
+    ]
+  },
+  "public_all_asset_release": {
+    "status": "HOLD",
+    "entries": 25,
+    "evidence": "../release-20261016/continuation/current-admission-ledger.json"
+  },
+  "training_benefit": {
+    "status": "UNSUPPORTED",
+    "observation": "Fixed training error falls and development error rises in one-seed frozen-feature action-head fitting",
+    "evidence": "../training-pilot-20261018/fixed-split-diagnostic.json"
+  },
+  "same_policy_real_robot_transfer": {
+    "status": "UNVERIFIED",
+    "required_milestones": [
+      "Freeze same-task hardware, object, camera, control and action contracts with access and operator schedule",
+      "Execute the defined simulation/real training-transfer protocol with matched baselines",
+      "Run and archive actual hardware evaluation under predeclared task-success rules"
+    ],
+    "date_estimate": "Requires hardware access, data and operator schedule; current evidence supports no completion date"
+  },
+  "extension_policy": "Additional models, more seeds, cross-task expansion, deformable assets and public admission are separate research/release scopes rather than automatic closure gates",
+  "survey": "E:/ConvexWarp-MJ/Gen2Sim2Real-GS-Survey/流程手册.md:206"
+}
