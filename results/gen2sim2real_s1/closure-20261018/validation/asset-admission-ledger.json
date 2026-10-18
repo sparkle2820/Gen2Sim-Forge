@@ -1,0 +1,1649 @@
+{
+  "schema": "gen2sim2real_current_admission_evidence_v1",
+  "summary": {
+    "candidates": 25,
+    "remote_packages_verified": 19,
+    "remote_gaussian_decoders_passed": 19,
+    "raw_local_packages": 2,
+    "portable_packets": 2,
+    "release_counts": {
+      "HOLD": 25
+    },
+    "backend_renders": 6,
+    "canonical_metadata_candidates": 2,
+    "recovered_fit_input_identities": 1760,
+    "static_geometry_diagnostic_pass_candidates": 2,
+    "research_geometry_registry_entries": 2,
+    "research_policy_input_pass_assets": 2,
+    "research_paired_task_episodes": 20,
+    "research_paired_task_assets": 2,
+    "research_relocated_replay_assets": 2
+  },
+  "remote_observed_utc": "2026-10-16T11:03:57.347753+00:00",
+  "evidence": {
+    "remote-inventory-current.json": {
+      "path": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\continuation\\remote-inventory-current.json",
+      "sha256": "96647ce872b1abb14aa1f8923b950da05e679660f96b17fe75d9f58d5607e00c"
+    },
+    "raw-download-validation.json": {
+      "path": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\continuation\\raw-download-validation.json",
+      "sha256": "c2bfdf4f240255a14b3ed505328b6d7aa8d2616b9bac028f3df8b39013429935"
+    },
+    "recovered-file-validation.json": {
+      "path": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\continuation\\recovered-file-validation.json",
+      "sha256": "63e54ca9e9e97a5ca1d2ae6fcf837b07fd211e851bddafd99f1a5cb83078ad3c"
+    },
+    "portable/delivery.json": {
+      "path": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\continuation\\portable\\delivery.json",
+      "sha256": "5d42d4eb6c22d4cbbe45d401bdb00d97b8f72d7074e44c8466dcf902e282daf5"
+    },
+    "gs_render/gs-render-validation.json": {
+      "path": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\continuation\\gs_render\\gs-render-validation.json",
+      "sha256": "685fc067d066c2d4528bcea730589e30f6a40dc36554d4afa666a60e8abf3b6b"
+    },
+    "appearance-admission-validation": {
+      "path": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\appearance-admission\\admission-validation.json",
+      "sha256": "b8510caad1694e57151c3a086f05d6a216cc4fc0e0c0ef75a8ef199d2f91b108"
+    },
+    "geometry-binding-validation": {
+      "path": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\geometry-admission\\fresh\\validation.json",
+      "sha256": "9ed173a2cd10534775f8b0dd1d769897b25e136ecf0d9bd602d8c7174b68de88"
+    },
+    "paired-task-validation": {
+      "path": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\paired-20261017\\validation.json",
+      "sha256": "1587cc5f8693d1029f9acb7bc904103214c532f89289ac1097fe62fd04f288fe"
+    },
+    "relocated-replay-validation": {
+      "path": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\research-20261018\\validation.json",
+      "sha256": "fa36d531e21aa7e0547c9731774aa15f152308f778286e7f53bb5f4840663bf1"
+    }
+  },
+  "candidates": [
+    {
+      "candidate_key": "w5_G01",
+      "asset_id": "G01",
+      "remote_package_path": "/root/asset_packages/G01/package.json",
+      "package_sha256": "9e8bb7a550724a93a89115ec14f3fe8dd3e73ba1611222d2fe6d1a96eaf93997",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          0.21061309906314854,
+          -0.9774535568957335,
+          -0.015055451334798508,
+          -0.0005051258307156856
+        ],
+        [
+          -0.005993860298944746,
+          -0.016691809788721656,
+          0.9998427161932478,
+          0.0028707655527450675
+        ],
+        [
+          -0.9775511220093461,
+          -0.21048973276113853,
+          -0.009374233857315735,
+          -0.0019360986787271472
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "RECOVERED_EXACT",
+      "source_geometry_gate": {
+        "note": "geometry gate v4 was calibrated on A01/A04/A07 only (audit F06); not scored for G01",
+        "status": "NOT_SCORED"
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ],
+      "portable_acceptance": {
+        "asset_id": "G01",
+        "content": "PASS",
+        "gaussian_decode": "PASS",
+        "schema": "gsplat_npz_v2",
+        "color_encoding": "direct_linear_rgb",
+        "points": 149976,
+        "mujoco_compile_forward": "PASS",
+        "mass_kg": 0.02663,
+        "inertia_diag_kg_m2": [
+          2.0142326023960993e-05,
+          1.998285429740511e-05,
+          1.449365465025513e-05
+        ],
+        "frame": "PASS",
+        "body_poses": 3,
+        "quaternion_matrix_max_error": 4.440892098500626e-16,
+        "frame_max_error_m": 5.551115123125783e-17,
+        "mesh_compiler_frames": [
+          {
+            "geom": "G01_visual",
+            "mesh_pos_source_m": [
+              -0.0003295299320963939,
+              0.00012698606635849476,
+              0.00031713024787128957
+            ],
+            "mesh_quat_wxyz": [
+              0.9847394597053968,
+              -0.019061487592022527,
+              -0.009131971388164338,
+              -0.1727468184612043
+            ]
+          },
+          {
+            "geom": "G01_hull0",
+            "mesh_pos_source_m": [
+              0.00017129202706711924,
+              -0.00031164229515731465,
+              -0.000427862451344359
+            ],
+            "mesh_quat_wxyz": [
+              0.9997136760447287,
+              -0.00323477411967113,
+              -0.002002145585088913,
+              0.02362400428771131
+            ]
+          }
+        ],
+        "geometry": "HOLD",
+        "functional": "HOLD",
+        "source_geometry_gate": "NOT_SCORED"
+      },
+      "backend_render": "SMOKE_PASS",
+      "public_renderer_manifest": "METADATA_REQUIRED",
+      "current_appearance_admission": {
+        "status": "INCOMPLETE",
+        "record": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\appearance-admission\\admission\\G01\\manifest-candidate.json",
+        "sha256": "3ef662dad2a75452ab0f155ef5e76760c47584d332099254bd63831f95eb1f8c",
+        "input_identities": 880,
+        "license_grant": "EVIDENCE_GAP",
+        "geometry": "HOLD_CURRENT_VISUAL_REFERENCE",
+        "registered_scene_binding": "ACTUAL_PROCESS_LOCAL_BINDING_PASS_PERSISTENT_REGISTRY_PENDING",
+        "public_runtime_ready": false,
+        "geometry_evidence": {
+          "path": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\geometry-admission\\fresh\\validation.json",
+          "sha256": "9ed173a2cd10534775f8b0dd1d769897b25e136ecf0d9bd602d8c7174b68de88",
+          "variant": "source_visual_candidate",
+          "fresh_views": 24,
+          "nominal": "PASS",
+          "2mm_negative": "FAIL",
+          "hole_gate": "VACUOUS",
+          "scene_occluders_and_policy": "PENDING_USE_SPECIFIC_QA"
+        },
+        "research_observation_variant": {
+          "geometry_key": "709ef94ce6c59557",
+          "package_sha256": "98b4315a419df22981084d313211c13a0ffd76731f780154707abab5adb48633",
+          "parent_package_sha256": "9e8bb7a550724a93a89115ec14f3fe8dd3e73ba1611222d2fe6d1a96eaf93997",
+          "visual": {
+            "original": "/root/w5_phys/generated/canonical.obj",
+            "candidate": "/root/w5_appearance/run/canonical_asset/G01/canonical.obj",
+            "sha256": "06c05be052ccd4f19bcb175a4190a3d8aa45f5d832bd01de473a04292fbea479"
+          },
+          "artifact_sha256": "1bce6397faadf410f3bf5a3ab07ef7fb20f7e48c2c56064cab9ab85d6b60a4f1",
+          "mass_kg": 0.02663,
+          "private_registry": "2 geometry entries; typed appearance admission0",
+          "within_asset_shared_snapshot": "PASS",
+          "controlled_dual_camera_occlusion": "PASS",
+          "policy_input_inference": "PASS",
+          "public_runtime_ready": false,
+          "complete_task_panel": {
+            "status": "PASS",
+            "meaning": "Complete protocol execution and independent evidence checks",
+            "scope": "One CPU task; five developmental initial states per asset; private research path",
+            "native_successes": 5,
+            "GS_successes": 4,
+            "pairs": 5,
+            "evidence": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\paired-20261017\\validation.json",
+            "sha256": "1587cc5f8693d1029f9acb7bc904103214c532f89289ac1097fe62fd04f288fe"
+          },
+          "evidence": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\scene-pilot\\validation.json",
+          "evidence_sha256": "3f62fc8622add695a99c6a802b9b0a20478887c108001165a94f4d3e7bc1f86e",
+          "relocatable_replay": {
+            "status": "PASS",
+            "purpose": "private_research_replay",
+            "manifest_sha256": "134594e03b17899a2b2043fa5883f2efd2dfe506731fffe91b6fa2a58601542c",
+            "evidence": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\research-20261018\\validation.json",
+            "evidence_sha256": "fa36d531e21aa7e0547c9731774aa15f152308f778286e7f53bb5f4840663bf1",
+            "per_asset_replays": 2,
+            "new_policy_evaluation_episodes": 0
+          }
+        }
+      }
+    },
+    {
+      "candidate_key": "w5_A08",
+      "asset_id": "A08",
+      "remote_package_path": "/root/asset_packages/A08/package.json",
+      "package_sha256": "aa9c8bb496931050f3e5225978318a0baa72818ef8344774337c1939e090e9ca",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "RECOVERED_EXACT",
+      "source_geometry_gate": {
+        "note": "gate v4 calibrated on A01/A04/A07 only",
+        "status": "NOT_SCORED"
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ],
+      "portable_acceptance": {
+        "asset_id": "A08",
+        "content": "PASS",
+        "gaussian_decode": "PASS",
+        "schema": "gsplat_npz_v2",
+        "color_encoding": "direct_linear_rgb",
+        "points": 149976,
+        "mujoco_compile_forward": "PASS",
+        "mass_kg": 0.02663,
+        "inertia_diag_kg_m2": [
+          1.958587756342876e-05,
+          1.955055655746869e-05,
+          1.472233767865105e-05
+        ],
+        "frame": "PASS",
+        "body_poses": 3,
+        "quaternion_matrix_max_error": 0.0,
+        "frame_max_error_m": 1.6653345369377348e-16,
+        "mesh_compiler_frames": [
+          {
+            "geom": "A08_visual",
+            "mesh_pos_source_m": [
+              2.4187035008267556e-05,
+              0.00025589414609700786,
+              -0.0020199639847460187
+            ],
+            "mesh_quat_wxyz": [
+              0.6955733738917763,
+              0.707885485855443,
+              -0.09169822724764466,
+              0.08165326428046689
+            ]
+          },
+          {
+            "geom": "A08_hull0",
+            "mesh_pos_source_m": [
+              -0.00017596610761846422,
+              0.0005365058952818165,
+              -0.001533664424048107
+            ],
+            "mesh_quat_wxyz": [
+              0.692211636603893,
+              0.7072845622273548,
+              -0.10070852462044483,
+              0.10222226398292053
+            ]
+          }
+        ],
+        "geometry": "HOLD",
+        "functional": "HOLD",
+        "source_geometry_gate": "NOT_SCORED"
+      },
+      "backend_render": "SMOKE_PASS",
+      "public_renderer_manifest": "METADATA_REQUIRED",
+      "current_appearance_admission": {
+        "status": "INCOMPLETE",
+        "record": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\appearance-admission\\admission\\A08\\manifest-candidate.json",
+        "sha256": "226198325b0325f7ad7c41bc40213df1646e93fd15f85a33b0f6cd03f26f34f0",
+        "input_identities": 880,
+        "license_grant": "EVIDENCE_GAP",
+        "geometry": "PASS_STATIC_GEOMETRY_DIAGNOSTIC",
+        "registered_scene_binding": "ACTUAL_PROCESS_LOCAL_BINDING_PASS_PERSISTENT_REGISTRY_PENDING",
+        "public_runtime_ready": false,
+        "geometry_evidence": {
+          "path": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\geometry-admission\\fresh\\validation.json",
+          "sha256": "9ed173a2cd10534775f8b0dd1d769897b25e136ecf0d9bd602d8c7174b68de88",
+          "variant": "current_package",
+          "fresh_views": 24,
+          "nominal": "PASS",
+          "2mm_negative": "FAIL",
+          "hole_gate": "VACUOUS",
+          "scene_occluders_and_policy": "PENDING_USE_SPECIFIC_QA"
+        },
+        "research_observation_variant": {
+          "geometry_key": "14a35f6bedc07a7c",
+          "package_sha256": "acdffc833cf22d42ec3f85622279ab852197b7fe6a0e4fdc36c2993afa9db901",
+          "parent_package_sha256": "aa9c8bb496931050f3e5225978318a0baa72818ef8344774337c1939e090e9ca",
+          "visual": {
+            "original": "/root/w5_appearance/run_a08/canonical_asset/A08/canonical.obj",
+            "candidate": "/root/w5_appearance/run_a08/canonical_asset/A08/canonical.obj",
+            "sha256": "4b1fec379368218bc3f5ccaeb858115b8d7d94981e257fa21c6ecd09bd6f8b9c"
+          },
+          "artifact_sha256": "ecd93ab577b82cc5bec252597585472752446bb29a723df59df78474295796b0",
+          "mass_kg": 0.02663,
+          "private_registry": "2 geometry entries; typed appearance admission0",
+          "within_asset_shared_snapshot": "PASS",
+          "controlled_dual_camera_occlusion": "PASS",
+          "policy_input_inference": "PASS",
+          "public_runtime_ready": false,
+          "complete_task_panel": {
+            "status": "PASS",
+            "meaning": "Complete protocol execution and independent evidence checks",
+            "scope": "One CPU task; five developmental initial states per asset; private research path",
+            "native_successes": 4,
+            "GS_successes": 4,
+            "pairs": 5,
+            "evidence": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\paired-20261017\\validation.json",
+            "sha256": "1587cc5f8693d1029f9acb7bc904103214c532f89289ac1097fe62fd04f288fe"
+          },
+          "evidence": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\scene-pilot\\validation.json",
+          "evidence_sha256": "3f62fc8622add695a99c6a802b9b0a20478887c108001165a94f4d3e7bc1f86e",
+          "relocatable_replay": {
+            "status": "PASS",
+            "purpose": "private_research_replay",
+            "manifest_sha256": "134594e03b17899a2b2043fa5883f2efd2dfe506731fffe91b6fa2a58601542c",
+            "evidence": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\research-20261018\\validation.json",
+            "evidence_sha256": "fa36d531e21aa7e0547c9731774aa15f152308f778286e7f53bb5f4840663bf1",
+            "per_asset_replays": 2,
+            "new_policy_evaluation_episodes": 0
+          }
+        }
+      }
+    },
+    {
+      "candidate_key": "hope14_A01",
+      "asset_id": "A01",
+      "remote_package_path": "/root/w6_run/packages/A01/package.json",
+      "package_sha256": "23e51133939e77c3bd1843d573c5d6224afff7b0c6ea8147815d0079d6a981f7",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "REMOTE_VERIFIED",
+      "source_geometry_gate": {
+        "note": "gate v4 thresholds were calibrated on A01/A04/A07 only (audit F06); scoring this population is a separate step",
+        "status": "NOT_SCORED"
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "hope14_A08",
+      "asset_id": "A08",
+      "remote_package_path": "/root/w6_run/packages/A08/package.json",
+      "package_sha256": "ce07f81fe5d89cb214f990dd13e9ee51ec98a2ee6f239a03230efd54f210b6e1",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "REMOTE_VERIFIED",
+      "source_geometry_gate": {
+        "note": "gate v4 thresholds were calibrated on A01/A04/A07 only (audit F06); scoring this population is a separate step",
+        "status": "NOT_SCORED"
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "hope14_A09",
+      "asset_id": "A09",
+      "remote_package_path": "/root/w6_run/packages/A09/package.json",
+      "package_sha256": "f4282f883be7de2eb7da00d7bfdc2421ab096bc3fc7d7eb1929d40987e8f9fe7",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "REMOTE_VERIFIED",
+      "source_geometry_gate": {
+        "note": "gate v4 thresholds were calibrated on A01/A04/A07 only (audit F06); scoring this population is a separate step",
+        "status": "NOT_SCORED"
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "hope14_A10",
+      "asset_id": "A10",
+      "remote_package_path": "/root/w6_run/packages/A10/package.json",
+      "package_sha256": "6930b1bd72a5a1f9c986bfe61928fffca74a0b09a237e6d7d7bdf214eb265ed3",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "REMOTE_VERIFIED",
+      "source_geometry_gate": {
+        "note": "gate v4 thresholds were calibrated on A01/A04/A07 only (audit F06); scoring this population is a separate step",
+        "status": "NOT_SCORED"
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "hope14_A11",
+      "asset_id": "A11",
+      "remote_package_path": "/root/w6_run/packages/A11/package.json",
+      "package_sha256": "b4aa24d6f17862388dd1783fa68c3d3c9ecc1f5a823fd3fb05fe91b7d36a61cc",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "REMOTE_VERIFIED",
+      "source_geometry_gate": {
+        "note": "gate v4 thresholds were calibrated on A01/A04/A07 only (audit F06); scoring this population is a separate step",
+        "status": "NOT_SCORED"
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "hope14_A12",
+      "asset_id": "A12",
+      "remote_package_path": "/root/w6_run/packages/A12/package.json",
+      "package_sha256": "2553ea37d562d6e2864b4c2f03d7dff667b0bff5b8fb5d5b79938eccce50d1a8",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "REMOTE_VERIFIED",
+      "source_geometry_gate": {
+        "note": "gate v4 thresholds were calibrated on A01/A04/A07 only (audit F06); scoring this population is a separate step",
+        "status": "NOT_SCORED"
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "hope14_A13",
+      "asset_id": "A13",
+      "remote_package_path": "/root/w6_run/packages/A13/package.json",
+      "package_sha256": "8db49e869bbeabc9cbbb32fbfd73806d54718502c4094911a597b8a7d6f79d90",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "REMOTE_VERIFIED",
+      "source_geometry_gate": {
+        "note": "gate v4 thresholds were calibrated on A01/A04/A07 only (audit F06); scoring this population is a separate step",
+        "status": "NOT_SCORED"
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "hope14_A14",
+      "asset_id": "A14",
+      "remote_package_path": "/root/w6_run/packages/A14/package.json",
+      "package_sha256": "407308a20e26b940f6a68b530896f4d1f15ab1bc1a24885fc1db61c9ee4ba96c",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "REMOTE_VERIFIED",
+      "source_geometry_gate": {
+        "note": "gate v4 thresholds were calibrated on A01/A04/A07 only (audit F06); scoring this population is a separate step",
+        "status": "NOT_SCORED"
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "hope14_A15",
+      "asset_id": "A15",
+      "remote_package_path": "/root/w6_run/packages/A15/package.json",
+      "package_sha256": "de7f20cdb1d9795625272e031efe8f4ccf6065e9e5dc6e5265f02497833a8f8e",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "REMOTE_VERIFIED",
+      "source_geometry_gate": {
+        "note": "gate v4 thresholds were calibrated on A01/A04/A07 only (audit F06); scoring this population is a separate step",
+        "status": "NOT_SCORED"
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "hope14_A16",
+      "asset_id": "A16",
+      "remote_package_path": "/root/w6_run/packages/A16/package.json",
+      "package_sha256": "1e1d39bf6f8a0789cc08a939ed28b9d027578a315932eb3a4bec7098348d4583",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "REMOTE_VERIFIED",
+      "source_geometry_gate": {
+        "note": "gate v4 thresholds were calibrated on A01/A04/A07 only (audit F06); scoring this population is a separate step",
+        "status": "NOT_SCORED"
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "hope14_A17",
+      "asset_id": "A17",
+      "remote_package_path": "/root/w6_run/packages/A17/package.json",
+      "package_sha256": "60694c7fe1cf327c48124caa51e8fb340506c89390a642b42310e752dcc039fa",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "REMOTE_VERIFIED",
+      "source_geometry_gate": {
+        "note": "gate v4 thresholds were calibrated on A01/A04/A07 only (audit F06); scoring this population is a separate step",
+        "status": "NOT_SCORED"
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "hope14_A18",
+      "asset_id": "A18",
+      "remote_package_path": "/root/w6_run/packages/A18/package.json",
+      "package_sha256": "714cf6ab480a9195a5feb29d4e4d62f1e25747a3fa17e223f85137503c3781c3",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "REMOTE_VERIFIED",
+      "source_geometry_gate": {
+        "note": "gate v4 thresholds were calibrated on A01/A04/A07 only (audit F06); scoring this population is a separate step",
+        "status": "NOT_SCORED"
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "hope14_A19",
+      "asset_id": "A19",
+      "remote_package_path": "/root/w6_run/packages/A19/package.json",
+      "package_sha256": "1805dace7ff03fabb727710a1fb0d4b31d1801cd6fcaa97fc03440ea8b8925b4",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "REMOTE_VERIFIED",
+      "source_geometry_gate": {
+        "note": "gate v4 thresholds were calibrated on A01/A04/A07 only (audit F06); scoring this population is a separate step",
+        "status": "NOT_SCORED"
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "hope14_A20",
+      "asset_id": "A20",
+      "remote_package_path": "/root/w6_run/packages/A20/package.json",
+      "package_sha256": "e516c954beba62da3e0b82765167080328668ad4074e782adcd78f926827db4a",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "REMOTE_VERIFIED",
+      "source_geometry_gate": {
+        "note": "gate v4 thresholds were calibrated on A01/A04/A07 only (audit F06); scoring this population is a separate step",
+        "status": "NOT_SCORED"
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "pilot_A01",
+      "asset_id": "A01",
+      "remote_package_path": "/root/asset_packages/A01/package.json",
+      "package_sha256": "edd951d3417ec87b54a97d0b8ee199b5a76421e276ac11e180e8517ea354c2dd",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "REMOTE_VERIFIED",
+      "source_geometry_gate": {
+        "caveat": "thresholds are still calibration-internal (audit F06); an independent acceptance view set is W2's job",
+        "dense300": {
+          "errors": [],
+          "failures": [],
+          "incomplete": [],
+          "status_counts": {
+            "depth_edge_p95_px": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 1,
+              "OK": 31
+            },
+            "hole_alpha_p95": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 32,
+              "OK": 0
+            },
+            "occlusion_order_agreement": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 1,
+              "OK": 31
+            },
+            "silhouette_edge_p95_px": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            },
+            "silhouette_iou": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            }
+          },
+          "subgates": {
+            "depth_edge_p95_px": "PASS",
+            "hole_alpha_p95": "VACUOUS",
+            "occlusion_order_agreement": "PASS",
+            "silhouette_edge_p95_px": "PASS",
+            "silhouette_iou": "PASS"
+          },
+          "vacuous": [
+            "hole_alpha_p95 (reference has no such structure)"
+          ],
+          "verdict": "PASS"
+        },
+        "frozen72_for_reference": {
+          "errors": [],
+          "failures": [
+            "silhouette_iou_min=0.486305 < 0.7768",
+            "silhouette_edge_p95_px_max=128.693 > 94.1",
+            "occlusion_order_agreement_min=0.285478 < 0.7251"
+          ],
+          "incomplete": [],
+          "status_counts": {
+            "depth_edge_p95_px": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 1,
+              "OK": 31
+            },
+            "hole_alpha_p95": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 32,
+              "OK": 0
+            },
+            "occlusion_order_agreement": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 1,
+              "OK": 31
+            },
+            "silhouette_edge_p95_px": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            },
+            "silhouette_iou": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            }
+          },
+          "subgates": {
+            "depth_edge_p95_px": "PASS",
+            "hole_alpha_p95": "VACUOUS",
+            "occlusion_order_agreement": "FAIL",
+            "silhouette_edge_p95_px": "FAIL",
+            "silhouette_iou": "FAIL"
+          },
+          "vacuous": [
+            "hole_alpha_p95 (reference has no such structure)"
+          ],
+          "verdict": "FAIL"
+        },
+        "thresholds": {
+          "depth_edge_p95_px_max": Infinity,
+          "depth_edge_views_min": 8,
+          "hole_alpha_p95_max": Infinity,
+          "occlusion_order_agreement_min": 0.7251,
+          "silhouette_edge_p95_px_max": 94.1,
+          "silhouette_iou_min": 0.7768
+        }
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "pilot_A04",
+      "asset_id": "A04",
+      "remote_package_path": "/root/asset_packages/A04/package.json",
+      "package_sha256": "e038e18d3675010e21f90000c7e514c829855deca26533c7a9a9f73e0761714b",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "REMOTE_VERIFIED",
+      "source_geometry_gate": {
+        "caveat": "thresholds are still calibration-internal (audit F06); an independent acceptance view set is W2's job",
+        "dense300": {
+          "errors": [],
+          "failures": [],
+          "incomplete": [],
+          "status_counts": {
+            "depth_edge_p95_px": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            },
+            "hole_alpha_p95": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 18,
+              "OK": 14
+            },
+            "occlusion_order_agreement": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            },
+            "silhouette_edge_p95_px": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            },
+            "silhouette_iou": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            }
+          },
+          "subgates": {
+            "depth_edge_p95_px": "PASS",
+            "hole_alpha_p95": "PASS",
+            "occlusion_order_agreement": "PASS",
+            "silhouette_edge_p95_px": "PASS",
+            "silhouette_iou": "PASS"
+          },
+          "vacuous": [],
+          "verdict": "PASS"
+        },
+        "frozen72_for_reference": {
+          "errors": [],
+          "failures": [
+            "silhouette_iou_min=0.708838 < 0.9005",
+            "silhouette_edge_p95_px_max=115.327 > 37.9",
+            "hole_alpha_p95_max=0.818619 > 0.6152"
+          ],
+          "incomplete": [],
+          "status_counts": {
+            "depth_edge_p95_px": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            },
+            "hole_alpha_p95": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 18,
+              "OK": 14
+            },
+            "occlusion_order_agreement": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            },
+            "silhouette_edge_p95_px": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            },
+            "silhouette_iou": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            }
+          },
+          "subgates": {
+            "depth_edge_p95_px": "PASS",
+            "hole_alpha_p95": "FAIL",
+            "occlusion_order_agreement": "PASS",
+            "silhouette_edge_p95_px": "FAIL",
+            "silhouette_iou": "FAIL"
+          },
+          "vacuous": [],
+          "verdict": "FAIL"
+        },
+        "thresholds": {
+          "depth_edge_p95_px_max": Infinity,
+          "depth_edge_views_min": 8,
+          "hole_alpha_p95_max": 0.6152,
+          "occlusion_order_agreement_min": 0.8785,
+          "silhouette_edge_p95_px_max": 37.9,
+          "silhouette_iou_min": 0.9005
+        }
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "pilot_A07",
+      "asset_id": "A07",
+      "remote_package_path": "/root/asset_packages/A07/package.json",
+      "package_sha256": "af4add2b1c13dcb2d6c1f1c64e04a3a1741aad592b6807490c97f8d0425ded97",
+      "matches_recorded_package_identity": true,
+      "remote_content": "PASS",
+      "remote_gaussian_decode": {
+        "color_encoding": "direct_linear_rgb",
+        "color_encoding_declared": true,
+        "points": 149976,
+        "schema": "gsplat_npz_v2",
+        "status": "PASS"
+      },
+      "frame_matrix": "PASS",
+      "T_object_splat": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_content": "REMOTE_VERIFIED",
+      "source_geometry_gate": {
+        "caveat": "thresholds are still calibration-internal (audit F06); an independent acceptance view set is W2's job",
+        "dense300": {
+          "errors": [],
+          "failures": [],
+          "incomplete": [],
+          "status_counts": {
+            "depth_edge_p95_px": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            },
+            "hole_alpha_p95": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 32,
+              "OK": 0
+            },
+            "occlusion_order_agreement": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            },
+            "silhouette_edge_p95_px": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            },
+            "silhouette_iou": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            }
+          },
+          "subgates": {
+            "depth_edge_p95_px": "PASS",
+            "hole_alpha_p95": "VACUOUS",
+            "occlusion_order_agreement": "PASS",
+            "silhouette_edge_p95_px": "PASS",
+            "silhouette_iou": "PASS"
+          },
+          "vacuous": [
+            "hole_alpha_p95 (reference has no such structure)"
+          ],
+          "verdict": "PASS"
+        },
+        "frozen72_for_reference": {
+          "errors": [],
+          "failures": [
+            "silhouette_iou_min=0.850585 < 0.865"
+          ],
+          "incomplete": [],
+          "status_counts": {
+            "depth_edge_p95_px": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            },
+            "hole_alpha_p95": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 32,
+              "OK": 0
+            },
+            "occlusion_order_agreement": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            },
+            "silhouette_edge_p95_px": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            },
+            "silhouette_iou": {
+              "CANDIDATE_MISSING": 0,
+              "ERROR": 0,
+              "NOT_APPLICABLE": 0,
+              "OK": 32
+            }
+          },
+          "subgates": {
+            "depth_edge_p95_px": "PASS",
+            "hole_alpha_p95": "VACUOUS",
+            "occlusion_order_agreement": "PASS",
+            "silhouette_edge_p95_px": "PASS",
+            "silhouette_iou": "FAIL"
+          },
+          "vacuous": [
+            "hole_alpha_p95 (reference has no such structure)"
+          ],
+          "verdict": "FAIL"
+        },
+        "thresholds": {
+          "depth_edge_p95_px_max": Infinity,
+          "depth_edge_views_min": 8,
+          "hole_alpha_p95_max": Infinity,
+          "occlusion_order_agreement_min": 0.8344,
+          "silhouette_edge_p95_px_max": 46.9,
+          "silhouette_iou_min": 0.865
+        }
+      },
+      "release_status": "HOLD",
+      "release_reasons": [
+        "PER_USE_GEOMETRY_AND_FUNCTIONAL_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "D3t_akita_black_bowl",
+      "asset_id": null,
+      "source_family": "Hunyuan3D-2.1-generated-D3t-replacement",
+      "physical_content": "FROZEN_AND_CHECKED",
+      "gaussian": "BINDING_REQUIRED",
+      "frame": "BINDING_REQUIRED",
+      "release_status": "HOLD",
+      "release_reasons": [
+        "GAUSSIAN_BINDING_MISSING",
+        "PER_USE_DUAL_FACE_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "D3t_moka_pot",
+      "asset_id": null,
+      "source_family": "Hunyuan3D-2.1-generated-D3t-replacement",
+      "physical_content": "FROZEN_AND_CHECKED",
+      "gaussian": "BINDING_REQUIRED",
+      "frame": "BINDING_REQUIRED",
+      "release_status": "HOLD",
+      "release_reasons": [
+        "GAUSSIAN_BINDING_MISSING",
+        "PER_USE_DUAL_FACE_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "D3t_plate",
+      "asset_id": null,
+      "source_family": "Hunyuan3D-2.1-generated-D3t-replacement",
+      "physical_content": "FROZEN_AND_CHECKED",
+      "gaussian": "BINDING_REQUIRED",
+      "frame": "BINDING_REQUIRED",
+      "release_status": "HOLD",
+      "release_reasons": [
+        "GAUSSIAN_BINDING_MISSING",
+        "PER_USE_DUAL_FACE_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "D3t_red_coffee_mug",
+      "asset_id": null,
+      "source_family": "Hunyuan3D-2.1-generated-D3t-replacement",
+      "physical_content": "FROZEN_AND_CHECKED",
+      "gaussian": "BINDING_REQUIRED",
+      "frame": "BINDING_REQUIRED",
+      "release_status": "HOLD",
+      "release_reasons": [
+        "GAUSSIAN_BINDING_MISSING",
+        "PER_USE_DUAL_FACE_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "D3t_tomato_sauce",
+      "asset_id": null,
+      "source_family": "Hunyuan3D-2.1-generated-D3t-replacement",
+      "physical_content": "FROZEN_AND_CHECKED",
+      "gaussian": "BINDING_REQUIRED",
+      "frame": "BINDING_REQUIRED",
+      "release_status": "HOLD",
+      "release_reasons": [
+        "GAUSSIAN_BINDING_MISSING",
+        "PER_USE_DUAL_FACE_ACCEPTANCE_REQUIRED"
+      ]
+    },
+    {
+      "candidate_key": "D3t_white_yellow_mug",
+      "asset_id": null,
+      "source_family": "Hunyuan3D-2.1-generated-D3t-replacement",
+      "physical_content": "FROZEN_AND_CHECKED",
+      "gaussian": "BINDING_REQUIRED",
+      "frame": "BINDING_REQUIRED",
+      "release_status": "HOLD",
+      "release_reasons": [
+        "GAUSSIAN_BINDING_MISSING",
+        "PER_USE_DUAL_FACE_ACCEPTANCE_REQUIRED"
+      ]
+    }
+  ]
+}

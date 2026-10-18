@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "protocol_id": "O-D3t-fresh-init-100",
+  "status": "FROZEN",
+  "comparison": {
+    "arms": [
+      "O",
+      "D3t_rebuild_frozen"
+    ],
+    "task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "initial_state_indices": [
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "episode_count": 100
+  },
+  "initial_state_status": "bank capacity and selected bytes verified; retained development usage scoped to local and remote scripts",
+  "initial_state_claim_scope": "project development panel separation, not policy-training holdout",
+  "known_development_usage": {
+    "all_10_tasks": [
+      0,
+      1,
+      2
+    ],
+    "T1": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "inputs": {
+    "python": "/root/miniconda3/envs/openvla-oft-mj313/bin/python",
+    "pipeline": "/root/pipeline",
+    "evaluator": "/root/openvla-oft/experiments/robot/libero/run_libero_eval.py",
+    "checkpoint": "/root/turbovla_assets/weights/openvla-7b-oft-finetuned-libero-10",
+    "assets": "/root/openvla-oft/LIBERO/libero/libero/assets",
+    "backup": "/root/libero_asset_backup",
+    "d3t_source_manifest": "d3t-source-manifest.json"
+  },
+  "fixed_configuration": {
+    "model_family": "openvla",
+    "task_suite_name": "libero_10",
+    "seed": 7,
+    "env_seed": 0,
+    "initial_states_path": "DEFAULT",
+    "use_l1_regression": true,
+    "use_diffusion": false,
+    "use_film": false,
+    "num_images_in_input": 2,
+    "use_proprio": true,
+    "center_crop": true,
+    "num_open_loop_steps": 8,
+    "lora_rank": 32,
+    "load_in_8bit": false,
+    "load_in_4bit": false,
+    "num_steps_wait": 10,
+    "policy_horizon": 520,
+    "env_img_res": 256,
+    "runtime_precision": "record from actual initialized parameters; source inference unchecked"
+  },
+  "coacd": {
+    "threshold": 0.05,
+    "real_metric": false,
+    "merge": true,
+    "max_convex_hull": 42,
+    "mcts_max_depth": 5,
+    "mcts_nodes": 40,
+    "mcts_iterations": 250,
+    "pca": true,
+    "preprocess_resolution": 50,
+    "resolution": 2000,
+    "seed": 0,
+    "OMP_NUM_THREADS": "1"
+  },
+  "success": "official env.step done, unchanged installed benchmark source; diagnostics stored separately",
+  "pair_key": [
+    "task_id",
+    "official_init_index"
+  ],
+  "analysis": {
+    "primary": "success count /50 per arm and paired outcome table",
+    "uncertainty": "resample paired tasks as clusters; 10 tasks; describe limited precision",
+    "boundaries": [
+      "100 episodes contain 50 matched units in 10 task clusters",
+      "matching counts do not establish noninferiority",
+      "O versus D3t changes visual mesh, texture and collision jointly"
+    ]
+  },
+  "required_preflight": [
+    "verify asset original backup identities for six objects",
+    "verify mesh and JPEG source paths and hashes",
+    "verify state indices10..14 exist in all10 official banks and freeze selected states",
+    "scan retained evaluation scripts/logs for development usage",
+    "freeze compiled asset MJCF/MSH/textures/hull bytes before evaluation",
+    "record official predicate and environment source hashes",
+    "validate exact goal object/site names from BDDL and compiled model",
+    "record checkpoint file identities and parameter dtype",
+    "save model successful initialization and a short rollout",
+    "asset transaction restores on every exit; verify full affected tree"
+  ],
+  "source_evidence": {
+    "subset": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\handoff-20261008\\local-source\\results\\gen2sim2real_s1\\w5g-20260920T170000Z-b2950ff-swap-machinery\\data\\dose_subsets.json",
+    "d3t_ledger": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\handoff-20261008\\local-source\\results\\gen2sim2real_s1\\w5g-20260920T170000Z-b2950ff-swap-machinery\\data\\d3t_swap_ledger.json",
+    "build": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\handoff-20261008\\local-source\\results\\gen2sim2real_s1\\w5g-20260920T170000Z-b2950ff-swap-machinery\\scripts\\run_d3t_build.sh",
+    "evaluator_snapshot": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\closure-20261015\\protocol\\run_libero_eval.py",
+    "T1_indices": "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\qwen-audit-20261015\\remote\\t1_cap300_20261009__result.json"
+  },
+  "tasks": [
+    {
+      "task_id": 0,
+      "name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+      "language": "put both the alphabet soup and the tomato sauce in the basket",
+      "problem_folder": "libero_10",
+      "bddl_file": "/root/openvla-oft/LIBERO/libero/libero/bddl_files/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket.bddl",
+      "init_shape": [
+        50,
+        123
+      ],
+      "state_sha256_10_14": [
+        "f3f14a7829a2265990d40f5a6212c297fb802727b98a8e1a66fcb16c757f5143",
+        "8498d72842ad1b202a7909f4bf280eb10043dd4f5586fe0c34b93dc6c599ce87",
+        "55d40072429fe5faa1a13b6c94d2a0c044a5c280b0374c43ee9fd0db799364c7",
+        "a5772da869875502626dac37ef4f7ecf06ed2ebd12624447bfe8436d42f2ce49",
+        "3e0acc5cb5b991a14bf29326f068b47fa444be1e51e65debcf25f80db7aaa3d6"
+      ],
+      "bddl": "(define (problem LIBERO_Living_Room_Tabletop_Manipulation)\n  (:domain robosuite)\n  (:language put both the alphabet soup and the tomato sauce in the basket)\n    (:regions\n      (basket_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.01 0.25 0.01 0.27)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (milk_init_region\n          (:target living_room_table)\n          (:ranges (\n              (0.025 -0.125 0.07500000000000001 -0.07500000000000001)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (cream_cheese_init_region\n          (:target living_room_table)\n          (:ranges (\n              (0.07500000000000001 -0.225 0.125 -0.17500000000000002)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (orange_juice_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.025 -0.275 0.025 -0.225)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (tomato_sauce_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.125 0.025 -0.07500000000000001 0.07500000000000001)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (alphabet_soup_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.125 -0.175 -0.07500000000000001 -0.125)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (butter_init_region\n          (:target living_room_table)\n          (:ranges (\n              (0.025 0.025 0.07500000000000001 0.07500000000000001)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (ketchup_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.275 -0.175 -0.225 -0.125)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (contain_region\n          (:target basket_1)\n      )\n    )\n\n  (:fixtures\n    living_room_table - living_room_table\n  )\n\n  (:objects\n    alphabet_soup_1 - alphabet_soup\n    cream_cheese_1 - cream_cheese\n    tomato_sauce_1 - tomato_sauce\n    ketchup_1 - ketchup\n    orange_juice_1 - orange_juice\n    milk_1 - milk\n    butter_1 - butter\n    basket_1 - basket\n  )\n\n  (:obj_of_interest\n    alphabet_soup_1\n    tomato_sauce_1\n    basket_1\n  )\n\n  (:init\n    (On alphabet_soup_1 living_room_table_alphabet_soup_init_region)\n    (On cream_cheese_1 living_room_table_cream_cheese_init_region)\n    (On tomato_sauce_1 living_room_table_tomato_sauce_init_region)\n    (On ketchup_1 living_room_table_ketchup_init_region)\n    (On milk_1 living_room_table_milk_init_region)\n    (On orange_juice_1 living_room_table_orange_juice_init_region)\n    (On butter_1 living_room_table_butter_init_region)\n    (On basket_1 living_room_table_basket_init_region)\n  )\n\n  (:goal\n    (And (In alphabet_soup_1 basket_1_contain_region) (In tomato_sauce_1 basket_1_contain_region))\n  )\n\n)\n"
+    },
+    {
+      "task_id": 1,
+      "name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+      "language": "put both the cream cheese box and the butter in the basket",
+      "problem_folder": "libero_10",
+      "bddl_file": "/root/openvla-oft/LIBERO/libero/libero/bddl_files/libero_10/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket.bddl",
+      "init_shape": [
+        50,
+        123
+      ],
+      "state_sha256_10_14": [
+        "9277007e6616dc82740a46e99a7fe08550cd26c47d92ec095c657f7666dd0136",
+        "1b216c4f2afb1847271a3869e33c719b2893eb7ffc37e141a47835943ecf3f1c",
+        "48bf59dc13ae0ebd7c0074dd270d570f96c9820240e2592fafc5e888336a2af9",
+        "71dad013f8cacc07d59079034dca9c3d43390196a58a7dd4afd226cc6bd59334",
+        "ff9df67d8709a5a98116ddcc02bb5ffbb3175e428206c0872010d6359650edf8"
+      ],
+      "bddl": "(define (problem LIBERO_Living_Room_Tabletop_Manipulation)\n  (:domain robosuite)\n  (:language put both the cream cheese box and the butter in the basket)\n    (:regions\n      (basket_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.01 0.25 0.01 0.27)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (milk_init_region\n          (:target living_room_table)\n          (:ranges (\n              (0.025 -0.125 0.07500000000000001 -0.07500000000000001)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (cream_cheese_init_region\n          (:target living_room_table)\n          (:ranges (\n              (0.07500000000000001 -0.225 0.125 -0.17500000000000002)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (orange_juice_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.025 -0.275 0.025 -0.225)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (tomato_sauce_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.125 0.025 -0.07500000000000001 0.07500000000000001)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (alphabet_soup_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.125 -0.175 -0.07500000000000001 -0.125)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (butter_init_region\n          (:target living_room_table)\n          (:ranges (\n              (0.025 0.025 0.07500000000000001 0.07500000000000001)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (ketchup_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.275 -0.175 -0.225 -0.125)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (contain_region\n          (:target basket_1)\n      )\n    )\n\n  (:fixtures\n    living_room_table - living_room_table\n  )\n\n  (:objects\n    alphabet_soup_1 - alphabet_soup\n    cream_cheese_1 - cream_cheese\n    tomato_sauce_1 - tomato_sauce\n    ketchup_1 - ketchup\n    orange_juice_1 - orange_juice\n    milk_1 - milk\n    butter_1 - butter\n    basket_1 - basket\n  )\n\n  (:obj_of_interest\n    cream_cheese_1\n    butter_1\n    basket_1\n  )\n\n  (:init\n    (On alphabet_soup_1 living_room_table_alphabet_soup_init_region)\n    (On cream_cheese_1 living_room_table_cream_cheese_init_region)\n    (On tomato_sauce_1 living_room_table_tomato_sauce_init_region)\n    (On ketchup_1 living_room_table_ketchup_init_region)\n    (On milk_1 living_room_table_milk_init_region)\n    (On orange_juice_1 living_room_table_orange_juice_init_region)\n    (On butter_1 living_room_table_butter_init_region)\n    (On basket_1 living_room_table_basket_init_region)\n  )\n\n  (:goal\n    (And (In cream_cheese_1 basket_1_contain_region) (In butter_1 basket_1_contain_region))\n  )\n\n)\n"
+    },
+    {
+      "task_id": 2,
+      "name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "language": "turn on the stove and put the moka pot on it",
+      "problem_folder": "libero_10",
+      "bddl_file": "/root/openvla-oft/LIBERO/libero/libero/bddl_files/libero_10/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it.bddl",
+      "init_shape": [
+        50,
+        47
+      ],
+      "state_sha256_10_14": [
+        "f75f908010665975aa51b3dd00798d8da79ee47d1d2c0a2460941e507dbd5736",
+        "0bfd037c32ffebeb7c8ea5012159c73e72d411dbbbcb431f0662b71496436d9f",
+        "8df0a87a2f79cb89dedc7095b129cb777731a9784103b26a14553765f2641721",
+        "43869c6215ec48f33579fa3b144035e14c9ee8c677812f52734172ac799e9ee9",
+        "029086333120d279dcc64cc6ef4373c76359a218ebcbb173d3e7eabbe5c321b4"
+      ],
+      "bddl": "(define (problem LIBERO_Kitchen_Tabletop_Manipulation)\n  (:domain robosuite)\n  (:language turn on the stove and put the moka pot on it)\n    (:regions\n      (flat_stove_init_region\n          (:target kitchen_table)\n          (:ranges (\n              (-0.21000000000000002 0.19 -0.19 0.21000000000000002)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (frypan_init_region\n          (:target kitchen_table)\n          (:ranges (\n              (-0.07500000000000001 -0.275 -0.025 -0.225)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (moka_pot_init_region\n          (:target kitchen_table)\n          (:ranges (\n              (0.025 -0.025 0.07500000000000001 0.025)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (cook_region\n          (:target flat_stove_1)\n      )\n    )\n\n  (:fixtures\n    kitchen_table - kitchen_table\n    flat_stove_1 - flat_stove\n  )\n\n  (:objects\n    chefmate_8_frypan_1 - chefmate_8_frypan\n    moka_pot_1 - moka_pot\n  )\n\n  (:obj_of_interest\n    moka_pot_1\n    flat_stove_1\n  )\n\n  (:init\n    (On flat_stove_1 kitchen_table_flat_stove_init_region)\n    (On chefmate_8_frypan_1 kitchen_table_frypan_init_region)\n    (On moka_pot_1 kitchen_table_moka_pot_init_region)\n  )\n\n  (:goal\n    (And (Turnon flat_stove_1) (On moka_pot_1 flat_stove_1_cook_region))\n  )\n\n)\n"
+    },
+    {
+      "task_id": 3,
+      "name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+      "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+      "problem_folder": "libero_10",
+      "bddl_file": "/root/openvla-oft/LIBERO/libero/libero/bddl_files/libero_10/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.bddl",
+      "init_shape": [
+        50,
+        51
+      ],
+      "state_sha256_10_14": [
+        "5fd1895f41fc1fd6032c6ea5592fb32d61cc6cb0e5af3e89e6ee06ad287187e9",
+        "163d19b5b7ba8f4ae1a9abd652b429ced34817799c94171852fa6775fd6da1f1",
+        "2338f1117044e1f570956b03990b0a68523ecb07c32fa68fbe017085a7797748",
+        "e8023763a1f25b673a9b0ddb9cd665629eb1c1939676cf736e177950fa119c23",
+        "82c1ac02203c34fbf6a582ae4b65d1f98ecf0bf48e49e375bea8f760cdcb9503"
+      ],
+      "bddl": "(define (problem LIBERO_Kitchen_Tabletop_Manipulation)\n  (:domain robosuite)\n  (:language put the black bowl in the bottom drawer of the cabinet and close it)\n    (:regions\n      (white_cabinet_init_region\n          (:target kitchen_table)\n          (:ranges (\n              (-0.01 0.29 0.01 0.31)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (wine_rack_init_region\n          (:target kitchen_table)\n          (:ranges (\n              (-0.11 -0.31 -0.09000000000000001 -0.29)\n            )\n          )\n          (:yaw_rotation (\n              (3.141592653589793 3.141592653589793)\n            )\n          )\n      )\n      (akita_black_bowl_init_region\n          (:target kitchen_table)\n          (:ranges (\n              (0.0049999999999999975 -0.07500000000000001 0.055 -0.025)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (wine_bottle_init_region\n          (:target kitchen_table)\n          (:ranges (\n              (-0.175 0.025 -0.125 0.07500000000000001)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (top_side\n          (:target white_cabinet_1)\n      )\n      (top_region\n          (:target white_cabinet_1)\n      )\n      (middle_region\n          (:target white_cabinet_1)\n      )\n      (bottom_region\n          (:target white_cabinet_1)\n      )\n      (top_region\n          (:target wine_rack_1)\n      )\n    )\n\n  (:fixtures\n    kitchen_table - kitchen_table\n    white_cabinet_1 - white_cabinet\n    wine_rack_1 - wine_rack\n  )\n\n  (:objects\n    akita_black_bowl_1 - akita_black_bowl\n    wine_bottle_1 - wine_bottle\n  )\n\n  (:obj_of_interest\n    akita_black_bowl_1\n    white_cabinet_1\n  )\n\n  (:init\n    (On akita_black_bowl_1 kitchen_table_akita_black_bowl_init_region)\n    (On wine_bottle_1 kitchen_table_wine_bottle_init_region)\n    (On white_cabinet_1 kitchen_table_white_cabinet_init_region)\n    (On wine_rack_1 kitchen_table_wine_rack_init_region)\n    (Open white_cabinet_1_bottom_region)\n  )\n\n  (:goal\n    (And (Close white_cabinet_1_bottom_region) (In akita_black_bowl_1 white_cabinet_1_bottom_region))\n  )\n\n)\n"
+    },
+    {
+      "task_id": 4,
+      "name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+      "language": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+      "problem_folder": "libero_10",
+      "bddl_file": "/root/openvla-oft/LIBERO/libero/libero/bddl_files/libero_10/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate.bddl",
+      "init_shape": [
+        50,
+        84
+      ],
+      "state_sha256_10_14": [
+        "03d2ad0efa258979c55567ee8c76735572d94d9d542184f28b3870213f119953",
+        "7d0034440f25275f8160619177394ba604e5179340e52da8d4a1bdfb17e05b2b",
+        "15954d8f96d3f923d28e4ab44fd0dde7cd5e8a9767aa35b5bfb0ee49ae84977d",
+        "d1e95f79455d03edcd88f8bcd8536986dc3cf8ef1da9ac586fe00d443f8e0b2e",
+        "188e919dae3e22390e0cf5cc177d0ad36687c7e606c4d81fa3a763313e98fe73"
+      ],
+      "bddl": "(define (problem LIBERO_Living_Room_Tabletop_Manipulation)\n  (:domain robosuite)\n  (:language put the white mug on the left plate and put the yellow and white mug on the right plate)\n    (:regions\n      (plate_left_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.025 -0.325 0.025 -0.27499999999999997)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (plate_right_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.025 0.27499999999999997 0.025 0.325)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (porcelain_mug_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.125 -0.175 -0.07500000000000001 -0.125)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (white_yellow_mug_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.07500000000000001 0.07500000000000001 -0.025 0.125)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (red_coffee_mug_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.225 -0.025 -0.17500000000000002 0.025)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n    )\n\n  (:fixtures\n    living_room_table - living_room_table\n  )\n\n  (:objects\n    porcelain_mug_1 - porcelain_mug\n    red_coffee_mug_1 - red_coffee_mug\n    white_yellow_mug_1 - white_yellow_mug\n    plate_1 plate_2 - plate\n  )\n\n  (:obj_of_interest\n    plate_1\n    plate_2\n    white_yellow_mug_1\n    porcelain_mug_1\n  )\n\n  (:init\n    (On plate_1 living_room_table_plate_left_region)\n    (On plate_2 living_room_table_plate_right_region)\n    (On red_coffee_mug_1 living_room_table_red_coffee_mug_init_region)\n    (On white_yellow_mug_1 living_room_table_white_yellow_mug_init_region)\n    (On porcelain_mug_1 living_room_table_porcelain_mug_init_region)\n  )\n\n  (:goal\n    (And (On porcelain_mug_1 plate_1) (On white_yellow_mug_1 plate_2))\n  )\n\n)\n"
+    },
+    {
+      "task_id": 5,
+      "name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "language": "pick up the book and place it in the back compartment of the caddy",
+      "problem_folder": "libero_10",
+      "bddl_file": "/root/openvla-oft/LIBERO/libero/libero/bddl_files/libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy.bddl",
+      "init_shape": [
+        50,
+        45
+      ],
+      "state_sha256_10_14": [
+        "ec85606b107d6c4ec253bea2b62b13171069c1546d6d27214dbf37f05965477b",
+        "9401b9f3228c86e527dabafc4a1c25dcd40b4b80d14ba6c3c2ea9ee3cbba6976",
+        "ea8e8a4c936d846d3f81bd606b8805e2502f7f892caa3f8088457a463bd4e4f9",
+        "167b213a6a6cfd130bef808353233e9ea395beca833ba9b8f0654344414c2a1f",
+        "9cf453b16ec5820c8d73cc7995ad6ac52db3d13ebfcdd3a9ab0bb7380869aa66"
+      ],
+      "bddl": "(define (problem LIBERO_Study_Tabletop_Manipulation)\n  (:domain robosuite)\n  (:language pick up the book and place it in the back compartment of the caddy)\n    (:regions\n      (desk_caddy_init_region\n          (:target study_table)\n          (:ranges (\n              (-0.21000000000000002 -0.15000000000000002 -0.19 -0.13)\n            )\n          )\n          (:yaw_rotation (\n              (3.141592653589793 3.141592653589793)\n            )\n          )\n      )\n      (black_book_init_region\n          (:target study_table)\n          (:ranges (\n              (-0.025 0.125 0.025 0.175)\n            )\n          )\n          (:yaw_rotation (\n              (-1.5707963267948966 -0.7853981633974483)\n            )\n          )\n      )\n      (white_yellow_mug_init_region\n          (:target study_table)\n          (:ranges (\n              (0.07500000000000001 -0.025 0.125 0.025)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (desk_caddy_right_region\n          (:target study_table)\n          (:ranges (\n              (-0.25 0.09999999999999999 -0.15000000000000002 0.2)\n            )\n          )\n          (:yaw_rotation (\n              (3.141592653589793 3.141592653589793)\n            )\n          )\n      )\n      (right_contain_region\n          (:target desk_caddy_1)\n      )\n      (left_contain_region\n          (:target desk_caddy_1)\n      )\n      (back_contain_region\n          (:target desk_caddy_1)\n      )\n      (front_contain_region\n          (:target desk_caddy_1)\n      )\n    )\n\n  (:fixtures\n    study_table - study_table\n    desk_caddy_1 - desk_caddy\n  )\n\n  (:objects\n    black_book_1 - black_book\n    white_yellow_mug_1 - white_yellow_mug\n  )\n\n  (:obj_of_interest\n    black_book_1\n    desk_caddy_1\n  )\n\n  (:init\n    (On desk_caddy_1 study_table_desk_caddy_init_region)\n    (On black_book_1 study_table_black_book_init_region)\n    (On white_yellow_mug_1 study_table_white_yellow_mug_init_region)\n  )\n\n  (:goal\n    (And (In black_book_1 desk_caddy_1_back_contain_region))\n  )\n\n)\n"
+    },
+    {
+      "task_id": 6,
+      "name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+      "language": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+      "problem_folder": "libero_10",
+      "bddl_file": "/root/openvla-oft/LIBERO/libero/libero/bddl_files/libero_10/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate.bddl",
+      "init_shape": [
+        50,
+        71
+      ],
+      "state_sha256_10_14": [
+        "4eac5afc960c2d6641be206178848b6623f9b98dcb191644d7563bef6118ef87",
+        "88464478ea50d1dc610b5178aa6619bbbe7c3758007d6246e5a9f3ff115dffa8",
+        "db9b505b50f800b326febca3c6525a1a8bf35bbb4b271cd661129a98f721bae0",
+        "32f4aa89f01886c82df87c7616d7f1e090e476986f96f21e97a316325b82f3ab",
+        "47a0a589a343a89446f23421036719e5afd5bfd6fb1fc975c9a3546d867c3c82"
+      ],
+      "bddl": "(define (problem LIBERO_Living_Room_Tabletop_Manipulation)\n  (:domain robosuite)\n  (:language put the white mug on the plate and put the chocolate pudding to the right of the plate)\n    (:regions\n      (plate_left_region\n          (:target living_room_table)\n          (:ranges (\n              (0.09999999999999999 -0.15000000000000002 0.2 -0.05)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (plate_right_region\n          (:target living_room_table)\n          (:ranges (\n              (0.09999999999999999 0.05 0.2 0.15000000000000002)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (plate_init_region\n          (:target living_room_table)\n          (:ranges (\n              (0.125 -0.025 0.175 0.025)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (porcelain_mug_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.125 -0.175 -0.07500000000000001 -0.125)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (chocolate_pudding_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.07500000000000001 0.07500000000000001 -0.025 0.125)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (red_coffee_mug_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.225 -0.025 -0.17500000000000002 0.025)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n    )\n\n  (:fixtures\n    living_room_table - living_room_table\n  )\n\n  (:objects\n    porcelain_mug_1 - porcelain_mug\n    red_coffee_mug_1 - red_coffee_mug\n    plate_1 - plate\n    chocolate_pudding_1 - chocolate_pudding\n  )\n\n  (:obj_of_interest\n    plate_1\n    chocolate_pudding_1\n    porcelain_mug_1\n  )\n\n  (:init\n    (On plate_1 living_room_table_plate_init_region)\n    (On red_coffee_mug_1 living_room_table_red_coffee_mug_init_region)\n    (On chocolate_pudding_1 living_room_table_chocolate_pudding_init_region)\n    (On porcelain_mug_1 living_room_table_porcelain_mug_init_region)\n  )\n\n  (:goal\n    (And (On porcelain_mug_1 plate_1) (On chocolate_pudding_1 living_room_table_plate_right_region))\n  )\n\n)\n"
+    },
+    {
+      "task_id": 7,
+      "name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+      "language": "put both the alphabet soup and the cream cheese box in the basket",
+      "problem_folder": "libero_10",
+      "bddl_file": "/root/openvla-oft/LIBERO/libero/libero/bddl_files/libero_10/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket.bddl",
+      "init_shape": [
+        50,
+        84
+      ],
+      "state_sha256_10_14": [
+        "b619ce531bfa83ae1288b4041e436bba44c2202a823892d2f06387e366a98e68",
+        "a007caed9790181b5d6008ba50f6434fe85fac1911c905ce6c6f74bd0d1fb54e",
+        "d861f803233adb1061f3753c59cd23ee2f77d48030d5cf01fc597de260f088a7",
+        "c1d8342fea2f060478ed452dcd788f2539c550f66d9eb8595390e9d49bff4bce",
+        "7aed266205f1e1127662b1e780284666e9578246167b063fc3ae0b4618fc1a41"
+      ],
+      "bddl": "(define (problem LIBERO_Living_Room_Tabletop_Manipulation)\n  (:domain robosuite)\n  (:language put both the alphabet soup and the cream cheese box in the basket)\n    (:regions\n      (basket_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.01 0.25 0.01 0.27)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (alphabet_soup_init_region\n          (:target living_room_table)\n          (:ranges (\n              (0.025 -0.125 0.07500000000000001 -0.07500000000000001)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (cream_cheese_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.175 0.034999999999999996 -0.125 0.08499999999999999)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (tomato_sauce_init_region\n          (:target living_room_table)\n          (:ranges (\n              (0.07500000000000001 -0.225 0.125 -0.17500000000000002)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (ketchup_init_region\n          (:target living_room_table)\n          (:ranges (\n              (-0.225 -0.175 -0.17500000000000002 -0.125)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (contain_region\n          (:target basket_1)\n      )\n    )\n\n  (:fixtures\n    living_room_table - living_room_table\n  )\n\n  (:objects\n    alphabet_soup_1 - alphabet_soup\n    cream_cheese_1 - cream_cheese\n    tomato_sauce_1 - tomato_sauce\n    ketchup_1 - ketchup\n    basket_1 - basket\n  )\n\n  (:obj_of_interest\n    alphabet_soup_1\n    cream_cheese_1\n    basket_1\n  )\n\n  (:init\n    (On alphabet_soup_1 living_room_table_alphabet_soup_init_region)\n    (On cream_cheese_1 living_room_table_cream_cheese_init_region)\n    (On tomato_sauce_1 living_room_table_tomato_sauce_init_region)\n    (On ketchup_1 living_room_table_ketchup_init_region)\n    (On basket_1 living_room_table_basket_init_region)\n  )\n\n  (:goal\n    (And (In alphabet_soup_1 basket_1_contain_region) (In cream_cheese_1 basket_1_contain_region))\n  )\n\n)\n"
+    },
+    {
+      "task_id": 8,
+      "name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+      "language": "put both moka pots on the stove",
+      "problem_folder": "libero_10",
+      "bddl_file": "/root/openvla-oft/LIBERO/libero/libero/bddl_files/libero_10/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove.bddl",
+      "init_shape": [
+        50,
+        47
+      ],
+      "state_sha256_10_14": [
+        "098c331d6cad1772de3e8ee22a7f983b4c109493f657735e7e7e78319ac1f455",
+        "7753c014bd3caf96ff9694b20b5ea40358f64730fa10607312183377f69fb305",
+        "230f07540196aa91799ebd810aaec17e00d69f9677b9a9b095fae44fe5311e0b",
+        "b014292aff379f3a31351d630b9a03d4bb5477cdbf8ff90c24c7240296bc7d9d",
+        "b7805a0b589913928301e7e62b6a18bd4cad027d01e652d641923c6ae4042748"
+      ],
+      "bddl": "(define (problem LIBERO_Kitchen_Tabletop_Manipulation)\n  (:domain robosuite)\n  (:language put both moka pots on the stove)\n    (:regions\n      (flat_stove_init_region\n          (:target kitchen_table)\n          (:ranges (\n              (-0.21000000000000002 -0.21000000000000002 -0.19 -0.19)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (moka_pot_right_init_region\n          (:target kitchen_table)\n          (:ranges (\n              (-0.07500000000000001 0.225 -0.025 0.275)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (moka_pot_left_init_region\n          (:target kitchen_table)\n          (:ranges (\n              (0.025 0.025 0.07500000000000001 0.07500000000000001)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (cook_region\n          (:target flat_stove_1)\n      )\n    )\n\n  (:fixtures\n    kitchen_table - kitchen_table\n    flat_stove_1 - flat_stove\n  )\n\n  (:objects\n    moka_pot_1 moka_pot_2 - moka_pot\n  )\n\n  (:obj_of_interest\n    moka_pot_1\n    moka_pot_2\n    flat_stove_1\n  )\n\n  (:init\n    (On flat_stove_1 kitchen_table_flat_stove_init_region)\n    (On moka_pot_1 kitchen_table_moka_pot_right_init_region)\n    (On moka_pot_2 kitchen_table_moka_pot_left_init_region)\n    (Turnon flat_stove_1)\n  )\n\n  (:goal\n    (And (On moka_pot_1 flat_stove_1_cook_region) (On moka_pot_2 flat_stove_1_cook_region) (Turnon flat_stove_1))\n  )\n\n)\n"
+    },
+    {
+      "task_id": 9,
+      "name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+      "language": "put the yellow and white mug in the microwave and close it",
+      "problem_folder": "libero_10",
+      "bddl_file": "/root/openvla-oft/LIBERO/libero/libero/bddl_files/libero_10/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it.bddl",
+      "init_shape": [
+        50,
+        47
+      ],
+      "state_sha256_10_14": [
+        "c9bcb378e751faef595e7c5f2fadddb734dcf966958b899d483ce60e65005bd8",
+        "3e3e1b5c2487269fa2404dfe87ad17f3d2ea66c1fe47c165fcf98c49a699ee60",
+        "0449641ea1810c2c7f48f2d9d5cd992cb4022e35bb1c400bf167f13004decae3",
+        "c116575c40aebc30dd05d0c986072d54c6463a4436eb3edb1b15695dc4f4a230",
+        "20365011999da99f8dae3761dd475aec07f9a927a6a64d4aba4b18787f80518a"
+      ],
+      "bddl": "(define (problem LIBERO_Kitchen_Tabletop_Manipulation)\n  (:domain robosuite)\n  (:language put the yellow and white mug in the microwave and close it)\n    (:regions\n      (microwave_init_region\n          (:target kitchen_table)\n          (:ranges (\n              (-0.01 0.33999999999999997 0.01 0.36)\n            )\n          )\n          (:yaw_rotation (\n              (0 0)\n            )\n          )\n      )\n      (white_yellow_mug_init_region\n          (:target kitchen_table)\n          (:ranges (\n              (-0.025 -0.025 0.025 0.025)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (porcelain_mug_init_region\n          (:target kitchen_table)\n          (:ranges (\n              (-0.125 -0.275 -0.07500000000000001 -0.225)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (porcelain_mug_front_region\n          (:target kitchen_table)\n          (:ranges (\n              (-0.05 -0.3 0.05 -0.2)\n            )\n          )\n          (:yaw_rotation (\n              (0.0 0.0)\n            )\n          )\n      )\n      (top_side\n          (:target microwave_1)\n      )\n      (heating_region\n          (:target microwave_1)\n      )\n    )\n\n  (:fixtures\n    kitchen_table - kitchen_table\n    microwave_1 - microwave\n  )\n\n  (:objects\n    porcelain_mug_1 - porcelain_mug\n    white_yellow_mug_1 - white_yellow_mug\n  )\n\n  (:obj_of_interest\n    white_yellow_mug_1\n    microwave_1\n  )\n\n  (:init\n    (On porcelain_mug_1 kitchen_table_porcelain_mug_init_region)\n    (On white_yellow_mug_1 kitchen_table_white_yellow_mug_init_region)\n    (On microwave_1 kitchen_table_microwave_init_region)\n    (Open microwave_1)\n  )\n\n  (:goal\n    (And (In white_yellow_mug_1 microwave_1_heating_region) (Close microwave_1))\n  )\n\n)\n"
+    }
+  ],
+  "remote_initial_index_evidence": [
+    {
+      "path": "/root/m2_baseline_smoke.sh",
+      "lines": [
+        "45:   --num_trials_per_task 2"
+      ]
+    },
+    {
+      "path": "/root/m2_t1t_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 10"
+      ]
+    },
+    {
+      "path": "/root/m2_c3_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_t1s_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 10"
+      ]
+    },
+    {
+      "path": "/root/m2_d3a_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/t1_chain.sh",
+      "lines": [
+        "18:       -e 's#--num_trials_per_task 3#--num_trials_per_task 10#' /root/m2_c11_inner.sh > /root/m2_t1$1_inner.sh",
+        "19:   grep -q \"run_libero_eval_tasks.py\" /root/m2_t1$1_inner.sh && grep -q \"num_trials_per_task 10\" /root/m2_t1$1_inner.sh || bail \"inner \u811a\u672c\u6539\u5199\u5931\u8d25\""
+      ]
+    },
+    {
+      "path": "/root/m2_d2a_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_c4_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_c2_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_t1k_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 10"
+      ]
+    },
+    {
+      "path": "/root/m2_d3h_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_c6q_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_c5_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_d3r_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_c11_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_t1o_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 10"
+      ]
+    },
+    {
+      "path": "/root/m2_br_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_c9_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_c6r_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_c6_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_t1st_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 10"
+      ]
+    },
+    {
+      "path": "/root/m2_c1_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_baseline10.sh",
+      "lines": [
+        "18:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_d4c_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_c7_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_c8_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_d3s_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_t1a_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 10"
+      ]
+    },
+    {
+      "path": "/root/m2_c10_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_c1b_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/m2_d3t_inner.sh",
+      "lines": [
+        "16:   --num_trials_per_task 3"
+      ]
+    },
+    {
+      "path": "/root/run_eval_tagged.sh",
+      "lines": [
+        "45:   --num_trials_per_task 3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "local_regression": {
+    "original": {
+      "failed": 3
+    },
+    "candidate": {
+      "passed": 120,
+      "skipped": 1,
+      "skip": "local torch/CUDA unavailable"
+    }
+  },
+  "target_gpu": {
+    "original": {
+      "failed": 1,
+      "reason": "artifact hash emitted as manifest identity"
+    },
+    "candidate": {
+      "passed": 121,
+      "failed": 0,
+      "skipped": 0
+    },
+    "positive_fixture": "4 test-owned Gaussians rendered by actual gsplat CUDA"
+  },
+  "runtime": {
+    "pytest": "9.1.1",
+    "torch": "2.5.1+cu121",
+    "gsplat": "1.5.3",
+    "mujoco": "3.9.0",
+    "numpy": "1.26.4"
+  },
+  "target_source_root": "/root/gen2sim2real_release_20261016/appearance_admission_v3/pipeline",
+  "local_and_target_source_sha256": {
+    "gsplat_renderer.py": "7a471520084ee135b90a945486119ee1b9a62d2e10167577c6e4d7cb941f74a8",
+    "test_gsplat_renderer.py": "7b454fafa19e824c5fdc9243e00d38d20b9a332fd883a7afa2071b2283835788"
+  },
+  "original_target_sources_unchanged": true,
+  "patch_application": [
+    {
+      "command": [
+        "C:\\Users\\admin\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\git\\cmd\\git.exe",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "-C",
+        "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\appearance-admission\\patch-replay",
+        "apply",
+        "--check",
+        "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\appearance-admission\\renderer-admission.patch"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\admin\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\git\\cmd\\git.exe",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "-C",
+        "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\appearance-admission\\patch-replay",
+        "apply",
+        "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\appearance-admission\\renderer-admission.patch"
+      ],
+      "exit": 0,
+      "stderr": ""
+    }
+  ],
+  "asset_admission": {
+    "status": "PASS",
+    "candidate_count": 2,
+    "full_release": "HOLD",
+    "canonical_validations": [
+      {
+        "asset_id": "G01",
+        "status": "REJECTED_AS_EXPECTED",
+        "error": "license must explicitly cover the appearance artifact"
+      },
+      {
+        "asset_id": "A08",
+        "status": "REJECTED_AS_EXPECTED",
+        "error": "license must explicitly cover the appearance artifact"
+      }
+    ],
+    "input_identities": 1760,
+    "camera_transforms": 808,
+    "scope": "Verified fields and strict rejection of incomplete asset grants; geometry/function status retained."
+  },
+  "independent_review": "provenance-audit.md; readiness/hash consumers align; intended-use promotion gap remains separately recorded",
+  "scope": "Local source repair and isolated target validation; G01/A08 canonical metadata candidates remain INCOMPLETE."
+}

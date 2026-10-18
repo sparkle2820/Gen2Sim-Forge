@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "scope": "Fresh-process recorded-action replay, separate from policy evaluation",
+  "episodes": 4,
+  "control_steps": 1057,
+  "original_predicate_calls": 4228,
+  "predicate_disagreements": 0,
+  "target_exact_image_assertions": 24,
+  "manifest_sha256": "134594e03b17899a2b2043fa5883f2efd2dfe506731fffe91b6fa2a58601542c",
+  "records": [
+    {
+      "asset": "A08",
+      "arm": "gs",
+      "controls": 304,
+      "maximum_errors": {
+        "integration": 0.0,
+        "qacc": 0.0,
+        "qpos": 0.0
+      },
+      "original_done_timeline": "PASS",
+      "video": {
+        "frames": 325,
+        "fps": 20.0,
+        "duration_s": 16.25
+      },
+      "target_exact_image_assertions": 6
+    },
+    {
+      "asset": "A08",
+      "arm": "native",
+      "controls": 256,
+      "maximum_errors": {
+        "integration": 0.0,
+        "qacc": 0.0,
+        "qpos": 0.0
+      },
+      "original_done_timeline": "PASS",
+      "video": {
+        "frames": 277,
+        "fps": 20.0,
+        "duration_s": 13.85
+      },
+      "target_exact_image_assertions": 6
+    },
+    {
+      "asset": "G01",
+      "arm": "native",
+      "controls": 246,
+      "maximum_errors": {
+        "integration": 0.0,
+        "qacc": 0.0,
+        "qpos": 0.0
+      },
+      "original_done_timeline": "PASS",
+      "video": {
+        "frames": 267,
+        "fps": 20.0,
+        "duration_s": 13.35
+      },
+      "target_exact_image_assertions": 6
+    },
+    {
+      "asset": "G01",
+      "arm": "gs",
+      "controls": 251,
+      "maximum_errors": {
+        "integration": 0.0,
+        "qacc": 0.0,
+        "qpos": 0.0
+      },
+      "original_done_timeline": "PASS",
+      "video": {
+        "frames": 272,
+        "fps": 20.0,
+        "duration_s": 13.6
+      },
+      "target_exact_image_assertions": 6
+    }
+  ]
+}

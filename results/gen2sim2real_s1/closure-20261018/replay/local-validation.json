@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "archive_sha256": "ae2d68f6197aa8f3045b7dda5836df1a0c4ebea7512bc37561c236c00cec1e89",
+  "members": 53,
+  "fresh_process_CPU": {
+    "status": "PASS",
+    "mujoco": "3.13.0",
+    "assets": [
+      {
+        "asset": "A08",
+        "gaussian_points": 149976,
+        "mass_kg": 0.02663,
+        "compiled_wrapper_arrays_exact": [
+          "body_mass",
+          "body_inertia",
+          "body_ipos",
+          "body_iquat",
+          "geom_pos",
+          "geom_quat",
+          "geom_size",
+          "geom_friction",
+          "geom_solref",
+          "geom_solimp",
+          "mesh_vert",
+          "mesh_face"
+        ]
+      },
+      {
+        "asset": "G01",
+        "gaussian_points": 149976,
+        "mass_kg": 0.02663,
+        "compiled_wrapper_arrays_exact": [
+          "body_mass",
+          "body_inertia",
+          "body_ipos",
+          "body_iquat",
+          "geom_pos",
+          "geom_quat",
+          "geom_size",
+          "geom_friction",
+          "geom_solref",
+          "geom_solimp",
+          "mesh_vert",
+          "mesh_face"
+        ]
+      }
+    ],
+    "bundle_members_verified": 52
+  }
+}

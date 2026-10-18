@@ -1,0 +1,34 @@
+{
+  "status": "COMPLETE",
+  "episodes": 100,
+  "matched_pairs": 50,
+  "task_clusters": 10,
+  "by_arm": {
+    "O": {
+      "successes": 44,
+      "episodes": 50
+    },
+    "D3t_rebuild_frozen": {
+      "successes": 42,
+      "episodes": 50
+    }
+  },
+  "paired_counts": {
+    "both_success": 40,
+    "O_only": 4,
+    "D3t_only": 2,
+    "both_failure": 4
+  },
+  "D3t_minus_O": -0.04,
+  "paired_task_bootstrap_95_percentile": [
+    -0.12000000000000001,
+    0.04
+  ],
+  "bootstrap": {
+    "seed": 7,
+    "replicates": 10000,
+    "unit": "paired task cluster, retain all five initial states"
+  },
+  "interval_interpretation": "95% task-composition sensitivity interval for the fixed ten-task panel",
+  "scope": "Fixed 10-task panel; jointly replaced visual, texture and collision; comparison does not establish noninferiority."
+}

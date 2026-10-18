@@ -5,6 +5,12 @@ documents"). Each round adds its new changes and removes entries confirmed
 obsolete. Durable evidence lives in `results/*/decision.md` and the `docs`
 branch; this file records what moved.
 
+## 2026-10-18 · Gen2Sim2Real闭环交付
+
+- 纳入已验收资产工厂与冻结评测入口，修复restore相邻world持久状态、公共GS准入身份与预乘颜色合成；加入对应CPU和目标GPU回归记录。
+- 归档50对资产替换、20回合完整状态高斯面板与4条记录动作迁移回放，保留原始benchmark判据、时域和独立统计单位。
+- 交付32页论文PDF/DOCX、50文件科学源数据、24段分类型视频与53文件私有研究回放包。[交付入口](results/gen2sim2real_s1/closure-20261018/README.md)。
+
 ## 2026-09-23
 
 ### D3a：同样 6 件换全量生成件只有 19/30，每件贵四倍——前一日的乐观结论要限定

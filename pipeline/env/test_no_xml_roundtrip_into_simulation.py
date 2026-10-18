@@ -77,6 +77,10 @@ ALLOWED = {
     "test_mjwarp_compatibility.py": "compiles a literal MJCF fixture",
     "test_warp_osc_adapter.py": "compiles a literal MJCF fixture",
     "test_warp_flow_observation.py": "reset_from_xml_string on a CPU reference env",
+    "s0_gsplat_alignment.py": "compiles literal calibration_xml(), never a saved compiled model",
+    "stage1a_conditioning.py": "depth-convention probe compiles its literal box/camera XML",
+    "grasp_harness.py": "compiles build_scene/template XML with explicit object inertials",
+    "test_grasp_harness.py": "compiles the grasp harness's literal build_scene fixture",
 }
 
 # Files still carrying an unclassified round trip that DOES feed simulation.

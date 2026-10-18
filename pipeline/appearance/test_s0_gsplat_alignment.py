@@ -23,6 +23,7 @@ from s0_gsplat_alignment import (  # noqa: E402
     camera_trajectory,
     dominant_color_masks,
     evaluate_pair,
+    image_negative_controls,
     look_at_c2w,
     mask_iou,
     metrics_pass,
@@ -151,7 +152,7 @@ def test_pixel_metrics_accept_exact_pair_and_reject_one_pixel_shift():
 def test_horizontal_and_vertical_image_controls_cannot_hide_behind_silhouette():
     """Asymmetric colour identities expose both mirror directions pixel by pixel."""
     segmentation, rgb, geom_ids, analytic = _synthetic_pair()
-    for mutated in (rgb[:, ::-1].copy(), rgb[::-1].copy()):
+    for mutated in image_negative_controls(rgb).values():
         result = evaluate_pair(
             segmentation,
             mutated,
@@ -162,6 +163,25 @@ def test_horizontal_and_vertical_image_controls_cannot_hide_behind_silhouette():
         result.pop("native_union_mask")
         result.pop("gsplat_union_mask")
         assert not metrics_pass(aggregate_pair_metrics([result]), camera_roundtrip_inf=0.0)
+
+
+def test_negative_controls_match_pixel_oracle_and_preserve_the_source():
+    """Exercise the producer's mutations on asymmetric, non-contiguous pixels.
+
+    The shared transform must retain both named reflection controls and the
+    translation control while leaving the positive calibration frame intact.
+    """
+    rgb = np.arange(5 * 7 * 3, dtype=np.float32).reshape(5, 7, 3)[:, ::-1]
+    before = rgb.copy()
+    controls = image_negative_controls(rgb)
+    assert set(controls) == {"horizontal_mirror", "vertical_flip", "shift_right_1px"}
+    np.testing.assert_array_equal(controls["horizontal_mirror"], before[:, ::-1])
+    np.testing.assert_array_equal(controls["vertical_flip"], before[::-1])
+    expected = np.zeros_like(before)
+    expected[:, 1:] = before[:, :-1]
+    np.testing.assert_array_equal(controls["shift_right_1px"], expected)
+    np.testing.assert_array_equal(rgb, before)
+    assert all(a.flags.c_contiguous and a.dtype == rgb.dtype for a in controls.values())
 
 
 def test_dominant_masks_and_iou_are_pixelwise_not_bounding_box_proxies():

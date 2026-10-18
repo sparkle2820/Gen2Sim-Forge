@@ -114,7 +114,7 @@ def test_a_swapped_artifact_is_rejected(tmp_path):
     path, sha = artifact(tmp_path)
     r = GsplatAppearanceRenderer(lambda uri: path)
     path.write_bytes(b"a different rendering face entirely")
-    with pytest.raises(ValueError, match="does not match the manifest"):
+    with pytest.raises(ValueError, match="artifact_sha256 mismatch"):
         r.render(snapshot(), camera(), manifest(sha))
 
 
@@ -129,7 +129,7 @@ def test_a_camera_from_a_different_frame_is_rejected(tmp_path):
 def test_an_unresolvable_artifact_is_rejected(tmp_path):
     r = GsplatAppearanceRenderer(lambda uri: tmp_path / "absent.npz")
     _, sha = artifact(tmp_path)
-    with pytest.raises(ValueError, match="does not resolve to a file"):
+    with pytest.raises(ValueError, match="cannot read appearance artifact"):
         r.render(snapshot(), camera(), manifest(sha))
 
 
@@ -222,3 +222,64 @@ def test_quaternion_product_composes_rotations():
     z90 = np.array([half, 0.0, 0.0, half])
     out = quat_mul(z90, np.array([[half, 0.0, 0.0, half]]))
     np.testing.assert_allclose(np.abs(out[0]), np.abs([0.0, 0.0, 0.0, 1.0]), atol=1e-6)
+
+
+@pytest.mark.parametrize("status", ["INCOMPLETE", "ERROR"])
+def test_unadmitted_manifest_is_rejected_before_rasterization(tmp_path, monkeypatch, status):
+    """Real render admission rejects QA failures before any GPU work.
+
+    The NPZ and decoder are real. The forbidden rasterizer is a tripwire for
+    a missing guard, so this test fails if an unadmitted manifest reaches it.
+    """
+    from dataclasses import replace
+    path, sha = artifact(tmp_path)
+    renderer = GsplatAppearanceRenderer(lambda uri: path)
+    def forbidden(*args, **kwargs):
+        pytest.fail("unadmitted manifest reached the rasterizer")
+    monkeypatch.setattr(renderer, "_rasterize", forbidden)
+    incomplete = replace(manifest(sha), qa_status=status,
+                         qa_reasons=("purpose-specific geometry QA requires a verdict",))
+    with pytest.raises(ValueError, match="not runtime-ready"):
+        renderer.render(snapshot(), camera(), incomplete)
+
+
+def test_cached_artifact_is_reverified_at_render_consumption(tmp_path, monkeypatch):
+    """A warmed decoder cache retains the current-byte admission contract."""
+    path, sha = artifact(tmp_path)
+    renderer = GsplatAppearanceRenderer(lambda uri: path)
+    renderer._artifact(manifest(sha))
+    path.write_bytes(b"changed after the decoder cache was populated")
+    def forbidden(*args, **kwargs):
+        pytest.fail("changed cached artifact reached the rasterizer")
+    monkeypatch.setattr(renderer, "_rasterize", forbidden)
+    with pytest.raises(ValueError, match="artifact_sha256 mismatch"):
+        renderer.render(snapshot(), camera(), manifest(sha))
+
+
+def test_real_gpu_render_emits_complete_manifest_identity(tmp_path):
+    """Rasterize the test-owned Gaussian fixture through the public API.
+
+    A frame must identify the complete manifest: the same NPZ can have distinct
+    object bindings or provenance. This runs actual CUDA, with an explicit
+    dependency skip when the target backend is unavailable.
+    """
+    import json
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("gsplat")
+    if not torch.cuda.is_available():
+        pytest.skip("real gsplat render requires CUDA")
+    path, sha = artifact(tmp_path)
+    model = manifest(sha)
+    renderer = GsplatAppearanceRenderer(lambda uri: path)
+    rendered = renderer.render(snapshot(), camera(), model)
+    (tmp_path / "public-render.json").write_text(json.dumps({
+        "artifact_sha256": sha, "expected_manifest_sha256": model.content_sha256(),
+        "rendered_manifest_sha256": rendered.manifest_sha256,
+        "backend": rendered.renderer_backend, "rgb_shape": list(rendered.rgb.shape),
+        "alpha_max": float(rendered.alpha.max()),
+    }, indent=2))
+    assert rendered.manifest_sha256 == model.content_sha256()
+    assert rendered.manifest_sha256 != model.artifact_sha256
+    assert rendered.rgb.shape == (32, 32, 3)
+    assert np.isfinite(rendered.depth_m).all() and np.isfinite(rendered.alpha).all()
+    assert rendered.alpha.max() > 0

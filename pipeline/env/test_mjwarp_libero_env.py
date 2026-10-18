@@ -305,54 +305,59 @@ def test_freeze_worlds_on_success_holds_bit_exact_across_multiple_chunks():
         e.close()
 
 
-def test_freeze_worlds_on_success_does_not_perturb_sibling_worlds():
-    """The one thing this mechanism must never do, stated as its own test
-    rather than folded into an assertion about a different property: run the
-    identical scripted action sequence twice, once with world 0 frozen and
-    once with nothing frozen at all, and demand the non-frozen sibling
-    world 1's qpos comes out bit-identical either way. `restore_worlds` is
-    the same call `test_partial_reset_only_touches_the_named_worlds` already
-    trusts for this isolation guarantee; this pins it at the new call site
-    too, deliberately, rather than assuming the guarantee travels for free.
+def test_freeze_worlds_on_success_does_not_perturb_sibling_worlds(tmp_path):
+    """Compare freeze and no-freeze from the same full live-runtime state.
+
+    Independent reset/settle trajectories already differ before freezing. This
+    test captures all nested Data arrays and controller state after one shared
+    prelude, checks a no-freeze repetition, then exercises the actual wrapper
+    freeze callsite. World0 receives zero actions in every arm, so the changed
+    operation is its rollback; world1 receives the same +x commands. The1e-5
+    qpos tolerance admits GPU reduction noise under this causal comparison.
     """
-    def sibling_qpos_after(freeze: bool) -> np.ndarray:
-        cfg = _Cfg(task_suite_name="libero_spatial", max_episode_steps=8,
-                   auto_reset=False, ignore_terminations=False, seed=0, group_size=1,
-                   check_episode_budget=False, freeze_worlds_on_success=freeze,
-                   init_params={"camera_heights": 128, "camera_widths": 128})
-        e = MJWarpLiberoEnv(cfg=cfg, num_envs=2, seed_offset=0,
-                            total_num_processes=1, worker_info=None, task_ids=[0])
-        try:
-            e.reset()
-            e.chunk_step(torch.zeros(2, CHUNK, ACTION_DIM))
+    import json
+    from warp_test_replay import LiveWarpReplay
+
+    cfg = _Cfg(task_suite_name="libero_spatial", max_episode_steps=8,
+               auto_reset=False, ignore_terminations=False, seed=0, group_size=1,
+               check_episode_budget=False, freeze_worlds_on_success=False,
+               init_params={"camera_heights": 128, "camera_widths": 128})
+    e = MJWarpLiberoEnv(cfg=cfg, num_envs=2, seed_offset=0,
+                        total_num_processes=1, worker_info=None, task_ids=[0])
+    try:
+        e.reset(randomize=False, state_ids=[0, 1])
+        e.chunk_step(torch.zeros(2, CHUNK, ACTION_DIM))
+        sub = e.subs[0]
+        replay = LiveWarpReplay(sub.env, sub.controller)
+        initial = sub.env.observe(to_host=True)["qpos"].copy()
+        positions = {}
+        for label, freeze in (("reference", False), ("repeat", False), ("freeze", True)):
+            replay.restore()
+            e._elapsed.zero_()
+            e._reset_metrics()
+            e.freeze_worlds_on_success = freeze
             if freeze:
                 e._success_once[0] = True
                 e._snapshot_frozen_worlds(e._success_once)
             actions = torch.zeros(2, CHUNK, ACTION_DIM)
-            actions[:, :, 0] = 1.0
+            actions[1, :, 0] = 1.0
             for _ in range(3):
                 e.chunk_step(actions)
-            return e.subs[0].env.observe(to_host=True)["qpos"][1].copy()  # sibling
-        finally:
-            e.close()
-
-    with_frozen_sibling = sibling_qpos_after(freeze=True)
-    with_no_freeze_at_all = sibling_qpos_after(freeze=False)
-    # Not exact equality: these are two separately-constructed env instances,
-    # and this codebase's own floor for that (documented repeatedly
-    # elsewhere -- e.g. "run-to-run floor on qpos ~4e-06", G2's measured
-    # CUDA-graph-vs-eager qpos diff of 1.639e-07) is fp32 GPU reduction-order
-    # noise, not a leak. Measured here: ~1e-9 to ~1e-6 per-dim, several orders
-    # below that floor already. `atol` set at the floor itself so a REAL leak
-    # (the snapshot/restore call touching the wrong world's rows) would still
-    # be caught -- it would show up at the scale of the pushed action itself
-    # (~1e-1 over 3 chunks, see the bit-exact frozen-world test above), not
-    # hide inside this tolerance.
-    diff = np.abs(with_frozen_sibling - with_no_freeze_at_all).max()
-    assert diff < 1e-5, (
-        f"world 1's qpos differs by {diff:.3e} depending on whether its "
-        "batch-mate world 0 was frozen -- freeze_worlds_on_success is "
-        "leaking across worlds")
+            positions[label] = sub.env.observe(to_host=True)["qpos"].copy()
+        repeat_diff = float(np.abs(positions["repeat"][1] - positions["reference"][1]).max())
+        freeze_diff = float(np.abs(positions["freeze"][1] - positions["reference"][1]).max())
+        movement = float(np.abs(positions["reference"][1] - initial[1]).max())
+        report = {"data_arrays": len(replay.arrays), "repeat_qpos_max_delta": repeat_diff,
+                  "freeze_qpos_max_delta": freeze_diff, "sibling_movement": movement,
+                  "qpos_tolerance": 1e-5, "replay_controls": 3 * CHUNK,
+                  "frozen_qpos_exact": positions["freeze"][0].tobytes() == initial[0].tobytes()}
+        (tmp_path / "shared-state-replay.json").write_text(json.dumps(report, indent=2))
+        assert movement > 1e-4, "The sibling must execute a nontrivial trajectory"
+        assert report["frozen_qpos_exact"], "Frozen world differs from its captured qpos"
+        assert repeat_diff < 1e-5, f"same-state no-freeze repetition differs by {repeat_diff:.3e}"
+        assert freeze_diff < 1e-5, f"shared-state sibling qpos differs by {freeze_diff:.3e}"
+    finally:
+        e.close()
 
 
 def test_freeze_worlds_on_success_defaults_off():

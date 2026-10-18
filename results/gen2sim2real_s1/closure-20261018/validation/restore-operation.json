@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "deployment": "DEPLOYED_AND_TESTED",
+  "pytest": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sibling_persistent_fields": 7,
+  "bitwise_equal": true,
+  "selected_qpos_qvel_match_snapshot": true,
+  "local_remote_source_match": true,
+  "source_sha256": {
+    "env/warp_vec_env.py": "5be8f201177bd952c29fba737e6039d962da46fbe4597eaf8aec9126bc69e208",
+    "env/test_restore_worlds_isolation.py": "97d56d7bf05385deeafb9868f9e6cf6106fe01084d839461f9fb5a3fe52edad7"
+  },
+  "backup": "/root/gen2sim2real_release_20261016/active_restore_deployment/baseline-warp_vec_env.py",
+  "receipt_sha256": "7c2bac3b64e5bfa2783e747495f9e64d6873ec8711e48502b3be710e2e0fb7ca",
+  "scope": "One same-live-environment restore operation; independent-reset trajectories have separate acceptance."
+}

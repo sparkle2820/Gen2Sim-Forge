@@ -25,22 +25,22 @@ their role reads as — see `legacy/README.md`.
 
 | module | role | evidence |
 |---|---|---|
-| `appearance_geometry_gate.py` | library | imported by 2 |
+| `appearance_geometry_gate.py` | library | imported by 3 |
 | `appearance_gsplat_adapter.py` | library | imported by 4 |
-| `appearance_gsplat_artifact.py` | library | imported by 7 |
+| `appearance_gsplat_artifact.py` | library | imported by 8 |
 | `appearance_gsplat_ply.py` | library | imported by 2 |
 | `appearance_manifest.py` | library | imported by 11 |
-| `appearance_recorder.py` | library | imported by 1 |
-| `appearance_renderer.py` | library | imported by 9 |
+| `appearance_recorder.py` | library | imported by 2 |
+| `appearance_renderer.py` | library | imported by 10 |
 | `appearance_transforms.py` | library | imported by 5 |
 | `gsplat_renderer.py` | library | imported by 1 |
 | `s0_gsplat_alignment.py` | library | imported by 1 |
 | `scene_composition.py` | library | imported by 1 |
-| `stage1a_asset_import.py` | library | imported by 1 |
-| `stage1a_camera_plan.py` | library | imported by 1 |
-| `stage1a_conditioning.py` | library | imported by 3 |
+| `stage1a_asset_import.py` | library | imported by 3 |
+| `stage1a_camera_plan.py` | library | imported by 2 |
+| `stage1a_conditioning.py` | library | imported by 4 |
 | `stage1a_controls.py` | library | imported by 1 |
-| `stage1a_gs_r0.py` | tool | named in a doc or runner |
+| `stage1a_gs_r0.py` | library | imported by 3 |
 | `stage1a_package.py` | tool | named in a doc or runner |
 | `stage1b_texturing.py` | tool | named in a doc or runner |
 
@@ -49,8 +49,8 @@ their role reads as — see `legacy/README.md`.
 | module | role | evidence |
 |---|---|---|
 | `asset_gates.py` | library | imported by 7 |
-| `asset_package.py` | library | imported by 1 |
-| `asset_registry.py` | library | imported by 13 |
+| `asset_package.py` | library | imported by 3 |
+| `asset_registry.py` | library | imported by 15 |
 | `coacd_all_assets_curve.py` | library | imported by 2 |
 | `coacd_asset_pipeline.py` | library | imported by 2 |
 | `coacd_hull_cap_autopilot.py` | library | imported by 1 |
@@ -59,17 +59,27 @@ their role reads as — see `legacy/README.md`.
 | `coacd_pareto_sweep.py` | library | imported by 2 |
 | `coacd_solid_metrics.py` | library | imported by 4 |
 | `coacd_surface_metrics.py` | library | imported by 8 |
+| `gen_asset_pose.py` | library | imported by 2 |
 | `ingest_contracts.py` | library | imported by 6 |
 | `ingest_duobench.py` | library | imported by 1 |
 | `ingest_summary.py` | library | imported by 1 |
 | `ingest_ycb.py` | library | imported by 1 |
+| `libero_asset_backup.py` | library | imported by 3 |
+| `libero_asset_mass.py` | library | imported by 7 |
+| `libero_coacd_rewrite.py` | library | imported by 2 |
+| `libero_msh.py` | library | imported by 5 |
+| `libero_visual_swap.py` | library | imported by 2 |
+| `mesh_weld.py` | library | imported by 3 |
 | `mjcf_coacd_candidate.py` | library | imported by 6 |
 | `mjcf_collision_audit.py` | library | imported by 1 |
 | `shape_stage2.py` | library | imported by 1 |
 | `source_catalog.py` | library | imported by 3 |
+| `synthetic_libero_object.py` | library | imported by 4 |
+| `texture_gate.py` | library | imported by 1 |
 | `verify_ycb_mjwarp.py` | library | imported by 1 |
+| `ingest_gso.py` | tool | named in a doc or runner |
+| `make_libero_inventory.py` | tool | named in a doc or runner |
 | `render_coacd_asset_compare.py` | tool | named in a doc or runner |
-| `ingest_gso.py` | one-off | runnable, nothing refers to it |
 
 ## `corpus/`
 
@@ -92,15 +102,18 @@ their role reads as — see `legacy/README.md`.
 | `cpu_oracle.py` | library | imported by 6 |
 | `domain_randomization.py` | library | imported by 2 |
 | `golden_fixtures.py` | library | imported by 2 |
+| `grasp_harness.py` | library | imported by 2 |
 | `image_orientation.py` | library | imported by 2 |
+| `mjwarp_ccd_kernel_cache_guard.py` | library | imported by 2 |
 | `mjwarp_gl_clamp.py` | library | imported by 3 |
 | `mjwarp_libero_env.py` | library | imported by 17 |
 | `mjwarp_newton_pivot_floor.py` | library | imported by 2 |
 | `mujoco_live.py` | library | imported by 5 |
 | `osc_mass_solve.py` | library | imported by 3 |
 | `paths.py` | library | imported by 1 |
-| `physics_acceptance.py` | library | imported by 1 |
+| `physics_acceptance.py` | library | imported by 3 |
 | `predicate_progress.py` | library | imported by 2 |
+| `settle_cache.py` | library | imported by 1 |
 | `setup_robosuite_macros.py` | library | imported by 1 |
 | `training_lane.py` | library | imported by 2 |
 | `warp_collision_simplify.py` | library | imported by 4 |
@@ -137,8 +150,13 @@ their role reads as — see `legacy/README.md`.
 
 | module | role | evidence |
 |---|---|---|
+| `gen_asset_swap.py` | library | imported by 1 |
 | `summarize_solver_fidelity.py` | library | imported by 1 |
+| `artifact_size_study.py` | tool | named in a doc or runner |
+| `batch_asset_pipeline.py` | tool | named in a doc or runner |
 | `eval_warp_warp_cpu.py` | tool | named in a doc or runner |
+| `family_physics_check.py` | tool | named in a doc or runner |
+| `geometry_gate_family.py` | tool | named in a doc or runner |
 
 ## `experiments/preflight/`
 
@@ -245,18 +263,18 @@ their role reads as — see `legacy/README.md`.
 
 | role | count |
 |---|---:|
-| library | 89 |
-| tool | 27 |
-| one-off | 34 |
+| library | 103 |
+| tool | 32 |
+| one-off | 33 |
 
 | directory | modules |
 |---|---:|
 | `appearance/` | 18 |
-| `assets/` | 22 |
+| `assets/` | 32 |
 | `corpus/` | 8 |
-| `env/` | 26 |
+| `env/` | 29 |
 | `eval/` | 13 |
-| `experiments/` | 2 |
+| `experiments/` | 7 |
 | `experiments/preflight/` | 4 |
 | `legacy/flow/` | 5 |
 | `legacy/rlinf/` | 17 |

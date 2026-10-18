@@ -94,6 +94,40 @@ def test_partial_coverage_blends_only_where_the_asset_is_in_front():
     assert px[0] == 191 and px[2] == 64, "expected a 0.75 blend, got %s" % px
 
 
+def test_premultiplied_gs_rgb_is_not_multiplied_by_alpha_twice():
+    """Installed gsplat emits premultiplied RGB on a black background.
+
+    A half-covered red of100 is already a straight red of200 times0.5.
+    Over a blue100 background, the result must be red100/blue50. Multiplying
+    the Gaussian RGB a second time produces red50, a dark boundary even when
+    the depth ordering and standalone render tests pass.
+    """
+    out = composite(plane((100, 0, 0)), np.full((H, W), .2, np.float32),
+                    np.full((H, W), .5, np.float32), plane((0, 0, 100)),
+                    np.full((H, W), .9, np.float32), rgb_alpha_mode="premultiplied")
+    np.testing.assert_array_equal(out["rgb"][0, 0], (100, 0, 50))
+
+
+def test_hidden_premultiplied_rgb_keeps_the_native_occluder_exact():
+    """A colour-mode correction must preserve the existing visibility rule.
+
+    The same half-covered Gaussian behind a nearer native surface contributes
+    no RGB, so the occluder's byte values remain exact.
+    """
+    out = composite(plane((100, 0, 0)), np.full((H, W), .9, np.float32),
+                    np.full((H, W), .5, np.float32), plane((0, 0, 100)),
+                    np.full((H, W), .2, np.float32), rgb_alpha_mode="premultiplied")
+    np.testing.assert_array_equal(out["rgb"][0, 0], (0, 0, 100))
+
+
+def test_unknown_rgb_alpha_mode_is_refused():
+    """Ambiguous colour representations require an explicit supported mode."""
+    with pytest.raises(ValueError, match="rgb_alpha_mode"):
+        composite(plane(RED), np.full((H, W), .2, np.float32),
+                  np.ones((H, W), np.float32), plane(BLUE),
+                  np.full((H, W), .9, np.float32), rgb_alpha_mode="unknown")
+
+
 def test_coverage_comes_from_alpha_not_from_depth_being_nonzero():
     """A gaussian field has partial coverage; a rasteriser does not."""
     alpha = np.zeros((H, W), np.float32)

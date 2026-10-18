@@ -37,6 +37,7 @@ from appearance_gsplat_artifact import (
 from appearance_manifest import CAMERA_CONVENTION
 from appearance_renderer import CameraSpec, FrameStamp, RASTER_CONVENTION
 from appearance_transforms import as_rigid_transform
+from contracts import ImageLayout
 
 
 S0_DEMO_SCHEMA_VERSION = 1
@@ -299,6 +300,17 @@ def shift_right_one_pixel(rgb: np.ndarray) -> np.ndarray:
     shifted = np.zeros_like(image)
     shifted[:, 1:] = image[:, :-1]
     return shifted
+
+
+def image_negative_controls(rgb: np.ndarray) -> dict[str, np.ndarray]:
+    """Produce the calibration mutations through the shared image transform."""
+    image = np.asarray(rgb)
+    height, width = image.shape[:2]
+    return {
+        "horizontal_mirror": ImageLayout(True, False, height, width).apply_to(image),
+        "vertical_flip": ImageLayout(False, True, height, width).apply_to(image),
+        "shift_right_1px": shift_right_one_pixel(image),
+    }
 
 
 def evaluate_pair(
@@ -641,11 +653,7 @@ def run_demo(
             native_union = positive.pop("native_union_mask")
             gs_union = positive.pop("gsplat_union_mask")
             frame_results.append(positive)
-            for name, mutated in (
-                ("horizontal_mirror", gsplat_rgb[:, ::-1].copy()),
-                ("vertical_flip", gsplat_rgb[::-1].copy()),
-                ("shift_right_1px", shift_right_one_pixel(gsplat_rgb)),
-            ):
+            for name, mutated in image_negative_controls(gsplat_rgb).items():
                 control = evaluate_pair(
                     segmentation,
                     mutated,

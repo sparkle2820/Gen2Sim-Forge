@@ -1,0 +1,33 @@
+{
+  "status": "DEPLOYED_AND_TESTED",
+  "files": {
+    "env/test_mjwarp_libero_env.py": "73e576ef7321e0d46b890ef29dffe4b9ac89c9bc20941dfa5c9f5b1a3f6b119c",
+    "env/warp_test_replay.py": "4c94c222979167b8337f97f44319aa30ba840530dd27b1966cefbbcfba36834d"
+  },
+  "baseline_test_sha256": "ceeb54e20966b6041b1f5196801e2bf68e70578d5909009b664e6e247ad6ab69",
+  "backup": "/root/gen2sim2real_release_20261016/shared_state_test_deployment/baseline-test_mjwarp_libero_env.py",
+  "command": [
+    "/root/miniconda3/envs/openvla-oft-mj313/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp",
+    "/root/gen2sim2real_release_20261016/shared_state_test_deployment/pytest-temp",
+    "--junitxml",
+    "/root/gen2sim2real_release_20261016/shared_state_test_deployment/junit.xml",
+    "/root/pipeline/env/test_mjwarp_libero_env.py::test_freeze_worlds_on_success_does_not_perturb_sibling_worlds",
+    "/root/pipeline/env/test_mjwarp_libero_env.py::test_freeze_worlds_on_success_holds_already_succeeded_worlds_still",
+    "/root/pipeline/env/test_mjwarp_libero_env.py::test_freeze_worlds_on_success_holds_bit_exact_across_multiple_chunks",
+    "/root/pipeline/env/test_restore_worlds_isolation.py"
+  ],
+  "exit": 0,
+  "seconds": 23.518610100261867,
+  "actual_sources": {
+    "env/test_mjwarp_libero_env.py": "73e576ef7321e0d46b890ef29dffe4b9ac89c9bc20941dfa5c9f5b1a3f6b119c",
+    "env/warp_test_replay.py": "4c94c222979167b8337f97f44319aa30ba840530dd27b1966cefbbcfba36834d"
+  },
+  "physics_source_sha256": "5be8f201177bd952c29fba737e6039d962da46fbe4597eaf8aec9126bc69e208"
+}

@@ -16,6 +16,13 @@
 | [`run_solver_fidelity.sh`](run_solver_fidelity.sh) | 用**一个全局 solver 策略**回放整套 benchmark 官方 demo；不接受任务特判 |
 | [`summarize_solver_fidelity.py`](summarize_solver_fidelity.py) | fail-closed 汇总 Newton/CG 配对日志；缺任务、崩溃、同 solver 一律拒绝 |
 | [`preflight/`](preflight/) | 诊断探针——见该目录的 README |
+| [`gen_asset_swap.py`](gen_asset_swap.py) | 把生成资产换进 LIBERO 物体：摆放 → 视觉 msh → 贴图 → CoACD 碰撞体（每件单线程、件间并行）→ 质量钉回 → 加载自检；`swap / restore / status`。须 `OMP_NUM_THREADS=1`；`--backup` 必给。规则来源：Gen2Sim2Real w5g 回合 decision.md §48–§66 |
+
+
+
+
+
+补充入口：[冻结资产验证](frozen_asset_validation/README.md)支持独立资产构建、官方成功判据、逐步采集和事务恢复。
 
 ## 路径解析
 

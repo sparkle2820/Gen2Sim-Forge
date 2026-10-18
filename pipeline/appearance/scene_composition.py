@@ -52,12 +52,19 @@ def as_far_where_empty(depth, valid):
 
 
 def composite(gs_rgb, gs_depth_m, gs_alpha, native_rgb, native_depth_m,
-              alpha_floor: float = DEFAULT_ALPHA_FLOOR):
+              alpha_floor: float = DEFAULT_ALPHA_FLOOR, *,
+              rgb_alpha_mode: str = "straight"):
     """Return the scene with the GS asset placed at its true depth.
 
     ``native_depth_m`` uses the renderer's convention: 0 means background.
     ``gs_depth_m`` is only read where ``gs_alpha >= alpha_floor``.
+
+    ``rgb_alpha_mode="premultiplied"`` is required for gsplat rasterization
+    against a black background: that RGB already contains its alpha factor.
+    ``straight`` preserves the unweighted RGB contract for existing callers.
     """
+    if rgb_alpha_mode not in {"straight", "premultiplied"}:
+        raise ValueError("rgb_alpha_mode must be 'straight' or 'premultiplied'")
     gs = np.asarray(gs_rgb)
     nat = np.asarray(native_rgb)
     if gs.shape != nat.shape or gs.ndim != 3 or gs.shape[2] != 3:
@@ -77,7 +84,8 @@ def composite(gs_rgb, gs_depth_m, gs_alpha, native_rgb, native_depth_m,
 
     in_front = gs_valid & (gs_d < nat_d)
     weight = np.where(in_front, alpha, 0.0).astype(np.float32)[..., None]
-    blended = gs.astype(np.float32) * weight + nat.astype(np.float32) * (1.0 - weight)
+    gs_weight = weight if rgb_alpha_mode == "straight" else in_front[..., None]
+    blended = gs.astype(np.float32) * gs_weight + nat.astype(np.float32) * (1.0 - weight)
     out_rgb = np.clip(blended + 0.5, 0, 255).astype(np.uint8)
     out_depth = np.minimum(gs_d, nat_d)
     out_depth = np.where(np.isfinite(out_depth), out_depth, 0.0).astype(np.float32)

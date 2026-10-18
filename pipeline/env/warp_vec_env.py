@@ -679,8 +679,24 @@ class WarpVecEnv:
             if name not in {"qpos", "qvel"} | self._RESTORE_AFTER_FORWARD
         )
         restore_rows(pre_forward)
+        # forward() touches the whole batch. Preserve carried solver inputs
+        # for every untouched sibling, while restoring selected rows to snap.
+        after_forward = {}
+        for name in self._RESTORE_AFTER_FORWARD:
+            if name not in snap:
+                continue
+            arr = getattr(self._d, name, None)
+            if arr is None:
+                continue
+            host = arr.numpy().copy()
+            host[idx] = snap[name]
+            after_forward[name] = (arr, host)
         mjw.forward(self._m, self._d)
-        restore_rows(self._RESTORE_AFTER_FORWARD)
+        for arr, host in after_forward.values():
+            wp.copy(
+                arr,
+                wp.array(np.ascontiguousarray(host, dtype=host.dtype), dtype=arr.dtype),
+            )
 
     def _clear_persistent(self, idx: np.ndarray) -> None:
         """Zero the carried-over rows for `idx`. Missing fields are skipped:

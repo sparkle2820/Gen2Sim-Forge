@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "scientific_trace_validation": {
+    "path": "trace-validation.json",
+    "sha256": "4d7d6f0b7487797d283bb1b07c5509e4cedb19744acb52db59c462244103e441"
+  },
+  "target_tests": {
+    "candidate-test": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "result": {
+        "data_arrays": 171,
+        "repeat_qpos_max_delta": 2.3283064365386963e-10,
+        "freeze_qpos_max_delta": 2.3283064365386963e-10,
+        "sibling_movement": 0.25788235664367676,
+        "qpos_tolerance": 1e-05,
+        "replay_controls": 9,
+        "frozen_qpos_exact": true
+      },
+      "exit": {
+        "exit": 0,
+        "seconds": 23.312882659956813,
+        "active_source_unchanged": true
+      }
+    },
+    "active-test": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "result": {
+        "data_arrays": 171,
+        "repeat_qpos_max_delta": 1.7900674720294774e-08,
+        "freeze_qpos_max_delta": 1.789339876268059e-08,
+        "sibling_movement": 0.25788235664367676,
+        "qpos_tolerance": 1e-05,
+        "replay_controls": 9,
+        "frozen_qpos_exact": true
+      },
+      "exit": {
+        "status": "DEPLOYED_AND_TESTED",
+        "files": {
+          "env/test_mjwarp_libero_env.py": "73e576ef7321e0d46b890ef29dffe4b9ac89c9bc20941dfa5c9f5b1a3f6b119c",
+          "env/warp_test_replay.py": "4c94c222979167b8337f97f44319aa30ba840530dd27b1966cefbbcfba36834d"
+        },
+        "baseline_test_sha256": "ceeb54e20966b6041b1f5196801e2bf68e70578d5909009b664e6e247ad6ab69",
+        "backup": "/root/gen2sim2real_release_20261016/shared_state_test_deployment/baseline-test_mjwarp_libero_env.py",
+        "command": [
+          "/root/miniconda3/envs/openvla-oft-mj313/bin/python",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--basetemp",
+          "/root/gen2sim2real_release_20261016/shared_state_test_deployment/pytest-temp",
+          "--junitxml",
+          "/root/gen2sim2real_release_20261016/shared_state_test_deployment/junit.xml",
+          "/root/pipeline/env/test_mjwarp_libero_env.py::test_freeze_worlds_on_success_does_not_perturb_sibling_worlds",
+          "/root/pipeline/env/test_mjwarp_libero_env.py::test_freeze_worlds_on_success_holds_already_succeeded_worlds_still",
+          "/root/pipeline/env/test_mjwarp_libero_env.py::test_freeze_worlds_on_success_holds_bit_exact_across_multiple_chunks",
+          "/root/pipeline/env/test_restore_worlds_isolation.py"
+        ],
+        "exit": 0,
+        "seconds": 23.518610100261867,
+        "actual_sources": {
+          "env/test_mjwarp_libero_env.py": "73e576ef7321e0d46b890ef29dffe4b9ac89c9bc20941dfa5c9f5b1a3f6b119c",
+          "env/warp_test_replay.py": "4c94c222979167b8337f97f44319aa30ba840530dd27b1966cefbbcfba36834d"
+        },
+        "physics_source_sha256": "5be8f201177bd952c29fba737e6039d962da46fbe4597eaf8aec9126bc69e208"
+      }
+    }
+  },
+  "patch_replay": [
+    {
+      "command": [
+        "C:\\Users\\admin\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\git\\cmd\\git.exe",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "-C",
+        "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\shared-state\\patch-replay",
+        "apply",
+        "--check",
+        "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\shared-state\\package\\shared-state-tests.patch"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\admin\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\git\\cmd\\git.exe",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "-C",
+        "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\shared-state\\patch-replay",
+        "apply",
+        "C:\\Users\\admin\\Documents\\ChatGPT\\Gen2Sim2Real\\release-20261016\\shared-state\\package\\shared-state-tests.patch"
+      ],
+      "exit": 0,
+      "stderr": ""
+    }
+  ],
+  "local_collection": {
+    "status": "ERROR",
+    "output": "local-test-output.txt",
+    "failure": "ModuleNotFoundError: No module named 'torch'",
+    "gpu_dependent_module_skips": 1
+  },
+  "physics_source_sha256": "5be8f201177bd952c29fba737e6039d962da46fbe4597eaf8aec9126bc69e208",
+  "scope": "Actual two-world libero_spatial task0; three prelude and nine replay controls; state-isolation engineering acceptance."
+}

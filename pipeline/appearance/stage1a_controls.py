@@ -52,6 +52,7 @@ from PIL import Image  # noqa: E402
 from scipy import ndimage  # noqa: E402
 
 import stage1a_conditioning as cond  # noqa: E402
+from contracts import ImageLayout  # noqa: E402
 
 SCHEMA = "stage1a_controls_v1"
 
@@ -341,8 +342,9 @@ def run_asset(asset_id: str, run_dir: Path, conv: str) -> list[dict]:
         name = f"cam{cam['camera_index']:03d}"
         ra = load_rgb(base_cond / "rgb" / f"{name}.png")
         ma = load_mask(base_cond / "mask" / f"{name}.png")
-        rf = ra[:, ::-1]
-        mf = ma[:, ::-1]
+        rf = ImageLayout(True, False, *ra.shape[:2]).apply_to(ra)
+        mf = ImageLayout(True, False, *ma.shape[:2], channels=1,
+                         dtype=str(ma.dtype)).apply_to(ma)
         mae.append(masked_mae(rf, ra, mf & ma))
         iou.append(silhouette_iou(mf, ma))
         hist.append(hist_intersection(rf, ra, mf & ma))

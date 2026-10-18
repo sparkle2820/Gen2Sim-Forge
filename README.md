@@ -26,6 +26,10 @@ the code, runtime configuration, and failure modes can be audited together.
 > compilation, initialization, parity, and final semantic oracle—not a substitute
 > training environment. CPU-to-MJWarp policy transfer is used only for diagnosis.
 
+## 当前Gen2Sim2Real交付
+
+[代码、32页论文、评测数据、视频与可回放研究包](results/gen2sim2real_s1/closure-20261018/README.md)。正式策略面板与记录动作回放采用独立证据单位。
+
 ## Key features
 
 | Area | Capability | Status |

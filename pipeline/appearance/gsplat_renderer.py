@@ -223,6 +223,8 @@ class GsplatAppearanceRenderer:
                 "camera and snapshot identities disagree; rendering a camera "
                 "sampled at a different frame is how stale observations happen")
 
+        appearance_manifest.assert_runtime_ready(self._resolve_artifact)
+
         T_world_base = self._pose_for(physics_snapshot, appearance_manifest.base_key)
         artifact = self._artifact(appearance_manifest)
         T_object_splat = np.asarray(appearance_manifest.T_object_splat, dtype=np.float64)
@@ -234,7 +236,7 @@ class GsplatAppearanceRenderer:
         return RenderedAppearance(
             frame=physics_snapshot.frame, camera=camera_spec,
             renderer_backend=BACKEND,
-            manifest_sha256=appearance_manifest.artifact_sha256, rgb=rgb,
+            manifest_sha256=appearance_manifest.content_sha256(), rgb=rgb,
             depth_m=depth, alpha=alpha)
 
     def _rasterize(self, artifact, means, quats, scale, camera_spec) -> np.ndarray:
