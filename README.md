@@ -28,6 +28,8 @@ the code, runtime configuration, and failure modes can be audited together.
 
 ## 当前Gen2Sim2Real交付
 
+[高斯面板末端proprio参考帧合同与修正协议](results/gen2sim2real_s1/proprio-contract-20261018/README.md)。
+
 [代码、32页论文、评测数据、视频与可回放研究包](results/gen2sim2real_s1/closure-20261018/README.md)。正式策略面板与记录动作回放采用独立证据单位。
 
 ## Key features

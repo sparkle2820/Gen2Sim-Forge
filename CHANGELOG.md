@@ -5,6 +5,11 @@ documents"). Each round adds its new changes and removes entries confirmed
 obsolete. Durable evidence lives in `results/*/decision.md` and the `docs`
 branch; this file records what moved.
 
+## 2026-10-18 · 末端proprio参考帧修正
+
+- 训练数据对齐检查定位到新增观测器把grip_site旋转用作官方eef姿态；12个真实状态中固定相差90度。真实环境红绿探针覆盖20状态，原方法20项不匹配，body quaternion修正逐值匹配、最大差0。
+- 归档20回合与论文第5.8节标为grip-site输入变体，分数与视频保持原件；固定动作回放和官方CPU六资产评测采用各自执行路径。正式proprio合同下的20回合按冻结协议执行。[合同](results/gen2sim2real_s1/proprio-contract-20261018/README.md)。
+
 ## 2026-10-18 · Gen2Sim2Real闭环交付
 
 - 纳入已验收资产工厂与冻结评测入口，修复restore相邻world持久状态、公共GS准入身份与预乘颜色合成；加入对应CPU和目标GPU回归记录。
