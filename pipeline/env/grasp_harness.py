@@ -209,10 +209,16 @@ def build_scene(visual, hulls, mesh, inertial: dict, azimuth_deg: float,
     else:
         hull_assets = "\n".join('    <mesh name="h%d" file="%s"/>' % (i, h)
                                 for i, h in enumerate(hulls))
+        # `frictionless` is a LOW-FRICTION negative, not a zero-friction one:
+        # 0.0001 stays, but MuJoCo mixes contact friction element-wise with the
+        # OTHER geom's friction (max), so a 0.0001 hull against a 1.5 finger
+        # still solves at 1.5 -- the negative was the positive.  A higher geom
+        # priority makes the hull's parameters win the pair outright.
         hull_geoms = "\n".join(
             '      <geom name="hull%d" type="mesh" mesh="h%d" group="3" '
-            'condim="%d" friction="%s" density="0"/>'
-            % (i, i, condim, friction_string(sliding, condim))
+            'condim="%d" friction="%s" density="0"%s/>'
+            % (i, i, condim, friction_string(sliding, condim),
+               ' priority="1"' if variant == "frictionless" else '')
             for i in range(len(hulls)))
     # the finger joints and their actuators are limited to exactly this travel,
     # so a negative that is meant to stop short cannot be undone by a caller
