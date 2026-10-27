@@ -11,9 +11,15 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass, field
 import json
+import os
 from pathlib import Path
 import re
+import sys
 from typing import Any, Mapping, Sequence
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+from _modpath import setup as _modpath_setup; _modpath_setup()
 
 from appearance_manifest import APPEARANCE_KINDS
 

@@ -131,11 +131,17 @@ def numerical_convexity_repair(
     relative_area_gap = abs(hull_area - area) / max(hull_area, denominator)
 
     subdivisions = int(CONVEX_REPAIR_LIMITS["surface_subdivisions"])
-    mesh_samples = deterministic_surface_samples(mesh, subdivisions)
-    hull_samples = deterministic_surface_samples(hull, subdivisions)
-    mesh_to_hull = trimesh.proximity.closest_point_naive(hull, mesh_samples)[1]
-    hull_to_mesh = trimesh.proximity.closest_point_naive(mesh, hull_samples)[1]
-    surface_gap = float(max(mesh_to_hull.max(), hull_to_mesh.max()))
+    # Normalize distance queries to make absolute triangle tolerances scale-independent.
+    center = np.asarray(mesh.bounds).mean(axis=0)
+    query_mesh = mesh.copy()
+    query_hull = hull.copy()
+    query_mesh.vertices = (np.asarray(mesh.vertices)-center)/scale
+    query_hull.vertices = (np.asarray(hull.vertices)-center)/scale
+    mesh_samples = deterministic_surface_samples(query_mesh, subdivisions)
+    hull_samples = deterministic_surface_samples(query_hull, subdivisions)
+    mesh_to_hull = trimesh.proximity.closest_point_naive(query_hull, mesh_samples)[1]
+    hull_to_mesh = trimesh.proximity.closest_point_naive(query_mesh, hull_samples)[1]
+    surface_gap = float(max(mesh_to_hull.max(), hull_to_mesh.max()))*scale
     metrics = {
         "method": "replace_with_exact_convex_hull_of_returned_vertices",
         "raw_vertices": int(len(mesh.vertices)),
@@ -146,6 +152,7 @@ def numerical_convexity_repair(
         "relative_area_gap": relative_area_gap,
         "max_projection": max_projection,
         "max_projection_over_scale": max_projection / scale,
+        "surface_query_frame": "unit bbox diagonal, original metric mesh bytes preserved",
         "surface_gap": surface_gap,
         "surface_gap_over_scale": surface_gap / scale,
         "scale": scale,

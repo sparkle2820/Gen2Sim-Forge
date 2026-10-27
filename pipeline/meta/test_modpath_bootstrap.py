@@ -44,6 +44,26 @@ def _bootstrap_targets(path: str) -> list[str]:
     out: list[str] = []
 
     def ev(node):
+        # pathlib bootstraps have the same filesystem contract as os.path.
+        # Resolve only explicit path operations; never execute source expressions.
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+            if node.func.id in {"str", "Path"} and len(node.args) == 1:
+                value = ev(node.args[0])
+                return path if value == "__file__" else value
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+            if node.func.attr == "resolve" and not node.args:
+                return ev(node.func.value)
+        if isinstance(node, ast.Attribute) and node.attr == "parent":
+            value = ev(node.value)
+            return os.path.dirname(value) if value else None
+        if (isinstance(node, ast.Subscript) and isinstance(node.value, ast.Attribute)
+                and node.value.attr == "parents" and isinstance(node.slice, ast.Constant)
+                and type(node.slice.value) is int and node.slice.value >= 0):
+            value = ev(node.value.value)
+            if value:
+                for _ in range(node.slice.value + 1):
+                    value = os.path.dirname(value)
+            return value
         if isinstance(node, ast.Name) and node.id == "HERE":
             return os.path.dirname(path)
         if isinstance(node, ast.Constant) and isinstance(node.value, str):
@@ -109,3 +129,14 @@ def test_bootstrap_reaches_modpath(path: str):
     assert any(os.path.isfile(os.path.join(t, "_modpath.py")) for t in targets), (
         f"{os.path.relpath(path, PIPELINE)} 的引导指向 {targets}，那里没有 "
         f"_modpath.py。文件挪了层数，而引导写死了 dirname 的层数。")
+
+
+def test_pathlib_bootstrap_resolves_only_static_paths(tmp_path):
+    sample = tmp_path / "assets" / "launcher.py"
+    sample.parent.mkdir()
+    sample.write_text('from pathlib import Path\nimport sys\nsys.path.insert(0, str(Path(__file__).resolve().parents[1]))\n')
+    assert _bootstrap_targets(str(sample)) == [str(tmp_path)]
+    sample.write_text('from pathlib import Path\nimport sys\nHERE = Path(__file__).resolve().parent\nsys.path.insert(0, str(HERE.parent))\n')
+    assert _bootstrap_targets(str(sample)) == [str(tmp_path)]
+    sample.write_text('import sys\nsys.path.insert(0, obtain_directory())\n')
+    assert _bootstrap_targets(str(sample)) == []

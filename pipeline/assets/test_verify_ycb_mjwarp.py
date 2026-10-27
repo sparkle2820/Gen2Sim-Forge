@@ -92,3 +92,42 @@ def test_finite_simulation_is_a_positive_record():
 
     assert verdict["passed"] is True
     assert verdict["measured"]["nworld"] == 64
+
+
+def test_per_world_capacities_do_not_scale_with_world_count(monkeypatch):
+    import sys
+    import types
+    import pytest
+
+    class AllocationRecorded(Exception):
+        pass
+
+    calls = []
+
+    def put_data(model, data, **kwargs):
+        calls.append(kwargs)
+        raise AllocationRecorded
+
+    fake = types.SimpleNamespace(put_model=lambda model: model, put_data=put_data)
+    monkeypatch.setitem(sys.modules, "mujoco_warp", fake)
+    monkeypatch.setitem(sys.modules, "warp", types.SimpleNamespace())
+    for worlds in (1, 64):
+        with pytest.raises(AllocationRecorded):
+            VERIFY.mjwarp_step_and_render(
+                "model", "data", worlds, 0,
+                nconmax_per_world=1024, njmax_per_world=2048)
+    assert calls == [
+        {"nworld": 1, "nconmax": 1024, "njmax": 2048},
+        {"nworld": 64, "nconmax": 1024, "njmax": 2048},
+    ]
+
+
+def test_finite_state_with_transient_overflow_is_refused():
+    row = {"finite": True, "overflow": 513, "overflow_by_world": [513, 0],
+           "nworld": 2, "steps": 200, "nconmax_per_world": 512,
+           "njmax_per_world": 512, "qpos_absmax": 1.0, "qvel_absmax": 0.1}
+    verdict = VERIFY.simulation_verdict(row)
+    assert verdict["passed"] is False
+    assert verdict["measured"]["finite"] is True
+    assert verdict["measured"]["overflow"] == 513
+    assert "overflow bitmask=513" in verdict["detail"]

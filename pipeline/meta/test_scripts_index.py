@@ -109,3 +109,11 @@ def test_overrides_carry_a_reason():
 if __name__ == "__main__":
     import subprocess
     sys.exit(subprocess.call([sys.executable, "-m", "pytest", "-q", __file__]))
+
+
+def test_package_initializer_is_reached_through_its_namespace():
+    import _modpath
+    names = {os.path.relpath(path, os.path.dirname(_modpath.__file__))
+             for path in _modpath.all_python_files()}
+    assert os.path.join("workflow", "__init__.py") in names
+    assert classify()["__init__.py"][0] == "library"

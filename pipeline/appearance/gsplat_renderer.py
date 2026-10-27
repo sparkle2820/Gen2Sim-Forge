@@ -64,13 +64,17 @@ BACKEND = "gsplat_cuda"
 # preload below is the same one `stage1a_gs_r0.ensure_gsplat_cuda` performs; it
 # lives here as well because a LIBRARY must not import a tool module to become
 # usable.  The two should converge on this copy.
-CACHED_EXTENSION = Path(
-    "/root/.cache/torch_extensions/py310_cu121/gsplat_cuda/gsplat_cuda.so")
+CACHED_EXTENSION = Path(os.environ.get(
+    "GEN2SIM_GSPLAT_EXTENSION",
+    str(Path(os.environ.get("TORCH_EXTENSIONS_DIR",
+                            str(Path.home()/".cache/torch_extensions/py310_cu121")))
+        / "gsplat_cuda/gsplat_cuda.so")))
 _BACKEND_STATE: dict = {}
 
 
 def ensure_backend() -> dict:
     """Make gsplat's CUDA rasteriser importable; record which binary served."""
+    global CACHED_EXTENSION
     if _BACKEND_STATE:
         return _BACKEND_STATE
     import hashlib
@@ -79,6 +83,9 @@ def ensure_backend() -> dict:
     import gsplat.cuda._backend as backend
 
     if getattr(backend, "_C", None) is not None:
+        loaded_path = getattr(backend._C, "__file__", None)
+        if loaded_path:
+            CACHED_EXTENSION = Path(loaded_path)
         _BACKEND_STATE.update({"mode": "jit_loaded", "sha256": "n/a"})
         return _BACKEND_STATE
     if not CACHED_EXTENSION.exists():

@@ -168,7 +168,8 @@ def classify() -> dict:
         except SyntaxError:
             result[name] = ("unparseable", "file does not parse", _where(path))
             continue
-        importers = imports.get(name[:-3], set()) - {name}
+        module_name = os.path.basename(os.path.dirname(path)) if name == "__init__.py" else name[:-3]
+        importers = imports.get(module_name, set()) - {name}
         if importers:
             role, why = "library", f"imported by {len(importers)}"
         elif not _is_runnable(tree):

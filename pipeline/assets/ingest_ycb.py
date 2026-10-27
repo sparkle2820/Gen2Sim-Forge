@@ -43,6 +43,7 @@ import glob
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -107,6 +108,113 @@ COACD_ARGS = ["--threshold", "0.05", "--max-convex-hull", "42",
               "--mcts-max-depth", "5", "--mcts-nodes", "40",
               "--mcts-iterations", "250", "--pca", "--seed", "0",
               "--repair-numerical-convexity"]
+
+COACD_THRESHOLD_LADDER = (0.05, 0.03, 0.02)
+
+# Producer profiles. `standard` reproduces the calibrated ladder exactly; the
+# other two exist to MEASURE what the current 42-hull cap costs these shapes.
+# Nothing here changes a gate: the coacd gate still adjudicates every rung.
+COACD_PROFILES = {
+    "standard": {"ladder": (0.05, 0.03, 0.02), "max_convex_hull": 42,
+                 "real_metric": False},
+    "thin_wall": {"ladder": (0.05, 0.01), "max_convex_hull": 150,
+                  "real_metric": False},
+    # Fallback: the complex-rigid thresholds are in METRES, because that is the
+    # unit the YCB meshes are in: --real-metric takes its threshold in the
+    # mesh's own units, not millimetres. H1a-2 wrote 20/10/5 (i.e. twenty
+    # METRES) and every complex-rigid asset came back as a single hull, so that
+    # data is void; 0.02/0.01/0.005 is the same intent expressed in metres.
+    "complex_rigid": {"ladder": (0.02, 0.01, 0.005), "max_convex_hull": 80,
+                      "real_metric": True},
+}
+
+
+class AssetRejected(Exception):
+    """A fail-closed refusal with a stable reason code (not a pipeline crash)."""
+
+    def __init__(self, reason_code: str, detail: str):
+        super().__init__(f"{reason_code}: {detail}")
+        self.reason_code = reason_code
+        self.detail = detail
+
+
+def coacd_repair_refused(threshold: float, exc: RuntimeError,
+                         profile: str = "standard") -> dict:
+    """Turn a refused convexity repair into an attempt, not an exception.
+
+    `coacd_asset_pipeline` refuses to publish a part whose convex repair is out
+    of tolerance.  That is a producer verdict about THIS asset, so it must not
+    abort the batch: the ladder records it and `ingest_one` turns it into a
+    structured rejection.
+    """
+    message = str(exc)
+    marker = "numerical convexity repair exceeds limits:"
+    payload = message.split(marker, 1)[-1].strip() if marker in message else message
+    try:
+        parsed = json.loads(payload)
+        detail = json.dumps({"reason_code": "COACD_REPAIR_REFUSED",
+                             "violations": parsed.get("violations"),
+                             "measured": {k: v for k, v in parsed.items()
+                                          if k != "violations"}},
+                            ensure_ascii=False)
+    except json.JSONDecodeError:
+        detail = f"COACD_REPAIR_REFUSED: {payload}"
+    return {
+        "threshold": threshold, "status": "REPAIR_REFUSED", "gate": None,
+        "coacd_root": None, "part_count": 0, "parts": [], "rec": None,
+        "solid": None, "haus": None, "nh": None, "nh_old": None,
+        "normalized_hausdorff": None, "under": None, "over": None,
+        "params_sha": hashlib.sha256(
+            json.dumps(coacd_args_for(threshold, profile), sort_keys=True).encode()
+        ).hexdigest(),
+        "detail": detail, "profile": profile,
+    }
+
+
+def coacd_args_for(threshold: float, profile: str = "standard") -> list[str]:
+    """COACD_ARGS with the profile's `--threshold` and `--max-convex-hull`.
+
+    Only those two values are ever replaced, and `--real-metric` is appended
+    only for a profile that declares it. `coacd_args_for(t)` is unchanged for
+    every existing caller.
+    """
+    spec = COACD_PROFILES[profile]
+    out = list(COACD_ARGS)
+    for i in range(len(out) - 1):
+        if out[i] == "--threshold":
+            out[i + 1] = f"{threshold:g}"
+            break
+    else:
+        raise ValueError("COACD_ARGS missing --threshold")
+    for i in range(len(out) - 1):
+        if out[i] == "--max-convex-hull":
+            out[i + 1] = str(spec["max_convex_hull"])
+            break
+    if spec["real_metric"] and "--real-metric" not in out:
+        out.append("--real-metric")
+    return out
+
+
+def run_coacd_ladder(thresholds, attempt_fn):
+    """Try declared producer thresholds until PASS or NOT_ADJUDICABLE.
+
+    ``REPAIR_REFUSED`` behaves like ``FAIL`` for the purpose of trying the next
+    rung -- a smaller threshold sometimes gets past the convexity repair -- but
+    when no rung succeeds a real ``FAIL`` outranks it, so the published verdict
+    stays the measurable one whenever one exists.
+    """
+    attempts = []
+    chosen = None
+    for threshold in thresholds:
+        attempt = attempt_fn(threshold)
+        attempts.append(attempt)
+        if attempt["status"] in ("PASS", "NOT_ADJUDICABLE"):
+            chosen = attempt
+            break
+    if chosen is None:
+        fails = [a for a in attempts if a["status"] == "FAIL"]
+        chosen = fails[-1] if fails else attempts[-1]
+    return chosen, attempts
 
 
 MJCF_TEMPLATE = """<mujoco model="{name}">
@@ -274,9 +382,133 @@ def compiled_mesh_extents(model, mesh_name: str) -> np.ndarray:
     return v.max(axis=0) - v.min(axis=0)
 
 
+
+
+def route_after_ladder(auto_route, profile, chosen, attempts, thickness_ratio):
+    """Should this standard-ladder result be re-run in another channel?
+
+    Pure: no I/O, no CoACD. The trigger is the RESULT (the 42-hull cap or a
+    fully exhausted ladder), never a prediction from descriptors -- H1a-3
+    measured that the best descriptor covered only 12 of 19.
+    """
+    routing = {"triggered": False, "reason": None, "thickness_ratio": None,
+               "routed_to": None, "standard_profile": profile,
+               "standard_part_count": chosen["part_count"] if chosen else None,
+               "standard_status": chosen["status"] if chosen else None}
+    if not auto_route or profile != "standard":
+        return routing
+    hit_cap = bool(chosen) and chosen["part_count"] == COACD_PROFILES["standard"]["max_convex_hull"]
+    exhausted = bool(attempts) and all(a["status"] == "FAIL" for a in attempts)
+    if not (hit_cap or exhausted):
+        return routing
+    target = ("thin_wall" if (thickness_ratio is not None and thickness_ratio < 0.02)
+              else "complex_rigid")
+    routing.update({"triggered": True,
+                    "reason": "part_cap_hit" if hit_cap else "ladder_exhausted",
+                    "thickness_ratio": thickness_ratio, "routed_to": target})
+    return routing
+
+
+def _thickness_ratio(extracted_dir, obj_path):
+    """Median wall thickness / bbox diagonal of the visual mesh, or None.
+
+    Computed only for the assets that actually route, so the standard path pays
+    nothing for this. `thin_wall_metrics` lives with the H1c-1 results.
+    """
+    try:
+        import trimesh
+        import thin_wall_metrics as TWM
+        mesh = trimesh.load(str(obj_path), force="mesh", process=True)
+        pts, fidx = trimesh.sample.sample_surface(mesh, 2000, seed=0)
+        normals = np.asarray(mesh.face_normals, dtype=float)[fidx]
+        thickness, _ = TWM.local_thickness(mesh, pts, normals)
+        finite = thickness[np.isfinite(thickness)]
+        diag = float(np.linalg.norm(mesh.extents))
+        if not len(finite) or diag <= 0:
+            return None
+        return float(np.median(finite) / diag)
+    except Exception:
+        return None
+
+
+def coacd_cache_dir(work: Path, ycb_id: str, threshold: float,
+                    profile: str = "standard") -> Path:
+    """Where a rung's decomposition is cached.
+
+    The threshold alone is NOT a unique key: `standard` at 0.05 (cap 42) and
+    `thin_wall` at 0.05 (cap 150) are different decompositions of the same
+    asset, and a bare `t0.05` lets whichever ran first satisfy the other.
+    `standard` keeps the historical path so existing caches stay valid.
+    """
+    suffix = "" if profile == "standard" else f"-{profile}"
+    return work / "coacd" / ycb_id / f"t{threshold:g}{suffix}"
+
+
+def _run_one_coacd(threshold: float, obj: Path, work: Path, ycb_id: str,
+                   profile: str = "standard") -> dict:
+    import coacd_solid_metrics as CSM
+    from coacd_surface_metrics import measure_surface_hausdorff
+
+    root = coacd_cache_dir(work, ycb_id, threshold, profile)
+    if not (root / "index.json").is_file():
+        if root.exists():
+            # A directory left behind by an interrupted run carries no index.json;
+            # reusing it would publish a partial decomposition as a finished one.
+            shutil.rmtree(root)
+        try:
+            _run([sys.executable, os.path.join(HERE, "coacd_asset_pipeline.py"),
+                  "--input", str(obj), "--output-root", str(root)]
+                 + coacd_args_for(threshold, profile))
+        except RuntimeError as exc:
+            if "numerical convexity repair exceeds limits" in str(exc):
+                return coacd_repair_refused(threshold, exc, profile)
+            raise
+    index = json.loads((root / "index.json").read_text())
+    rec = index["assets"][0]
+    parts = sorted((root / "assets" / rec["asset"]).glob("part_*.obj"))
+    params_sha = hashlib.sha256(
+        json.dumps(rec["parameters"], sort_keys=True).encode()).hexdigest()
+    haus = measure_surface_hausdorff(obj, root, scale=(1.0, 1.0, 1.0))
+    nh_old = float(haus["sampled_symmetric_hausdorff_normalized"])
+    solid, solid_err = None, None
+    try:
+        solid = CSM.measure_solid_coverage(obj, parts, surface_samples=8000,
+                                           vertex_samples=4000, seed=0)
+        nh = float(solid["symmetric_normalized"])
+        gate = AG.check_coacd(
+            nh, len(parts), all(p["convex"] for p in rec["parts"]),
+            under_coverage=solid["under_coverage_normalized"],
+            over_coverage=solid["over_coverage_normalized"],
+            measurement="solid_over_under_coverage_v1")
+        status = "PASS" if gate.passed else "FAIL"
+        detail = gate.detail
+        under = float(solid["under_coverage_normalized"])
+        over = float(solid["over_coverage_normalized"])
+    except ValueError as exc:
+        solid_err = str(exc)
+        nh = float("nan")
+        gate = GateResult(gate="coacd", passed=False,
+                          measured={"measurement": "REFUSED", "part_count": len(parts),
+                                    "old_surface_hausdorff": nh_old},
+                          threshold=frozen_gate_threshold(
+                              {"containment_floor": CSM.MIN_CONTAINMENT_AGREEMENT}),
+                          detail=("fidelity could not be measured: " + solid_err +
+                                  " -- this is 'not adjudicable', NOT 'the asset is bad'"))
+        status = "NOT_ADJUDICABLE"
+        detail = gate.detail
+        under = over = None
+    return {
+        "threshold": threshold, "status": status, "gate": gate, "profile": profile,
+        "coacd_root": root, "part_count": len(parts), "params_sha": params_sha,
+        "normalized_hausdorff": nh_old, "under": under, "over": over,
+        "detail": detail, "parts": parts, "rec": rec, "solid": solid,
+        "nh": nh, "haus": haus,
+    }
+
 def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
                identity_ledger: AR.IdentityLedger,
-               archive_sha: str) -> IngestedAsset:
+               archive_sha: str, coacd_profile: str = "standard",
+               auto_route: bool = False) -> IngestedAsset:
     import mujoco
     import trimesh
     sys.path.insert(0, os.path.dirname(HERE))
@@ -287,7 +519,12 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
     name = f"ycb_{ycb_id}"
     print(f"\n=== {name} ===", flush=True)
 
-    obj = extract(tgz, work / "extracted" / ycb_id)
+    try:
+        obj = extract(tgz, work / "extracted" / ycb_id)
+    except ValueError as exc:
+        if "expected one textured.obj" in str(exc):
+            raise AssetRejected("SOURCE_DEFECT", str(exc))
+        raise
     facts = mesh_facts(obj)
     tex = obj.parent / "texture_map.png"
     tex = tex if tex.is_file() else None
@@ -298,32 +535,59 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
     gh = AR.geometry_hash(str(obj))
     vis_sha = sha256_file(str(obj))
 
-    # ---- CoACD, through the existing pipeline so the artifact layout and the
-    # recorded parameters are the ones the Hausdorff tool already understands
-    coacd_root = work / "coacd" / ycb_id
-    if not coacd_root.exists():
-        _run([sys.executable, os.path.join(HERE, "coacd_asset_pipeline.py"),
-              "--input", str(obj), "--output-root", str(coacd_root)] + COACD_ARGS)
-    index = json.loads((coacd_root / "index.json").read_text())
-    rec = index["assets"][0]
-    parts = sorted((coacd_root / "assets" / rec["asset"]).glob("part_*.obj"))
-    params_sha = hashlib.sha256(
-        json.dumps(rec["parameters"], sort_keys=True).encode()).hexdigest()
-    haus = measure_surface_hausdorff(obj, coacd_root, scale=(1.0, 1.0, 1.0))
-    nh_old = float(haus["sampled_symmetric_hausdorff_normalized"])
-    # The authoritative number is the SOLID measure. `measure_surface_hausdorff`
-    # keeps the walls where two parts meet and calls them the object's surface
-    # (see coacd_solid_metrics's docstring); its number is still recorded so the
-    # two are comparable, but it does not decide anything.
-    import coacd_solid_metrics as CSM
-    solid, solid_err = None, None
-    try:
-        solid = CSM.measure_solid_coverage(obj, parts, surface_samples=8000,
-                                           vertex_samples=4000, seed=0)
-        nh = float(solid["symmetric_normalized"])
-    except ValueError as exc:
-        solid_err = str(exc)
-        nh = float("nan")
+    # ---- CoACD ladder: retry with a smaller producer threshold on a
+    # measurable FAIL, and stop immediately on NOT_ADJUDICABLE.
+    chosen, ladder_attempts = run_coacd_ladder(
+        COACD_PROFILES[coacd_profile]["ladder"],
+        lambda t: _run_one_coacd(t, obj, work, ycb_id, coacd_profile))
+    needs_route = (auto_route and coacd_profile == "standard"
+                   and (chosen["part_count"] == COACD_PROFILES["standard"]["max_convex_hull"]
+                        or all(a["status"] == "FAIL" for a in ladder_attempts)))
+    ratio = _thickness_ratio(work / "extracted" / ycb_id, obj) if needs_route else None
+    routing = route_after_ladder(auto_route, coacd_profile, chosen, ladder_attempts, ratio)
+    if routing["triggered"]:
+        target = routing["routed_to"]
+        routed, routed_attempts = run_coacd_ladder(
+            COACD_PROFILES[target]["ladder"],
+            lambda t: _run_one_coacd(t, obj, work, ycb_id, target))
+        ladder_attempts = ladder_attempts + routed_attempts
+        chosen = routed
+        routing["routed_part_count"] = routed["part_count"]
+        routing["routed_status"] = routed["status"]
+        print("  routing: %s -> %s (thickness_ratio=%s)"
+              % (routing["reason"], target, ratio), flush=True)
+    for attempt in ladder_attempts:
+        sym = (f"{attempt['nh']:.5f}" if attempt['solid'] is not None else "REFUSED")
+        print(f"  ladder t={attempt['threshold']:g} status={attempt['status']} "
+              f"parts={attempt['part_count']} sym={sym}", flush=True)
+    coacd_root = chosen["coacd_root"]
+    parts = chosen["parts"]
+    rec = chosen["rec"]
+    params_sha = chosen["params_sha"]
+    nh_old = chosen["normalized_hausdorff"]
+    nh = chosen["nh"]
+    solid = chosen["solid"]
+    solid_err = None if solid is not None else chosen["detail"]
+    haus = chosen["haus"]
+    ladder_path = work / "coacd" / ycb_id / "ladder.json"
+    ladder_path.parent.mkdir(parents=True, exist_ok=True)
+    ladder_path.write_text(json.dumps({"routing": routing, "attempts": [
+        {
+            "threshold": a["threshold"],
+            "status": a["status"],
+            "part_count": a["part_count"],
+            "params_sha": a["params_sha"],
+            "normalized_hausdorff": a["normalized_hausdorff"],
+            "under": a["under"],
+            "over": a["over"],
+            "detail": a["detail"],
+            "profile": a.get("profile", coacd_profile),
+        }
+        for a in ladder_attempts
+    ]}, ensure_ascii=False))
+    if chosen["status"] == "REPAIR_REFUSED":
+        # ladder.json above is the evidence; the asset itself is a rejection.
+        raise AssetRejected("COACD_REPAIR_REFUSED", chosen["detail"])
     print(f"  coacd: {len(parts)} parts, OLD surface-Hausdorff {nh_old:.5f}; "
           f"SOLID " + (f"under {solid['under_coverage_normalized']:.5f} over "
                        f"{solid['over_coverage_normalized']:.5f} sym {nh:.5f}"
@@ -339,7 +603,12 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
     mjcf = build_mjcf(name, work / "mjcf" / ycb_id, obj, parts, facts, tex)
     world = world_wrap(mjcf, work / "mjcf" / ycb_id / f"{name}_world.xml",
                        z0=float(-facts["bounds"][0][2]) + 0.02)
-    model = mujoco.MjModel.from_xml_path(str(world))
+    try:
+        model = mujoco.MjModel.from_xml_path(str(world))
+    except ValueError as exc:
+        if "mesh volume is too small" in str(exc):
+            raise AssetRejected("MJCF_DEGENERATE_PART", str(exc))
+        raise
     bid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, name)
     mass = float(model.body_mass[bid])
     inertia = [float(x) for x in model.body_inertia[bid]]
@@ -380,19 +649,7 @@ def ingest_one(tgz: Path, work: Path, registry: AR.AssetRegistry,
             source_circumradius=AG.invariant_scale(AR._load_vertices(str(obj))),
             compiled_circumradius=AG.invariant_scale(
                 compiled_mesh_verts(model, f"{name}_vis")))),
-        ("coacd", lambda: (
-            AG.check_coacd(nh, len(parts), all(p["convex"] for p in rec["parts"]),
-                           under_coverage=solid["under_coverage_normalized"],
-                           over_coverage=solid["over_coverage_normalized"],
-                           measurement="solid_over_under_coverage_v1")
-            if solid else
-            GateResult(gate="coacd", passed=False,
-                       measured={"measurement": "REFUSED", "part_count": len(parts),
-                                 "old_surface_hausdorff": nh_old},
-                       threshold=frozen_gate_threshold(
-                           {"containment_floor": CSM.MIN_CONTAINMENT_AGREEMENT}),
-                       detail=("fidelity could not be measured: " + solid_err +
-                               " -- this is 'not adjudicable', NOT 'the asset is bad'")))),
+        ("coacd", lambda: chosen["gate"]),
         ("collision", lambda: AG.check_collision(
             model, contacts_seen=settle["contacts_seen"],
             max_penetration=settle["max_penetration"],
@@ -471,6 +728,12 @@ def main():
     )
     ap.add_argument("--out", required=True)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--coacd-profile", choices=tuple(COACD_PROFILES),
+                    default="standard",
+                    help="producer threshold ladder + hull cap (default: standard)")
+    ap.add_argument("--auto-route", action="store_true",
+                    help="if the standard ladder hits the hull cap or exhausts, "
+                         "re-run once in thin_wall or complex_rigid")
     a = ap.parse_args()
 
     work = Path(a.work).expanduser().resolve(); work.mkdir(parents=True, exist_ok=True)
@@ -482,19 +745,34 @@ def main():
         tgzs = tgzs[:a.limit]
     man = SourceIngestManifest(source="ycb")
     failures = []
+    rejections = []
     for t in tgzs:
         sha = sha256_file(str(t))
         try:
-            asset = ingest_one(t, work, reg, identity_ledger, sha)
+            asset = ingest_one(t, work, reg, identity_ledger, sha,
+                               coacd_profile=a.coacd_profile,
+                               auto_route=a.auto_route)
             man.assets[asset.name] = asset
+        except AssetRejected as exc:
+            print(f"  !! {t.name}: {exc.reason_code}: {exc.detail}", flush=True)
+            rejections.append({"archive": t.name, "reason_code": exc.reason_code,
+                               "detail": exc.detail})
         except Exception as exc:                                   # noqa: BLE001
             print(f"  !! {t.name}: {type(exc).__name__}: {exc}", flush=True)
             failures.append((t.name, f"{type(exc).__name__}: {exc}"))
     reg.save()
     print(f"identity ledger: {identity_path}")
-    man.notes = json.dumps({"failures": failures}, ensure_ascii=False)
+    ladder_notes = {}
+    for t in tgzs:
+        ycb_id = t.name.replace("_google_16k.tgz", "")
+        ladder_file = work / "coacd" / ycb_id / "ladder.json"
+        if ladder_file.exists():
+            ladder_notes[f"ycb_{ycb_id}"] = json.loads(ladder_file.read_text())
+    man.notes = json.dumps({"failures": failures, "rejections": rejections,
+                            "coacd_ladder": ladder_notes},
+                           ensure_ascii=False)
     man.to_json(a.out)
-    print(f"\ningested {len(man.assets)} / {len(tgzs)};  failures: {len(failures)}")
+    print(f"\ningested {len(man.assets)} / {len(tgzs)};  failures: {len(failures)};  rejected: {len(rejections)}")
     for n, a2 in man.assets.items():
         bad = ([f"MISSING:{g}" for g in REQUIRED_CPU_GATES if g not in a2.gates]
                + [g for g, r in a2.gates.items() if not r.passed])

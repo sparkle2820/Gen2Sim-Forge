@@ -44,6 +44,10 @@ ENTRYPOINT_DIRS = (
     os.path.join("legacy", "turbovla", "probes"),
 )
 
+# Standalone packages keep their namespace; whole-repository scans include them
+# without injecting their internal module names into the legacy flat surface.
+PACKAGE_DIRS = ("workflow",)
+
 
 def module_dirs() -> list[str]:
     root = os.path.dirname(os.path.abspath(__file__))
@@ -105,7 +109,9 @@ def all_python_files() -> list[str]:
     here". The index needs the second, or a launcher can be added and no check
     notices.
     """
-    return all_module_files() + _files_in(entrypoint_dirs())
+    root = os.path.dirname(os.path.abspath(__file__))
+    packages = [os.path.join(root, name) for name in PACKAGE_DIRS]
+    return all_module_files() + _files_in(entrypoint_dirs()) + _files_in(packages)
 
 
 def _files_in(dirs: list[str]) -> list[str]:

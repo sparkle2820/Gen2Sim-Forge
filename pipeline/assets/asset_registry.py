@@ -90,10 +90,15 @@ import hashlib
 import json
 import os
 import copy
+import sys
 from dataclasses import dataclass
 from typing import Any, Dict, Iterable, Mapping, Optional, Sequence
 
 import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+from _modpath import setup as _modpath_setup; _modpath_setup()
 
 from appearance_manifest import APPEARANCE_KINDS, AppearanceAssetManifest
 
@@ -247,61 +252,17 @@ def geometry_distance(a, b) -> float:
     return float(np.abs(_as_descriptor(a) - _as_descriptor(b)).max())
 
 
-#: Bumped when the meaning of a collision key changes.  The version goes INTO
-#: the hash input, so a v1 key and a v2 key for the same parts cannot collide --
-#: which matters because the two answer different questions and a silent match
-#: between them would be the hardest kind of wrong.
-COLLISION_HASH_VERSION = 2
-
-
 def collision_hash(part_paths: Iterable[str]) -> str:
-    """Identity of a collision decomposition, including how its parts are arranged.
+    """Identity of a collision decomposition.
 
     Deliberately separate from `geometry_hash`: one visual mesh has many valid
     CoACD decompositions, and they are NOT the same thing physically. Part order
     is sorted out so a reordered directory listing does not mint a new key.
-
-    v2, 2026-09-17.  v1 hashed only the sorted per-part `geometry_hash`es.  That
-    hash centres and rms-normalises its input, so **each part's own pose is
-    invisible to it**: move one part 5 cm away, rewrite its OBJ, and v1 returned
-    the same key for a different object.  Reported by the horizontal track
-    (PR #2, 2026-09-15) while checking collision identity on YCB.
-
-    v2 hashes two things together:
-
-      per-part shapes    the sorted `geometry_hash` of each part, as in v1 --
-                         this is what distinguishes two decompositions that
-                         occupy the same space but cut it differently;
-      the assembly       `geometry_hash` of every part's vertices concatenated,
-                         which is one point set and therefore invariant to a
-                         rigid motion or uniform scaling of the WHOLE assembly
-                         -- the invariance v1 was built for -- while changing as
-                         soon as any part moves OR rotates relative to the rest.
-
-    Both are needed.  The assembly term alone cannot tell one part from two
-    parts that together fill the same volume; the per-part term alone is what
-    was wrong.
-
-    Known limit, stated rather than left to be discovered: `geometry_descriptor`
-    weights by vertex count, so a part tessellated much more finely than its
-    neighbours dominates the assembly term.  That is a property of the
-    descriptor, not of this function, and it is the same weighting
-    `geometry_hash` has always had.
     """
-    paths = list(part_paths)
-    if not paths:
+    parts = sorted(geometry_hash(p) for p in part_paths)
+    if not parts:
         raise ValueError("collision_hash needs at least one part")
-    parts = sorted(geometry_hash(p) for p in paths)
-    assembly = geometry_hash(np.concatenate([_as_vertices(p) for p in paths]))
-    payload = "|".join([f"v{COLLISION_HASH_VERSION}", *parts, assembly])
-    return hashlib.sha256(payload.encode()).hexdigest()[:16]
-
-
-def _as_vertices(path_or_vertices) -> np.ndarray:
-    """Vertices of a part, whether it arrived as a path or as an array."""
-    if isinstance(path_or_vertices, (str, os.PathLike)):
-        return _load_vertices(str(path_or_vertices))
-    return np.asarray(path_or_vertices, dtype=np.float64)
+    return hashlib.sha256("|".join(parts).encode()).hexdigest()[:16]
 
 
 def _canonical_float_list(values, digits: int = 9) -> list[float]:
@@ -1313,6 +1274,7 @@ def record_ingested_asset_identity(
     object_id_namespace: Optional[str] = None,
     canonical_object_id: Optional[str] = None,
     source_object_id: Optional[str] = None,
+    object_id_alias_of: Optional[str] = None,
 ) -> list[IdentityVerdict]:
     """Record one importer result in the unified identity ledger.
 
@@ -1321,6 +1283,11 @@ def record_ingested_asset_identity(
     A collision scheme and its CoACD derivation are separate claims: the former
     may be shared by multiple visual families, while the latter remains tied to
     the visual input that produced it.
+
+    ``object_id_alias_of`` is the caller's explicit acknowledgement that a new
+    canonical id is really the SAME object as one already in this geometry
+    family. Without it the ledger refuses the second id (fail closed); with it,
+    the id is recorded as an alias instead of a second asset.
     """
     obj = {
         "record_id": f"{record_prefix}:object",
@@ -1334,6 +1301,7 @@ def record_ingested_asset_identity(
         ("object_id_namespace", object_id_namespace),
         ("canonical_object_id", canonical_object_id),
         ("source_object_id", source_object_id),
+        ("object_id_alias_of", object_id_alias_of),
     ):
         if value is not None:
             obj[key] = value
