@@ -97,7 +97,7 @@ OVERRIDES: dict = {
     # or imports. No in-repo reference can exist, so the evidence cannot ever
     # agree; there is nothing to point at and no doc that would make it true.
     "sitecustomize.py": ("tool", "imported by CPython at startup, not by code"),
-    "materialize_rgb.py": ("library", "external replay consumers import workflow.materialize_rgb.materialize; see docs/gen2sim-production.md"),
+    "materialize_rgb.py": ("library", "external replay consumers import workflow.materialize_rgb.materialize; see pipeline/workflow/materialize_rgb.py"),
 }
 
 

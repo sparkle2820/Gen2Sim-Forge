@@ -41,8 +41,8 @@ their role reads as — see `legacy/README.md`.
 | `stage1a_conditioning.py` | library | imported by 4 |
 | `stage1a_controls.py` | library | imported by 1 |
 | `stage1a_gs_r0.py` | library | imported by 3 |
+| `stage1a_package.py` | tool | named in a doc or runner |
 | `stage1b_texturing.py` | tool | named in a doc or runner |
-| `stage1a_package.py` | one-off | runnable, nothing refers to it |
 
 ## `assets/`
 
@@ -82,8 +82,8 @@ their role reads as — see `legacy/README.md`.
 | `textured_mesh_adapter.py` | library | imported by 1 |
 | `thin_wall_metrics.py` | library | imported by 2 |
 | `verify_ycb_mjwarp.py` | library | imported by 2 |
-| `ingest_gso.py` | one-off | runnable, nothing refers to it |
-| `make_libero_inventory.py` | one-off | runnable, nothing refers to it |
+| `ingest_gso.py` | tool | named in a doc or runner |
+| `make_libero_inventory.py` | tool | named in a doc or runner |
 
 ## `corpus/`
 
@@ -157,11 +157,11 @@ their role reads as — see `legacy/README.md`.
 |---|---|---|
 | `gen_asset_swap.py` | library | imported by 1 |
 | `summarize_solver_fidelity.py` | library | imported by 1 |
+| `artifact_size_study.py` | tool | named in a doc or runner |
+| `batch_asset_pipeline.py` | tool | named in a doc or runner |
 | `eval_warp_warp_cpu.py` | tool | named in a doc or runner |
-| `artifact_size_study.py` | one-off | runnable, nothing refers to it |
-| `batch_asset_pipeline.py` | one-off | runnable, nothing refers to it |
-| `family_physics_check.py` | one-off | runnable, nothing refers to it |
-| `geometry_gate_family.py` | one-off | runnable, nothing refers to it |
+| `family_physics_check.py` | tool | named in a doc or runner |
+| `geometry_gate_family.py` | tool | named in a doc or runner |
 
 ## `experiments/preflight/`
 
@@ -248,15 +248,15 @@ their role reads as — see `legacy/README.md`.
 | `diagnose_cpu_mjwarp_trajectory.py` | library | imported by 1 |
 | `audit_observation_parity.py` | tool | named in a doc or runner |
 | `check_pipeline_health.py` | tool | named in a doc or runner |
+| `check_reward_agreement.py` | tool | named in a doc or runner |
+| `measure_gpu_reward_coverage.py` | tool | named in a doc or runner |
 | `audit_renderer_fidelity.py` | one-off | runnable, nothing refers to it |
 | `audit_texture_uv_coverage.py` | one-off | runnable, nothing refers to it |
 | `bench_torque_osc_cpu_vs_mjwarp.py` | one-off | runnable, nothing refers to it |
-| `check_reward_agreement.py` | one-off | runnable, nothing refers to it |
 | `compare_three_renderers.py` | one-off | runnable, nothing refers to it |
 | `diagnose_mjwarp_batch_consistency.py` | one-off | runnable, nothing refers to it |
 | `diagnose_observation_action_gap.py` | one-off | runnable, nothing refers to it |
 | `diagnose_render_gap.py` | one-off | runnable, nothing refers to it |
-| `measure_gpu_reward_coverage.py` | one-off | runnable, nothing refers to it |
 | `measure_render_mae.py` | one-off | runnable, nothing refers to it |
 | `measure_source_overlap.py` | one-off | runnable, nothing refers to it |
 | `probe_logprob_sensitivity.py` | one-off | runnable, nothing refers to it |
@@ -292,7 +292,7 @@ their role reads as — see `legacy/README.md`.
 | `job.py` | library | imported by 8 |
 | `learning_nodes.py` | library | imported by 2 |
 | `libero_source.py` | library | imported by 1 |
-| `materialize_rgb.py` | library | override: external replay consumers import workflow.materialize_rgb.materialize; see docs/gen2sim-production.md |
+| `materialize_rgb.py` | library | override: external replay consumers import workflow.materialize_rgb.materialize; see pipeline/workflow/materialize_rgb.py |
 | `mesh_nodes.py` | library | imported by 5 |
 | `nodes.py` | library | imported by 16 |
 | `oft_output_projection.py` | library | imported by 1 |
@@ -323,8 +323,8 @@ their role reads as — see `legacy/README.md`.
 | role | count |
 |---|---:|
 | library | 152 |
-| tool | 23 |
-| one-off | 47 |
+| tool | 32 |
+| one-off | 38 |
 
 | directory | modules |
 |---|---:|
