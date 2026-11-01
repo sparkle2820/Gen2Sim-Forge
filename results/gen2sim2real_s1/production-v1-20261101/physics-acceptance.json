@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "scope": "M03 scene-instance sourced physics v1 at existing geometry scale",
+  "cases": [
+    {
+      "profile": "benchmark_controlled",
+      "mass_kg": 0.0164630040816,
+      "asset_mass_fact": "unknown",
+      "mass_source": "benchmark_inherited",
+      "inertia_source": "benchmark_inherited",
+      "native_control_steps": 8,
+      "physics_substeps": 16,
+      "predicate_disagreements": 0,
+      "geometry_and_Gaussian_members_unchanged": 32
+    },
+    {
+      "profile": "asset_prior",
+      "mass_kg": 0.2,
+      "asset_mass_fact": "unknown",
+      "mass_source": "task_declared",
+      "inertia_source": "class_prior",
+      "native_control_steps": 8,
+      "physics_substeps": 16,
+      "predicate_disagreements": 0,
+      "geometry_and_Gaussian_members_unchanged": 32
+    }
+  ],
+  "default_XML_and_physics_exact": true,
+  "original_task_and_semantics_exact": true,
+  "source_asset_facts_preserved": true,
+  "wall_s": 15.079167682000843,
+  "new_VLA_queries": 0,
+  "new_policy_optimizer_updates": 0,
+  "new_Gaussian_fits": 0,
+  "new_API_calls": 0,
+  "new_GPU_jobs": 0,
+  "new_command_controls": 16,
+  "new_wait_controls": 20,
+  "new_standalone_physics_substeps": 32,
+  "test_prior": "0.2kg is a synthetic task-declared interface fixture; original asset mass remains unknown",
+  "unmeasured": "Full-task success under the new prior, GPU/MJWarp robot main experiment, generated-geometry training benefit and physical transfer",
+  "workflow_regression": "169 passed,1 skipped,3 warnings"
+}

@@ -1,21 +1,27 @@
-# Composable generated-scene workflows
+# Gen2Sim2Real workflow package
 
-The batch core composes imported user meshes and scenes, bounded procedural assets, collision processing, calibrated video, Gaussian appearance, native MuJoCo checks and LIBERO input consumers through typed artifacts and persistent workspaces.
+The independent batch core composes configured producers, imported assets/media, collision processing, controlled cameras, Gaussian appearance, complete scenes and real consumers. ConvexWarp-MJ is the repository name. ComfyUI is an optional frontend.
 
-From the repository root, use `PYTHONPATH=pipeline python -m workflow nodes` to list the 17 core operations, then `PYTHONPATH=pipeline python -m workflow validate workflow.json` or `PYTHONPATH=pipeline python -m workflow run workflow.json --workspace runs/example`.
+From the repository root:
 
-The camera-observation and collision-proxy extension registries add `render_textured_observations` and `simplify_textured_collision`, for 19 operations in the composed scene-admission entry point. Callers compose those shipped registries as follows:
-
-```python
-from workflow.nodes import registry
-from workflow.asset_observation_nodes import registry as cameras
-from collision_proxy import registry as proxies
-
-operations = {**registry(), **cameras(), **proxies()}
+```bash
+python gen2sim.py nodes
+python gen2sim.py validate workflow.json
+python gen2sim.py run workflow.json --workspace run/example
+python gen2sim.py validate-job job.json
+python gen2sim.py run-job job.json --workspace run/job
 ```
 
-The scene packet binds source identity, units, transforms, visual/collision geometry, initial state and task semantics. Model outputs and external scanned assets retain their own source records and evaluation denominators. Scene import and physics diagnostics, Gaussian appearance, training inputs and complete policy episodes carry distinct acceptance records.
+The optional I/O overlay is `pipeline/requirements-workflow-io.txt`. Installed scene/policy/Gaussian runtime profiles select MuJoCo, LIBERO, Torch/gsplat/CUDA and Blender; source/runtime versions must agree. Remote LXC Hugging Face downloads use only `HF_ENDPOINT=https://hf-mirror.com`. Weights, user data, credentials and runtime bindings are external resources. Paid producer creation uses the configured central budget ledger.
 
-Use the existing project environment with Python 3.10, MuJoCo 3.13 and the dependencies required by each selected consumer. Gaussian execution uses CUDA, PyTorch and gsplat; calibrated-video tests consume an existing FFmpeg executable through `GEN2SIM_TEST_FFMPEG`. `PYTHONPATH=pipeline python -m pytest pipeline/workflow` runs the workflow regression suite.
+Current core/composed registries contain32/35operations. Existing asset pipelines and v3 identity/H1 components retain their accepted scope. Configure a new input through the shared Job/submission interfaces; retain each item outcome, including unsuccessful tasks. Fixed-budget camera comparisons are archived research evidence, reused by the production workflow.
 
-The shared asset contract uses gate-suite v3 and `canonical-ast-v1`, with exact compatible v1/v2 stamp pairs. H1 adapters provide object aliases, structured rejection reasons, collision producer profiles, portable wall-thickness routing and probe-camera framing. The verifier accepts `--nconmax-per-world` and `--njmax-per-world`, records cumulative per-world overflow masks and refuses overflowing simulation runs.
+- `asset_metadata.schema_document`/`validate_card`: per-field physical/semantic sources, unknowns, representation identity and scene-instance values. Asset facts and effective scene physics have separate owners.
+- `configure_scene_physics`: connected SceneBundle to SceneBundle; default `benchmark_controlled` preserves original dynamics, opt-in `asset_prior` applies sourced mass/COM/central inertia/friction at the existing geometry scale. Override input uses typed property records. Declared mass is preserved; COM/tensors follow source normalization and the binding transform. Inertia fallback is an explicit original-distribution prior. Friction is a geom tuple; condim and pair mixing remain the original model's rules.
+- `capture_scene_annotations`: actual synchronized target-only RGB/visible boxes/masks/depth/poses and command/state records. Native geometry and Gaussian expected-depth roles are distinct. Cached render transforms and integration state have separate phases.
+- `export_policy_supervision`: original three parameters plus optional paired `scene_annotations`/`family_splits`. Exact trajectory/task/control/backend/RGB binds labels; original teacher, command sources, outcomes and roles remain intact. Caller-declared family groups keep disjoint roles.
+- `ActionChunkReader`: shared by the OFT feature consumer; raw RGB,8Dproprio,8x7commands and valid masks by default. Optional labels align to that raw raster, including boxes/K. Missing labels are ignored. Legacy absolute RGB and current relative packet references remain supported.
+
+Typed scene diagnostics, full policy evaluations, data eligibility, optimizer/checkpoint evidence, robot MJWarp experiments and real transfer have their own records. CPU regression does not establish GPU/MJWarp robot-main experiments or deployment. No per-asset repair-to-success loop is part of production completion.
+
+[Frozen engineering scope and acceptance](../../results/gen2sim2real_s1/production-v1-20261101/README.md). Sources: [physics configure](physics_profiles.py), [asset metadata](asset_metadata.py), [annotation capture](scene_annotations.py), [label association](annotation_bridge.py), [data reader](data_bridge.py), [feature/head consumers](learning_worker.py), [execution](engine.py), [Job](job.py), [submission](submission.py), [ready queue](ready_queue.py).

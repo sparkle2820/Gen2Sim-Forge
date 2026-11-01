@@ -238,6 +238,8 @@ def decompose_textured_mesh(parameters: dict, inputs: dict[str, Artifact], conte
                 collision_attempts=attempts,
                 collision_runtime=_coacd_identity(parameters,context.base),
                 source_asset_identity=record.get('source'))
+    from .asset_metadata import carry_card
+    carry_card(source.root,context.output,record)
     write_json(context.output/'mesh.json',record)
     return Artifact('TexturedCollisionAsset',context.output,source.allowed_uses)
 
@@ -300,6 +302,8 @@ def import_textured_mesh(parameters: dict, inputs: dict[str, Artifact], context:
             'collision_derivative':collision,
             'acceptance':'Texture-preserving import and conditional collision input; convex decomposition and scene binding are separate consumers',
             'implementation':_identity(parameters,context.base)}
+    from .asset_metadata import write_import_card
+    write_import_card(record,context.output)
     write_json(context.output/'mesh.json',record)
     return Artifact('TexturedMeshAsset',context.output,tuple(document['allowed_uses']))
 

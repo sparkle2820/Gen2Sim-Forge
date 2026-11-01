@@ -55,14 +55,19 @@ def render(parameters: dict, inputs: dict, context: Context) -> Artifact:
         raise WorkflowError("Invalid metric mesh bounds")
     center = bounds.mean(axis=0)
     diagonal = float(np.linalg.norm(bounds[1]-bounds[0]))
-    root = ET.Element("mujoco", model="generated_textured_asset")
+    textured = record.get('schema') == 'gen2sim_textured_mesh_asset_v1'
+    if not textured and record.get('schema') != 'gen2sim_mesh_asset_v1':
+        raise WorkflowError('Known-camera rendering requires a textured or declared solid-colour mesh')
+    visual_path = source.root/('visual.msh' if textured else 'visual.obj')
+    root = ET.Element("mujoco", model="generated_asset")
     ET.SubElement(root, "compiler", angle="degree")
     assets = ET.SubElement(root, "asset")
-    ET.SubElement(assets, "mesh", name="visual", file=str(source.root/"visual.msh"))
-    ET.SubElement(assets, "texture", name="base", type="2d",
-                  file=str(source.root/record["base_color"]))
-    ET.SubElement(assets, "material", name="mat", texture="base",
-                  texuniform="false", rgba="1 1 1 1")
+    ET.SubElement(assets, "mesh", name="visual", file=str(visual_path))
+    if textured:
+        ET.SubElement(assets, "texture", name="base", type="2d", file=str(source.root/record["base_color"]))
+        ET.SubElement(assets, "material", name="mat", texture="base", texuniform="false", rgba="1 1 1 1")
+    else:
+        ET.SubElement(assets, "material", name="mat", rgba=' '.join(str(x) for x in record['rgba']))
     world = ET.SubElement(root, "worldbody")
     ET.SubElement(world, "light", pos="0 0 1", diffuse="0.8 0.8 0.8", ambient="0.4 0.4 0.4")
     ET.SubElement(world, "geom", name="visual", type="mesh", mesh="visual",
@@ -123,22 +128,28 @@ def render(parameters: dict, inputs: dict, context: Context) -> Artifact:
         if any(np.allclose(a["T_world_camera"], b["T_world_camera"], atol=1e-6) for b in held):
             raise WorkflowError("Held-out camera overlaps training camera")
     document = {"schema": "gen2sim_calibrated_observations_v1",
-                "scheme": "textured_generated_mesh_multi_elevation",
+                "scheme": "textured_generated_mesh_multi_elevation" if textured else "solid_generated_mesh_multi_elevation",
                 "kind": "generated_asset_known_camera_render",
                 "mesh_sha256": source_identity(record), "calibrated_bounds_m": bounds.tolist(),
                 "background_srgb": [0., 0., 0.], "units": "m", "frame": "asset local, +Z up",
-                "source_visual_sha256": sha256(source.root/"visual.msh"),
+                "source_visual_sha256": sha256(visual_path),
                 "train": train, "heldout": held, "files": identities,
                 "allowed_uses": list(source.allowed_uses),
                 "auxiliary_input": "Known MuJoCo mesh-render cameras, native segmentation and metric mesh bounds; native asset rendering, not video-model efficacy"}
+    from .gaussian_metadata import snapshot_mesh_properties
+    snapshot_mesh_properties(source.root,record,document)
     write_json(context.output/"observations.json", document)
     write_json(context.output/"render-contract.json",
                {"status": "PASS", "train": 24, "heldout": 8, "metric_diagonal_m": diagonal,
-                "visual_bounds_m": bounds.tolist(), "source_texture_sha256": sha256(source.root/record["base_color"]),
-                "checks": geometry_checks, "visual_colour": "original base-color texture"})
+                "visual_bounds_m": bounds.tolist(),
+                "source_texture_sha256": sha256(source.root/record["base_color"]) if textured else None,
+                "source_rgba": None if textured else record['rgba'],
+                "checks": geometry_checks, "visual_colour": "original base-color texture" if textured else "declared solid RGBA"})
     return Artifact("CalibratedObservations", context.output, source.allowed_uses)
 
 
 def registry():
     return {"render_textured_observations": NodeType({"mesh": "TexturedMeshAsset"},
+            "CalibratedObservations", render, _parameters),
+            "render_mesh_observations": NodeType({"mesh": "MeshAsset"},
             "CalibratedObservations", render, _parameters)}

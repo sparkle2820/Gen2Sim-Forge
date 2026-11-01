@@ -1,0 +1,15 @@
+{
+  "schema": "gen2sim_oft_runtime_v1",
+  "base_ref": "moojink/openvla-7b-oft-finetuned-libero-10@95220f9a3421a7ff12d4218e73d09ade830fa9a3",
+  "unnorm_key": "libero_10_no_noops",
+  "image_transform": "libero_rot180",
+  "host": "local",
+  "device_index": 0,
+  "python": "/REPLACE/python",
+  "checkpoint_dir": "/REPLACE/checkpoint_dir",
+  "hf_metadata": "/REPLACE/hf_metadata",
+  "openvla_root": "/REPLACE/openvla_root",
+  "libero_root": "/REPLACE/libero_root",
+  "pipeline_root": "/REPLACE/pipeline_root",
+  "observation_schedule": "explicit"
+}

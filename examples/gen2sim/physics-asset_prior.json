@@ -1,0 +1,61 @@
+{
+  "schema": "gen2sim_workflow_v1",
+  "use": "physics_diagnostic",
+  "nodes": [
+    {
+      "id": "source",
+      "op": "import_bundle",
+      "inputs": {},
+      "parameters": {
+        "source": "/REPLACE/scene/bundle.json"
+      }
+    },
+    {
+      "id": "scene",
+      "op": "configure_scene_physics",
+      "inputs": {
+        "bundle": "source"
+      },
+      "parameters": {
+        "slot": "porcelain_mug_1",
+        "profile": "asset_prior",
+        "properties": {
+          "mass": {
+            "value": 0.2,
+            "unit": "kg",
+            "frame": null,
+            "source_kind": "task_declared",
+            "status": "controlled_assumption",
+            "evidence": [
+              "Synthetic0.2kg interface-test configuration, not a real-object measurement"
+            ],
+            "assumptions": [],
+            "uncertainty": {
+              "state": "not_quantified"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "physics",
+      "op": "check_mujoco",
+      "inputs": {
+        "bundle": "scene"
+      },
+      "parameters": {
+        "physics_substeps": 16
+      }
+    },
+    {
+      "id": "inputs",
+      "op": "check_libero",
+      "inputs": {
+        "bundle": "scene"
+      },
+      "parameters": {
+        "control_steps": 8
+      }
+    }
+  ]
+}

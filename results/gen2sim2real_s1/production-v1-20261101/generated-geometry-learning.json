@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "core_operations": 30,
+  "composed_operations": 33,
+  "source_type": "pose_feedback_proposal_rollout",
+  "fixed_gain": 1.0,
+  "source_demos": [
+    0,
+    1
+  ],
+  "proposal_successes": 6,
+  "proposal_episodes": 6,
+  "new_base_rollouts": 0,
+  "same_R046_scenes_actions_initial_states": true,
+  "model_loads_for_collection": 0,
+  "new_full_episodes": 12,
+  "new_controls": 3874,
+  "new_video_frames": 4126,
+  "new_windows": 261,
+  "new_valid_commands": 2071,
+  "new_full_head_updates": 60,
+  "trained_heads": 3,
+  "tests": {
+    "passed": 93,
+    "skipped": 4
+  },
+  "new_API_calls": 0,
+  "default_policy": "frozen",
+  "runtime": "Native CPU MuJoCo3.13; configured CUDA Gaussian/policy/head consumers; robot MJWarp and real deployment separate",
+  "reference_scope": "Recorded pre-action end-effector reference, simulation proprioception; public source may overlap model pretraining",
+  "feedback_matrix_oracle_max_abs": 2.706168622523819e-16,
+  "gpu_slot_hours": 0.3614643604821256,
+  "gpu_slot_scope": "Sum of per-job elapsed time reserving one configured GPU; includes CPU simulation/loading and is not GPU-active utilization integral",
+  "wall_s_longest_job": 492.09754668200003,
+  "experimental_units": "One familiar task, two fixed demonstrations, two generated scene instances and one native reference",
+  "private_archive_record": "feedback-source-20261029/evidence/acceptance.json",
+  "private_archive_record_sha256": "d62927b2c9425cf03bb86c3f3c3c39f2c236fc5f3ce1edfa4031ce9a915a6e0c"
+}

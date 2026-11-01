@@ -88,6 +88,8 @@ def import_mesh(parameters: dict, inputs: dict[str, Artifact], context: Context)
               'raw_bounds':raw_bounds.tolist(),'bounds':mesh.bounds.tolist(),
               'preprocessing':'solid-colour UV/normal seam welding at 8 decimal metre digits; rigid transform and explicit uniform scale',
               'runtime':{'trimesh':trimesh.__version__}}
+    from .asset_metadata import write_import_card
+    write_import_card(record,context.output)
     write_json(context.output/'mesh.json',record)
     return Artifact('MeshAsset',context.output,tuple(document['allowed_uses']))
 
@@ -137,6 +139,8 @@ def decompose_mesh(parameters: dict, inputs: dict[str, Artifact], context: Conte
                      repair_numerical_convexity=True)
     record.update(schema='gen2sim_collision_asset_v1',coacd=result,
                   collision_runtime=_coacd_identity(parameters,context.base))
+    from .asset_metadata import carry_card
+    carry_card(source.root,context.output,record)
     write_json(context.output/'mesh.json',record)
     return Artifact('CollisionAsset',context.output,source.allowed_uses)
 
@@ -337,6 +341,9 @@ def _bind_mesh_impl(parameters: dict, inputs: dict[str, Artifact], context: Cont
     mujoco.mj_getState(fitted,data,integration,flag)
     np.savez(state_path,integration=integration,qacc=data.qacc,qpos=data.qpos)
     document['diagnostic_initial_state']='Source post-settle generalized state with variant-derived acceleration; LIBERO consumer independently settles the same bank entry'
+    from .asset_metadata import write_bound_card,FILENAME
+    write_bound_card(asset.root,context.output,mesh_record,binding,fitted,body_id)
+    document['asset_metadata']=FILENAME
     write_json(directory/'geometry.json',mesh_record)
     document['files']={p.relative_to(context.output).as_posix():{'bytes':p.stat().st_size,'sha256':sha256(p)}
                        for p in sorted(context.output.rglob('*')) if p.is_file() and p.name != 'bundle.json'}

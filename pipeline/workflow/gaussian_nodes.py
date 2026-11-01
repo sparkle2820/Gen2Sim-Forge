@@ -31,6 +31,8 @@ def source_document(path: Path, use: str | None = None) -> dict:
         raise WorkflowError('Expected calibrated metre OpenGL video source')
     if use is not None and use not in document.get('allowed_uses',[]):
         raise WorkflowError(f'Source use is not admitted: {use}')
+    from .gaussian_metadata import check_observation_properties
+    check_observation_properties(document)
     for name,identity in document['files'].items():
         p=member(path.parent,name)
         if not p.is_file() or p.stat().st_size!=identity['bytes'] or sha256(p)!=identity['sha256']:
@@ -139,7 +141,7 @@ def fit_parameters(value: dict) -> None:
 
 def worker_environment() -> dict:
     return dict(os.environ,PYTHONPATH=str(Path(__file__).resolve().parents[1]),
-                PYTHONDONTWRITEBYTECODE='1',CUDA_VISIBLE_DEVICES='0',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
+                PYTHONDONTWRITEBYTECODE='1',CUDA_VISIBLE_DEVICES=os.environ.get('CUDA_VISIBLE_DEVICES','0'),OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
 
 
 def gpu_identity(parameters: dict, base: Path) -> object:
@@ -161,10 +163,14 @@ def run_worker(python: str, mode: str, request: dict, output: Path, timeout: int
 
 def fit_gaussian(parameters: dict, inputs: dict[str, Artifact], context: Context) -> Artifact:
     source=inputs['observations']
+    from .gaussian_metadata import check_observation_properties
+    check_observation_properties(read_json(source.root/'observations.json'))
     run_worker(parameters['python'],'fit',{'observations':str(source.root),'output':str(context.output),
                                           'parameters':parameters},context.output,600)
     record=read_json(context.output/'fit.json')
     if record['status']!='PASS':raise WorkflowError('Gaussian fit contract failed')
+    from .gaussian_metadata import write_gaussian_card
+    write_gaussian_card(source.root,context.output,record)
     return Artifact('GaussianAsset',context.output,source.allowed_uses)
 
 
@@ -208,6 +214,10 @@ def attach_gaussian(parameters: dict, inputs: dict[str, Artifact], context: Cont
                     'frame':'bound body local; scale/rotation/translation baked into Gaussian arrays',
                     'colour':'direct_linear_rgb; final scene preview uses explicit linear-to-sRGB conversion'},
                   allowed_uses=[u for u in source.allowed_uses if u in gaussian.allowed_uses])
+    from .gaussian_metadata import preserve_attached_provenance
+    preserve_attached_provenance(gaussian.root,context.output,document)
+    from .asset_metadata import refresh_bound_gaussian
+    refresh_bound_gaussian(context.output,document)
     document['files']={p.relative_to(context.output).as_posix():{'bytes':p.stat().st_size,'sha256':sha256(p)}
                        for p in context.output.rglob('*') if p.is_file() and p.name!='bundle.json'}
     write_json(context.output/'bundle.json',document)

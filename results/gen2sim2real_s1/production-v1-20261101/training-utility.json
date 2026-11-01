@@ -1,0 +1,24 @@
+{
+  "engineering_verdict": "PASS",
+  "research_verdict": "Small-sample observation-domain adaptation signal; Gaussian-specific and camera-augmentation advantages remain bounded by paired arm results",
+  "remote_episodes": 70,
+  "local_frozen_episodes_separate": 5,
+  "training_jobs": 12,
+  "optimizer_steps": 3600,
+  "raw_training_RGB_files": "4 full local NPZ files, all fixed SHA identities verified",
+  "source_predicate_and_horizon": "Original task BDDL/predicates match prior round; first original success or520 controls",
+  "production_default": "frozen source policy",
+  "new_experiment_repeats": 0,
+  "new_paid_API_requests": 0,
+  "checks": [
+    "Full RGB file SHA and lengths",
+    "Local paired-data checks,4800image identities",
+    "Independent aggregation of70outcomes",
+    "Remote32675step predicate/time/action checks",
+    "Remote34145decoded video frames",
+    "Remote4095query RGB pairs and8190image identities"
+  ],
+  "scope": "Native CPU MuJoCo physics plus CUDA VLA; one familiar task and native-geometry same-source Gaussian appearance; generated-geometry training and real transfer are independent scopes",
+  "private_archive_record": "training-utility-20261029/acceptance/verdict.json",
+  "private_archive_record_sha256": "710ddee53853cc96a84ed0fed05abdaaf8e07adc134b2673e950d862c73dd9d6"
+}

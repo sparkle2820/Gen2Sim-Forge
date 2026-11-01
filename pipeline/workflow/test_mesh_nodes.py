@@ -143,6 +143,14 @@ def test_real_coacd_and_slot_binding_preserve_mass(mesh_source,tmp_path,body_qua
     assert sha256(bound.root/'task.bddl')==sha256(scene/'task.bddl')
     assert len(value['asset_bindings'][0]['contact_geoms'])>=1
     assert value['asset_bindings'][0]['preserved_compiled_arrays']['body_inertia']==0
+    from workflow.asset_metadata import read_card
+    card=read_card(bound.root)
+    assert card['physical_properties']['mass']['status']=='unknown'
+    instance=card['scene_instances'][0]
+    assert instance['effective_physics']['mass']['source_kind']=='benchmark_inherited'
+    assert instance['effective_physics']['mass']['value']==float(result.body_mass[1])
+    np.testing.assert_array_equal(instance['effective_physics']['center_of_mass']['value'],result.body_ipos[1])
+    assert instance['effective_physics']['center_of_mass']['frame']=='body local'
     visual=trimesh.load(bound.root/'bound-asset/visual.obj',force='mesh')
     collision=trimesh.load(bound.root/'bound-asset/part_000.obj',force='mesh')
     np.testing.assert_allclose(visual.bounds,collision.bounds,atol=1e-6)

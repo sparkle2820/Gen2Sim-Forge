@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "scope": "M04 target-only synchronized label vertical slice",
+  "backends": [
+    "native_mujoco",
+    "gaussian_mixed"
+  ],
+  "frames_per_backend": 10,
+  "total_labelled_RGB": 20,
+  "cameras": 2,
+  "capture_controls": [
+    0,
+    8,
+    24,
+    48,
+    64
+  ],
+  "executed_controls_per_backend": 64,
+  "wait_controls_per_backend": 10,
+  "paired_qpos_qvel_ctrl_time_exact": true,
+  "paired_geometry_references_exact": true,
+  "native_RGB_initial_alignment_max_abs": 0,
+  "camera_and_asset_pose_max_abs": 2.220446049250313e-16,
+  "integrated_qpos_FK_vs_cached_render_target_position_max_abs_m": 1.0744288561348458e-05,
+  "render_pose_source": "verbatim render caches; integration timestamp separate, cached pose time unknown",
+  "independent_native_ray_samples": 320,
+  "independent_native_ray_max_depth_error_m": 9.500558539876636e-07,
+  "gaussian_ignore_pixels_total": 2524,
+  "all_outcomes_retained": true,
+  "full_episode_evaluation": false,
+  "original_horizon_controls": 520,
+  "new_VLA_queries": 0,
+  "new_API_calls": 0,
+  "new_Gaussian_fits": 0,
+  "new_optimizer_updates": 0,
+  "wall_s": 16.13865362300021,
+  "production_scope": "Explicit target slot,256px, LIBERO native/MuJoCo3.13 and attached gsplat; other objects form background; no full-scene class taxonomy or downstream training claim",
+  "workflow_tests": "152 passed,1 skipped,3 warnings",
+  "registry_operations": {
+    "core": 31,
+    "composed": 34
+  },
+  "private_archive_record": "scene-labels-20261101/evidence/acceptance.json",
+  "private_archive_record_sha256": "30b53d1f241f5259009ceecf30eab6ff0fd600dc71c2bc3e19a12fda570fc82c"
+}

@@ -86,6 +86,9 @@ def fit(request: dict) -> None:
     extension=backend()
     root=Path(request['observations']);out=Path(request['output']);parameters=request['parameters']
     obs=read_json(root/'observations.json')
+    observations_identity=sha256(root/'observations.json')
+    from .gaussian_metadata import fit_input_identity
+    numerical_input_identity=fit_input_identity(obs)
     rng=np.random.default_rng(parameters['seed']);torch.manual_seed(parameters['seed'])
     bounds=np.asarray(obs['calibrated_bounds_m']);diag=float(np.linalg.norm(bounds[1]-bounds[0]));n=parameters['points']
     initial=rng.uniform(bounds[0],bounds[1],size=(n,3)).astype(np.float32)
@@ -155,7 +158,9 @@ def fit(request: dict) -> None:
                          'foreground_psnr':float(-10*np.log10(max(fg,1e-15))),
                          'alpha_IoU_0p5':float((mask&pm).sum()/max(1,union.sum())),
                          'outside_alpha_fraction':float(aq[~mask].sum()/max(1e-12,aq.sum()))})
-    report={'status':'PASS','scheme':obs['scheme'],'source_kind':obs['kind'],'source_mesh_sha256':obs['mesh_sha256'],
+    report={'status':'PASS','scheme':obs['scheme'],'source_kind':obs['kind'],'source_mesh_sha256':obs.get('mesh_sha256'),
+            'observations_sha256':observations_identity,
+            'fit_input_sha256':numerical_input_identity,
             'points':n,'updates':parameters['updates'],'seed':parameters['seed'],'training_frames':len(obs['train']),
             'heldout_views':len(rows),'initial_numeric_identity':initial_identity,'training_order_sha256':sha256(out/'training-order.npy'),
             'initialization':'Seeded metric bounding volume; neutral colour; source geometry surface and depth excluded',

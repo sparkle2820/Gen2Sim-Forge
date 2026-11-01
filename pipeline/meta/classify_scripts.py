@@ -97,6 +97,7 @@ OVERRIDES: dict = {
     # or imports. No in-repo reference can exist, so the evidence cannot ever
     # agree; there is nothing to point at and no doc that would make it true.
     "sitecustomize.py": ("tool", "imported by CPython at startup, not by code"),
+    "materialize_rgb.py": ("library", "external replay consumers import workflow.materialize_rgb.materialize; see docs/gen2sim-production.md"),
 }
 
 
@@ -110,9 +111,9 @@ def _module_imports() -> dict:
         for node in ast.walk(tree):
             mods = []
             if isinstance(node, ast.ImportFrom) and node.module:
-                mods.append(node.module.split(".")[0])
+                mods.extend(node.module.split("."))
             if isinstance(node, ast.Import):
-                mods += [a.name.split(".")[0] for a in node.names]
+                mods += [part for a in node.names for part in a.name.split(".")]
             for m in mods:
                 imp[m].add(os.path.basename(path))
     return imp

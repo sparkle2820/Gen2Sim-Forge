@@ -20,6 +20,8 @@ def generated_document(path: Path, use: str | None = None) -> dict:
         raise WorkflowError('Explicit metric reference frame required')
     if use is not None and use not in doc.get('allowed_uses', []):
         raise WorkflowError('Generated source use is not admitted')
+    from .gaussian_metadata import check_observation_properties
+    check_observation_properties(doc)
     if (doc.get('training_alpha_source') != 'actual_frame_derived'
             or not doc.get('segmentation') or not doc.get('auxiliary_input')):
         raise WorkflowError('Actual-frame-derived alpha and calibration assistance must be explicit')
@@ -107,6 +109,8 @@ def fit_generated_gaussian(parameters: dict, inputs: dict, context: Context) -> 
     result = read_json(context.output / 'fit.json')
     if result.get('status') != 'PASS' or result.get('representation_scope') != 'generated_video_reconstruction_diagnostic':
         raise WorkflowError('Generated Gaussian provenance receipt differs')
+    from .gaussian_metadata import write_gaussian_card
+    write_gaussian_card(source.root,context.output,result,generated=True)
     return Artifact('GeneratedGaussianAsset', context.output, source.allowed_uses)
 
 

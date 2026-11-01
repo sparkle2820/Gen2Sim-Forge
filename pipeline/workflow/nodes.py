@@ -235,11 +235,23 @@ def check_libero(parameters: dict, inputs: dict[str, Artifact], context: Context
 
 
 def registry() -> dict[str, NodeType]:
+    from .physics_profiles import registry as physics_registry
+    from .annotation_nodes import registry as annotation_registry
     from .generated_nodes import generated_registry
     from .mesh_nodes import mesh_registry
     from .gaussian_nodes import gaussian_registry
     from .texture_nodes import texture_registry
+    from .consumer_nodes import registry as consumer_registry
+    from .proxy_selection import registry as selection_registry
+    from .learning_nodes import registry as learning_registry
+    from .proposal_nodes import registry as proposal_registry
     return {
+        **physics_registry(),
+        **annotation_registry(),
+        **selection_registry(),
+        **learning_registry(),
+        **proposal_registry(),
+        **consumer_registry(),
         **generated_registry(),
         **texture_registry(),
         **gaussian_registry(),

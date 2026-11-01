@@ -76,7 +76,9 @@ def find_module(filename: str) -> str:
     became a FileNotFoundError -- and, worse, a scan that walks a directory
     would silently cover fewer files instead of failing. Use this instead.
     """
-    for d in module_dirs():
+    root = os.path.dirname(os.path.abspath(__file__))
+    search = module_dirs() + [os.path.join(root, name) for name in PACKAGE_DIRS]
+    for d in search:
         candidate = os.path.join(d, filename)
         if os.path.isfile(candidate):
             return candidate

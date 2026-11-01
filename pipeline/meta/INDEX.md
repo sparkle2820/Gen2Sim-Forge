@@ -27,13 +27,13 @@ their role reads as — see `legacy/README.md`.
 |---|---|---|
 | `appearance_geometry_gate.py` | library | imported by 3 |
 | `appearance_gsplat_adapter.py` | library | imported by 5 |
-| `appearance_gsplat_artifact.py` | library | imported by 11 |
+| `appearance_gsplat_artifact.py` | library | imported by 12 |
 | `appearance_gsplat_ply.py` | library | imported by 2 |
-| `appearance_manifest.py` | library | imported by 12 |
+| `appearance_manifest.py` | library | imported by 13 |
 | `appearance_recorder.py` | library | imported by 2 |
-| `appearance_renderer.py` | library | imported by 11 |
+| `appearance_renderer.py` | library | imported by 12 |
 | `appearance_transforms.py` | library | imported by 5 |
-| `gsplat_renderer.py` | library | imported by 3 |
+| `gsplat_renderer.py` | library | imported by 4 |
 | `s0_gsplat_alignment.py` | library | imported by 1 |
 | `scene_composition.py` | library | imported by 1 |
 | `stage1a_asset_import.py` | library | imported by 3 |
@@ -41,8 +41,8 @@ their role reads as — see `legacy/README.md`.
 | `stage1a_conditioning.py` | library | imported by 4 |
 | `stage1a_controls.py` | library | imported by 1 |
 | `stage1a_gs_r0.py` | library | imported by 3 |
+| `stage1b_texturing.py` | tool | named in a doc or runner |
 | `stage1a_package.py` | one-off | runnable, nothing refers to it |
-| `stage1b_texturing.py` | one-off | runnable, nothing refers to it |
 
 ## `assets/`
 
@@ -239,7 +239,7 @@ their role reads as — see `legacy/README.md`.
 
 | module | role | evidence |
 |---|---|---|
-| `openvla_oft_policy.py` | library | imported by 3 |
+| `openvla_oft_policy.py` | library | imported by 4 |
 
 ## `probes/`
 
@@ -247,10 +247,10 @@ their role reads as — see `legacy/README.md`.
 |---|---|---|
 | `diagnose_cpu_mjwarp_trajectory.py` | library | imported by 1 |
 | `audit_observation_parity.py` | tool | named in a doc or runner |
+| `check_pipeline_health.py` | tool | named in a doc or runner |
 | `audit_renderer_fidelity.py` | one-off | runnable, nothing refers to it |
 | `audit_texture_uv_coverage.py` | one-off | runnable, nothing refers to it |
 | `bench_torque_osc_cpu_vs_mjwarp.py` | one-off | runnable, nothing refers to it |
-| `check_pipeline_health.py` | one-off | runnable, nothing refers to it |
 | `check_reward_agreement.py` | one-off | runnable, nothing refers to it |
 | `compare_three_renderers.py` | one-off | runnable, nothing refers to it |
 | `diagnose_mjwarp_batch_consistency.py` | one-off | runnable, nothing refers to it |
@@ -268,24 +268,63 @@ their role reads as — see `legacy/README.md`.
 
 | module | role | evidence |
 |---|---|---|
-| `__init__.py` | library | imported by 3 |
-| `asset_observation_nodes.py` | library | imported by 1 |
-| `engine.py` | library | imported by 9 |
-| `gaussian_nodes.py` | library | imported by 3 |
-| `generated_nodes.py` | library | imported by 2 |
-| `mesh_nodes.py` | library | imported by 2 |
-| `nodes.py` | library | imported by 4 |
+| `__init__.py` | library | imported by 25 |
+| `action_targets.py` | library | imported by 3 |
+| `annotation_bridge.py` | library | imported by 2 |
+| `annotation_nodes.py` | library | imported by 3 |
+| `asset_metadata.py` | library | imported by 11 |
+| `asset_observation_nodes.py` | library | imported by 4 |
+| `cad_plan.py` | library | imported by 2 |
+| `cad_producer.py` | library | imported by 2 |
+| `camera_conditions.py` | library | imported by 2 |
+| `command_sources.py` | library | imported by 4 |
+| `consumer_nodes.py` | library | imported by 6 |
+| `consumer_worker.py` | library | imported by 1 |
+| `data_bridge.py` | library | imported by 5 |
+| `engine.py` | library | imported by 65 |
+| `evaluation_contract.py` | library | imported by 7 |
+| `gaussian_metadata.py` | library | imported by 5 |
+| `gaussian_nodes.py` | library | imported by 6 |
+| `gaussian_observations.py` | library | imported by 3 |
+| `gaussian_worker.py` | library | imported by 2 |
+| `generated_nodes.py` | library | imported by 3 |
+| `image_schedule.py` | library | imported by 4 |
+| `job.py` | library | imported by 8 |
+| `learning_nodes.py` | library | imported by 2 |
+| `libero_source.py` | library | imported by 1 |
+| `materialize_rgb.py` | library | override: external replay consumers import workflow.materialize_rgb.materialize; see docs/gen2sim-production.md |
+| `mesh_nodes.py` | library | imported by 5 |
+| `nodes.py` | library | imported by 16 |
+| `oft_output_projection.py` | library | imported by 1 |
+| `oft_runtime.py` | library | imported by 3 |
+| `physics_profiles.py` | library | imported by 2 |
+| `policy_evaluation.py` | library | imported by 4 |
+| `policy_pool.py` | library | imported by 3 |
+| `pose_feedback.py` | library | imported by 2 |
+| `proposal_nodes.py` | library | imported by 3 |
+| `providers.py` | library | imported by 4 |
+| `proxy_selection.py` | library | imported by 2 |
+| `query_observations.py` | library | imported by 3 |
+| `queue_worker.py` | library | imported by 2 |
+| `ready_queue.py` | library | imported by 3 |
+| `scene_annotations.py` | library | imported by 2 |
+| `submission.py` | library | imported by 2 |
+| `task_features.py` | library | imported by 1 |
 | `texture_nodes.py` | library | imported by 1 |
+| `learning_worker.py` | tool | named in a doc or runner |
 | `__main__.py` | one-off | runnable, nothing refers to it |
-| `gaussian_worker.py` | one-off | runnable, nothing refers to it |
+| `annotation_worker.py` | one-off | runnable, nothing refers to it |
+| `blender_builder.py` | one-off | runnable, nothing refers to it |
+| `proposal_worker.py` | one-off | runnable, nothing refers to it |
+| `resident_policy_worker.py` | one-off | runnable, nothing refers to it |
 
 ## Totals
 
 | role | count |
 |---|---:|
-| library | 117 |
-| tool | 20 |
-| one-off | 46 |
+| library | 152 |
+| tool | 23 |
+| one-off | 47 |
 
 | directory | modules |
 |---|---:|
@@ -303,4 +342,4 @@ their role reads as — see `legacy/README.md`.
 | `meta/` | 4 |
 | `policies/` | 1 |
 | `probes/` | 18 |
-| `workflow/` | 10 |
+| `workflow/` | 49 |

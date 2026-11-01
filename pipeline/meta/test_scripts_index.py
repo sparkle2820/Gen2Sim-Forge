@@ -41,6 +41,23 @@ def test_index_exists():
     assert os.path.isfile(INDEX), "run: python classify_scripts.py --write"
 
 
+def test_namespace_imports_reach_package_and_child(tmp_path,monkeypatch):
+    import classify_scripts
+    source=tmp_path/'caller.py'
+    source.write_text('from workflow.task_features import describe\nimport workflow.query_observations\n')
+    monkeypatch.setattr(classify_scripts._modpath,'all_python_files',lambda:[str(source)])
+    imports=classify_scripts._module_imports()
+    assert imports['workflow']=={'caller.py'}
+    assert imports['task_features']=={'caller.py'}
+    assert imports['query_observations']=={'caller.py'}
+
+
+def test_source_lookup_reaches_namespace_without_flat_imports():
+    import _modpath
+    assert _modpath.find_module('materialize_rgb.py').endswith(os.path.join('workflow','materialize_rgb.py'))
+    assert not any(path.endswith(os.sep+'workflow')for path in _modpath.module_dirs())
+
+
 @pytest.mark.skipif(IS_DEPLOYED_COPY,
                     reason="deployed copy of pipeline/: repo-level prose is not "
                            "here, so the evidence scan sees strictly less than "

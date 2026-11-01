@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import sqlite3
+import time
 from typing import Callable
 from uuid import uuid4
 
@@ -128,7 +129,7 @@ def _cached_artifact(document: dict, workspace: Path, expected_type: str, use: s
     return Artifact(document['kind'],root,tuple(document['allowed_uses']))
 
 
-def execute(spec_path: str | Path, workspace: str | Path, registry: dict[str, NodeType]) -> dict:
+def execute(spec_path: str | Path, workspace: str | Path, registry: dict[str, NodeType], *, before_operation=None) -> dict:
     spec_path = Path(spec_path).resolve()
     spec = read_json(spec_path)
     order = validate(spec,registry)
@@ -142,13 +143,13 @@ def execute(spec_path: str | Path, workspace: str | Path, registry: dict[str, No
     with os.fdopen(descriptor,'w') as stream:
         json.dump({'pid':os.getpid()},stream)
     try:
-        return _execute(spec_path,spec,order,workspace,registry)
+        return _execute(spec_path,spec,order,workspace,registry,before_operation)
     finally:
         lock.unlink()
 
 
 def _execute(spec_path: Path, spec: dict, order: list[dict], workspace: Path,
-             registry: dict[str, NodeType]) -> dict:
+             registry: dict[str, NodeType],before_operation=None) -> dict:
     run_id = uuid4().hex
     artifacts = {}
     events = []
@@ -162,6 +163,7 @@ def _execute(spec_path: Path, spec: dict, order: list[dict], workspace: Path,
         active_node = None
         try:
             for row in order:
+                node_started = time.monotonic()
                 active_node = row['id']
                 op = registry[row['op']]
                 inputs = {k:artifacts[v] for k,v in row['inputs'].items()}
@@ -172,9 +174,12 @@ def _execute(spec_path: Path, spec: dict, order: list[dict], workspace: Path,
                 if op.external_identity:
                     content['external'] = op.external_identity(row['parameters'],spec_path.parent)
                 fingerprint = hashlib.sha256(json.dumps(content,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+                identity_done = time.monotonic()
                 cached = database.execute('SELECT artifact FROM nodes WHERE fingerprint=? AND status IN (?,?) '
                                           'ORDER BY rowid DESC LIMIT 1',(fingerprint,'SUCCEEDED','CACHED')).fetchone() if op.cacheable else None
                 artifact = _cached_artifact(json.loads(cached[0]),workspace,op.output_type,spec['use']) if cached else None
+                cache_done = time.monotonic()
+                execution_s = 0.0
                 if artifact is not None:
                     status = 'CACHED'
                 else:
@@ -183,7 +188,10 @@ def _execute(spec_path: Path, spec: dict, order: list[dict], workspace: Path,
                     database.commit()
                     directory = workspace / 'nodes' / active_node / run_id
                     directory.mkdir(parents=True,exist_ok=False)
+                    operation_started = time.monotonic()
+                    if before_operation is not None:before_operation(row['op'])
                     artifact = op.run(row['parameters'],inputs,Context(spec_path.parent,directory,spec['use']))
+                    execution_s = time.monotonic() - operation_started
                     if artifact.kind != op.output_type or artifact.root.resolve() != directory.resolve():
                         raise WorkflowError(f'Node returned an invalid output type/root: {active_node}')
                     if spec['use'] not in artifact.allowed_uses:
@@ -198,7 +206,10 @@ def _execute(spec_path: Path, spec: dict, order: list[dict], workspace: Path,
                                  (run_id,active_node,fingerprint,status,json.dumps(document),None))
                 database.commit()
                 artifacts[active_node] = artifact
-                events.append({'id':active_node,'op':row['op'],'status':status,'artifact':document})
+                events.append({'id':active_node,'op':row['op'],'status':status,'artifact':document,
+                               'timing':{'elapsed_s':time.monotonic()-node_started,
+                                         'identity_s':identity_done-node_started,
+                                         'cache_check_s':cache_done-identity_done,'execution_s':execution_s}})
             database.execute('UPDATE runs SET status=? WHERE id=?',('SUCCEEDED',run_id))
             database.commit()
         except Exception as exc:

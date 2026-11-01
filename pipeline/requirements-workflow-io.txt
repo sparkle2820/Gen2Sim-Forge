@@ -1,0 +1,5 @@
+# Optional workflow I/O overlay for an existing scene-compatible Python environment.
+# MuJoCo/LIBERO/OFT/CUDA/Blender are selected by the scene and runtime profiles.
+numpy==1.26.4
+Pillow==12.3.0
+jsonschema==4.26.0

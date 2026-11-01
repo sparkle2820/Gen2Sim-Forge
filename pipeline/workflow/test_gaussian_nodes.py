@@ -38,6 +38,14 @@ def calibrated(tmp_path):
     return root,binary
 
 
+def test_gaussian_worker_inherits_reserved_gpu_affinity(monkeypatch):
+    from workflow.gaussian_nodes import worker_environment
+    monkeypatch.setenv('CUDA_VISIBLE_DEVICES','1')
+    assert worker_environment()['CUDA_VISIBLE_DEVICES']=='1'
+    monkeypatch.delenv('CUDA_VISIBLE_DEVICES')
+    assert worker_environment()['CUDA_VISIBLE_DEVICES']=='0'
+
+
 def test_actual_video_decode_preserves_index_and_count(calibrated,tmp_path):
     """Read actual MP4 RGB rather than treating the alpha-reference PNG as the input video.
 

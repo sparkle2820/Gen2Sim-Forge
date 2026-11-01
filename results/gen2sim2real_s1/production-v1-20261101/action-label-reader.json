@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "scope": "M05 existing ActionChunkDataset v1 with optional M04 target-label sidecars",
+  "action_windows": 65,
+  "labelled_action_windows": 5,
+  "matched_dual_camera_frames": 10,
+  "unmatched_perception_frames": 10,
+  "matched_query_controls": [
+    0,
+    8,
+    24,
+    48,
+    64
+  ],
+  "unmatched_reason": "observation_backend_differs; native labels retained independently",
+  "training_eligible_windows": 0,
+  "source_success": false,
+  "trajectory_role": "engineering_evaluation",
+  "original_arrays_exact": true,
+  "original_RGB_exact": true,
+  "teacher_command_and_sample_roles_preserved": true,
+  "source_scene_identity": "Original action-scene and newer annotation-scene identities retained separately; linkage uses original trajectory, task/control/backend and exact RGB",
+  "Torch_DataLoader_batches": 17,
+  "first_batch_shapes": {
+    "main_images": [
+      4,
+      256,
+      256,
+      3
+    ],
+    "wrist_images": [
+      4,
+      256,
+      256,
+      3
+    ],
+    "states": [
+      4,
+      8
+    ],
+    "actions": [
+      4,
+      8,
+      7
+    ],
+    "valid_action_mask": [
+      4,
+      8
+    ]
+  },
+  "label_alignment": "Stored top-left labels vertically flipped to policy raw RGB; half-open boxes and K transformed consistently",
+  "missing_labels": "available=False; instance/semantic=-1 ignore, depth_valid=False",
+  "family_split": "Declared family IDs keep existing roles and are disjoint; no held-out family generalization measurement",
+  "features_status": "SKIPPED_NO_TRAINING_DATA",
+  "training_status": "SKIPPED_NO_TRAINING_DATA",
+  "new_model_loads": 0,
+  "new_optimizer_updates": 0,
+  "new_API_calls": 0,
+  "new_physics_controls": 0,
+  "new_GPU_jobs": 0,
+  "new_Gaussian_fits": 0,
+  "new_policy_queries": 0,
+  "export_wall_s": 0.37321871499989356,
+  "Torch_runtime": "2.5.1+cu121",
+  "workflow_tests": "161 passed,1 skipped,3 warnings",
+  "core_operations": 31,
+  "composed_operations": 34,
+  "private_archive_record": "label-action-20261101/evidence/acceptance.json",
+  "private_archive_record_sha256": "453cfc214c85178ccd2100d603f1841cb35bcd38173eb10539ad99119a8206b9"
+}

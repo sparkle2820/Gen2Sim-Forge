@@ -1,0 +1,245 @@
+{
+  "schema": "gen2sim_submission_v1",
+  "id": "generated_assets",
+  "templates": {
+    "asset_scene": {
+      "schema": "gen2sim_job_v1",
+      "parameters": {
+        "scale": 1
+      },
+      "resources": {
+        "gaussian_python": {
+          "$binding": "gaussian_python"
+        }
+      },
+      "workflow": {
+        "schema": "gen2sim_workflow_v1",
+        "use": "training_input_smoke",
+        "nodes": [
+          {
+            "id": "native",
+            "op": "import_scene",
+            "inputs": {},
+            "parameters": {
+              "source": {
+                "$input": "task"
+              }
+            }
+          },
+          {
+            "id": "base",
+            "op": "package_scene",
+            "inputs": {
+              "source": "native"
+            },
+            "parameters": {}
+          },
+          {
+            "id": "mesh",
+            "op": "import_textured_mesh",
+            "inputs": {},
+            "parameters": {
+              "source": {
+                "$input": "asset"
+              },
+              "scale": {
+                "$parameter": "scale"
+              },
+              "T_asset_source": [
+                [
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  -1,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "id": "collision",
+            "op": "decompose_textured_mesh",
+            "inputs": {
+              "mesh": "mesh"
+            },
+            "parameters": {
+              "threshold": 0.04,
+              "max_convex_hull": 64,
+              "seed": 7
+            }
+          },
+          {
+            "id": "bound",
+            "op": "bind_textured_mesh",
+            "inputs": {
+              "bundle": "base",
+              "asset": "collision"
+            },
+            "parameters": {
+              "slot": "milk_1",
+              "body": "milk_1_main",
+              "fit": "uniform_inside_original_visual_bounds_bottom_aligned",
+              "orientation": "world_upright_at_source_state",
+              "physical_properties": "preserve_original_controlled_assumption"
+            }
+          },
+          {
+            "id": "observations",
+            "op": "render_textured_observations",
+            "inputs": {
+              "mesh": "mesh"
+            },
+            "parameters": {}
+          },
+          {
+            "id": "gaussian",
+            "op": "fit_gaussian",
+            "inputs": {
+              "observations": "observations"
+            },
+            "parameters": {
+              "python": {
+                "$resource": "gaussian_python"
+              },
+              "points": 4000,
+              "updates": 1600,
+              "seed": 7
+            }
+          },
+          {
+            "id": "scene",
+            "op": "attach_gaussian",
+            "inputs": {
+              "bundle": "bound",
+              "gaussian": "gaussian"
+            },
+            "parameters": {
+              "slot": "milk_1"
+            }
+          },
+          {
+            "id": "physics",
+            "op": "check_mujoco",
+            "inputs": {
+              "bundle": "scene"
+            },
+            "parameters": {
+              "physics_substeps": 16
+            }
+          },
+          {
+            "id": "transitions",
+            "op": "check_libero",
+            "inputs": {
+              "bundle": "scene"
+            },
+            "parameters": {
+              "control_steps": 16
+            }
+          },
+          {
+            "id": "appearance",
+            "op": "check_gaussian_scene",
+            "inputs": {
+              "bundle": "scene"
+            },
+            "parameters": {
+              "python": {
+                "$resource": "gaussian_python"
+              }
+            }
+          }
+        ]
+      },
+      "outputs": {
+        "scene": "scene",
+        "physics": "physics",
+        "transitions": "transitions",
+        "appearance": "appearance"
+      },
+      "producer_budget": {
+        "max_create_requests": 0,
+        "max_plan_requests": 0
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "asset_to_scene",
+      "template": "asset_scene",
+      "items": [
+        {
+          "id": "user_input_a",
+          "inputs": {
+            "task": {
+              "kind": "libero_task",
+              "semantic_object": "milk",
+              "settings": {
+                "suite": "libero_object",
+                "index": 7,
+                "initial_state_index": 0,
+                "env_seed": 0
+              },
+              "python": {
+                "$binding": "task_python"
+              }
+            },
+            "asset": {
+              "kind": "textured_glb",
+              "path": {
+                "$data": [
+                  "assets",
+                  "user_asset.glb"
+                ]
+              },
+              "units": "m",
+              "allowed_uses": [
+                "physics_diagnostic",
+                "training_input_smoke"
+              ],
+              "generator": {
+                "provider": "user_supplied",
+                "model_family": "DECLARE_UPSTREAM_MODEL",
+                "invocation_channel": "DECLARE_CHANNEL"
+              },
+              "scale_provenance": "User-declared metric scale and benchmark task-slot fit",
+              "functional_axis": {
+                "up": [
+                  0,
+                  1,
+                  0
+                ],
+                "frame": "baked source scene",
+                "status": "declared_prior",
+                "evidence": "Declared input +Y up"
+              }
+            }
+          }
+        }
+      ],
+      "depends_on": [],
+      "requires": [
+        "mujoco313",
+        "gaussian_fit"
+      ],
+      "memory_mib": 4000
+    }
+  ]
+}
