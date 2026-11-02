@@ -58,3 +58,20 @@ def test_unknown_schedule_is_rejected_at_runtime_profile_boundary(tmp_path):
     from workflow.consumer_nodes import runtime_profile
     p=tmp_path/'r.json';write_json(p,{'schema':'gen2sim_oft_runtime_v1','observation_schedule':'skip_video'})
     with pytest.raises(WorkflowError,match='explicit or automatic'):runtime_profile(p)
+
+
+def test_same_stamp_reuse_owns_pixels_and_changed_stamp_or_reference_mode_renders():
+    from workflow.image_schedule import query_main_frame
+    pixels=np.arange(48,dtype=np.uint8).reshape(4,4,3);calls=[]
+    def render():calls.append(1);return np.full_like(pixels,99)
+    reused,hit=query_main_frame(pixels,(8,.9),(8,.9),render,reuse=True)
+    assert hit and calls==[]
+    np.testing.assert_array_equal(reused,pixels)
+    assert not np.shares_memory(reused,pixels)
+    reused[:]=0;assert pixels.sum()>0
+    for stamp,enabled in [((9,.9),True),((8,1.0),True),((8,.9),False)]:
+        image,hit=query_main_frame(pixels,(8,.9),stamp,render,reuse=enabled)
+        assert not hit and np.all(image==99)
+    assert len(calls)==3
+    with pytest.raises(WorkflowError,match='boolean'):
+        query_main_frame(pixels,(8,.9),(8,.9),render,reuse=1)

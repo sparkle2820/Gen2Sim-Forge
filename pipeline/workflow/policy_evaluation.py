@@ -25,7 +25,7 @@ def episode(policy, case, output, profile, *, command_source=None, initial_state
     from experiments.robot.libero.libero_utils import get_libero_env
     from robosuite.utils.transform_utils import quat2axisangle
     import xml.etree.ElementTree as ET
-    started = time.time()
+    started = time.perf_counter()
     output.mkdir(parents=True, exist_ok=True)
     suite_name, index = case['suite'], case['task_index']
     suite = benchmark.get_benchmark_dict()[suite_name]()
@@ -95,9 +95,18 @@ def episode(policy, case, output, profile, *, command_source=None, initial_state
         robot = env.robots[0]
         queue, actions, qpos, qvel, queries, trace, frames = deque(), [], [], [], [], [], []
         writer = imageio.get_writer(str(output / 'episode.mp4'), fps=20, codec='libx264', macro_block_size=16)
+        capture_stats={'calls':0,'wall_s':0.,'by_camera':{}}
+        main_reuses=0
+        reuse_video_main=case.get('reuse_video_main',False)
+        if type(reuse_video_main) is not bool:raise ValueError('reuse_video_main must be boolean')
         def capture(camera,control):
-            if observer is not None:return observer.render(camera,control)
-            return np.ascontiguousarray(env.sim.render(camera_name=camera, width=256, height=256, depth=False))
+            start=time.perf_counter()
+            try:
+                if observer is not None:return observer.render(camera,control)
+                return np.ascontiguousarray(env.sim.render(camera_name=camera, width=256, height=256, depth=False))
+            finally:
+                capture_stats['calls']+=1;capture_stats['wall_s']+=time.perf_counter()-start
+                capture_stats['by_camera'][camera]=capture_stats['by_camera'].get(camera,0)+1
         def frame(image, control, phase, done):
             canvas = Image.new('RGB', (256, 288), '#102d48')
             canvas.paste(Image.fromarray(image[::-1, ::-1]), (0, 16))
@@ -107,12 +116,17 @@ def episode(policy, case, output, profile, *, command_source=None, initial_state
             writer.append_data(np.asarray(canvas))
             frames.append({'frame': len(frames), 'control': control, 'phase': phase, 'original_done': bool(done), 'time': float(data.time), 'raw_image_sha256': hashlib.sha256(image.tobytes()).hexdigest()})
         image = capture('agentview',0)
+        image_stamp=(0,float(data.time))
         frame(image, 0, 'initial', False)
         Image.fromarray(image[::-1, ::-1]).save(output / 'initial.png')
         done = predicate = False
         for step in range(limits[suite_name]):
             if not queue:
-                main, wrist = capture('agentview',step), capture('robot0_eye_in_hand',step)
+                from .image_schedule import query_main_frame
+                main,reused=query_main_frame(image,image_stamp,(step,float(data.time)),
+                    lambda:capture('agentview',step),reuse=reuse_video_main)
+                main_reuses+=int(reused)
+                wrist=capture('robot0_eye_in_hand',step)
                 state = np.r_[data.site_xpos[int(robot.eef_site_id)], quat2axisangle(np.asarray(env.sim.data.get_body_xquat(robot.robot_model.eef_name))[[1, 2, 3, 0]]), np.asarray(data.qpos)[robot._ref_gripper_joint_pos_indexes]].astype(np.float32)
                 oracle = env.env._get_observations(force_update=True)
                 np.testing.assert_allclose(state, np.r_[oracle['robot0_eef_pos'], quat2axisangle(oracle['robot0_eef_quat']), oracle['robot0_gripper_qpos']], rtol=0, atol=1e-6)
@@ -132,6 +146,8 @@ def episode(policy, case, output, profile, *, command_source=None, initial_state
                 queue.extend(chunk[0])
                 query=query_rgb.append(step, main, wrist, state)
                 query.update(observation_backend=observation_backend,policy_forward_s=query_s if command_source is None else None)
+                query.update(main_rgb_source='same_control_video_frame'if reused else'fresh_render',
+                             main_rgb_control=step,main_rgb_sim_time_s=float(data.time))
                 if command_source is not None:query['command_proposal_s']=query_s
                 if observer is not None:query['gaussian_artifact_sha256']=observer.binding['artifact_sha256']
                 queries.append(query)
@@ -163,9 +179,10 @@ def episode(policy, case, output, profile, *, command_source=None, initial_state
             qvel.append(np.asarray(data.qvel).copy())
             trace.append({'control': step + 1, 'original_done': bool(done), 'original_predicate': predicate, 'original_goal_predicates':goal_predicates,'reward': float(reward), 'time': float(data.time)})
             image = capture('agentview',step+1)
+            image_stamp=(step+1,float(data.time))
             frame(image, step + 1, 'post_action', done)
             if (step + 1) % 80 == 0:
-                dump(output / 'progress.json', {'status': 'RUNNING', 'case': case['id'], 'init': state_id, 'controls': step + 1, 'elapsed_s': time.time() - started})
+                dump(output / 'progress.json', {'status': 'RUNNING', 'case': case['id'], 'init': state_id, 'controls': step + 1, 'elapsed_s': time.perf_counter() - started})
             if done:
                 break
         Image.fromarray(image[::-1, ::-1]).save(output / 'terminal.png')
@@ -178,7 +195,7 @@ def episode(policy, case, output, profile, *, command_source=None, initial_state
         writer.close()
         writer = None
         assert all(sha(path) == value for path, value in predicates.items())
-        result = {'status': 'PASS', 'case': case['id'], 'condition': scene_condition, 'suite': suite_name, 'task_index': index, 'language': language, 'init_state_id': state_id, 'init_state_sha256': initial_sha, 'success': bool(done), 'controls': len(actions), 'policy_horizon': limits[suite_name], 'exit_reason': ending_reason(bool(done), predicate, len(actions), limits[suite_name]), 'seed': case['seed'], 'env_seed': case['env_seed'], 'wait_controls': 10, 'elapsed_s': time.time() - started, 'video_fps': 20, 'video_frames': len(frames), 'frozen_hold_frames': 20, 'terminal_image_sha256': terminal_image_sha, 'terminal_hold_matches_last_action': True, 'predicate_sha256': predicates, 'bddl_sha256': sha(bddl), 'scene_bundle_sha256': scene_identity, 'checkpoint': identity, 'policy_queries': len(queries), 'scope': 'bounded native-MuJoCo fixed-policy diagnostic; Gaussian policy rendering and GPU/MJWarp physics are separate consumers'}
+        result = {'status': 'PASS', 'case': case['id'], 'condition': scene_condition, 'suite': suite_name, 'task_index': index, 'language': language, 'init_state_id': state_id, 'init_state_sha256': initial_sha, 'success': bool(done), 'controls': len(actions), 'policy_horizon': limits[suite_name], 'exit_reason': ending_reason(bool(done), predicate, len(actions), limits[suite_name]), 'seed': case['seed'], 'env_seed': case['env_seed'], 'wait_controls': 10, 'elapsed_s': time.perf_counter() - started, 'video_fps': 20, 'video_frames': len(frames), 'frozen_hold_frames': 20, 'terminal_image_sha256': terminal_image_sha, 'terminal_hold_matches_last_action': True, 'predicate_sha256': predicates, 'bddl_sha256': sha(bddl), 'scene_bundle_sha256': scene_identity, 'checkpoint': identity, 'policy_queries': len(queries), 'scope': 'bounded native-MuJoCo fixed-policy diagnostic; Gaussian policy rendering and GPU/MJWarp physics are separate consumers'}
         np.savez_compressed(output / 'trajectory.npz', actions=np.asarray(actions), qpos=np.asarray(qpos), qvel=np.asarray(qvel))
         dump(output / 'trace.json', trace)
         dump(output / 'frames.json', frames)
@@ -188,6 +205,7 @@ def episode(policy, case, output, profile, *, command_source=None, initial_state
         result['query_rgb_file'] = 'query-observations.npz'
         result['query_rgb_queries'] = len(query_rgb.records)
         result.update(observation_backend=observation_backend,peak_allocated_mib=torch.cuda.max_memory_allocated()/1024**2,
+            reuse_video_main=reuse_video_main,main_video_frame_reuses=main_reuses,capture=capture_stats,
             scope='Native MuJoCo physics with configured observation backend; robot MJWarp physics and real deployment have separate evidence')
         result['original_goal_predicates']=goal_predicates
         result['wait_controls']=wait_controls

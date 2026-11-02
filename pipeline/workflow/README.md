@@ -29,3 +29,7 @@ Typed scene diagnostics, full policy evaluations, data eligibility, optimizer/ch
 ## Controlled camera video and texture export
 
 `materialize_controlled_video` converts CalibratedObservations to a lossless RGB MP4, a browser-compatible preview and actual decoded training frames. Camera/mask/scale/property provenance and held-out views stay connected. The clip describes a static asset under known camera motion; video-model quality uses separate evidence. The optional `png_compression_level` on `import_textured_mesh` defaults to6, retaining compact transfer artifacts. Select1 for faster local encoding at the measured file-size cost; compression changes are part of the workflow cache fingerprint.
+
+## Same-control main RGB reuse
+
+Scene-policy evaluation cases accept `reuse_video_main: true`. At an unchanged control index and simulation time, the policy receives an owned copy of the main RGB already captured for the complete video. Wrist RGB is captured for each query. The reference setting is `false` (default); the option targets the current native/Gaussian simulation consumers with fixed camera configuration. A changed frame stamp takes the fresh-render path. Results preserve capture counts/wall time, reused-frame count, main-frame provenance, all query RGB, actions and complete videos.

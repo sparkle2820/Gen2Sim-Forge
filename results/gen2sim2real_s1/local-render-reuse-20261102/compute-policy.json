@@ -1,0 +1,67 @@
+{
+  "schema": "gen2sim_compute_policy_v1",
+  "slots": [
+    {
+      "id": "local_4070tis",
+      "host": "local",
+      "device_index": 0,
+      "gpu": "RTX4070TiSUPER",
+      "roles": [
+        "training",
+        "evaluation",
+        "compatible_generation"
+      ]
+    },
+    {
+      "id": "lxc_3090_0",
+      "host": "lxc",
+      "device_index": 0,
+      "gpu": "RTX3090",
+      "roles": [
+        "training",
+        "evaluation",
+        "compatible_generation"
+      ]
+    },
+    {
+      "id": "lxc_3090_1",
+      "host": "lxc",
+      "device_index": 1,
+      "gpu": "RTX3090",
+      "roles": [
+        "training",
+        "evaluation",
+        "compatible_generation"
+      ]
+    }
+  ],
+  "allocation": "dynamic_ready_jobs_across_all_available_slots",
+  "availability": "checked_at_dispatch",
+  "memory_admission": "measured_peak_vram_per_job_and_current_occupancy",
+  "default_parallelism": "independent_jobs_with_isolated_workspaces",
+  "experimental_arm_assignment": "interleave_or_balance_across_slots",
+  "paid_api_budget": "single_controller_ledger_reservation_before_dispatch",
+  "experimental_units": [
+    "independent_training_seeds",
+    "object_instances",
+    "environment_initial_states",
+    "within_object_repeats"
+  ],
+  "required_accounting": [
+    "host_gpu",
+    "code_checkpoint_data_identity",
+    "precision",
+    "seed_object_initial_state",
+    "wall_time",
+    "gpu_hours",
+    "outcome_and_failure"
+  ],
+  "remote_hf_endpoint": "https://hf-mirror.com",
+  "performance_measurement": {
+    "comparison_host": "local",
+    "network_queue_times": "operations_log_only",
+    "GPU_hours": "resource_accounting",
+    "existing_affected_wall_time": "quarantine_and_repeat_locally",
+    "subtraction": "measured_boundaries_only; preserve raw and removed components"
+  }
+}

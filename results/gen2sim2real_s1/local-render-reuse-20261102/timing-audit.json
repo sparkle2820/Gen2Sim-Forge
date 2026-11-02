@@ -1,0 +1,108 @@
+{
+  "policy": "Local matched-config performance measurements; remote access/transfer/queue times operational only",
+  "existing_local_policy_batches": [
+    {
+      "path": "hyper3d-expansion-20261101/evaluation-local/rodin_gen2_milk_s1101/evaluation.json",
+      "wall_s": 167.55894381500002,
+      "gpu_slot_hours": 0.046544151059722226,
+      "model_loads": 1,
+      "episodes": 5
+    },
+    {
+      "path": "hyper3d-expansion-20261101/evaluation-local/rodin_gen2_mug_s1101/evaluation.json",
+      "wall_s": 240.701324377,
+      "gpu_slot_hours": 0.06686147899361111,
+      "model_loads": 1,
+      "episodes": 5
+    },
+    {
+      "path": "hyper3d-expansion-20261101/evaluation-native/rodin_gen2_milk_s1101/evaluation.json",
+      "wall_s": 178.37085995199982,
+      "gpu_slot_hours": 0.049547461097777724,
+      "model_loads": 1,
+      "episodes": 5
+    },
+    {
+      "path": "hyper3d-expansion-20261101/evaluation-native/rodin_gen2_mug_s1101/evaluation.json",
+      "wall_s": 312.2749953289999,
+      "gpu_slot_hours": 0.08674305425805554,
+      "model_loads": 1,
+      "episodes": 5
+    }
+  ],
+  "existing_local_PNG_comparison": "hyper3d-expansion-20261101/evidence/png-export-benchmark.json",
+  "mixed_GPU_fit_times": "Resource accounting only; excluded from local performance comparison",
+  "legacy_Gaussian_duplicate_renders": [
+    {
+      "case": "milk_gs_i0",
+      "total_render_records": 299,
+      "unique_camera_controls": 269,
+      "duplicate_records": 30,
+      "duplicate_render_s": 1.555884832999709
+    },
+    {
+      "case": "milk_gs_i3",
+      "total_render_records": 351,
+      "unique_camera_controls": 316,
+      "duplicate_records": 35,
+      "duplicate_render_s": 1.8190886920000366
+    },
+    {
+      "case": "milk_gs_i1",
+      "total_render_records": 351,
+      "unique_camera_controls": 316,
+      "duplicate_records": 35,
+      "duplicate_render_s": 1.8093307340001274
+    },
+    {
+      "case": "milk_gs_i4",
+      "total_render_records": 351,
+      "unique_camera_controls": 316,
+      "duplicate_records": 35,
+      "duplicate_render_s": 1.8295359710003822
+    },
+    {
+      "case": "milk_gs_i2",
+      "total_render_records": 351,
+      "unique_camera_controls": 316,
+      "duplicate_records": 35,
+      "duplicate_render_s": 1.834587751999834
+    },
+    {
+      "case": "mug_gs_i2",
+      "total_render_records": 651,
+      "unique_camera_controls": 586,
+      "duplicate_records": 65,
+      "duplicate_render_s": 2.559935446999816
+    },
+    {
+      "case": "mug_gs_i1",
+      "total_render_records": 651,
+      "unique_camera_controls": 586,
+      "duplicate_records": 65,
+      "duplicate_render_s": 2.5509706019994383
+    },
+    {
+      "case": "mug_gs_i0",
+      "total_render_records": 651,
+      "unique_camera_controls": 586,
+      "duplicate_records": 65,
+      "duplicate_render_s": 2.470659974999535
+    },
+    {
+      "case": "mug_gs_i4",
+      "total_render_records": 651,
+      "unique_camera_controls": 586,
+      "duplicate_records": 65,
+      "duplicate_render_s": 2.426691837000817
+    },
+    {
+      "case": "mug_gs_i3",
+      "total_render_records": 651,
+      "unique_camera_controls": 586,
+      "duplicate_records": 65,
+      "duplicate_render_s": 2.5704518000004555
+    }
+  ],
+  "new_paid_creates": 0
+}

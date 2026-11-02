@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-11-02 · Local same-control main-RGB reuse
+
+- Add opt-in reuse_video_main for unchanged control/time stamps; wrist queries and complete videos stay intact.
+- Record actual capture counts/time and main-frame provenance; own copied RGB to preserve input isolation.
+- Report7exact local pairs across2scene geometries, with6primary performance pairs on one localGPU. Native/Gaussian fixed-task median paired reductions are5.93/5.74percent; render counts fall about10percent.
+- Separate LXC operational timing, resource accounting, warmup and model-loading cases from local performance comparisons.
+
+
 ## 2026-11-02 · Controlled video and Hyper3D cases
 
 - Materialize calibrated camera frames as lossless RGB video plus browser preview and actual decoded fit inputs.

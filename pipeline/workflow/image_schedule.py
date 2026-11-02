@@ -9,6 +9,15 @@ def validate_schedule(value):
         raise WorkflowError('observation_schedule must be explicit or automatic')
 
 
+def query_main_frame(image, recorded_stamp, current_stamp, render, *, reuse):
+    """Own the RGB input from a video frame at the same control/time stamp."""
+    if type(reuse) is not bool:
+        raise WorkflowError('reuse_video_main must be boolean')
+    if reuse and recorded_stamp == current_stamp:
+        return image.copy(), True
+    return render(), False
+
+
 class ImageSchedule:
     def __init__(self,env,mode='explicit'):
         validate_schedule(mode)

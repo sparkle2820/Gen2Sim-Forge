@@ -63,6 +63,8 @@ def _eval_parameters(p, arms=('fp32_reference','candidate')):
         if row.get('arm')not in arms:raise WorkflowError('Unsupported evaluation arm')
         if row.get('observation_backend','native_mujoco')not in('native_mujoco','gaussian_mixed'):
             raise WorkflowError('Unsupported observation backend')
+        if type(row.get('reuse_video_main',False)) is not bool:
+            raise WorkflowError('reuse_video_main must be boolean')
         if any(type(row.get(k))is not int or row[k]<0 for k in ('task_index','initial_state','seed','env_seed')):
             raise WorkflowError('Explicit task/state/randomness settings required')
 
