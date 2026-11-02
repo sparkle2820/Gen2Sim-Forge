@@ -14,7 +14,7 @@ python gen2sim.py run-job job.json --workspace run/job
 
 The optional I/O overlay is `pipeline/requirements-workflow-io.txt`. Installed scene/policy/Gaussian runtime profiles select MuJoCo, LIBERO, Torch/gsplat/CUDA and Blender; source/runtime versions must agree. Remote LXC Hugging Face downloads use only `HF_ENDPOINT=https://hf-mirror.com`. Weights, user data, credentials and runtime bindings are external resources. Paid producer creation uses the configured central budget ledger.
 
-Current core/composed registries contain32/35operations. Existing asset pipelines and v3 identity/H1 components retain their accepted scope. Configure a new input through the shared Job/submission interfaces; retain each item outcome, including unsuccessful tasks. Fixed-budget camera comparisons are archived research evidence, reused by the production workflow.
+Current core/composed registries contain33/36operations. Existing asset pipelines and v3 identity/H1 components retain their accepted scope. Configure a new input through the shared Job/submission interfaces; retain each item outcome, including unsuccessful tasks. Fixed-budget camera comparisons are archived research evidence, reused by the production workflow.
 
 - `asset_metadata.schema_document`/`validate_card`: per-field physical/semantic sources, unknowns, representation identity and scene-instance values. Asset facts and effective scene physics have separate owners.
 - `configure_scene_physics`: connected SceneBundle to SceneBundle; default `benchmark_controlled` preserves original dynamics, opt-in `asset_prior` applies sourced mass/COM/central inertia/friction at the existing geometry scale. Override input uses typed property records. Declared mass is preserved; COM/tensors follow source normalization and the binding transform. Inertia fallback is an explicit original-distribution prior. Friction is a geom tuple; condim and pair mixing remain the original model's rules.
@@ -25,3 +25,7 @@ Current core/composed registries contain32/35operations. Existing asset pipeline
 Typed scene diagnostics, full policy evaluations, data eligibility, optimizer/checkpoint evidence, robot MJWarp experiments and real transfer have their own records. CPU regression does not establish GPU/MJWarp robot-main experiments or deployment. No per-asset repair-to-success loop is part of production completion.
 
 [Frozen engineering scope and acceptance](../../results/gen2sim2real_s1/production-v1-20261101/README.md). Sources: [physics configure](physics_profiles.py), [asset metadata](asset_metadata.py), [annotation capture](scene_annotations.py), [label association](annotation_bridge.py), [data reader](data_bridge.py), [feature/head consumers](learning_worker.py), [execution](engine.py), [Job](job.py), [submission](submission.py), [ready queue](ready_queue.py).
+
+## Controlled camera video and texture export
+
+`materialize_controlled_video` converts CalibratedObservations to a lossless RGB MP4, a browser-compatible preview and actual decoded training frames. Camera/mask/scale/property provenance and held-out views stay connected. The clip describes a static asset under known camera motion; video-model quality uses separate evidence. Lossless PNG level1 lowers texture-export encoding cost while increasing artifact size.

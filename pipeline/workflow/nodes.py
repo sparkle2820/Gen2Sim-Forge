@@ -235,6 +235,7 @@ def check_libero(parameters: dict, inputs: dict[str, Artifact], context: Context
 
 
 def registry() -> dict[str, NodeType]:
+    from .controlled_video import registry as video_registry
     from .physics_profiles import registry as physics_registry
     from .annotation_nodes import registry as annotation_registry
     from .generated_nodes import generated_registry
@@ -246,6 +247,7 @@ def registry() -> dict[str, NodeType]:
     from .learning_nodes import registry as learning_registry
     from .proposal_nodes import registry as proposal_registry
     return {
+        **video_registry(),
         **physics_registry(),
         **annotation_registry(),
         **selection_registry(),

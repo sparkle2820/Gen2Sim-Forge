@@ -268,7 +268,7 @@ their role reads as — see `legacy/README.md`.
 
 | module | role | evidence |
 |---|---|---|
-| `__init__.py` | library | imported by 25 |
+| `__init__.py` | library | imported by 26 |
 | `action_targets.py` | library | imported by 3 |
 | `annotation_bridge.py` | library | imported by 2 |
 | `annotation_nodes.py` | library | imported by 3 |
@@ -280,11 +280,12 @@ their role reads as — see `legacy/README.md`.
 | `command_sources.py` | library | imported by 4 |
 | `consumer_nodes.py` | library | imported by 6 |
 | `consumer_worker.py` | library | imported by 1 |
+| `controlled_video.py` | library | imported by 2 |
 | `data_bridge.py` | library | imported by 5 |
-| `engine.py` | library | imported by 65 |
+| `engine.py` | library | imported by 67 |
 | `evaluation_contract.py` | library | imported by 7 |
 | `gaussian_metadata.py` | library | imported by 5 |
-| `gaussian_nodes.py` | library | imported by 6 |
+| `gaussian_nodes.py` | library | imported by 7 |
 | `gaussian_observations.py` | library | imported by 3 |
 | `gaussian_worker.py` | library | imported by 2 |
 | `generated_nodes.py` | library | imported by 3 |
@@ -322,7 +323,7 @@ their role reads as — see `legacy/README.md`.
 
 | role | count |
 |---|---:|
-| library | 152 |
+| library | 153 |
 | tool | 32 |
 | one-off | 38 |
 
@@ -342,4 +343,4 @@ their role reads as — see `legacy/README.md`.
 | `meta/` | 4 |
 | `policies/` | 1 |
 | `probes/` | 18 |
-| `workflow/` | 49 |
+| `workflow/` | 50 |

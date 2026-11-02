@@ -9,6 +9,9 @@ from PIL import Image
 from libero_msh import write_msh, read_msh
 from source_mesh_audit import topology
 
+# Compression changes file size and encoding time, while decoded pixels stay exact.
+PNG_COMPRESSION_LEVEL = 1
+
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -39,8 +42,8 @@ def export_visual(source: Path, destination: Path, expected_sha: str) -> dict:
     destination.mkdir(parents=True)
     # OPAQUE glTF materials ignore image alpha. Preserve the source RGBA image
     # separately and pass unchanged RGB to MuJoCo's explicitly opaque material.
-    texture.convert('RGBA').save(destination/'source-base-color-rgba.png')
-    texture.convert('RGB').save(destination/'base-color.png')
+    texture.convert('RGBA').save(destination/'source-base-color-rgba.png',compress_level=PNG_COMPRESSION_LEVEL)
+    texture.convert('RGB').save(destination/'base-color.png',compress_level=PNG_COMPRESSION_LEVEL)
     assert np.array_equal(np.asarray(Image.open(destination/'base-color.png')),rgba[...,:3])
     uv=np.asarray(mesh.visual.uv).copy();uv_msh=uv.copy();uv_msh[:,1]=1.-uv_msh[:,1]
     write_msh(destination/'visual.msh',mesh.vertices,mesh.vertex_normals,uv_msh,mesh.faces)
@@ -53,7 +56,7 @@ def export_visual(source: Path, destination: Path, expected_sha: str) -> dict:
     for field in ['normalTexture','metallicRoughnessTexture','occlusionTexture','emissiveTexture']:
         image=getattr(material,field,None)
         if isinstance(image,Image.Image):
-            filename=field+'.png';image.save(destination/filename);maps[field]={'file':filename,'sha256':sha(destination/filename)}
+            filename=field+'.png';image.save(destination/filename,compress_level=PNG_COMPRESSION_LEVEL);maps[field]={'file':filename,'sha256':sha(destination/filename)}
     factors={field:np.asarray(getattr(material,field)).tolist() for field in ['baseColorFactor','metallicFactor','roughnessFactor','emissiveFactor'] if getattr(material,field,None) is not None}
     record={'schema':'gen2sim_textured_visual_v1','source':str(source),'source_sha256':expected_sha,
             'vertices':len(mesh.vertices),'faces':len(mesh.faces),'visual_vertices_welded':0,
