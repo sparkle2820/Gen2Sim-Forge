@@ -28,4 +28,4 @@ Typed scene diagnostics, full policy evaluations, data eligibility, optimizer/ch
 
 ## Controlled camera video and texture export
 
-`materialize_controlled_video` converts CalibratedObservations to a lossless RGB MP4, a browser-compatible preview and actual decoded training frames. Camera/mask/scale/property provenance and held-out views stay connected. The clip describes a static asset under known camera motion; video-model quality uses separate evidence. Lossless PNG level1 lowers texture-export encoding cost while increasing artifact size.
+`materialize_controlled_video` converts CalibratedObservations to a lossless RGB MP4, a browser-compatible preview and actual decoded training frames. Camera/mask/scale/property provenance and held-out views stay connected. The clip describes a static asset under known camera motion; video-model quality uses separate evidence. The optional `png_compression_level` on `import_textured_mesh` defaults to6, retaining compact transfer artifacts. Select1 for faster local encoding at the measured file-size cost; compression changes are part of the workflow cache fingerprint.

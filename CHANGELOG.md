@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-11-02 · Controlled video and Hyper3D cases
+
+- Materialize calibrated camera frames as lossless RGB video plus browser preview and actual decoded fit inputs.
+- Expose lossless PNG compression level: default6for compact artifacts, opt-in1for faster local export; cache and pixel/geometry regression cover the choice.
+- Report3new Hyper3D outputs,20complete original-task episodes and10pre-episode collision-stage blocks, with nested asset/initial-state units and conditioning limits.
+- Preserve raw failures, configured shared processing and original task predicates. See results/gen2sim2real_s1/hyper3d-cohort-20261101/README.md.
+
+
 ## 2026-11-01 · 产线工程首版候选
 
 - 交付共享Job／提交／有限队列、记录命令与位姿参考、完整动作头消费者；受控运镜／视频／Gaussian和模型路线继续复用。

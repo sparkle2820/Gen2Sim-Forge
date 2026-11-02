@@ -28,7 +28,9 @@ the code, runtime configuration, and failure modes can be audited together.
 
 ## 当前Gen2Sim2Real交付
 
-[可组合自动产线工程首版候选：32核心／35组合操作、结构化资产／感知动作数据与显式实例物性](results/gen2sim2real_s1/production-v1-20261101/README.md)。场景、任务结果、训练资格和真实迁移保留独立证据范围。
+[当前产线研究增量：33核心／36组合操作、三类Hyper3D案例与实测纹理导出效率](results/gen2sim2real_s1/hyper3d-cohort-20261101/README.md)。20完整回合与10个生产阶段阻断分开报告，压缩级别按编码成本与传输体积配置。
+
+[工程基线：32核心／35组合操作、结构化资产／感知动作数据与显式实例物性](results/gen2sim2real_s1/production-v1-20261101/README.md)。场景、任务结果、训练资格和真实迁移保留独立证据范围。
 
 [35页最终论文、56文件科学图源与仿真研究版封存范围](results/gen2sim2real_s1/manuscript-final-20261018/README.md)。当前论文范围的私有仿真研究原型已封存。
 

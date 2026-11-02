@@ -141,6 +141,15 @@ def test_new_textured_glb_keeps_raw_texture_and_reacts_to_changed_bytes(tmp_path
     # Opaque RGBA sources use the existing RGB atlas adapter; compare retained colour channels.
     np.testing.assert_array_equal(actual, pixels[:, :, :3])
     assert invoke(tmp_path, doc)['items'][0]['cached'] == 1
+    assert read_json(out/'source-visual/visual.json')['png_compression_level']==6
+    doc['workflow']['nodes'][0]['parameters']['png_compression_level']=1
+    fast=invoke(tmp_path,doc)
+    fastout=(tmp_path/'work'/fast['items'][0]['result']).parent/'artifacts/mesh'
+    assert fast['items'][0]['executed']==1
+    np.testing.assert_array_equal(np.asarray(Image.open(fastout/'source-visual/base-color.png')),actual)
+    assert (fastout/'visual.msh').read_bytes()==(out/'visual.msh').read_bytes()
+    assert read_json(fastout/'source-visual/visual.json')['png_compression_level']==1
+    assert invoke(tmp_path,doc)['items'][0]['cached']==1
     mesh.apply_scale(1.1)
     raw.write_bytes(trimesh.Scene(mesh).export(file_type='glb'))
     assert invoke(tmp_path, doc)['items'][0]['executed'] == 1

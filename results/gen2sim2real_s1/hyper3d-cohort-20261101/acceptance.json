@@ -1,0 +1,621 @@
+{
+  "schema": "gen2sim_hyper3d_cohort_acceptance_v1",
+  "status": "COMPLETED",
+  "accepted_new_assets": 3,
+  "legacy_assets": 1,
+  "deferred_never_submitted": 27,
+  "new_paid_creates_authorized": 0,
+  "public_estimate_cny": 5.4,
+  "assets": [
+    {
+      "asset": "rodin_gen2_mug_s1101",
+      "object_group": "mug",
+      "generation_seed": 1101,
+      "raw_faces": 500000,
+      "texture_px": [
+        4096,
+        4096
+      ],
+      "removed_index_degenerate_faces": 0,
+      "source_closed_after_generic_UV_weld": true,
+      "scene_status": "PASS",
+      "failure_stage": null,
+      "failure": null,
+      "gaussian_points": 4000,
+      "gaussian_updates": 1600,
+      "heldout_views": 8,
+      "heldout_foreground_psnr": 20.249504984678225,
+      "heldout_alpha_IoU": 0.9771736963710672,
+      "source_sha256": "5aa6e22a1968d05edb7efee94ccc211c6d6ef700c755068bb6b9cd2f2eca94be",
+      "coacd_parts": 38,
+      "fit_scale": 0.8609745015260291,
+      "fitted_extent_m": [
+        0.05274958762241812,
+        0.09652199898142977,
+        0.06767361545178475
+      ]
+    },
+    {
+      "asset": "rodin_gen2_milk_s1101",
+      "object_group": "milk",
+      "generation_seed": 1101,
+      "raw_faces": 500000,
+      "texture_px": [
+        4096,
+        4096
+      ],
+      "removed_index_degenerate_faces": 2,
+      "source_closed_after_generic_UV_weld": true,
+      "scene_status": "PASS",
+      "failure_stage": null,
+      "failure": null,
+      "gaussian_points": 4000,
+      "gaussian_updates": 1600,
+      "heldout_views": 8,
+      "heldout_foreground_psnr": 19.764057460531888,
+      "heldout_alpha_IoU": 0.9792485950587738,
+      "source_sha256": "03c907122e7c28870331910bfdfae9b1770dc73c39af5e067dc415c991315a50",
+      "coacd_parts": 37,
+      "fit_scale": 0.8901059002421337,
+      "fitted_extent_m": [
+        0.026971539437310343,
+        0.1186587565455934,
+        0.05494660246638872
+      ]
+    },
+    {
+      "asset": "rodin_gen2_tomato_sauce_s1101",
+      "object_group": "tomato_sauce",
+      "generation_seed": 1101,
+      "raw_faces": 500000,
+      "texture_px": [
+        4096,
+        4096
+      ],
+      "removed_index_degenerate_faces": 0,
+      "source_closed_after_generic_UV_weld": true,
+      "scene_status": "FAILED",
+      "failure_stage": "proxy",
+      "failure": "Collision simplification lost its closed oriented face-budget contract",
+      "gaussian_points": 4000,
+      "gaussian_updates": 1600,
+      "heldout_views": 8,
+      "heldout_foreground_psnr": 25.12370769322353,
+      "heldout_alpha_IoU": 0.9897479295735143,
+      "source_sha256": "c4093daf4842ef3712b0a0f01900c49e6110479ba08954023b6f1ce374d9453a"
+    }
+  ],
+  "planned_episodes": 30,
+  "completed_episodes": 20,
+  "blocked_before_episode": 10,
+  "successful_episodes": 1,
+  "execution_errors": 0,
+  "matched_pair_identity_checks": 10,
+  "episode_rows": [
+    {
+      "asset": "rodin_gen2_mug_s1101",
+      "object_group": "mug",
+      "backend": "gaussian_mixed",
+      "initial_state": 0,
+      "success": false,
+      "controls": 520,
+      "horizon": 520,
+      "exit_reason": "policy_horizon",
+      "wall_s": 44.4432110786438,
+      "goals": [
+        {
+          "predicate": [
+            "on",
+            "porcelain_mug_1",
+            "plate_1"
+          ],
+          "value": false
+        },
+        {
+          "predicate": [
+            "on",
+            "chocolate_pudding_1",
+            "living_room_table_plate_right_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-local/rodin_gen2_mug_s1101/episodes/mug_gs_i0/result.json"
+    },
+    {
+      "asset": "rodin_gen2_mug_s1101",
+      "object_group": "mug",
+      "backend": "gaussian_mixed",
+      "initial_state": 1,
+      "success": false,
+      "controls": 520,
+      "horizon": 520,
+      "exit_reason": "policy_horizon",
+      "wall_s": 44.11360955238342,
+      "goals": [
+        {
+          "predicate": [
+            "on",
+            "porcelain_mug_1",
+            "plate_1"
+          ],
+          "value": false
+        },
+        {
+          "predicate": [
+            "on",
+            "chocolate_pudding_1",
+            "living_room_table_plate_right_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-local/rodin_gen2_mug_s1101/episodes/mug_gs_i1/result.json"
+    },
+    {
+      "asset": "rodin_gen2_mug_s1101",
+      "object_group": "mug",
+      "backend": "gaussian_mixed",
+      "initial_state": 2,
+      "success": false,
+      "controls": 520,
+      "horizon": 520,
+      "exit_reason": "policy_horizon",
+      "wall_s": 42.911436319351196,
+      "goals": [
+        {
+          "predicate": [
+            "on",
+            "porcelain_mug_1",
+            "plate_1"
+          ],
+          "value": false
+        },
+        {
+          "predicate": [
+            "on",
+            "chocolate_pudding_1",
+            "living_room_table_plate_right_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-local/rodin_gen2_mug_s1101/episodes/mug_gs_i2/result.json"
+    },
+    {
+      "asset": "rodin_gen2_mug_s1101",
+      "object_group": "mug",
+      "backend": "gaussian_mixed",
+      "initial_state": 3,
+      "success": false,
+      "controls": 520,
+      "horizon": 520,
+      "exit_reason": "policy_horizon",
+      "wall_s": 44.52320885658264,
+      "goals": [
+        {
+          "predicate": [
+            "on",
+            "porcelain_mug_1",
+            "plate_1"
+          ],
+          "value": false
+        },
+        {
+          "predicate": [
+            "on",
+            "chocolate_pudding_1",
+            "living_room_table_plate_right_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-local/rodin_gen2_mug_s1101/episodes/mug_gs_i3/result.json"
+    },
+    {
+      "asset": "rodin_gen2_mug_s1101",
+      "object_group": "mug",
+      "backend": "gaussian_mixed",
+      "initial_state": 4,
+      "success": false,
+      "controls": 520,
+      "horizon": 520,
+      "exit_reason": "policy_horizon",
+      "wall_s": 43.225019454956055,
+      "goals": [
+        {
+          "predicate": [
+            "on",
+            "porcelain_mug_1",
+            "plate_1"
+          ],
+          "value": false
+        },
+        {
+          "predicate": [
+            "on",
+            "chocolate_pudding_1",
+            "living_room_table_plate_right_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-local/rodin_gen2_mug_s1101/episodes/mug_gs_i4/result.json"
+    },
+    {
+      "asset": "rodin_gen2_mug_s1101",
+      "object_group": "mug",
+      "backend": "native_mujoco",
+      "initial_state": 0,
+      "success": false,
+      "controls": 520,
+      "horizon": 520,
+      "exit_reason": "policy_horizon",
+      "wall_s": 57.75232529640198,
+      "goals": [
+        {
+          "predicate": [
+            "on",
+            "porcelain_mug_1",
+            "plate_1"
+          ],
+          "value": true
+        },
+        {
+          "predicate": [
+            "on",
+            "chocolate_pudding_1",
+            "living_room_table_plate_right_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-native/rodin_gen2_mug_s1101/episodes/mug_native_i0/result.json"
+    },
+    {
+      "asset": "rodin_gen2_mug_s1101",
+      "object_group": "mug",
+      "backend": "native_mujoco",
+      "initial_state": 1,
+      "success": false,
+      "controls": 520,
+      "horizon": 520,
+      "exit_reason": "policy_horizon",
+      "wall_s": 60.66202425956726,
+      "goals": [
+        {
+          "predicate": [
+            "on",
+            "porcelain_mug_1",
+            "plate_1"
+          ],
+          "value": false
+        },
+        {
+          "predicate": [
+            "on",
+            "chocolate_pudding_1",
+            "living_room_table_plate_right_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-native/rodin_gen2_mug_s1101/episodes/mug_native_i1/result.json"
+    },
+    {
+      "asset": "rodin_gen2_mug_s1101",
+      "object_group": "mug",
+      "backend": "native_mujoco",
+      "initial_state": 2,
+      "success": false,
+      "controls": 520,
+      "horizon": 520,
+      "exit_reason": "policy_horizon",
+      "wall_s": 56.17396783828735,
+      "goals": [
+        {
+          "predicate": [
+            "on",
+            "porcelain_mug_1",
+            "plate_1"
+          ],
+          "value": true
+        },
+        {
+          "predicate": [
+            "on",
+            "chocolate_pudding_1",
+            "living_room_table_plate_right_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-native/rodin_gen2_mug_s1101/episodes/mug_native_i2/result.json"
+    },
+    {
+      "asset": "rodin_gen2_mug_s1101",
+      "object_group": "mug",
+      "backend": "native_mujoco",
+      "initial_state": 3,
+      "success": false,
+      "controls": 520,
+      "horizon": 520,
+      "exit_reason": "policy_horizon",
+      "wall_s": 61.328081130981445,
+      "goals": [
+        {
+          "predicate": [
+            "on",
+            "porcelain_mug_1",
+            "plate_1"
+          ],
+          "value": true
+        },
+        {
+          "predicate": [
+            "on",
+            "chocolate_pudding_1",
+            "living_room_table_plate_right_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-native/rodin_gen2_mug_s1101/episodes/mug_native_i3/result.json"
+    },
+    {
+      "asset": "rodin_gen2_mug_s1101",
+      "object_group": "mug",
+      "backend": "native_mujoco",
+      "initial_state": 4,
+      "success": false,
+      "controls": 520,
+      "horizon": 520,
+      "exit_reason": "policy_horizon",
+      "wall_s": 56.27330827713013,
+      "goals": [
+        {
+          "predicate": [
+            "on",
+            "porcelain_mug_1",
+            "plate_1"
+          ],
+          "value": true
+        },
+        {
+          "predicate": [
+            "on",
+            "chocolate_pudding_1",
+            "living_room_table_plate_right_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-native/rodin_gen2_mug_s1101/episodes/mug_native_i4/result.json"
+    },
+    {
+      "asset": "rodin_gen2_milk_s1101",
+      "object_group": "milk",
+      "backend": "gaussian_mixed",
+      "initial_state": 0,
+      "success": true,
+      "controls": 238,
+      "horizon": 280,
+      "exit_reason": "first_original_done",
+      "wall_s": 28.094668865203857,
+      "goals": [
+        {
+          "predicate": [
+            "in",
+            "milk_1",
+            "basket_1_contain_region"
+          ],
+          "value": true
+        }
+      ],
+      "result": "evaluation-local/rodin_gen2_milk_s1101/episodes/milk_gs_i0/result.json"
+    },
+    {
+      "asset": "rodin_gen2_milk_s1101",
+      "object_group": "milk",
+      "backend": "gaussian_mixed",
+      "initial_state": 1,
+      "success": false,
+      "controls": 280,
+      "horizon": 280,
+      "exit_reason": "policy_horizon",
+      "wall_s": 29.832211017608643,
+      "goals": [
+        {
+          "predicate": [
+            "in",
+            "milk_1",
+            "basket_1_contain_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-local/rodin_gen2_milk_s1101/episodes/milk_gs_i1/result.json"
+    },
+    {
+      "asset": "rodin_gen2_milk_s1101",
+      "object_group": "milk",
+      "backend": "gaussian_mixed",
+      "initial_state": 2,
+      "success": false,
+      "controls": 280,
+      "horizon": 280,
+      "exit_reason": "policy_horizon",
+      "wall_s": 30.142096281051636,
+      "goals": [
+        {
+          "predicate": [
+            "in",
+            "milk_1",
+            "basket_1_contain_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-local/rodin_gen2_milk_s1101/episodes/milk_gs_i2/result.json"
+    },
+    {
+      "asset": "rodin_gen2_milk_s1101",
+      "object_group": "milk",
+      "backend": "gaussian_mixed",
+      "initial_state": 3,
+      "success": false,
+      "controls": 280,
+      "horizon": 280,
+      "exit_reason": "policy_horizon",
+      "wall_s": 29.889206886291504,
+      "goals": [
+        {
+          "predicate": [
+            "in",
+            "milk_1",
+            "basket_1_contain_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-local/rodin_gen2_milk_s1101/episodes/milk_gs_i3/result.json"
+    },
+    {
+      "asset": "rodin_gen2_milk_s1101",
+      "object_group": "milk",
+      "backend": "gaussian_mixed",
+      "initial_state": 4,
+      "success": false,
+      "controls": 280,
+      "horizon": 280,
+      "exit_reason": "policy_horizon",
+      "wall_s": 30.022235870361328,
+      "goals": [
+        {
+          "predicate": [
+            "in",
+            "milk_1",
+            "basket_1_contain_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-local/rodin_gen2_milk_s1101/episodes/milk_gs_i4/result.json"
+    },
+    {
+      "asset": "rodin_gen2_milk_s1101",
+      "object_group": "milk",
+      "backend": "native_mujoco",
+      "initial_state": 0,
+      "success": false,
+      "controls": 280,
+      "horizon": 280,
+      "exit_reason": "policy_horizon",
+      "wall_s": 33.27099132537842,
+      "goals": [
+        {
+          "predicate": [
+            "in",
+            "milk_1",
+            "basket_1_contain_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-native/rodin_gen2_milk_s1101/episodes/milk_native_i0/result.json"
+    },
+    {
+      "asset": "rodin_gen2_milk_s1101",
+      "object_group": "milk",
+      "backend": "native_mujoco",
+      "initial_state": 1,
+      "success": false,
+      "controls": 280,
+      "horizon": 280,
+      "exit_reason": "policy_horizon",
+      "wall_s": 31.222415447235107,
+      "goals": [
+        {
+          "predicate": [
+            "in",
+            "milk_1",
+            "basket_1_contain_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-native/rodin_gen2_milk_s1101/episodes/milk_native_i1/result.json"
+    },
+    {
+      "asset": "rodin_gen2_milk_s1101",
+      "object_group": "milk",
+      "backend": "native_mujoco",
+      "initial_state": 2,
+      "success": false,
+      "controls": 280,
+      "horizon": 280,
+      "exit_reason": "policy_horizon",
+      "wall_s": 32.201135873794556,
+      "goals": [
+        {
+          "predicate": [
+            "in",
+            "milk_1",
+            "basket_1_contain_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-native/rodin_gen2_milk_s1101/episodes/milk_native_i2/result.json"
+    },
+    {
+      "asset": "rodin_gen2_milk_s1101",
+      "object_group": "milk",
+      "backend": "native_mujoco",
+      "initial_state": 3,
+      "success": false,
+      "controls": 280,
+      "horizon": 280,
+      "exit_reason": "policy_horizon",
+      "wall_s": 31.205398559570312,
+      "goals": [
+        {
+          "predicate": [
+            "in",
+            "milk_1",
+            "basket_1_contain_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-native/rodin_gen2_milk_s1101/episodes/milk_native_i3/result.json"
+    },
+    {
+      "asset": "rodin_gen2_milk_s1101",
+      "object_group": "milk",
+      "backend": "native_mujoco",
+      "initial_state": 4,
+      "success": false,
+      "controls": 280,
+      "horizon": 280,
+      "exit_reason": "policy_horizon",
+      "wall_s": 32.15402317047119,
+      "goals": [
+        {
+          "predicate": [
+            "in",
+            "milk_1",
+            "basket_1_contain_region"
+          ],
+          "value": false
+        }
+      ],
+      "result": "evaluation-native/rodin_gen2_milk_s1101/episodes/milk_native_i4/result.json"
+    }
+  ],
+  "limits": [
+    "Three independent generation assets; one generation seed per category",
+    "Text conditioning and new quality settings differ from legacy image-conditioned cohorts",
+    "Native MuJoCo policy episodes; Gaussian fitting/rendering on CUDA; robot MJWarp main experiment and physical transfer require their respective evidence"
+  ]
+}

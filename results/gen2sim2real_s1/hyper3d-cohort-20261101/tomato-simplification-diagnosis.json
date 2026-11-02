@@ -1,0 +1,23 @@
+{
+  "source_sha256": "6d0274d45b9e4b5e08b7966ff9c677446dea77ee816fc3dbc78c4a02e0368fdc",
+  "settings": {
+    "target_faces": 20000,
+    "aggression": 7
+  },
+  "source": {
+    "faces": 500000,
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "finite": true
+  },
+  "simplified": {
+    "faces": 20000,
+    "watertight": false,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "finite": true
+  },
+  "action": "Record same-rule failure; asset geometry and thresholds unchanged",
+  "attribution": "Shared decimation stage loses source closedness; not an upstream service or visual/Gaussian failure"
+}

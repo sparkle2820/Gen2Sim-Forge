@@ -32,7 +32,11 @@ def _helpers():
 
 def _parameters(value: dict) -> None:
     # The scale acts on baked scene coordinates before the proper rigid transform.
-    _mesh_parameters(value)
+    geometry = {k:v for k,v in value.items() if k != 'png_compression_level'}
+    _mesh_parameters(geometry)
+    level = value.get('png_compression_level',6)
+    if type(level) is not int or not 0 <= level <= 9:
+        raise WorkflowError('png_compression_level must be an integer in0..9')
 
 
 def _bound_reference(root: Path, source: Path, reference: str, files: dict) -> Path:
@@ -265,7 +269,8 @@ def import_textured_mesh(parameters: dict, inputs: dict[str, Artifact], context:
         if sha256(target)!=identity['sha256']:
             raise WorkflowError(f'Textured source changed while staging: {name}')
     source=member(raw,document['mesh'])
-    source_visual=adapter.export_visual(source,context.output/'source-visual',document['files'][document['mesh']]['sha256'])
+    source_visual=adapter.export_visual(source,context.output/'source-visual',document['files'][document['mesh']]['sha256'],
+                                       compression_level=parameters.get('png_compression_level',6))
     # Raw adapter statements apply only to this untouched source-visual derivative.
     source_visual['source']='../raw/'+document['mesh']
     write_json(context.output/'source-visual'/'visual.json',source_visual)

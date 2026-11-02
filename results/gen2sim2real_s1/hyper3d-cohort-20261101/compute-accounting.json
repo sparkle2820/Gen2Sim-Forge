@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "new_raw_assets": 3,
+  "complete_native_MuJoCo_policy_episodes": 20,
+  "policy_queries": 995,
+  "command_controls": 7958,
+  "settling_wait_controls": 200,
+  "GPU_fits": 3,
+  "fitting_optimizer_updates": 4800,
+  "policy_training_updates": 0,
+  "new_paid_creates_after_pause": 0,
+  "fit_batches": [
+    {
+      "asset": "rodin_gen2_mug_s1101",
+      "wall_s": 9.429937710985541,
+      "gpu_slot_hours": 0.0026194272223963506,
+      "training_seconds": 5.990744614042342,
+      "updates": 1600,
+      "points": 4000
+    },
+    {
+      "asset": "rodin_gen2_milk_s1101",
+      "wall_s": 8.435124553740025,
+      "gpu_slot_hours": 0.0023430902430684204,
+      "training_seconds": 5.4060644982382655,
+      "updates": 1600,
+      "points": 4000
+    },
+    {
+      "asset": "rodin_gen2_tomato_sauce_s1101",
+      "wall_s": 5.027482305000035,
+      "gpu_slot_hours": 0.0013965229666666485,
+      "training_seconds": 2.4468228719999843,
+      "updates": 1600,
+      "points": 4000
+    }
+  ],
+  "policy_batches": [
+    {
+      "path": "hyper3d-expansion-20261101/evaluation-local/rodin_gen2_milk_s1101/evaluation.json",
+      "wall_s": 167.55894381500002,
+      "gpu_slot_hours": 0.046544151059722226,
+      "model_loads": 1,
+      "episodes": 5
+    },
+    {
+      "path": "hyper3d-expansion-20261101/evaluation-local/rodin_gen2_mug_s1101/evaluation.json",
+      "wall_s": 240.701324377,
+      "gpu_slot_hours": 0.06686147899361111,
+      "model_loads": 1,
+      "episodes": 5
+    },
+    {
+      "path": "hyper3d-expansion-20261101/evaluation-native/rodin_gen2_milk_s1101/evaluation.json",
+      "wall_s": 178.37085995199982,
+      "gpu_slot_hours": 0.049547461097777724,
+      "model_loads": 1,
+      "episodes": 5
+    },
+    {
+      "path": "hyper3d-expansion-20261101/evaluation-native/rodin_gen2_mug_s1101/evaluation.json",
+      "wall_s": 312.2749953289999,
+      "gpu_slot_hours": 0.08674305425805554,
+      "model_loads": 1,
+      "episodes": 5
+    }
+  ],
+  "fit_reserved_GPU_hours": 0.006359040432131419,
+  "policy_reserved_GPU_hours": 0.2496961454091666,
+  "scope": "CUDA fits/appearance and native MuJoCo episodes; reserved-slot hours include setup/load; robot MJWarp main experiment and physical transfer have separate acceptance",
+  "native_diagnostic_physics_substeps": 48,
+  "diagnostic_accounting": "Two source scenes16substeps each plus restored archive scene16; separate from7958policy controls"
+}

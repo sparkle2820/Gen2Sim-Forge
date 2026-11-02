@@ -10,7 +10,7 @@ from libero_msh import write_msh, read_msh
 from source_mesh_audit import topology
 
 # Compression changes file size and encoding time, while decoded pixels stay exact.
-PNG_COMPRESSION_LEVEL = 1
+PNG_COMPRESSION_LEVEL = 6
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -28,7 +28,10 @@ def load_visual(source: Path) -> trimesh.Trimesh:
     if not np.isfinite(mesh.vertices).all():raise ValueError('Finite visual positions required')
     return mesh
 
-def export_visual(source: Path, destination: Path, expected_sha: str) -> dict:
+def export_visual(source: Path, destination: Path, expected_sha: str, compression_level: int | None = None) -> dict:
+    level = PNG_COMPRESSION_LEVEL if compression_level is None else compression_level
+    if type(level) is not int or not 0 <= level <= 9:
+        raise ValueError('PNG compression level must be an integer in0..9')
     if sha(source)!=expected_sha:raise ValueError('Source identity changed')
     if destination.exists():raise FileExistsError(destination)
     mesh=load_visual(source);material=mesh.visual.material
@@ -42,8 +45,8 @@ def export_visual(source: Path, destination: Path, expected_sha: str) -> dict:
     destination.mkdir(parents=True)
     # OPAQUE glTF materials ignore image alpha. Preserve the source RGBA image
     # separately and pass unchanged RGB to MuJoCo's explicitly opaque material.
-    texture.convert('RGBA').save(destination/'source-base-color-rgba.png',compress_level=PNG_COMPRESSION_LEVEL)
-    texture.convert('RGB').save(destination/'base-color.png',compress_level=PNG_COMPRESSION_LEVEL)
+    texture.convert('RGBA').save(destination/'source-base-color-rgba.png',compress_level=level)
+    texture.convert('RGB').save(destination/'base-color.png',compress_level=level)
     assert np.array_equal(np.asarray(Image.open(destination/'base-color.png')),rgba[...,:3])
     uv=np.asarray(mesh.visual.uv).copy();uv_msh=uv.copy();uv_msh[:,1]=1.-uv_msh[:,1]
     write_msh(destination/'visual.msh',mesh.vertices,mesh.vertex_normals,uv_msh,mesh.faces)
@@ -56,10 +59,11 @@ def export_visual(source: Path, destination: Path, expected_sha: str) -> dict:
     for field in ['normalTexture','metallicRoughnessTexture','occlusionTexture','emissiveTexture']:
         image=getattr(material,field,None)
         if isinstance(image,Image.Image):
-            filename=field+'.png';image.save(destination/filename,compress_level=PNG_COMPRESSION_LEVEL);maps[field]={'file':filename,'sha256':sha(destination/filename)}
+            filename=field+'.png';image.save(destination/filename,compress_level=level);maps[field]={'file':filename,'sha256':sha(destination/filename)}
     factors={field:np.asarray(getattr(material,field)).tolist() for field in ['baseColorFactor','metallicFactor','roughnessFactor','emissiveFactor'] if getattr(material,field,None) is not None}
     record={'schema':'gen2sim_textured_visual_v1','source':str(source),'source_sha256':expected_sha,
             'vertices':len(mesh.vertices),'faces':len(mesh.faces),'visual_vertices_welded':0,
+            'png_compression_level':level,
             'mesh':'visual.msh','base_color':'base-color.png','auxiliary_maps':maps,'material_factors':factors,
             'texture_rgb_pixels_preserved':True,'triangle_coordinates_preserved_to_float32':True,
             'source_alpha_mode':alpha_mode,'source_nonopaque_alpha_fraction':float((rgba[...,3]!=255).mean()),
