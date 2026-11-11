@@ -1,0 +1,573 @@
+{
+  "schema": "gen2sim_submission_v1",
+  "id": "mixed_source_native_batch",
+  "templates": {
+    "prepare": {
+      "schema": "gen2sim_job_v1",
+      "producer_budget": {
+        "max_create_requests": 0,
+        "max_plan_requests": 0
+      },
+      "workflow": {
+        "schema": "gen2sim_workflow_v1",
+        "use": "physics_diagnostic",
+        "failure_policy": "continue_independent",
+        "nodes": [
+          {
+            "id": "mesh",
+            "op": "import_textured_mesh",
+            "inputs": {},
+            "parameters": {
+              "source": {
+                "$input": "asset"
+              },
+              "scale": {
+                "$parameter": "scale"
+              },
+              "T_asset_source": {
+                "$parameter": "T_asset_source"
+              },
+              "png_compression_level": 1
+            }
+          },
+          {
+            "id": "observations",
+            "op": "render_textured_observations",
+            "inputs": {
+              "mesh": "mesh"
+            },
+            "parameters": {}
+          },
+          {
+            "id": "video",
+            "op": "materialize_controlled_video",
+            "inputs": {
+              "observations": "observations"
+            },
+            "parameters": {
+              "ffmpeg": {
+                "$binding": "ffmpeg"
+              },
+              "fps": 12
+            }
+          }
+        ]
+      },
+      "outputs": {
+        "mesh": "mesh",
+        "observations": "observations",
+        "video": "video"
+      }
+    },
+    "fit": {
+      "schema": "gen2sim_job_v1",
+      "producer_budget": {
+        "max_create_requests": 0,
+        "max_plan_requests": 0
+      },
+      "execution": {
+        "gaussian_worker_lifetime": "job"
+      },
+      "workflow": {
+        "schema": "gen2sim_workflow_v1",
+        "use": "physics_diagnostic",
+        "failure_policy": "continue_independent",
+        "nodes": [
+          {
+            "id": "video",
+            "op": "import_job_observations",
+            "inputs": {},
+            "parameters": {
+              "source": {
+                "$input": "video"
+              }
+            }
+          },
+          {
+            "id": "fit",
+            "op": "fit_gaussian",
+            "inputs": {
+              "observations": "video"
+            },
+            "parameters": {
+              "python": {
+                "$binding": "gaussian_python"
+              },
+              "points": 4000,
+              "updates": 1600,
+              "seed": 7
+            }
+          }
+        ]
+      },
+      "outputs": {
+        "gaussian": "fit"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "prepare_faucet",
+      "template": "prepare",
+      "depends_on": [],
+      "requires": [],
+      "memory_mib": 0,
+      "slots": [
+        "cpu0",
+        "cpu1",
+        "cpu2"
+      ],
+      "items": [
+        {
+          "id": "asset",
+          "inputs": {
+            "asset": {
+              "kind": "textured_glb",
+              "path": {
+                "$data": [
+                  "project_inputs",
+                  "physx-baseline-20261103/runs/demo0/test_demo/0/sample.glb"
+                ]
+              },
+              "units": "undeclared",
+              "allowed_uses": [
+                "physics_diagnostic"
+              ],
+              "scale_provenance": "Official simready convention max(VLM Dimension in cm)/100: max(15,10,12)/100=0.15; normalized source coordinates, model-estimated dimension, not measured scale",
+              "functional_axis": {
+                "up": [
+                  0,
+                  1,
+                  0
+                ],
+                "frame": "baked source scene",
+                "status": "declared_prior",
+                "evidence": "Official postprocessing_utils.py converts z-up to glTF y-up; 3_split.py restores z-up by +90deg X; applies unchanged to this new output"
+              },
+              "generator": {
+                "model_family": "PhysX-Anything",
+                "input": "official demo0 image",
+                "raw_metadata": {
+                  "$data": [
+                    "project_inputs",
+                    "physx-baseline-20261103/runs/demo0/test_demo/0/basic_info.txt"
+                  ]
+                },
+                "generation_scope": "fresh VLM and decoder execution; output receipt is owned by physx-baseline-20261103",
+                "geometry_scope": "static generated assembly pose; articulation preserved here as source declarations, not simulated by this recipe",
+                "articulation_source": {
+                  "source_kind": "model_estimate",
+                  "parts": {
+                    "l_0": "Switch",
+                    "l_1": "Frame"
+                  },
+                  "group_0": {
+                    "parts": [
+                      "l_1"
+                    ],
+                    "type": "E"
+                  },
+                  "group_1": {
+                    "parts": [
+                      "l_0"
+                    ],
+                    "type": "C relative to group_0",
+                    "direction": [
+                      0,
+                      0,
+                      1
+                    ],
+                    "axis_position_voxel_grid": [
+                      16.05,
+                      17.27,
+                      0
+                    ],
+                    "range_degrees": [
+                      0,
+                      57
+                    ]
+                  },
+                  "part_materials": {
+                    "l_0": {
+                      "contact_material": "Stainless Steel",
+                      "density_kg_per_m3": 8000
+                    },
+                    "l_1": {
+                      "contact_material": "Brass",
+                      "density_kg_per_m3": 8500
+                    }
+                  },
+                  "evidence": {
+                    "$data": [
+                      "project_inputs",
+                      "physx-baseline-20261103/runs/demo0/test_demo/0/basic_info.txt"
+                    ]
+                  },
+                  "unit_frame_scope": "joint axis position is voxel grid, not asset-local metres; per-part material/density estimates do not define assembly mass"
+                }
+              },
+              "asset_metadata": {
+                "semantics": {
+                  "name": {
+                    "value": "Faucet",
+                    "unit": null,
+                    "frame": null,
+                    "source_kind": "model_estimate",
+                    "status": "estimated",
+                    "evidence": [
+                      {
+                        "$data": [
+                          "project_inputs",
+                          "physx-baseline-20261103/runs/demo0/test_demo/0/basic_info.txt"
+                        ]
+                      }
+                    ],
+                    "assumptions": [
+                      "Fresh VLM output; not a real-object measurement or author dataset class prior"
+                    ],
+                    "uncertainty": {
+                      "state": "not_quantified"
+                    }
+                  },
+                  "category": {
+                    "value": "Plumbing Fixture",
+                    "unit": null,
+                    "frame": null,
+                    "source_kind": "model_estimate",
+                    "status": "estimated",
+                    "evidence": [
+                      {
+                        "$data": [
+                          "project_inputs",
+                          "physx-baseline-20261103/runs/demo0/test_demo/0/basic_info.txt"
+                        ]
+                      }
+                    ],
+                    "assumptions": [
+                      "Fresh VLM output; not a real-object measurement or author dataset class prior"
+                    ],
+                    "uncertainty": {
+                      "state": "not_quantified"
+                    }
+                  },
+                  "application_contexts": {
+                    "value": [
+                      "Static asset observation",
+                      "Controlled-camera synthetic video",
+                      "Gaussian appearance reconstruction"
+                    ],
+                    "unit": null,
+                    "frame": null,
+                    "source_kind": "task_declared",
+                    "status": "intended",
+                    "evidence": [
+                      {
+                        "$data": [
+                          "project_inputs",
+                          "mainline-production-20261106/REPORT.md"
+                        ]
+                      }
+                    ],
+                    "assumptions": [
+                      "Declared consumption scope for this recipe; not an inferred affordance or demonstrated robot behavior"
+                    ],
+                    "uncertainty": {
+                      "state": "not_quantified"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "parameters": {
+            "scale": 0.15,
+            "T_asset_source": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fit_faucet",
+      "template": "fit",
+      "depends_on": [],
+      "artifact_dependencies": {
+        "video": {
+          "task": "prepare_faucet",
+          "item": "asset",
+          "output": "video",
+          "kind": "CalibratedObservations"
+        }
+      },
+      "requires": [
+        "gaussian"
+      ],
+      "memory_mib": 4096,
+      "slots": [
+        "gpu0"
+      ],
+      "items": [
+        {
+          "id": "asset",
+          "inputs": {
+            "video": {
+              "kind": "queue_artifact",
+              "binding": "video"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "prepare_milk_s1101",
+      "template": "prepare",
+      "depends_on": [],
+      "requires": [],
+      "memory_mib": 0,
+      "slots": [
+        "cpu0",
+        "cpu1",
+        "cpu2"
+      ],
+      "items": [
+        {
+          "id": "asset",
+          "inputs": {
+            "asset": {
+              "kind": "textured_glb",
+              "path": {
+                "$data": [
+                  "project_inputs",
+                  "hyper3d-expansion-20261101/generation/rodin_gen2_milk_s1101/asset.glb"
+                ]
+              },
+              "units": "undeclared",
+              "allowed_uses": [
+                "physics_diagnostic"
+              ],
+              "scale_provenance": "Configured research size prior with original bounds recorded; not a physical measurement",
+              "functional_axis": {
+                "up": [
+                  0,
+                  1,
+                  0
+                ],
+                "frame": "baked source scene",
+                "status": "declared_prior",
+                "evidence": "Fixed glTF +Y-up functional orientation prior; raw views audited separately from adapter outcome"
+              },
+              "generator": {
+                "model_provider": "Hyper3D",
+                "model_family": "Rodin",
+                "invocation_channel": "Volcengine Ark",
+                "channel_model_id": "hyper3d-gen2-260112",
+                "seed": 1101
+              },
+              "asset_metadata": {}
+            }
+          },
+          "parameters": {
+            "scale": 0.07016080148127819,
+            "T_asset_source": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                4.261365932787804e-06
+              ],
+              [
+                0.0,
+                0.0,
+                -1.0,
+                7.561206289426211e-05
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.00017051318404660447
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fit_milk_s1101",
+      "template": "fit",
+      "depends_on": [],
+      "artifact_dependencies": {
+        "video": {
+          "task": "prepare_milk_s1101",
+          "item": "asset",
+          "output": "video",
+          "kind": "CalibratedObservations"
+        }
+      },
+      "requires": [
+        "gaussian"
+      ],
+      "memory_mib": 4096,
+      "slots": [
+        "gpu0"
+      ],
+      "items": [
+        {
+          "id": "asset",
+          "inputs": {
+            "video": {
+              "kind": "queue_artifact",
+              "binding": "video"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "prepare_seed3d_derived",
+      "template": "prepare",
+      "depends_on": [],
+      "requires": [],
+      "memory_mib": 0,
+      "slots": [
+        "cpu0",
+        "cpu1",
+        "cpu2"
+      ],
+      "items": [
+        {
+          "id": "asset",
+          "inputs": {
+            "asset": {
+              "kind": "textured_glb",
+              "path": {
+                "$data": [
+                  "project_inputs",
+                  "model-panel-20261023/typed-import/sources/seed3d/decoded-visual.glb"
+                ]
+              },
+              "units": "undeclared",
+              "allowed_uses": [
+                "physics_diagnostic"
+              ],
+              "scale_provenance": "Configured 0.12 m maximum source-span prior from binding.json; not measured physical size. Scale 1 and identity transform preserve baked metric coordinates.",
+              "functional_axis": {
+                "up": [
+                  0,
+                  0,
+                  1
+                ],
+                "frame": "baked source scene",
+                "status": "declared_prior",
+                "evidence": {
+                  "$data": [
+                    "project_inputs",
+                    "uv-adaptation-20261022/portable-assets/seed3d/binding.json"
+                  ]
+                }
+              },
+              "generator": {
+                "model_family": "Seed3D",
+                "source_kind": "derived_decoded_visual",
+                "original_generator_asset_sha256": "fd4d2ab1a1abadaae04ba3b023c0e8ec1e899c95c009e6a2d460e6fd806efb6b",
+                "accepted_decoded_visual_sha256": "29af4d673079c4d2541ffe03a578ea5cb6de4a6a735baa91969917dfb25d216f",
+                "seed": "unknown; inherited source, not a new generation"
+              },
+              "asset_metadata": {}
+            }
+          },
+          "parameters": {
+            "scale": 1.0,
+            "T_asset_source": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fit_seed3d_derived",
+      "template": "fit",
+      "depends_on": [],
+      "artifact_dependencies": {
+        "video": {
+          "task": "prepare_seed3d_derived",
+          "item": "asset",
+          "output": "video",
+          "kind": "CalibratedObservations"
+        }
+      },
+      "requires": [
+        "gaussian"
+      ],
+      "memory_mib": 4096,
+      "slots": [
+        "gpu0"
+      ],
+      "items": [
+        {
+          "id": "asset",
+          "inputs": {
+            "video": {
+              "kind": "queue_artifact",
+              "binding": "video"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -268,12 +268,13 @@ their role reads as — see `legacy/README.md`.
 
 | module | role | evidence |
 |---|---|---|
-| `__init__.py` | library | imported by 26 |
+| `__init__.py` | library | imported by 33 |
 | `action_targets.py` | library | imported by 3 |
 | `annotation_bridge.py` | library | imported by 2 |
 | `annotation_nodes.py` | library | imported by 3 |
-| `asset_metadata.py` | library | imported by 11 |
-| `asset_observation_nodes.py` | library | imported by 4 |
+| `artifact_handoff.py` | library | imported by 8 |
+| `asset_metadata.py` | library | imported by 12 |
+| `asset_observation_nodes.py` | library | imported by 5 |
 | `cad_plan.py` | library | imported by 2 |
 | `cad_producer.py` | library | imported by 2 |
 | `camera_conditions.py` | library | imported by 2 |
@@ -281,16 +282,19 @@ their role reads as — see `legacy/README.md`.
 | `consumer_nodes.py` | library | imported by 6 |
 | `consumer_worker.py` | library | imported by 1 |
 | `controlled_video.py` | library | imported by 2 |
+| `cpu_batch.py` | library | imported by 2 |
 | `data_bridge.py` | library | imported by 5 |
-| `engine.py` | library | imported by 67 |
+| `engine.py` | library | imported by 76 |
 | `evaluation_contract.py` | library | imported by 7 |
 | `gaussian_metadata.py` | library | imported by 5 |
 | `gaussian_nodes.py` | library | imported by 7 |
 | `gaussian_observations.py` | library | imported by 3 |
-| `gaussian_worker.py` | library | imported by 2 |
+| `gaussian_pool.py` | library | imported by 3 |
+| `gaussian_worker.py` | library | imported by 3 |
 | `generated_nodes.py` | library | imported by 3 |
+| `geometry_prior.py` | library | imported by 1 |
 | `image_schedule.py` | library | imported by 4 |
-| `job.py` | library | imported by 8 |
+| `job.py` | library | imported by 15 |
 | `learning_nodes.py` | library | imported by 2 |
 | `libero_source.py` | library | imported by 1 |
 | `materialize_rgb.py` | library | override: external replay consumers import workflow.materialize_rgb.materialize; see pipeline/workflow/materialize_rgb.py |
@@ -302,14 +306,15 @@ their role reads as — see `legacy/README.md`.
 | `policy_evaluation.py` | library | imported by 4 |
 | `policy_pool.py` | library | imported by 3 |
 | `pose_feedback.py` | library | imported by 2 |
+| `production_report.py` | library | imported by 3 |
 | `proposal_nodes.py` | library | imported by 3 |
 | `providers.py` | library | imported by 4 |
 | `proxy_selection.py` | library | imported by 2 |
 | `query_observations.py` | library | imported by 3 |
 | `queue_worker.py` | library | imported by 2 |
-| `ready_queue.py` | library | imported by 3 |
+| `ready_queue.py` | library | imported by 4 |
 | `scene_annotations.py` | library | imported by 2 |
-| `submission.py` | library | imported by 2 |
+| `submission.py` | library | imported by 3 |
 | `task_features.py` | library | imported by 1 |
 | `texture_nodes.py` | library | imported by 1 |
 | `learning_worker.py` | tool | named in a doc or runner |
@@ -323,7 +328,7 @@ their role reads as — see `legacy/README.md`.
 
 | role | count |
 |---|---:|
-| library | 153 |
+| library | 158 |
 | tool | 32 |
 | one-off | 38 |
 
@@ -343,4 +348,4 @@ their role reads as — see `legacy/README.md`.
 | `meta/` | 4 |
 | `policies/` | 1 |
 | `probes/` | 18 |
-| `workflow/` | 50 |
+| `workflow/` | 55 |

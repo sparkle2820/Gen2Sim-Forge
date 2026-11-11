@@ -28,6 +28,9 @@ def inputs(tmp_path,scene):
 
 def test_one_manifest_compiles_to_existing_job_contract_without_changing_graph_or_items(tmp_path,scene):
     a,b,_,_=inputs(tmp_path,scene);out=tmp_path/'compiled';index=compile_submission(a,b,out)
+    assert index['source_manifest']==str(a.resolve())
+    assert index['deployment_manifest']==str(b.resolve())
+    assert read_json(out/'compilation.json')==index
     assert index['tasks']==2 and index['variants']==4
     assert index['job_files']==2
     for sid in ['gpu0','gpu1']:

@@ -18,6 +18,15 @@ job_run = sub.add_parser('run-job')
 job_run.add_argument('spec', type=Path)
 job_run.add_argument('--workspace', required=True, type=Path)
 job_run.add_argument('--execute-producers', action='store_true', help='Enable producer HTTP calls within the explicit ledger/budget')
+cpu_run = sub.add_parser('run-cpu-batch', help='Prepare local CPU items in bounded isolated processes')
+cpu_run.add_argument('spec', type=Path)
+cpu_run.add_argument('--workspace', required=True, type=Path)
+cpu_run.add_argument('--max-workers', type=int, default=1)
+cpu_run.add_argument('--item-timeout-s', type=float, default=7200.)
+production_report = sub.add_parser('summarize-job', help='Read one frozen Job batch without rerunning producers or consumers')
+production_report.add_argument('workspace', type=Path)
+production_report.add_argument('--result', type=Path, help='Batch result path within the workspace; default latest.json')
+production_report.add_argument('--output', required=True, type=Path)
 data_export = sub.add_parser('export-supervision')
 data_export.add_argument('spec', type=Path)
 data_export.add_argument('--output', required=True, type=Path)
@@ -43,7 +52,24 @@ sub.add_parser('asset-metadata-schema')
 metadata_check=sub.add_parser('validate-asset-metadata')
 metadata_check.add_argument('spec',type=Path)
 args = parser.parse_args()
-if args.command=='asset-metadata-schema':
+if args.command == 'run-cpu-batch':
+    import signal
+    from .cpu_batch import run_cpu_batch
+    previous = signal.getsignal(signal.SIGTERM)
+    def interrupted(signum, frame):
+        raise KeyboardInterrupt('CPU preparation controller received SIGTERM')
+    signal.signal(signal.SIGTERM, interrupted)
+    try:
+        result = run_cpu_batch(args.spec, args.workspace, max_workers=args.max_workers,
+                               item_timeout_s=args.item_timeout_s)
+    finally:
+        signal.signal(signal.SIGTERM, previous)
+elif args.command=='summarize-job':
+    from .production_report import summarize_workspace
+    from .engine import write_json
+    result=summarize_workspace(args.workspace,args.result)
+    write_json(args.output,result)
+elif args.command=='asset-metadata-schema':
     from .asset_metadata import schema_document
     result=schema_document()
 elif args.command=='validate-asset-metadata':
@@ -83,6 +109,10 @@ else:
 print(json.dumps(result,ensure_ascii=False,indent=2))
 if args.command == 'run-job' and result['status'] != 'COMPLETED':
     parser.exit(2 if result['status'] == 'PENDING' else 1)
+if args.command == 'run-cpu-batch' and result['status'] != 'COMPLETED':
+    parser.exit(1)
+if args.command == 'run' and result['status'] != 'PASS':
+    parser.exit(2)
 if args.command=='run-ready-queue'and result['status']!='COMPLETED':parser.exit(2)
 if args.command == 'export-supervision' and result['status'] == 'PARTIAL':
     parser.exit(2)

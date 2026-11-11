@@ -89,6 +89,22 @@ def test_COM_tensor_and_friction_are_applied_in_real_compiled_model(source,tmp_p
     np.testing.assert_allclose(model.geom_friction[1],[.4,.01,.002],rtol=0,atol=0)
 
 
+def test_small_physical_cross_terms_survive_real_compilation(source,tmp_path):
+    """A nearly principal tensor still carries valid nonzero cross terms.
+
+    Compare the compiled body tensor with its rotated/scaled physical oracle;
+    compiler diagonalisation must preserve those terms within the existing contract.
+    """
+    tensor=np.diag([1e-4,1.5e-4,2e-4]);tensor[0,1]=tensor[1,0]=3e-11
+    out=run(source,tmp_path,{'slot':'target','profile':'asset_prior','properties':{
+        'mass':prior(.2,'kg'),'inertia':prior(tensor.tolist(),'kg*m^2','asset local, +Z up')}})
+    model=mujoco.MjModel.from_xml_path(str(out.root/'scene.xml'))
+    rotation=np.asarray(read_json(source.root/'bundle.json')['asset_bindings'][0]['R_body_asset'])
+    expected=.8**2*rotation@tensor@rotation.T
+    np.testing.assert_allclose(body_inertia(model,1),expected,rtol=1e-9,atol=1e-18)
+    assert read_json(out.root/'physics-profile.json')['inertia_tensor_relative_error']<1e-10
+
+
 def test_glTF_properties_follow_existing_import_scale_and_rigid_transform(source):
     model=mujoco.MjModel.from_xml_path(str(source.root/'scene.xml'));binding=read_json(source.root/'bundle.json')['asset_bindings'][0]
     props=copy.deepcopy(read_card(source.root)['physical_properties']);props.update(mass=prior(.2,'kg'),

@@ -153,6 +153,11 @@ def gpu_identity(parameters: dict, base: Path) -> object:
 
 
 def run_worker(python: str, mode: str, request: dict, output: Path, timeout: int) -> None:
+    from .gaussian_pool import ACTIVE
+    pool = ACTIVE.get()
+    if pool is not None and mode in ('fit', 'fit_generated'):
+        pool.fit(python, mode, request, output, worker_environment(), timeout)
+        return
     write_json(output/'request.json',request)
     with (output/'worker.stdout').open('wb') as out,(output/'worker.stderr').open('wb') as err:
         result=subprocess.run([python,'-B','-m','workflow.gaussian_worker',mode,str(output/'request.json')],

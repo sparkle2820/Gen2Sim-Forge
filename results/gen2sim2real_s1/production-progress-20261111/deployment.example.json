@@ -1,0 +1,110 @@
+{
+  "schema": "gen2sim_deployment_v1",
+  "slots": [
+    {
+      "transport": "local",
+      "python": "/ABSOLUTE/native-environment/bin/python",
+      "pipeline_root": "/ABSOLUTE/ConvexWarp-MJ/pipeline",
+      "workspace_root": "/ABSOLUTE/run-workspaces",
+      "capabilities": [
+        "gaussian"
+      ],
+      "env": {
+        "MUJOCO_GL": "osmesa",
+        "PYOPENGL_PLATFORM": "osmesa",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "LP_NUM_THREADS": "4"
+      },
+      "id": "cpu0",
+      "resource": "cpu",
+      "bindings": {
+        "ffmpeg": "/ABSOLUTE/bin/ffmpeg",
+        "gaussian_python": "/ABSOLUTE/appearance-environment/bin/python"
+      },
+      "data_roots": {
+        "project_inputs": "/ABSOLUTE/project-inputs"
+      }
+    },
+    {
+      "transport": "local",
+      "python": "/ABSOLUTE/native-environment/bin/python",
+      "pipeline_root": "/ABSOLUTE/ConvexWarp-MJ/pipeline",
+      "workspace_root": "/ABSOLUTE/run-workspaces",
+      "capabilities": [
+        "gaussian"
+      ],
+      "env": {
+        "MUJOCO_GL": "osmesa",
+        "PYOPENGL_PLATFORM": "osmesa",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "LP_NUM_THREADS": "4"
+      },
+      "id": "cpu1",
+      "resource": "cpu",
+      "bindings": {
+        "ffmpeg": "/ABSOLUTE/bin/ffmpeg",
+        "gaussian_python": "/ABSOLUTE/appearance-environment/bin/python"
+      },
+      "data_roots": {
+        "project_inputs": "/ABSOLUTE/project-inputs"
+      }
+    },
+    {
+      "transport": "local",
+      "python": "/ABSOLUTE/native-environment/bin/python",
+      "pipeline_root": "/ABSOLUTE/ConvexWarp-MJ/pipeline",
+      "workspace_root": "/ABSOLUTE/run-workspaces",
+      "capabilities": [
+        "gaussian"
+      ],
+      "env": {
+        "MUJOCO_GL": "osmesa",
+        "PYOPENGL_PLATFORM": "osmesa",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "LP_NUM_THREADS": "4"
+      },
+      "id": "cpu2",
+      "resource": "cpu",
+      "bindings": {
+        "ffmpeg": "/ABSOLUTE/bin/ffmpeg",
+        "gaussian_python": "/ABSOLUTE/appearance-environment/bin/python"
+      },
+      "data_roots": {
+        "project_inputs": "/ABSOLUTE/project-inputs"
+      }
+    },
+    {
+      "transport": "local",
+      "python": "/ABSOLUTE/native-environment/bin/python",
+      "pipeline_root": "/ABSOLUTE/ConvexWarp-MJ/pipeline",
+      "workspace_root": "/ABSOLUTE/run-workspaces",
+      "capabilities": [
+        "gaussian"
+      ],
+      "env": {
+        "MUJOCO_GL": "osmesa",
+        "PYOPENGL_PLATFORM": "osmesa",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "LP_NUM_THREADS": "1"
+      },
+      "id": "gpu0",
+      "resource": "gpu",
+      "device_index": 0,
+      "bindings": {
+        "ffmpeg": "/ABSOLUTE/bin/ffmpeg",
+        "gaussian_python": "/ABSOLUTE/appearance-environment/bin/python"
+      },
+      "data_roots": {
+        "project_inputs": "/ABSOLUTE/project-inputs"
+      }
+    }
+  ]
+}

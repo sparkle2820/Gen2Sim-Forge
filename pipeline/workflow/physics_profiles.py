@@ -98,8 +98,15 @@ def configure(p: dict,inputs: dict[str,Artifact],context: Context) -> Artifact:
         inertial=element.find('inertial')
         if inertial is None:inertial=ET.Element('inertial');element.insert(0,inertial)
         inertial.attrib.clear();I=values['inertia']
+        moments, axes = np.linalg.eigh(central_tensor(I))
+        if np.linalg.det(axes) < 0:
+            axes[:, -1] *= -1
+        principal_wxyz = np.empty(4)
+        mujoco.mju_mat2Quat(principal_wxyz, np.ascontiguousarray(axes).reshape(9))
+        # Precompute the principal frame so compiler fullinertia tolerances do
+        # not discard small, valid cross terms before the strict readback.
         inertial.attrib.update(mass=format(values['mass'],'.17g'),pos=_numbers(values['center_of_mass']),
-            fullinertia=_numbers([I[0,0],I[1,1],I[2,2],I[0,1],I[0,2],I[1,2]]))
+            diaginertia=_numbers(moments),quat=_numbers(principal_wxyz))
         if 'friction'in values:
             for name in binding['contact_geoms']:
                 geom=element.find(f'geom[@name="{name}"]')

@@ -70,9 +70,15 @@ def rasterize_with_background(values,camera,background):
     dimension. Transparent-black rasterization plus differentiable alpha composition
     avoids that interface defect while retaining the specified nonblack RGB objective.
     """
+    mean,quat,scales,opacity,colour=values
+    return rasterize_activated([mean,quat,scales.exp(),opacity.sigmoid(),colour],camera,background)
+
+
+def rasterize_activated(values,camera,background):
+    """Render physical NPZ parameters directly, without an inverse activation round trip."""
     from gsplat import rasterization
     mean,quat,scales,opacity,colour=values
-    result,alpha,_=rasterization(mean,quat,scales.exp(),opacity.sigmoid(),colour,camera[0],camera[1],256,256,
+    result,alpha,_=rasterization(mean,quat,scales,opacity,colour,camera[0],camera[1],256,256,
                                 near_plane=.001,far_plane=10.,backgrounds=None,render_mode='RGB+ED')
     rgb=result[0,...,:3]
     if background is not None:rgb=rgb+(1-alpha[0])*background[0]
@@ -126,27 +132,31 @@ def fit(request: dict) -> None:
             row={'update':step,'rgb_L1':float(rgb_loss.item()),'alpha_L1':float(alpha_loss.item()),'objective':float(loss.item())}
             losses.append(row);write_json(out/'progress.json',row)
     torch.cuda.synchronize();seconds=time.monotonic()-started
-    values=[p.detach().cpu().numpy().astype(np.float32) for p in params]
+    canonical=[params[0].detach(),torch.nn.functional.normalize(params[1].detach(),dim=-1),
+               params[2].detach().exp(),params[3].detach().sigmoid(),params[4].detach()]
+    values=[v.cpu().numpy().astype(np.float32) for v in canonical]
     artifact=out/'gaussians.npz'
     digest=write_gsplat_npz_v2(artifact,color_encoding=COLOR_DIRECT_RGB,
-             means_splat_m=values[0],quats_wxyz=torch.nn.functional.normalize(params[1].detach(),dim=-1).cpu().numpy().astype(np.float32),
-             scales_m=np.exp(values[2]),opacities=(1/(1+np.exp(-values[3]))).astype(np.float32),
+             means_splat_m=values[0],quats_wxyz=values[1],
+             scales_m=values[2],opacities=values[3],
              sh_coefficients=values[4][:,None,:])
     saved=load_gsplat_npz(artifact,expected_sha256=digest,expected_point_count=n,expected_sh_degree=0)
     restored=[torch.tensor(saved.means_splat_m,device='cuda'),torch.tensor(saved.quats_wxyz,device='cuda'),
-              torch.tensor(np.log(saved.scales_m),device='cuda'),
-              torch.tensor(np.log(saved.opacities/(1-saved.opacities)),device='cuda'),
+              torch.tensor(saved.scales_m,device='cuda'),
+              torch.tensor(saved.opacities,device='cuda'),
               torch.tensor(saved.sh_coefficients[:,0,:],device='cuda')]
     with torch.no_grad():
-        a=render(params,cameras[0],background)[0];b=render(restored,cameras[0],background)[0]
+        a=rasterize_activated(canonical,cameras[0],background)[0]
+        b=rasterize_activated(restored,cameras[0],background)[0]
         roundtrip=float((a-b).abs().max().item())
+        latent_to_export=float((render(params,cameras[0],background)[0]-a).abs().max().item())
     if roundtrip>2e-5:raise RuntimeError(f'Gaussian readback render differs: {roundtrip}')
-    del optimizer,params,targets,mattes
+    del optimizer,params,targets,mattes,canonical
     # Held-out pixels enter only after optimization, artifact export and readback.
     directory=out/'heldout';directory.mkdir();rows=[]
     with torch.no_grad():
         for i,row in enumerate(obs['heldout']):
-            rgb,alpha,depth=render(restored,camera_tensors(row),background)
+            rgb,alpha,depth=rasterize_activated(restored,camera_tensors(row),background)
             rgba=np.asarray(Image.open(root/row['rgba']).convert('RGBA'),dtype=np.float64)/255
             gt=rgba[...,:3]*rgba[...,3:]+np.asarray(obs['background_srgb'])*(1-rgba[...,3:])
             pred=linear_to_srgb(rgb.clamp(0,1).cpu().numpy());aq=alpha.cpu().numpy();z=depth.cpu().numpy()
@@ -166,6 +176,8 @@ def fit(request: dict) -> None:
             'initialization':'Seeded metric bounding volume; neutral colour; source geometry surface and depth excluded',
             'training_auxiliary_inputs':obs['auxiliary_input'],'artifact_sha256':digest,'colour_encoding':COLOR_DIRECT_RGB,
             'roundtrip_render_max_difference':roundtrip,'training_seconds':seconds,
+            'roundtrip_scope':'Canonical activated export parameters versus reloaded NPZ; same physical-parameter rasterizer',
+            'latent_to_export_render_max_difference':latent_to_export,
             'peak_allocated_mib':torch.cuda.max_memory_allocated()/1024**2,'extension':extension,'runtime':runtime_identity(),
             'losses':losses,'views':rows,'means_bounds_m':[saved.means_splat_m.min(axis=0).tolist(),saved.means_splat_m.max(axis=0).tolist()],
             'mean_foreground_psnr':float(np.mean([r['foreground_psnr'] for r in rows])),
@@ -231,9 +243,34 @@ def fit_generated(request: dict) -> None:
     write_json(path,record)
 
 
+def serve():
+    import gc
+    import traceback
+    for line in sys.stdin:
+        message = json.loads(line); started = time.monotonic()
+        response = {'status': 'PASS'}
+        try:
+            handler = {'fit': fit, 'fit_generated': fit_generated}[message['mode']]
+            handler(read_json(Path(message['request'])))
+        except Exception as exc:
+            response.update(status='FAILED', error_type=type(exc).__name__, error=str(exc),
+                            traceback=traceback.format_exc())
+        try:
+            gc.collect()
+            if 'torch' in sys.modules and sys.modules['torch'].cuda.is_initialized():
+                torch = sys.modules['torch']; torch.cuda.synchronize(); torch.cuda.empty_cache()
+                response['memory_after'] = {'allocated_bytes': torch.cuda.memory_allocated(),
+                                            'reserved_bytes': torch.cuda.memory_reserved()}
+        except Exception as exc:
+            response.update(status='FAILED', error_type=type(exc).__name__, error=str(exc))
+        response['operation_s'] = time.monotonic() - started
+        write_json(Path(message['receipt']), response)
+
+
 if __name__=='__main__':
     if sys.argv[1]=='identity':print(json.dumps(runtime_identity()))
     elif sys.argv[1]=='fit':fit(read_json(Path(sys.argv[2])))
     elif sys.argv[1]=='fit_generated':fit_generated(read_json(Path(sys.argv[2])))
     elif sys.argv[1]=='scene':scene(read_json(Path(sys.argv[2])))
+    elif sys.argv[1]=='serve':serve()
     else:raise SystemExit('Unknown Gaussian worker mode')

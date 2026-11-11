@@ -1,0 +1,28 @@
+{
+  "schema": "gen2sim_evidence_excerpt_provenance_v1",
+  "source_publication": "f0f555876bd2da26fe9c01c0b55ce51d2d459de7",
+  "original_records": [
+    {
+      "source_artifact": "gpu-render-production-20261111/acceptance.json",
+      "sha256": "6e9e9303e9f275aed88cf448017a48018d3f27f2dfb5d907f6d1176c40592958",
+      "bytes": 64967
+    },
+    {
+      "source_artifact": "gpu-render-production-20261111/pairs.csv",
+      "sha256": "ec9611a6dca8dd16e294b4b5e6b6cc9efaaa98db6c778e4c444cf4cafdd6a938",
+      "bytes": 563
+    },
+    {
+      "source_artifact": "observation-throughput-20261107/acceptance.json",
+      "sha256": "95c70e796ec86dcd7ed9fa486b58fb2fa10d1bb4626362cd64964dbaa162dd01",
+      "bytes": 14443
+    },
+    {
+      "source_artifact": "lxc-consumer-rerender-20261110/REPORT.md",
+      "sha256": "2b31041fb2d9efe14a36cd7d8592cc4ef6755abe431795f4536c1bf499da55e3",
+      "bytes": 4996
+    }
+  ],
+  "transformation": "CSV values copied/extracted from named original records; acceptance fields retained, machine filesystem paths and service lifecycle omitted. Original bulky outputs remain in the project evidence archive.",
+  "asset_input_licenses": "Generated and accepted-derived inputs retain their original source/license terms; GLBs and videos are outside this source publication."
+}

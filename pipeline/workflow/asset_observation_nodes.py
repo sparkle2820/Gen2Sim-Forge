@@ -1,6 +1,7 @@
 """Known-camera observations of an admitted generated textured mesh."""
 from pathlib import Path
 import math
+import os
 import xml.etree.ElementTree as ET
 
 from .engine import Artifact, Context, NodeType, WorkflowError, read_json, sha256, write_json
@@ -40,6 +41,28 @@ def source_identity(record: dict) -> str:
     if source.get("schema") == "gen2sim_textured_mesh_source_v1":
         return source["files"][source["mesh"]]["sha256"]
     raise WorkflowError("Unsupported mesh source identity")
+
+
+def backend_identity(parameters: dict, base: Path) -> dict:
+    return {name: os.environ.get(name) for name in (
+        'MUJOCO_GL', 'PYOPENGL_PLATFORM', 'CUDA_VISIBLE_DEVICES',
+        'MUJOCO_EGL_DEVICE_ID', '__EGL_VENDOR_LIBRARY_FILENAMES',
+        '__EGL_VENDOR_LIBRARY_DIRS', 'LD_LIBRARY_PATH', 'GEN2SIM_EXPECT_EGL_VENDOR')}
+
+
+def render_backend() -> dict:
+    identity = backend_identity({}, Path('.'))
+    vendor = None
+    if os.environ.get('MUJOCO_GL') == 'egl':
+        from OpenGL import EGL
+        from mujoco.egl import EGL_DISPLAY
+        raw = EGL.eglQueryString(EGL_DISPLAY, EGL.EGL_VENDOR)
+        vendor = raw.decode() if isinstance(raw, bytes) else str(raw)
+    expected = os.environ.get('GEN2SIM_EXPECT_EGL_VENDOR')
+    if expected and vendor != expected:
+        raise WorkflowError(f'Required EGL vendor {expected!r}, observed {vendor!r}')
+    return {'environment': identity, 'backend': os.environ.get('MUJOCO_GL'),
+            'EGL_VENDOR': vendor}
 
 
 def render(parameters: dict, inputs: dict, context: Context) -> Artifact:
@@ -86,6 +109,7 @@ def render(parameters: dict, inputs: dict, context: Context) -> Artifact:
     geom = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "visual")
     train, held, identities, geometry_checks = [], [], {}, []
     with mujoco.Renderer(model, 256, 256) as renderer:
+        backend = render_backend()
         for n, row in enumerate(plans):
             split = row["split"]
             folder = context.output/split
@@ -140,7 +164,7 @@ def render(parameters: dict, inputs: dict, context: Context) -> Artifact:
     snapshot_mesh_properties(source.root,record,document)
     write_json(context.output/"observations.json", document)
     write_json(context.output/"render-contract.json",
-               {"status": "PASS", "train": 24, "heldout": 8, "metric_diagonal_m": diagonal,
+               {"status": "PASS", "render_backend": backend, "train": 24, "heldout": 8, "metric_diagonal_m": diagonal,
                 "visual_bounds_m": bounds.tolist(),
                 "source_texture_sha256": sha256(source.root/record["base_color"]) if textured else None,
                 "source_rgba": None if textured else record['rgba'],
@@ -150,6 +174,6 @@ def render(parameters: dict, inputs: dict, context: Context) -> Artifact:
 
 def registry():
     return {"render_textured_observations": NodeType({"mesh": "TexturedMeshAsset"},
-            "CalibratedObservations", render, _parameters),
+            "CalibratedObservations", render, _parameters, backend_identity),
             "render_mesh_observations": NodeType({"mesh": "MeshAsset"},
-            "CalibratedObservations", render, _parameters)}
+            "CalibratedObservations", render, _parameters, backend_identity)}

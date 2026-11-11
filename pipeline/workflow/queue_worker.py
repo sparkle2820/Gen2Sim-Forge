@@ -28,6 +28,7 @@ def publish(request):
 
 
 def probe(slot):
+    if slot.get('resource','gpu')=='cpu':return {'status':'READY','resource':'cpu'}
     result=subprocess.run(['nvidia-smi','-i',str(slot['device_index']),
         '--query-gpu=uuid,name,memory.free,memory.total','--format=csv,noheader,nounits'],
         capture_output=True,text=True,timeout=15,check=True)
@@ -57,7 +58,7 @@ def launch(request):
         return status(request)
     write_json(root/'request.json',request)
     slot=request['slot'];env=dict(os.environ,**slot.get('env',{}))
-    env.update(CUDA_VISIBLE_DEVICES=str(slot['device_index']),HF_ENDPOINT='https://hf-mirror.com',
+    env.update(CUDA_VISIBLE_DEVICES='-1' if slot.get('resource','gpu')=='cpu' else str(slot['device_index']),HF_ENDPOINT='https://hf-mirror.com',
         HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1')
     env['PYTHONPATH']=os.pathsep.join([slot['pipeline_root'],env.get('PYTHONPATH','')])
     try:
@@ -79,28 +80,35 @@ def run(request):
         for name in ['max_create_requests','max_plan_requests']:
             if doc.get('producer_budget',{}).get(name,0)!=0:
                 raise WorkflowError('Ready queue supports zero-create/zero-plan Job budgets')
+        if slot.get('resource','gpu')=='cpu' and request['memory_mib']!=0:
+            raise WorkflowError('CPU slots require zero GPU memory')
         for value in doc.get('resources',{}).values():
             if not isinstance(value,str):continue
             p=(path.parent/value).absolute()
             if p.suffix!='.json'or not p.is_file():continue
             resource=json.loads(p.read_text())
             if isinstance(resource,dict)and resource.get('schema')=='gen2sim_oft_runtime_v1':
+                if slot.get('resource','gpu')=='cpu':raise WorkflowError('GPU runtime cannot use a CPU slot')
                 if(resource['device_index']!=slot['device_index']or
                    (p.parent/resource['python']).absolute()!=Path(slot['python']).absolute()or
                    (p.parent/resource['pipeline_root']).absolute()!=Path(slot['pipeline_root']).absolute()):
                     raise WorkflowError('Job runtime affinity differs from the reserved GPU slot')
         health=probe(slot)
-        if health['free_mib']<request['memory_mib']:
+        if slot.get('resource','gpu')=='gpu' and health['free_mib']<request['memory_mib']:
             raise WorkflowError('Free GPU memory changed before worker admission')
-        summary=run_job(path,root/'job',execute_producers=False)
+        options = {'artifact_bindings': request['artifact_bindings']} if request.get('artifact_bindings') else {}
+        summary=run_job(path,root/'job',execute_producers=False,**options)
         items=[read_json(root/'job'/r['result'])for r in summary['items']]
         complete=summary['status']=='COMPLETED'and all(r.get('evaluation_status','COMPLETED')=='COMPLETED'for r in items)
         outcomes={r['item_id']:r.get('task_success')for r in items}
         success=all(outcomes.values())if outcomes and all(type(v)is bool for v in outcomes.values())else None
-        result={'status':'COMPLETED'if complete else'FAILED','job_status':summary['status'],
+        from .artifact_handoff import available_exports
+        exports=available_exports(root/'job',summary)
+        result={'status':'COMPLETED'if complete else('PARTIAL'if summary['status']=='PARTIAL'or exports else'FAILED'),'job_status':summary['status'],
             'job_result':str(root/'job/latest.json'),'task_success':success,'item_outcomes':outcomes,
             'completed_items':summary['completed'],'failed_items':summary['failed'],'new_api_calls':summary['new_api_calls'],
-            'gpu':health,'wall_s':time.monotonic()-started}
+            'partial_items':summary.get('partial',0),
+            'gpu':health,'wall_s':time.monotonic()-started,'exports':exports}
     except Exception as exc:
         import traceback
         result={'status':'FAILED','error_type':type(exc).__name__,'error':str(exc),

@@ -85,6 +85,8 @@ class NodeType:
 def validate(spec: dict, registry: dict[str, NodeType]) -> list[dict]:
     if spec.get('schema') != 'gen2sim_workflow_v1' or not isinstance(spec.get('use'), str):
         raise WorkflowError('Expected gen2sim_workflow_v1 and an explicit use')
+    if spec.get('failure_policy', 'fail_fast') not in ('fail_fast', 'continue_independent'):
+        raise WorkflowError('failure_policy must be fail_fast or continue_independent')
     rows = spec.get('nodes')
     if not isinstance(rows, list) or not rows:
         raise WorkflowError('A workflow needs at least one node')
@@ -165,52 +167,74 @@ def _execute(spec_path: Path, spec: dict, order: list[dict], workspace: Path,
             for row in order:
                 node_started = time.monotonic()
                 active_node = row['id']
-                op = registry[row['op']]
-                inputs = {k:artifacts[v] for k,v in row['inputs'].items()}
-                if any(spec['use'] not in value.allowed_uses for value in inputs.values()):
-                    raise WorkflowError(f'Input use is not admitted for {active_node}: {spec["use"]}')
-                content = {'op':row['op'],'parameters':row['parameters'],'use':spec['use'],
-                           'inputs':{k:v.describe() for k,v in inputs.items()},'code':code_identity}
-                if op.external_identity:
-                    content['external'] = op.external_identity(row['parameters'],spec_path.parent)
-                fingerprint = hashlib.sha256(json.dumps(content,sort_keys=True,separators=(',',':')).encode()).hexdigest()
-                identity_done = time.monotonic()
-                cached = database.execute('SELECT artifact FROM nodes WHERE fingerprint=? AND status IN (?,?) '
-                                          'ORDER BY rowid DESC LIMIT 1',(fingerprint,'SUCCEEDED','CACHED')).fetchone() if op.cacheable else None
-                artifact = _cached_artifact(json.loads(cached[0]),workspace,op.output_type,spec['use']) if cached else None
-                cache_done = time.monotonic()
-                execution_s = 0.0
-                if artifact is not None:
-                    status = 'CACHED'
-                else:
+                blocked = [name for name in row['inputs'].values() if name not in artifacts]
+                if blocked:
+                    events.append({'id':active_node,'op':row['op'],'status':'BLOCKED',
+                                   'blocked_by':sorted(set(blocked))})
                     database.execute('INSERT INTO nodes VALUES (?,?,?,?,?,?)',
-                                     (run_id,active_node,fingerprint,'RUNNING',None,None))
+                        (run_id,active_node,None,'BLOCKED',None,'Dependency output unavailable'))
                     database.commit()
-                    directory = workspace / 'nodes' / active_node / run_id
-                    directory.mkdir(parents=True,exist_ok=False)
-                    operation_started = time.monotonic()
-                    if before_operation is not None:before_operation(row['op'])
-                    artifact = op.run(row['parameters'],inputs,Context(spec_path.parent,directory,spec['use']))
-                    execution_s = time.monotonic() - operation_started
-                    if artifact.kind != op.output_type or artifact.root.resolve() != directory.resolve():
-                        raise WorkflowError(f'Node returned an invalid output type/root: {active_node}')
-                    if spec['use'] not in artifact.allowed_uses:
-                        raise WorkflowError(f'Output use is not admitted for {active_node}')
-                    if inputs and not set(artifact.allowed_uses).issubset(set.intersection(*(set(v.allowed_uses) for v in inputs.values()))):
-                        raise WorkflowError(f'Node escalated source use: {active_node}')
-                    status = 'SUCCEEDED'
-                document = artifact.describe()
-                if not document['files']:
-                    raise WorkflowError(f'Node produced an empty artifact: {active_node}')
-                database.execute('INSERT OR REPLACE INTO nodes VALUES (?,?,?,?,?,?)',
-                                 (run_id,active_node,fingerprint,status,json.dumps(document),None))
-                database.commit()
-                artifacts[active_node] = artifact
-                events.append({'id':active_node,'op':row['op'],'status':status,'artifact':document,
-                               'timing':{'elapsed_s':time.monotonic()-node_started,
-                                         'identity_s':identity_done-node_started,
-                                         'cache_check_s':cache_done-identity_done,'execution_s':execution_s}})
-            database.execute('UPDATE runs SET status=? WHERE id=?',('SUCCEEDED',run_id))
+                    continue
+                try:
+                    op = registry[row['op']]
+                    inputs = {k:artifacts[v] for k,v in row['inputs'].items()}
+                    if any(spec['use'] not in value.allowed_uses for value in inputs.values()):
+                        raise WorkflowError(f'Input use is not admitted for {active_node}: {spec["use"]}')
+                    content = {'op':row['op'],'parameters':row['parameters'],'use':spec['use'],
+                               'inputs':{k:v.describe() for k,v in inputs.items()},'code':code_identity}
+                    if op.external_identity:
+                        content['external'] = op.external_identity(row['parameters'],spec_path.parent)
+                    fingerprint = hashlib.sha256(json.dumps(content,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+                    identity_done = time.monotonic()
+                    cached = database.execute('SELECT artifact FROM nodes WHERE fingerprint=? AND status IN (?,?) '
+                                              'ORDER BY rowid DESC LIMIT 1',(fingerprint,'SUCCEEDED','CACHED')).fetchone() if op.cacheable else None
+                    artifact = _cached_artifact(json.loads(cached[0]),workspace,op.output_type,spec['use']) if cached else None
+                    cache_done = time.monotonic()
+                    execution_s = 0.0
+                    operation_started = operation_finished = None
+                    if artifact is not None:
+                        status = 'CACHED'
+                    else:
+                        database.execute('INSERT INTO nodes VALUES (?,?,?,?,?,?)',
+                                         (run_id,active_node,fingerprint,'RUNNING',None,None))
+                        database.commit()
+                        directory = workspace / 'nodes' / active_node / run_id
+                        directory.mkdir(parents=True,exist_ok=False)
+                        operation_started = time.monotonic()
+                        if before_operation is not None:before_operation(row['op'])
+                        artifact = op.run(row['parameters'],inputs,Context(spec_path.parent,directory,spec['use']))
+                        operation_finished = time.monotonic()
+                        execution_s = operation_finished - operation_started
+                        if artifact.kind != op.output_type or artifact.root.resolve() != directory.resolve():
+                            raise WorkflowError(f'Node returned an invalid output type/root: {active_node}')
+                        if spec['use'] not in artifact.allowed_uses:
+                            raise WorkflowError(f'Output use is not admitted for {active_node}')
+                        if inputs and not set(artifact.allowed_uses).issubset(set.intersection(*(set(v.allowed_uses) for v in inputs.values()))):
+                            raise WorkflowError(f'Node escalated source use: {active_node}')
+                        status = 'SUCCEEDED'
+                    document = artifact.describe()
+                    if not document['files']:
+                        raise WorkflowError(f'Node produced an empty artifact: {active_node}')
+                    database.execute('INSERT OR REPLACE INTO nodes VALUES (?,?,?,?,?,?)',
+                                     (run_id,active_node,fingerprint,status,json.dumps(document),None))
+                    database.commit()
+                    artifacts[active_node] = artifact
+                    events.append({'id':active_node,'op':row['op'],'status':status,'artifact':document,
+                                   'timing':{'elapsed_s':time.monotonic()-node_started,
+                                             'identity_s':identity_done-node_started,
+                                             'cache_check_s':cache_done-identity_done,'execution_s':execution_s},
+                                   **({'operation_interval_monotonic_s':[operation_started,operation_finished]}
+                                      if operation_started is not None else {})})
+                except Exception as exc:
+                    if spec.get('failure_policy', 'fail_fast') != 'continue_independent':
+                        raise
+                    database.execute('INSERT OR REPLACE INTO nodes VALUES (?,?,?,?,?,?)',
+                        (run_id,active_node,None,'FAILED',None,type(exc).__name__ + ': ' + str(exc)))
+                    database.commit()
+                    events.append({'id':active_node,'op':row['op'],'status':'FAILED',
+                        'error_type':type(exc).__name__,'error':str(exc),
+                        'timing':{'elapsed_s':time.monotonic()-node_started}})
+            database.execute('UPDATE runs SET status=? WHERE id=?',('PARTIAL' if any(v['status'] in ('FAILED','BLOCKED') for v in events) else 'SUCCEEDED',run_id))
             database.commit()
         except Exception as exc:
             database.execute('UPDATE nodes SET status=?,error=? WHERE run_id=? AND node_id=?',
@@ -224,7 +248,8 @@ def _execute(spec_path: Path, spec: dict, order: list[dict], workspace: Path,
             write_json(failed_runs / (run_id + '.json'),failure)
             write_json(workspace / 'latest.json',failure)
             raise
-    result = {'status':'PASS','run_id':run_id,'use':spec['use'],'nodes':events,
+    result = {'status':'PARTIAL' if any(v['status'] in ('FAILED','BLOCKED') for v in events) else 'PASS',
+              'run_id':run_id,'use':spec['use'],'nodes':events,
               'executed':sum(v['status']=='SUCCEEDED' for v in events),
               'cached':sum(v['status']=='CACHED' for v in events)}
     runs = workspace / 'runs'

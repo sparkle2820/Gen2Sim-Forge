@@ -67,6 +67,10 @@ def compile_submission(source,deployment,output):
             seen.add(name);base=plan['templates'][template]
             if not isinstance(base,dict)or'items'in base:raise WorkflowError('Job templates leave items to submission tasks')
             if not isinstance(task.get('items'),list)or not task['items']:raise WorkflowError('Task needs existing Job items')
+            for item in task['items']:
+                for input_source in item.get('inputs', {}).values():
+                    if input_source.get('kind') == 'queue_artifact' and input_source.get('binding') not in task.get('artifact_dependencies', {}):
+                        raise WorkflowError('Queue artifact input has no declared dependency binding')
             selected=task.get('slots',list(slots))
             if not isinstance(selected,list)or not selected or not set(selected).issubset(slots):raise WorkflowError('Task slot selection differs from deployment')
             variants={}
@@ -92,7 +96,8 @@ def compile_submission(source,deployment,output):
                 diagnostics.append({'task':name,'slot':sid,'status':'BOUND','review':str(review.relative_to(output))})
             if not variants:raise WorkflowError('Task has no bound Job variant: '+name)
             tasks.append({'id':name,'depends_on':task.get('depends_on',[]),'requires':task.get('requires',[]),
-                'memory_mib':task['memory_mib'],'variants':variants})
+                'memory_mib':task['memory_mib'],'variants':variants,
+                **({'artifact_dependencies':copy.deepcopy(task['artifact_dependencies'])} if 'artifact_dependencies'in task else {})})
         public_slots=[{k:copy.deepcopy(v)for k,v in slot.items()if k not in('bindings','data_roots','publish_root')}for slot in slots.values()]
         queue={'schema':'gen2sim_ready_queue_v1','slots':public_slots,'tasks':tasks,
             **{k:plan[k]for k in ['poll_s','resource_wait_s','task_timeout_s']if k in plan}}

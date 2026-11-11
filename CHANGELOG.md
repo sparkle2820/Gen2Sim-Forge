@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-11-11 · Shared production queue and measured render options
+
+- Add typed immutable Job artifact handoff, bounded CPU preparation, native CPU slots, operation timing, job-scoped Gaussian workers and production summaries.
+- Add sourced geometry-derived physical priors and preserve explicit scene-instance physics contracts.
+- Retain CPU LP4 as default after three matched batches per arm; optional verified NVIDIA EGL lowers render-node time but increases complete single-GPU batch wall time.
+- Publish compact paired data, consumer acceptance, R figure and portable submissions in [current production progress](results/gen2sim2real_s1/production-progress-20261111/README.md).
+
 ## 2026-11-02 · Local same-control main-RGB reuse
 
 - Add opt-in reuse_video_main for unchanged control/time stamps; wrist queries and complete videos stay intact.

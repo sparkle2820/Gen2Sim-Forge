@@ -119,7 +119,7 @@ def test_memory_calibration_only_amends_unlaunched_work_and_records_reason(tmp_p
 def test_real_worker_launch_is_idempotent_and_preserves_false_benchmark_success(tmp_path):
     from workflow import queue_worker
     package=tmp_path/'code/workflow';package.mkdir(parents=True);(package/'__init__.py').write_text('')
-    for name in ['engine.py','queue_worker.py']:(package/name).write_bytes((Path(__file__).parent/name).read_bytes())
+    for name in ['engine.py','queue_worker.py','artifact_handoff.py']:(package/name).write_bytes((Path(__file__).parent/name).read_bytes())
     (package/'job.py').write_text('''from pathlib import Path
 from .engine import write_json
 def run_job(path,workspace,*,execute_producers):
@@ -172,3 +172,76 @@ def test_same_host_ssh_control_calls_are_serial_but_distinct_gpu_jobs_keep_their
     with ThreadPoolExecutor(max_workers=2)as executor:
         results=list(executor.map(lambda s:rpc(s,'probe'),devices))
     assert state['peak']==1 and all(r['status']=='READY'for r in results)
+
+
+def cpu_slot(tmp_path, name):
+    slot=slots(tmp_path)[0]
+    slot.update(id=name, resource='cpu', capabilities=['cpu'])
+    slot.pop('device_index')
+    return slot
+
+
+def test_cpu_slots_require_no_nvidia_and_legacy_gpu_stays_valid(tmp_path, monkeypatch):
+    from workflow.queue_worker import probe
+    cpus=[cpu_slot(tmp_path,'cpu1'),cpu_slot(tmp_path,'cpu2')]
+    p=config(tmp_path,[task('first')]);doc=read_json(p);doc['slots']+=cpus;write_json(p,doc)
+    assert document(p)['slots'][0]['device_index']==0
+    monkeypatch.setattr('workflow.queue_worker.subprocess.run',lambda *a,**k: pytest.fail('CPU probe called nvidia-smi'))
+    assert all(probe(s)['status']=='READY' for s in cpus)
+
+
+def test_cpu_worker_hides_gpu_and_runs_without_nvidia(tmp_path):
+    from workflow import queue_worker
+    package=tmp_path/'code/workflow';package.mkdir(parents=True);(package/'__init__.py').write_text('')
+    for name in ['engine.py','queue_worker.py','artifact_handoff.py']:(package/name).write_bytes((Path(__file__).parent/name).read_bytes())
+    (package/'job.py').write_text('''import os
+from .engine import write_json
+def run_job(path,workspace,*,execute_producers):
+ assert os.environ['CUDA_VISIBLE_DEVICES']=='-1'
+ workspace.mkdir(parents=True)
+ write_json(workspace/'result.json',{'item_id':'one','task_success':False})
+ result={'status':'COMPLETED','items':[{'result':'result.json'}],'completed':1,'failed':0,'new_api_calls':0}
+ write_json(workspace/'latest.json',result)
+ return result
+''')
+    slot=cpu_slot(tmp_path,'cpu1');slot['env']={'PATH':'/nonexistent','CUDA_VISIBLE_DEVICES':'0'}
+    job=tmp_path/'job.json';write_json(job,{'resources':{}})
+    request={'slot':slot,'task_id':'one','memory_mib':0,'job':str(job),'work':str(tmp_path/'work')}
+    first=queue_worker.launch(request);deadline=time.monotonic()+5
+    while not(Path(request['work'])/'receipt.json').exists():
+        assert time.monotonic()<deadline;time.sleep(.02)
+    assert queue_worker.status(request)['status']=='COMPLETED'
+    try:os.waitpid(first['pid'],0)
+    except ChildProcessError:pass
+
+
+def test_cpu_gpu_typed_handoff_parallelism_and_failure_isolation(tmp_path):
+    from workflow.queue_worker import probe
+    cpu1,cpu2=cpu_slot(tmp_path,'cpu1'),cpu_slot(tmp_path,'cpu2')
+    gpu=slots(tmp_path)[0];gpu['capabilities']=['fit']
+    def entry(name,slot,requires,dependencies=None):
+        result={'id':name,'depends_on':[],'requires':[requires],'memory_mib':0 if requires=='cpu' else 100,
+                'variants':{slot:'/jobs/'+name+'.json'}}
+        if dependencies:result['artifact_dependencies']=dependencies
+        return result
+    selector={'task':'prepare','item':'one','output':'observations','kind':'CalibratedObservations'}
+    tasks=[entry('prepare','cpu1','cpu'),entry('other','cpu2','cpu'),entry('bad','cpu2','cpu'),
+           entry('fit','gpu0','fit',{'observations':selector}),
+           entry('blocked','gpu0','fit',{'observations':dict(selector,task='bad')})]
+    p=config(tmp_path,tasks);doc=read_json(p);doc['slots']=[cpu1,cpu2,gpu];write_json(p,doc)
+    backend=Backend({'prepare':.02,'other':.15},fail=['bad'])
+    reference={'kind':'CalibratedObservations','path':'/fixture/observations.json'}
+    bindings=[]
+    def call(slot,op,request=None):
+        if op=='probe' and slot.get('resource')=='cpu':return probe(slot)
+        result=backend(slot,op,request)
+        if op!='probe' and request['task_id']=='prepare' and result['status']=='COMPLETED':
+            result['exports']={'one':{'observations':reference}}
+        if op=='launch' and request['task_id']=='fit':bindings.append(request.get('artifact_bindings'))
+        return result
+    result=run_queue(p,tmp_path/'state',call=call)
+    assert result['tasks']['fit']['status']=='COMPLETED' and bindings==[{'observations':reference}]
+    assert result['tasks']['bad']['status']=='FAILED' and result['tasks']['blocked']['status']=='BLOCKED'
+    events=result['events']
+    assert next(i for i,e in enumerate(events) if e['event']=='dispatched' and e.get('task')=='fit') < next(i for i,e in enumerate(events) if e['event']=='finished' and e.get('task')=='other')
+    assert result['gpu_slot_hours']==pytest.approx(result['tasks']['fit']['slot_wall_s']/3600)

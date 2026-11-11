@@ -1,0 +1,2134 @@
+{
+  "schema": "gen2sim_public_progress_acceptance_v1",
+  "measurement_host": "local RTX 4070 Ti SUPER; three CPU slots; one GPU slot",
+  "r079": {
+    "status": "PASS",
+    "runs": [
+      {
+        "pair": 1,
+        "arm": "A",
+        "controller_wall_s": 24.108516763008083,
+        "process_wall_s": 24.212409699001,
+        "gpu_slot_hours": 0.005557744638612753,
+        "status": "COMPLETED",
+        "completed": 6,
+        "failed": 0,
+        "partial": 0
+      },
+      {
+        "pair": 1,
+        "arm": "B",
+        "controller_wall_s": 30.09099230899301,
+        "process_wall_s": 30.175897353998153,
+        "gpu_slot_hours": 0.007779936848334425,
+        "status": "COMPLETED",
+        "completed": 6,
+        "failed": 0,
+        "partial": 0
+      },
+      {
+        "pair": 2,
+        "arm": "A",
+        "controller_wall_s": 26.08323481300613,
+        "process_wall_s": 26.166866589002893,
+        "gpu_slot_hours": 0.005001785633333687,
+        "status": "COMPLETED",
+        "completed": 6,
+        "failed": 0,
+        "partial": 0
+      },
+      {
+        "pair": 2,
+        "arm": "B",
+        "controller_wall_s": 30.09778409700084,
+        "process_wall_s": 30.174954970992985,
+        "gpu_slot_hours": 0.007779874738330869,
+        "status": "COMPLETED",
+        "completed": 6,
+        "failed": 0,
+        "partial": 0
+      },
+      {
+        "pair": 3,
+        "arm": "A",
+        "controller_wall_s": 24.095583994989283,
+        "process_wall_s": 24.16323993599508,
+        "gpu_slot_hours": 0.005557603407226755,
+        "status": "COMPLETED",
+        "completed": 6,
+        "failed": 0,
+        "partial": 0
+      },
+      {
+        "pair": 3,
+        "arm": "B",
+        "controller_wall_s": 30.091936611992423,
+        "process_wall_s": 30.173380298001575,
+        "gpu_slot_hours": 0.007780008676115055,
+        "status": "COMPLETED",
+        "completed": 6,
+        "failed": 0,
+        "partial": 0
+      }
+    ],
+    "consumers": [
+      {
+        "run": "1A",
+        "asset": "faucet",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "osmesa",
+          "EGL_VENDOR": null
+        }
+      },
+      {
+        "run": "1A",
+        "asset": "milk_s1101",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "osmesa",
+          "EGL_VENDOR": null
+        }
+      },
+      {
+        "run": "1A",
+        "asset": "seed3d_derived",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "osmesa",
+          "EGL_VENDOR": null
+        }
+      },
+      {
+        "run": "1B",
+        "asset": "faucet",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "egl",
+          "EGL_VENDOR": "NVIDIA"
+        }
+      },
+      {
+        "run": "1B",
+        "asset": "milk_s1101",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "egl",
+          "EGL_VENDOR": "NVIDIA"
+        }
+      },
+      {
+        "run": "1B",
+        "asset": "seed3d_derived",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "egl",
+          "EGL_VENDOR": "NVIDIA"
+        }
+      },
+      {
+        "run": "2A",
+        "asset": "faucet",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "osmesa",
+          "EGL_VENDOR": null
+        }
+      },
+      {
+        "run": "2A",
+        "asset": "milk_s1101",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "osmesa",
+          "EGL_VENDOR": null
+        }
+      },
+      {
+        "run": "2A",
+        "asset": "seed3d_derived",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "osmesa",
+          "EGL_VENDOR": null
+        }
+      },
+      {
+        "run": "2B",
+        "asset": "faucet",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "egl",
+          "EGL_VENDOR": "NVIDIA"
+        }
+      },
+      {
+        "run": "2B",
+        "asset": "milk_s1101",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "egl",
+          "EGL_VENDOR": "NVIDIA"
+        }
+      },
+      {
+        "run": "2B",
+        "asset": "seed3d_derived",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "egl",
+          "EGL_VENDOR": "NVIDIA"
+        }
+      },
+      {
+        "run": "3A",
+        "asset": "faucet",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "osmesa",
+          "EGL_VENDOR": null
+        }
+      },
+      {
+        "run": "3A",
+        "asset": "milk_s1101",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "osmesa",
+          "EGL_VENDOR": null
+        }
+      },
+      {
+        "run": "3A",
+        "asset": "seed3d_derived",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "osmesa",
+          "EGL_VENDOR": null
+        }
+      },
+      {
+        "run": "3B",
+        "asset": "faucet",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "egl",
+          "EGL_VENDOR": "NVIDIA"
+        }
+      },
+      {
+        "run": "3B",
+        "asset": "milk_s1101",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "egl",
+          "EGL_VENDOR": "NVIDIA"
+        }
+      },
+      {
+        "run": "3B",
+        "asset": "seed3d_derived",
+        "video_decode_rc": 0,
+        "decoded_frames": 24,
+        "finite": true,
+        "points": 4000,
+        "updates": 1600,
+        "seed": 7,
+        "readback_max_difference": 0.0,
+        "pass": true,
+        "backend": {
+          "backend": "egl",
+          "EGL_VENDOR": "NVIDIA"
+        }
+      }
+    ],
+    "rasterizer_comparison": [
+      {
+        "pair": 1,
+        "asset": "faucet",
+        "contract_equal": {
+          "units": true,
+          "frame": true,
+          "calibrated_bounds_m": true,
+          "mesh_sha256": true,
+          "source_visual_sha256": true,
+          "asset_metadata": true,
+          "metadata_provenance": true
+        },
+        "mask_IoU_mean": 1.0,
+        "mask_IoU_min": 1.0,
+        "rgb_MAE_0_255_mean": 0.16302967071533203
+      },
+      {
+        "pair": 1,
+        "asset": "milk_s1101",
+        "contract_equal": {
+          "units": true,
+          "frame": true,
+          "calibrated_bounds_m": true,
+          "mesh_sha256": true,
+          "source_visual_sha256": true,
+          "asset_metadata": true,
+          "metadata_provenance": true
+        },
+        "mask_IoU_mean": 1.0,
+        "mask_IoU_min": 1.0,
+        "rgb_MAE_0_255_mean": 0.11404752731323242
+      },
+      {
+        "pair": 1,
+        "asset": "seed3d_derived",
+        "contract_equal": {
+          "units": true,
+          "frame": true,
+          "calibrated_bounds_m": true,
+          "mesh_sha256": true,
+          "source_visual_sha256": true,
+          "asset_metadata": true,
+          "metadata_provenance": true
+        },
+        "mask_IoU_mean": 1.0,
+        "mask_IoU_min": 1.0,
+        "rgb_MAE_0_255_mean": 0.1679830551147461
+      },
+      {
+        "pair": 2,
+        "asset": "faucet",
+        "contract_equal": {
+          "units": true,
+          "frame": true,
+          "calibrated_bounds_m": true,
+          "mesh_sha256": true,
+          "source_visual_sha256": true,
+          "asset_metadata": true,
+          "metadata_provenance": true
+        },
+        "mask_IoU_mean": 1.0,
+        "mask_IoU_min": 1.0,
+        "rgb_MAE_0_255_mean": 0.16302998860677084
+      },
+      {
+        "pair": 2,
+        "asset": "milk_s1101",
+        "contract_equal": {
+          "units": true,
+          "frame": true,
+          "calibrated_bounds_m": true,
+          "mesh_sha256": true,
+          "source_visual_sha256": true,
+          "asset_metadata": true,
+          "metadata_provenance": true
+        },
+        "mask_IoU_mean": 1.0,
+        "mask_IoU_min": 1.0,
+        "rgb_MAE_0_255_mean": 0.11404752731323242
+      },
+      {
+        "pair": 2,
+        "asset": "seed3d_derived",
+        "contract_equal": {
+          "units": true,
+          "frame": true,
+          "calibrated_bounds_m": true,
+          "mesh_sha256": true,
+          "source_visual_sha256": true,
+          "asset_metadata": true,
+          "metadata_provenance": true
+        },
+        "mask_IoU_mean": 1.0,
+        "mask_IoU_min": 1.0,
+        "rgb_MAE_0_255_mean": 0.1679836908976237
+      },
+      {
+        "pair": 3,
+        "asset": "faucet",
+        "contract_equal": {
+          "units": true,
+          "frame": true,
+          "calibrated_bounds_m": true,
+          "mesh_sha256": true,
+          "source_visual_sha256": true,
+          "asset_metadata": true,
+          "metadata_provenance": true
+        },
+        "mask_IoU_mean": 1.0,
+        "mask_IoU_min": 1.0,
+        "rgb_MAE_0_255_mean": 0.16302951176961264
+      },
+      {
+        "pair": 3,
+        "asset": "milk_s1101",
+        "contract_equal": {
+          "units": true,
+          "frame": true,
+          "calibrated_bounds_m": true,
+          "mesh_sha256": true,
+          "source_visual_sha256": true,
+          "asset_metadata": true,
+          "metadata_provenance": true
+        },
+        "mask_IoU_mean": 1.0,
+        "mask_IoU_min": 1.0,
+        "rgb_MAE_0_255_mean": 0.11404752731323242
+      },
+      {
+        "pair": 3,
+        "asset": "seed3d_derived",
+        "contract_equal": {
+          "units": true,
+          "frame": true,
+          "calibrated_bounds_m": true,
+          "mesh_sha256": true,
+          "source_visual_sha256": true,
+          "asset_metadata": true,
+          "metadata_provenance": true
+        },
+        "mask_IoU_mean": 1.0,
+        "mask_IoU_min": 1.0,
+        "rgb_MAE_0_255_mean": 0.1679849624633789
+      }
+    ],
+    "checks": {
+      "tasks_36_completed": true,
+      "new_workspaces_zero_cache": true,
+      "consumer_18_pass": true,
+      "gpu_vendor_NVIDIA": true
+    },
+    "stages": [
+      {
+        "run": "1A",
+        "task": "prepare_faucet",
+        "slot": "cpu0",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 1.0094706389936619,
+        "interval": [
+          107103.41884317,
+          107104.428313809
+        ]
+      },
+      {
+        "run": "1A",
+        "task": "prepare_faucet",
+        "slot": "cpu0",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 2.2529288239893503,
+        "interval": [
+          107104.457847287,
+          107106.710776111
+        ]
+      },
+      {
+        "run": "1A",
+        "task": "prepare_faucet",
+        "slot": "cpu0",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.20415684499312192,
+        "interval": [
+          107106.767112775,
+          107106.97126962
+        ]
+      },
+      {
+        "run": "1A",
+        "task": "fit_faucet",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "import_job_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 0.05109627600177191,
+        "interval": [
+          107107.309894393,
+          107107.360990669
+        ]
+      },
+      {
+        "run": "1A",
+        "task": "fit_faucet",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 5.1608847829920705,
+        "interval": [
+          107107.483386512,
+          107112.644271295
+        ]
+      },
+      {
+        "run": "1A",
+        "task": "prepare_milk_s1101",
+        "slot": "cpu1",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 6.327492116004578,
+        "interval": [
+          107103.50944169,
+          107109.836933806
+        ]
+      },
+      {
+        "run": "1A",
+        "task": "prepare_milk_s1101",
+        "slot": "cpu1",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 4.69834090898803,
+        "interval": [
+          107109.960297783,
+          107114.658638692
+        ]
+      },
+      {
+        "run": "1A",
+        "task": "prepare_milk_s1101",
+        "slot": "cpu1",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.2288085640029749,
+        "interval": [
+          107114.708848485,
+          107114.937657049
+        ]
+      },
+      {
+        "run": "1A",
+        "task": "fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "import_job_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 0.06141623799339868,
+        "interval": [
+          107115.338034654,
+          107115.399450892
+        ]
+      },
+      {
+        "run": "1A",
+        "task": "fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 4.931702372006839,
+        "interval": [
+          107115.524785238,
+          107120.45648761
+        ]
+      },
+      {
+        "run": "1A",
+        "task": "prepare_seed3d_derived",
+        "slot": "cpu2",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 7.7954610279994085,
+        "interval": [
+          107103.514477688,
+          107111.309938716
+        ]
+      },
+      {
+        "run": "1A",
+        "task": "prepare_seed3d_derived",
+        "slot": "cpu2",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 9.218067255991627,
+        "interval": [
+          107111.494049996,
+          107120.712117252
+        ]
+      },
+      {
+        "run": "1A",
+        "task": "prepare_seed3d_derived",
+        "slot": "cpu2",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.197256021987414,
+        "interval": [
+          107120.763749321,
+          107120.961005343
+        ]
+      },
+      {
+        "run": "1A",
+        "task": "fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "import_job_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 0.049115013011032715,
+        "interval": [
+          107121.351600706,
+          107121.400715719
+        ]
+      },
+      {
+        "run": "1A",
+        "task": "fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 4.483221684000455,
+        "interval": [
+          107121.522513077,
+          107126.005734761
+        ]
+      },
+      {
+        "run": "1B",
+        "task": "import_faucet",
+        "slot": "cpu0",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 0.9979496500018286,
+        "interval": [
+          107127.665897618,
+          107128.663847268
+        ]
+      },
+      {
+        "run": "1B",
+        "task": "render_fit_faucet",
+        "slot": "gpu0",
+        "node": "mesh",
+        "op": "import_job_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 0.027446243999293074,
+        "interval": [
+          107129.496425163,
+          107129.523871407
+        ]
+      },
+      {
+        "run": "1B",
+        "task": "render_fit_faucet",
+        "slot": "gpu0",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 0.6136696539906552,
+        "interval": [
+          107129.557208796,
+          107130.17087845
+        ]
+      },
+      {
+        "run": "1B",
+        "task": "render_fit_faucet",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.2057140319957398,
+        "interval": [
+          107130.223781391,
+          107130.429495423
+        ]
+      },
+      {
+        "run": "1B",
+        "task": "render_fit_faucet",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 4.73732087299868,
+        "interval": [
+          107130.549345973,
+          107135.286666846
+        ]
+      },
+      {
+        "run": "1B",
+        "task": "import_milk_s1101",
+        "slot": "cpu1",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 6.1661766360048205,
+        "interval": [
+          107127.701801426,
+          107133.867978062
+        ]
+      },
+      {
+        "run": "1B",
+        "task": "render_fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "mesh",
+        "op": "import_job_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 0.10279270099999849,
+        "interval": [
+          107137.611253714,
+          107137.714046415
+        ]
+      },
+      {
+        "run": "1B",
+        "task": "render_fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 2.2307907509966753,
+        "interval": [
+          107137.850948865,
+          107140.081739616
+        ]
+      },
+      {
+        "run": "1B",
+        "task": "render_fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.19456740400346462,
+        "interval": [
+          107140.132726659,
+          107140.327294063
+        ]
+      },
+      {
+        "run": "1B",
+        "task": "render_fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 4.434934994991636,
+        "interval": [
+          107140.456565946,
+          107144.891500941
+        ]
+      },
+      {
+        "run": "1B",
+        "task": "import_seed3d_derived",
+        "slot": "cpu2",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 7.551499277004041,
+        "interval": [
+          107127.70288835,
+          107135.254387627
+        ]
+      },
+      {
+        "run": "1B",
+        "task": "render_fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "mesh",
+        "op": "import_job_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 0.13506507300189696,
+        "interval": [
+          107147.685214075,
+          107147.820279148
+        ]
+      },
+      {
+        "run": "1B",
+        "task": "render_fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 4.112930174989742,
+        "interval": [
+          107147.997198408,
+          107152.110128583
+        ]
+      },
+      {
+        "run": "1B",
+        "task": "render_fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.21331719700538088,
+        "interval": [
+          107152.161013854,
+          107152.374331051
+        ]
+      },
+      {
+        "run": "1B",
+        "task": "render_fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 4.251866410006187,
+        "interval": [
+          107152.492184882,
+          107156.744051292
+        ]
+      },
+      {
+        "run": "2A",
+        "task": "prepare_faucet",
+        "slot": "cpu0",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 0.9932175630092388,
+        "interval": [
+          107188.003672086,
+          107188.996889649
+        ]
+      },
+      {
+        "run": "2A",
+        "task": "prepare_faucet",
+        "slot": "cpu0",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 2.210752604994923,
+        "interval": [
+          107189.027520516,
+          107191.238273121
+        ]
+      },
+      {
+        "run": "2A",
+        "task": "prepare_faucet",
+        "slot": "cpu0",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.20218138399650343,
+        "interval": [
+          107191.29402871,
+          107191.496210094
+        ]
+      },
+      {
+        "run": "2A",
+        "task": "fit_faucet",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "import_job_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 0.04958626099687535,
+        "interval": [
+          107191.863964173,
+          107191.913550434
+        ]
+      },
+      {
+        "run": "2A",
+        "task": "fit_faucet",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 5.001292746004765,
+        "interval": [
+          107192.040700824,
+          107197.04199357
+        ]
+      },
+      {
+        "run": "2A",
+        "task": "prepare_milk_s1101",
+        "slot": "cpu1",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 6.355531170003815,
+        "interval": [
+          107188.032831912,
+          107194.388363082
+        ]
+      },
+      {
+        "run": "2A",
+        "task": "prepare_milk_s1101",
+        "slot": "cpu1",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 4.787970785997459,
+        "interval": [
+          107194.513797017,
+          107199.301767803
+        ]
+      },
+      {
+        "run": "2A",
+        "task": "prepare_milk_s1101",
+        "slot": "cpu1",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.1988480160071049,
+        "interval": [
+          107199.355372554,
+          107199.55422057
+        ]
+      },
+      {
+        "run": "2A",
+        "task": "fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "import_job_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 0.04745258500042837,
+        "interval": [
+          107201.868799598,
+          107201.916252183
+        ]
+      },
+      {
+        "run": "2A",
+        "task": "fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 4.733657507007592,
+        "interval": [
+          107202.034239705,
+          107206.767897212
+        ]
+      },
+      {
+        "run": "2A",
+        "task": "prepare_seed3d_derived",
+        "slot": "cpu2",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 7.746209222998004,
+        "interval": [
+          107188.034530211,
+          107195.780739434
+        ]
+      },
+      {
+        "run": "2A",
+        "task": "prepare_seed3d_derived",
+        "slot": "cpu2",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 9.1875277539948,
+        "interval": [
+          107195.958410138,
+          107205.145937892
+        ]
+      },
+      {
+        "run": "2A",
+        "task": "prepare_seed3d_derived",
+        "slot": "cpu2",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.21217477699974552,
+        "interval": [
+          107205.196599939,
+          107205.408774716
+        ]
+      },
+      {
+        "run": "2A",
+        "task": "fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "import_job_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 0.050002042000414804,
+        "interval": [
+          107207.882557586,
+          107207.932559628
+        ]
+      },
+      {
+        "run": "2A",
+        "task": "fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 4.469442153989803,
+        "interval": [
+          107208.056667751,
+          107212.526109905
+        ]
+      },
+      {
+        "run": "2B",
+        "task": "import_faucet",
+        "slot": "cpu0",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 1.0171417130040936,
+        "interval": [
+          107157.820829515,
+          107158.837971228
+        ]
+      },
+      {
+        "run": "2B",
+        "task": "render_fit_faucet",
+        "slot": "gpu0",
+        "node": "mesh",
+        "op": "import_job_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 0.026960155999404378,
+        "interval": [
+          107159.679809751,
+          107159.706769907
+        ]
+      },
+      {
+        "run": "2B",
+        "task": "render_fit_faucet",
+        "slot": "gpu0",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 0.6084048350021476,
+        "interval": [
+          107159.740800833,
+          107160.349205668
+        ]
+      },
+      {
+        "run": "2B",
+        "task": "render_fit_faucet",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.20220251599675976,
+        "interval": [
+          107160.401467484,
+          107160.60367
+        ]
+      },
+      {
+        "run": "2B",
+        "task": "render_fit_faucet",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 4.739420316007454,
+        "interval": [
+          107160.719256236,
+          107165.458676552
+        ]
+      },
+      {
+        "run": "2B",
+        "task": "import_milk_s1101",
+        "slot": "cpu1",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 6.455308028002037,
+        "interval": [
+          107157.866871437,
+          107164.322179465
+        ]
+      },
+      {
+        "run": "2B",
+        "task": "render_fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "mesh",
+        "op": "import_job_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 0.10236184899986256,
+        "interval": [
+          107167.808763784,
+          107167.911125633
+        ]
+      },
+      {
+        "run": "2B",
+        "task": "render_fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 2.2655787959956797,
+        "interval": [
+          107168.041221847,
+          107170.306800643
+        ]
+      },
+      {
+        "run": "2B",
+        "task": "render_fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.19460092300141696,
+        "interval": [
+          107170.358960806,
+          107170.553561729
+        ]
+      },
+      {
+        "run": "2B",
+        "task": "render_fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 4.420672570005991,
+        "interval": [
+          107170.683258586,
+          107175.103931156
+        ]
+      },
+      {
+        "run": "2B",
+        "task": "import_seed3d_derived",
+        "slot": "cpu2",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 7.858951571004582,
+        "interval": [
+          107157.874899084,
+          107165.733850655
+        ]
+      },
+      {
+        "run": "2B",
+        "task": "render_fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "mesh",
+        "op": "import_job_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 0.13014833901252132,
+        "interval": [
+          107177.86311148,
+          107177.993259819
+        ]
+      },
+      {
+        "run": "2B",
+        "task": "render_fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 4.138280750994454,
+        "interval": [
+          107178.169382359,
+          107182.30766311
+        ]
+      },
+      {
+        "run": "2B",
+        "task": "render_fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.2095163419871824,
+        "interval": [
+          107182.359876796,
+          107182.569393138
+        ]
+      },
+      {
+        "run": "2B",
+        "task": "render_fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 4.2869385210069595,
+        "interval": [
+          107182.687938269,
+          107186.97487679
+        ]
+      },
+      {
+        "run": "3A",
+        "task": "prepare_faucet",
+        "slot": "cpu0",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 1.014188663000823,
+        "interval": [
+          107214.158671901,
+          107215.172860564
+        ]
+      },
+      {
+        "run": "3A",
+        "task": "prepare_faucet",
+        "slot": "cpu0",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 2.2029723379964707,
+        "interval": [
+          107215.20411714,
+          107217.407089478
+        ]
+      },
+      {
+        "run": "3A",
+        "task": "prepare_faucet",
+        "slot": "cpu0",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.2058775869954843,
+        "interval": [
+          107217.460066201,
+          107217.665943788
+        ]
+      },
+      {
+        "run": "3A",
+        "task": "fit_faucet",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "import_job_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 0.05054979400301818,
+        "interval": [
+          107218.037864143,
+          107218.088413937
+        ]
+      },
+      {
+        "run": "3A",
+        "task": "fit_faucet",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 5.321056752000004,
+        "interval": [
+          107218.219647799,
+          107223.540704551
+        ]
+      },
+      {
+        "run": "3A",
+        "task": "prepare_milk_s1101",
+        "slot": "cpu1",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 6.279216990005807,
+        "interval": [
+          107214.208245388,
+          107220.487462378
+        ]
+      },
+      {
+        "run": "3A",
+        "task": "prepare_milk_s1101",
+        "slot": "cpu1",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 4.711156228004256,
+        "interval": [
+          107220.613095483,
+          107225.324251711
+        ]
+      },
+      {
+        "run": "3A",
+        "task": "prepare_milk_s1101",
+        "slot": "cpu1",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.20487901200249325,
+        "interval": [
+          107225.379719145,
+          107225.584598157
+        ]
+      },
+      {
+        "run": "3A",
+        "task": "fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "import_job_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 0.04863867700623814,
+        "interval": [
+          107226.05593797,
+          107226.104576647
+        ]
+      },
+      {
+        "run": "3A",
+        "task": "fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 4.8420969329890795,
+        "interval": [
+          107226.221317967,
+          107231.0634149
+        ]
+      },
+      {
+        "run": "3A",
+        "task": "prepare_seed3d_derived",
+        "slot": "cpu2",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 7.7486267809872515,
+        "interval": [
+          107214.217883838,
+          107221.966510619
+        ]
+      },
+      {
+        "run": "3A",
+        "task": "prepare_seed3d_derived",
+        "slot": "cpu2",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 9.186063280998496,
+        "interval": [
+          107222.13756086,
+          107231.323624141
+        ]
+      },
+      {
+        "run": "3A",
+        "task": "prepare_seed3d_derived",
+        "slot": "cpu2",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.19802146499569062,
+        "interval": [
+          107231.374812002,
+          107231.572833467
+        ]
+      },
+      {
+        "run": "3A",
+        "task": "fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "import_job_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 0.04925560099945869,
+        "interval": [
+          107232.065174728,
+          107232.114430329
+        ]
+      },
+      {
+        "run": "3A",
+        "task": "fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 4.409323504005442,
+        "interval": [
+          107232.231506101,
+          107236.640829605
+        ]
+      },
+      {
+        "run": "3B",
+        "task": "import_faucet",
+        "slot": "cpu0",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 1.0136771100078477,
+        "interval": [
+          107238.339222892,
+          107239.352900002
+        ]
+      },
+      {
+        "run": "3B",
+        "task": "render_fit_faucet",
+        "slot": "gpu0",
+        "node": "mesh",
+        "op": "import_job_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 0.02687653200700879,
+        "interval": [
+          107240.190228856,
+          107240.217105388
+        ]
+      },
+      {
+        "run": "3B",
+        "task": "render_fit_faucet",
+        "slot": "gpu0",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 0.6231488170014927,
+        "interval": [
+          107240.250854743,
+          107240.87400356
+        ]
+      },
+      {
+        "run": "3B",
+        "task": "render_fit_faucet",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.1979822240100475,
+        "interval": [
+          107240.9254158,
+          107241.123398024
+        ]
+      },
+      {
+        "run": "3B",
+        "task": "render_fit_faucet",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 4.772506209003041,
+        "interval": [
+          107241.235853026,
+          107246.008359235
+        ]
+      },
+      {
+        "run": "3B",
+        "task": "import_milk_s1101",
+        "slot": "cpu1",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 6.390264935005689,
+        "interval": [
+          107238.382393054,
+          107244.772657989
+        ]
+      },
+      {
+        "run": "3B",
+        "task": "render_fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "mesh",
+        "op": "import_job_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 0.1037561199918855,
+        "interval": [
+          107248.298848285,
+          107248.402604405
+        ]
+      },
+      {
+        "run": "3B",
+        "task": "render_fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 2.21327140199719,
+        "interval": [
+          107248.532777229,
+          107250.746048631
+        ]
+      },
+      {
+        "run": "3B",
+        "task": "render_fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.19601424400752876,
+        "interval": [
+          107250.796673758,
+          107250.992688002
+        ]
+      },
+      {
+        "run": "3B",
+        "task": "render_fit_milk_s1101",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 4.289893713008496,
+        "interval": [
+          107251.11131112,
+          107255.401204833
+        ]
+      },
+      {
+        "run": "3B",
+        "task": "import_seed3d_derived",
+        "slot": "cpu2",
+        "node": "mesh",
+        "op": "import_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 7.641514440998435,
+        "interval": [
+          107238.39150019,
+          107246.033014631
+        ]
+      },
+      {
+        "run": "3B",
+        "task": "render_fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "mesh",
+        "op": "import_job_textured_mesh",
+        "status": "SUCCEEDED",
+        "execution_s": 0.1372381000110181,
+        "interval": [
+          107256.365544173,
+          107256.502782273
+        ]
+      },
+      {
+        "run": "3B",
+        "task": "render_fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "observations",
+        "op": "render_textured_observations",
+        "status": "SUCCEEDED",
+        "execution_s": 4.184363947002566,
+        "interval": [
+          107256.684731343,
+          107260.86909529
+        ]
+      },
+      {
+        "run": "3B",
+        "task": "render_fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "video",
+        "op": "materialize_controlled_video",
+        "status": "SUCCEEDED",
+        "execution_s": 0.20096746199124027,
+        "interval": [
+          107260.919966863,
+          107261.120934325
+        ]
+      },
+      {
+        "run": "3B",
+        "task": "render_fit_seed3d_derived",
+        "slot": "gpu0",
+        "node": "fit",
+        "op": "fit_gaussian",
+        "status": "SUCCEEDED",
+        "execution_s": 4.316758471002686,
+        "interval": [
+          107261.240841009,
+          107265.55759948
+        ]
+      }
+    ],
+    "default_decision": "retain_cpu_lp4_gpu_optional",
+    "new_api_calls": 0,
+    "new_downloads": 0
+  },
+  "r076": {
+    "runs": {
+      "1A": {
+        "run_id": "917ca5d12e2c4fe3b4602f6ed7d2e1a5",
+        "status": "COMPLETED",
+        "controller_wall_s": 30.062761857999703,
+        "task_counts_completed": 6
+      },
+      "1B": {
+        "run_id": "59f14b86229f440b9cdc9f24ec9ffba6",
+        "status": "COMPLETED",
+        "controller_wall_s": 24.08369997400041,
+        "task_counts_completed": 6
+      },
+      "2A": {
+        "run_id": "492eb46a13ba416a9338d5fb862fcc7d",
+        "status": "COMPLETED",
+        "controller_wall_s": 30.05915650499992,
+        "task_counts_completed": 6
+      },
+      "2B": {
+        "run_id": "8db3a536fbb745489fc75bb643e96a34",
+        "status": "COMPLETED",
+        "controller_wall_s": 24.07623647399987,
+        "task_counts_completed": 6
+      },
+      "3A": {
+        "run_id": "8e7d9be09d4b41e4a99e61072c91a1aa",
+        "status": "COMPLETED",
+        "controller_wall_s": 30.054961341999842,
+        "task_counts_completed": 6
+      },
+      "3B": {
+        "run_id": "736b765b93304c2297f34f2afaf5c219",
+        "status": "COMPLETED",
+        "controller_wall_s": 24.07916674299986,
+        "task_counts_completed": 6
+      }
+    },
+    "output_identity": {
+      "pair1": {
+        "per_asset": {
+          "faucet": {
+            "observations": {
+              "identical": 66,
+              "differing": 0,
+              "count_A": 66,
+              "count_B": 66,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "video": {
+              "identical": 92,
+              "differing": 1,
+              "count_A": 93,
+              "count_B": 93,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "gaussian": {
+              "identical": 3,
+              "differing": 23,
+              "count_A": 26,
+              "count_B": 26,
+              "only_in_A": 0,
+              "only_in_B": 0
+            }
+          },
+          "milk_s1101": {
+            "observations": {
+              "identical": 66,
+              "differing": 0,
+              "count_A": 66,
+              "count_B": 66,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "video": {
+              "identical": 92,
+              "differing": 1,
+              "count_A": 93,
+              "count_B": 93,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "gaussian": {
+              "identical": 3,
+              "differing": 23,
+              "count_A": 26,
+              "count_B": 26,
+              "only_in_A": 0,
+              "only_in_B": 0
+            }
+          },
+          "seed3d_derived": {
+            "observations": {
+              "identical": 66,
+              "differing": 0,
+              "count_A": 66,
+              "count_B": 66,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "video": {
+              "identical": 92,
+              "differing": 1,
+              "count_A": 93,
+              "count_B": 93,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "gaussian": {
+              "identical": 3,
+              "differing": 23,
+              "count_A": 26,
+              "count_B": 26,
+              "only_in_A": 0,
+              "only_in_B": 0
+            }
+          }
+        },
+        "rollup_all_assets": {
+          "observations": {
+            "identical": 198,
+            "differing": 0,
+            "total": 198
+          },
+          "video": {
+            "identical": 276,
+            "differing": 3,
+            "total": 279
+          },
+          "gaussian": {
+            "identical": 9,
+            "differing": 69,
+            "total": 78
+          }
+        }
+      },
+      "pair2": {
+        "per_asset": {
+          "faucet": {
+            "observations": {
+              "identical": 66,
+              "differing": 0,
+              "count_A": 66,
+              "count_B": 66,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "video": {
+              "identical": 92,
+              "differing": 1,
+              "count_A": 93,
+              "count_B": 93,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "gaussian": {
+              "identical": 3,
+              "differing": 23,
+              "count_A": 26,
+              "count_B": 26,
+              "only_in_A": 0,
+              "only_in_B": 0
+            }
+          },
+          "milk_s1101": {
+            "observations": {
+              "identical": 66,
+              "differing": 0,
+              "count_A": 66,
+              "count_B": 66,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "video": {
+              "identical": 92,
+              "differing": 1,
+              "count_A": 93,
+              "count_B": 93,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "gaussian": {
+              "identical": 3,
+              "differing": 23,
+              "count_A": 26,
+              "count_B": 26,
+              "only_in_A": 0,
+              "only_in_B": 0
+            }
+          },
+          "seed3d_derived": {
+            "observations": {
+              "identical": 66,
+              "differing": 0,
+              "count_A": 66,
+              "count_B": 66,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "video": {
+              "identical": 92,
+              "differing": 1,
+              "count_A": 93,
+              "count_B": 93,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "gaussian": {
+              "identical": 3,
+              "differing": 23,
+              "count_A": 26,
+              "count_B": 26,
+              "only_in_A": 0,
+              "only_in_B": 0
+            }
+          }
+        },
+        "rollup_all_assets": {
+          "observations": {
+            "identical": 198,
+            "differing": 0,
+            "total": 198
+          },
+          "video": {
+            "identical": 276,
+            "differing": 3,
+            "total": 279
+          },
+          "gaussian": {
+            "identical": 9,
+            "differing": 69,
+            "total": 78
+          }
+        }
+      },
+      "pair3": {
+        "per_asset": {
+          "faucet": {
+            "observations": {
+              "identical": 66,
+              "differing": 0,
+              "count_A": 66,
+              "count_B": 66,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "video": {
+              "identical": 92,
+              "differing": 1,
+              "count_A": 93,
+              "count_B": 93,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "gaussian": {
+              "identical": 3,
+              "differing": 23,
+              "count_A": 26,
+              "count_B": 26,
+              "only_in_A": 0,
+              "only_in_B": 0
+            }
+          },
+          "milk_s1101": {
+            "observations": {
+              "identical": 66,
+              "differing": 0,
+              "count_A": 66,
+              "count_B": 66,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "video": {
+              "identical": 92,
+              "differing": 1,
+              "count_A": 93,
+              "count_B": 93,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "gaussian": {
+              "identical": 3,
+              "differing": 23,
+              "count_A": 26,
+              "count_B": 26,
+              "only_in_A": 0,
+              "only_in_B": 0
+            }
+          },
+          "seed3d_derived": {
+            "observations": {
+              "identical": 66,
+              "differing": 0,
+              "count_A": 66,
+              "count_B": 66,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "video": {
+              "identical": 92,
+              "differing": 1,
+              "count_A": 93,
+              "count_B": 93,
+              "only_in_A": 0,
+              "only_in_B": 0
+            },
+            "gaussian": {
+              "identical": 3,
+              "differing": 23,
+              "count_A": 26,
+              "count_B": 26,
+              "only_in_A": 0,
+              "only_in_B": 0
+            }
+          }
+        },
+        "rollup_all_assets": {
+          "observations": {
+            "identical": 198,
+            "differing": 0,
+            "total": 198
+          },
+          "video": {
+            "identical": 276,
+            "differing": 3,
+            "total": 279
+          },
+          "gaussian": {
+            "identical": 9,
+            "differing": 69,
+            "total": 78
+          }
+        }
+      }
+    },
+    "same_deployment_repeats_identity": {
+      "1A_vs_2A": {
+        "observations": {
+          "identical": 198,
+          "differing": 0,
+          "total": 198
+        },
+        "video": {
+          "identical": 276,
+          "differing": 3,
+          "total": 279
+        },
+        "gaussian": {
+          "identical": 9,
+          "differing": 69,
+          "total": 78
+        }
+      },
+      "1B_vs_2B": {
+        "observations": {
+          "identical": 198,
+          "differing": 0,
+          "total": 198
+        },
+        "video": {
+          "identical": 276,
+          "differing": 3,
+          "total": 279
+        },
+        "gaussian": {
+          "identical": 9,
+          "differing": 69,
+          "total": 78
+        }
+      }
+    },
+    "consumer_run_3b": {
+      "faucet": {
+        "controlled_video_frames": 24,
+        "controlled_video_decode_returncode": 0,
+        "preview_video_frames": 24,
+        "gaussian_arrays_all_finite": true,
+        "fit": {
+          "status": "PASS",
+          "points": 4000,
+          "updates": 1600,
+          "seed": 7
+        },
+        "gaussian_export_pngs_nonempty": true
+      },
+      "milk_s1101": {
+        "controlled_video_frames": 24,
+        "controlled_video_decode_returncode": 0,
+        "preview_video_frames": 24,
+        "gaussian_arrays_all_finite": true,
+        "fit": {
+          "status": "PASS",
+          "points": 4000,
+          "updates": 1600,
+          "seed": 7
+        },
+        "gaussian_export_pngs_nonempty": true
+      },
+      "seed3d_derived": {
+        "controlled_video_frames": 24,
+        "controlled_video_decode_returncode": 0,
+        "preview_video_frames": 24,
+        "gaussian_arrays_all_finite": true,
+        "fit": {
+          "status": "PASS",
+          "points": 4000,
+          "updates": 1600,
+          "seed": 7
+        },
+        "gaussian_export_pngs_nonempty": true
+      }
+    },
+    "deployment_diff": {
+      "verdict": "deployment-B differs from deployment-A only in env.LP_NUM_THREADS ('1'->'4') on the three cpu slots (cpu0, cpu1, cpu2); the gpu0 slot is field-identical and no other field differs in any slot.",
+      "fields_differing": [
+        {
+          "slot": "cpu0",
+          "field": "env.LP_NUM_THREADS",
+          "A": "1",
+          "B": "4"
+        },
+        {
+          "slot": "cpu1",
+          "field": "env.LP_NUM_THREADS",
+          "A": "1",
+          "B": "4"
+        },
+        {
+          "slot": "cpu2",
+          "field": "env.LP_NUM_THREADS",
+          "A": "1",
+          "B": "4"
+        }
+      ],
+      "gpu_slot_identical": true
+    },
+    "adopted_cpu_slot_LP_NUM_THREADS": 4
+  },
+  "scope": "Recorded digital-asset consumers and matched local scheduling comparisons. Real-object physical measurements and robot transfer are separate evidence layers."
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "gen2sim_source_candidate_validation_v1",
+  "status": "PASS",
+  "workflow": {
+    "command": "PYTHONPATH=pipeline:$LIBERO_ROOT:$OPENVLA_ROOT python -m pytest -q -rs pipeline/workflow",
+    "passed": 234,
+    "skipped": 1,
+    "warnings": 3,
+    "duration_s": 10.02,
+    "skip_reason": "test_gaussian_nodes.py CUDA integration requires torch; native CPU environment has no torch. Recorded R079 actual GPU fits and consumers are retained separately."
+  },
+  "module_index": {
+    "command": "python pipeline/meta/classify_scripts.py --write; PYTHONPATH=pipeline python -m pytest -q pipeline/meta/test_scripts_index.py",
+    "passed": 9,
+    "skipped": 0,
+    "warnings": 4,
+    "duration_s": 4.07,
+    "generated_index": "pipeline/meta/INDEX.md",
+    "baseline_prose_scan_complete": true
+  },
+  "portable_recipes": {
+    "schema": "gen2sim_portable_recipe_validation_v1",
+    "status": "PASS",
+    "compiled": [
+      {
+        "configuration": "submission-cpu-lp4.json",
+        "status": "PASS",
+        "tasks": 6,
+        "job_files": 10,
+        "variants": 12
+      },
+      {
+        "configuration": "submission-gpu-egl.json",
+        "status": "PASS",
+        "tasks": 6,
+        "job_files": 10,
+        "variants": 12
+      }
+    ],
+    "cpu_consumer": {
+      "input": "PhysX-Anything existing faucet GLB; same declared source/scale/metadata as recorded R079 recipe",
+      "status": "COMPLETED",
+      "actual_nodes": [
+        "import_textured_mesh",
+        "render_textured_observations",
+        "materialize_controlled_video"
+      ],
+      "cached_nodes": 0,
+      "decoded_video_frames": 24,
+      "video_decode_returncode": 0,
+      "video_bytes": 277266,
+      "video_sha256": "dcc8865fb47465ac00d9ac715f3d2d7d5c3f9442aef3c81c1eab15c70dbc7984",
+      "new_api_calls": 0,
+      "new_downloads": 0,
+      "gaussian_fit_executed": false
+    },
+    "scope": "Portable configurations compile with existing deployment/data bindings; one CPU import/render/video Job executes. Recorded R079 GPU evidence is reused."
+  },
+  "logs": [
+    {
+      "artifact": "workflow-tests.log",
+      "sha256": "540e1e3bba86c6a339f4e6193f90ac1e2deacd4746ff94144732095a71a3a4d0"
+    },
+    {
+      "artifact": "index-tests.log",
+      "sha256": "d4bc14c202136ef213062a9698e3263fa7d0b7693460c03e490857f8143409ea"
+    },
+    {
+      "artifact": "portable-validation.log",
+      "sha256": "f750b4c159c4fada70c335478347f42aeefed0a2901cf789960e5ee8ae26e2cc"
+    }
+  ],
+  "configuration": {
+    "platform": "Linux x86_64",
+    "native_python": "3.10",
+    "native_mujoco": "3.13.0",
+    "GL_backend_for_CPU_consumer": "osmesa",
+    "FFmpeg": "Existing real binary selected through GEN2SIM_TEST_FFMPEG",
+    "LIBERO_ROOT": "configured official LIBERO source",
+    "OPENVLA_ROOT": "configured official openvla-oft source"
+  },
+  "production_services_changed": false,
+  "new_GPU_experiments": false,
+  "validation_scope": "Isolated review checkout: verified f0 source and repo prose, current production source delta, portable evidence. No model weights or large asset outputs are included."
+}

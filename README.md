@@ -28,6 +28,8 @@ the code, runtime configuration, and failure modes can be audited together.
 
 ## 当前Gen2Sim2Real交付
 
+[当前生产进度：原生CPU/GPU队列、类型化资产交接、物性来源与匹配批次验收](results/gen2sim2real_s1/production-progress-20261111/README.md)。三CPU槽LP4保持默认，NVIDIA EGL为已实测的可选配置。
+
 [本机完整回合效率：同刻主图复用、7对像素／动作／轨迹等价与本机配对计时](results/gen2sim2real_s1/local-render-reuse-20261102/README.md)。性能对照统一本机；LXC连接／传输／排队归运行日志。
 
 [当前产线研究增量：33核心／36组合操作、三类Hyper3D案例与实测纹理导出效率](results/gen2sim2real_s1/hyper3d-cohort-20261101/README.md)。20完整回合与10个生产阶段阻断分开报告，压缩级别按编码成本与传输体积配置。
