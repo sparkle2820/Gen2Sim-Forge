@@ -88,12 +88,14 @@
         "gaussian"
       ],
       "env": {
-        "MUJOCO_GL": "osmesa",
-        "PYOPENGL_PLATFORM": "osmesa",
+        "MUJOCO_GL": "egl",
+        "PYOPENGL_PLATFORM": "egl",
         "OMP_NUM_THREADS": "1",
         "OPENBLAS_NUM_THREADS": "1",
         "MKL_NUM_THREADS": "1",
-        "LP_NUM_THREADS": "1"
+        "LP_NUM_THREADS": "1",
+        "MUJOCO_EGL_DEVICE_ID": "0",
+        "GEN2SIM_EXPECT_EGL_VENDOR": "NVIDIA"
       },
       "id": "gpu0",
       "resource": "gpu",
