@@ -1,0 +1,37 @@
+{
+  "schema": "gen2sim_workflow_v1",
+  "use": "training_input_smoke",
+  "nodes": [
+    {
+      "id": "scene",
+      "op": "import_bundle",
+      "inputs": {},
+      "parameters": {
+        "source": "/REPLACE/scene/bundle.json"
+      }
+    },
+    {
+      "id": "evaluation",
+      "op": "evaluate_scene_policy",
+      "inputs": {
+        "bundle": "scene"
+      },
+      "parameters": {
+        "runtime": "/REPLACE/oft-runtime.json",
+        "cases": [
+          {
+            "id": "new_input_reuse",
+            "arm": "base",
+            "suite": "libero_object",
+            "task_index": 7,
+            "initial_state": 0,
+            "seed": 7,
+            "env_seed": 0,
+            "observation_backend": "gaussian_mixed",
+            "reuse_video_main": true
+          }
+        ]
+      }
+    }
+  ]
+}

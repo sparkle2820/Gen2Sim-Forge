@@ -1,0 +1,11 @@
+# Reproducible mesh preprocessing and MJCF audit tools.
+coacd==1.0.11
+trimesh==4.12.2
+rtree==1.4.1
+manifold3d==3.4.1
+mujoco==3.9.0
+# trimesh.convex_hull / is_convex / body_count / proximity.closest_point all
+# hard-require scipy at runtime (numerical_convexity_repair and
+# coacd_surface_metrics both exercise these paths); trimesh does not declare
+# it as a required dependency, so it must be listed explicitly here.
+scipy

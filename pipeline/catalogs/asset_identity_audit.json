@@ -1,0 +1,800 @@
+{
+  "cross_source": {
+    "coverage_boundary": "Identity metadata/fixture audit only. It is not full-mesh dedup for any undownloaded upstream dataset, and DISTINCT is not asset-gate PASS.",
+    "dedup_statistics": {
+      "benchmark_labels_on_object_records": 14,
+      "geometry_families_after": 4,
+      "object_distinct_candidates": 4,
+      "object_incomplete": 1,
+      "object_records_before": 17,
+      "object_refused": 2,
+      "object_same_family_merges": 10,
+      "warning": "benchmark_labels_on_object_records is a counterfactual naive count, not an asset-family count"
+    },
+    "expectation_mismatches": [],
+    "input_kind_counts": {
+      "COLLISION": 2,
+      "DERIVED": 2,
+      "OBJECT": 17,
+      "OVERLAY": 5,
+      "REAL_DATA_SCENE": 2,
+      "ROBOT": 2,
+      "SCENE": 3,
+      "VARIANT": 1
+    },
+    "input_records": 34,
+    "ledger_before": {
+      "collision_families": 0,
+      "derived_artifacts": 0,
+      "geometry_families": 0,
+      "object_ids": 0,
+      "overlays": 0,
+      "records": 0,
+      "robot_families": 0,
+      "scene_families": 0,
+      "status_counts": {
+        "DERIVED": 0,
+        "DISTINCT": 0,
+        "ERROR": 0,
+        "INCOMPLETE": 0,
+        "OVERLAY": 0,
+        "REFUSED": 0,
+        "SAME_FAMILY": 0,
+        "VARIANT": 0
+      },
+      "variants": 0
+    },
+    "ledger_delta": {
+      "collision_families": 1,
+      "derived_artifacts": 1,
+      "geometry_families": 4,
+      "object_ids": 2,
+      "overlays": 4,
+      "records": 34,
+      "robot_families": 2,
+      "scene_families": 3,
+      "status_counts": {
+        "DERIVED": 1,
+        "DISTINCT": 10,
+        "ERROR": 1,
+        "INCOMPLETE": 2,
+        "OVERLAY": 4,
+        "REFUSED": 3,
+        "SAME_FAMILY": 12,
+        "VARIANT": 1
+      },
+      "variants": 1
+    },
+    "ledger_summary": {
+      "collision_families": 1,
+      "derived_artifacts": 1,
+      "geometry_families": 4,
+      "object_ids": 2,
+      "overlays": 4,
+      "records": 34,
+      "robot_families": 2,
+      "scene_families": 3,
+      "status_counts": {
+        "DERIVED": 1,
+        "DISTINCT": 10,
+        "ERROR": 1,
+        "INCOMPLETE": 2,
+        "OVERLAY": 4,
+        "REFUSED": 3,
+        "SAME_FAMILY": 12,
+        "VARIANT": 1
+      },
+      "variants": 1
+    },
+    "schema_version": 1,
+    "verdicts": [
+      {
+        "expected_status": "DISTINCT",
+        "family_key": "geometry:aaaaaaaaaaaaaaaa",
+        "kind": "OBJECT",
+        "merged_with": null,
+        "reason": "new geometry_hash candidate; asset gates have not run",
+        "record_id": "ycb-003",
+        "status": "DISTINCT"
+      },
+      {
+        "expected_status": "SAME_FAMILY",
+        "family_key": "geometry:aaaaaaaaaaaaaaaa",
+        "kind": "OBJECT",
+        "merged_with": "ycb-003",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "dexycb-003",
+        "status": "SAME_FAMILY"
+      },
+      {
+        "expected_status": "SAME_FAMILY",
+        "family_key": "geometry:aaaaaaaaaaaaaaaa",
+        "kind": "OBJECT",
+        "merged_with": "ycb-003",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "bidexhands-003",
+        "status": "SAME_FAMILY"
+      },
+      {
+        "expected_status": "SAME_FAMILY",
+        "family_key": "geometry:aaaaaaaaaaaaaaaa",
+        "kind": "OBJECT",
+        "merged_with": "ycb-003",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "dexgraspnet-003",
+        "status": "SAME_FAMILY"
+      },
+      {
+        "expected_status": "SAME_FAMILY",
+        "family_key": "geometry:aaaaaaaaaaaaaaaa",
+        "kind": "OBJECT",
+        "merged_with": "ycb-003",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "graspnet-003",
+        "status": "SAME_FAMILY"
+      },
+      {
+        "expected_status": "REFUSED",
+        "family_key": "geometry:bbbbbbbbbbbbbbbb",
+        "kind": "OBJECT",
+        "merged_with": "geometry:aaaaaaaaaaaaaaaa",
+        "reason": "canonical object id 'YCB:003_cracker_box' already maps to geometry:aaaaaaaaaaaaaaaa; different geometry_hash 'bbbbbbbbbbbbbbbb' conflicts",
+        "record_id": "ycb-id-hash-conflict",
+        "status": "REFUSED"
+      },
+      {
+        "expected_status": "SAME_FAMILY",
+        "family_key": "geometry:aaaaaaaaaaaaaaaa",
+        "kind": "OBJECT",
+        "merged_with": "ycb-003",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "ycb-explicit-canonical-alias",
+        "status": "SAME_FAMILY"
+      },
+      {
+        "expected_status": "DISTINCT",
+        "family_key": "geometry:cccccccccccccccc",
+        "kind": "OBJECT",
+        "merged_with": null,
+        "reason": "new geometry_hash candidate; asset gates have not run",
+        "record_id": "ai2thor-cabinet",
+        "status": "DISTINCT"
+      },
+      {
+        "expected_status": "SAME_FAMILY",
+        "family_key": "geometry:cccccccccccccccc",
+        "kind": "OBJECT",
+        "merged_with": "ai2thor-cabinet",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "behavior-ai2thor-cabinet",
+        "status": "SAME_FAMILY"
+      },
+      {
+        "expected_status": "SAME_FAMILY",
+        "family_key": "geometry:cccccccccccccccc",
+        "kind": "OBJECT",
+        "merged_with": "ai2thor-cabinet",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "omnigibson-ai2thor-cabinet",
+        "status": "SAME_FAMILY"
+      },
+      {
+        "expected_status": "REFUSED",
+        "family_key": null,
+        "kind": "OBJECT",
+        "merged_with": null,
+        "reason": "OmniGibson: upstream_lineage starts at 'OmniGibson', which RE-PACKAGES ['AI2-THOR', 'ReplicaCAD', 'upstream asset source'] rather than producing geometry. Record the original root first, e.g. ['AI2-THOR', 'OmniGibson'] -- otherwise dedup happens per packager instead of per geometry (docs/14 §2).",
+        "record_id": "omnigibson-as-root",
+        "status": "REFUSED"
+      },
+      {
+        "expected_status": "DISTINCT",
+        "family_key": "geometry:eeeeeeeeeeeeeeee",
+        "kind": "OBJECT",
+        "merged_with": null,
+        "reason": "new geometry_hash candidate; asset gates have not run",
+        "record_id": "replicacad-table",
+        "status": "DISTINCT"
+      },
+      {
+        "expected_status": "SAME_FAMILY",
+        "family_key": "geometry:eeeeeeeeeeeeeeee",
+        "kind": "OBJECT",
+        "merged_with": "replicacad-table",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "maniskill-replicacad-table",
+        "status": "SAME_FAMILY"
+      },
+      {
+        "expected_status": "DISTINCT",
+        "family_key": "geometry:ffffffffffffffff",
+        "kind": "OBJECT",
+        "merged_with": null,
+        "reason": "new geometry_hash candidate; asset gates have not run",
+        "record_id": "rlbench-drawer",
+        "status": "DISTINCT"
+      },
+      {
+        "expected_status": "SAME_FAMILY",
+        "family_key": "geometry:ffffffffffffffff",
+        "kind": "OBJECT",
+        "merged_with": "rlbench-drawer",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "peract-rlbench-drawer",
+        "status": "SAME_FAMILY"
+      },
+      {
+        "expected_status": "SAME_FAMILY",
+        "family_key": "geometry:ffffffffffffffff",
+        "kind": "OBJECT",
+        "merged_with": "rlbench-drawer",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "peract2-rlbench-drawer",
+        "status": "SAME_FAMILY"
+      },
+      {
+        "expected_status": "DISTINCT",
+        "family_key": "collision:aaaaaaaaaaaaaaaa",
+        "kind": "COLLISION",
+        "merged_with": null,
+        "reason": "collision_hash namespace is independent from visual geometry",
+        "record_id": "coacd-collision",
+        "status": "DISTINCT"
+      },
+      {
+        "expected_status": "SAME_FAMILY",
+        "family_key": "collision:aaaaaaaaaaaaaaaa",
+        "kind": "COLLISION",
+        "merged_with": "coacd-collision",
+        "reason": "collision_hash namespace is independent from visual geometry",
+        "record_id": "coacd-collision-copy",
+        "status": "SAME_FAMILY"
+      },
+      {
+        "expected_status": "DERIVED",
+        "family_key": "geometry:aaaaaaaaaaaaaaaa",
+        "kind": "DERIVED",
+        "merged_with": "geometry:aaaaaaaaaaaaaaaa",
+        "reason": "coacd is a derived artifact and opens no object lineage",
+        "record_id": "coacd-derived",
+        "status": "DERIVED"
+      },
+      {
+        "expected_status": "INCOMPLETE",
+        "family_key": null,
+        "kind": "DERIVED",
+        "merged_with": null,
+        "reason": "required identity fields are absent: ['derived_from']",
+        "record_id": "simplified-without-parent",
+        "status": "INCOMPLETE"
+      },
+      {
+        "expected_status": "DISTINCT",
+        "family_key": "scene:3333333333333333",
+        "kind": "SCENE",
+        "merged_with": null,
+        "reason": "scene_key is derived from the room fixture layout only",
+        "record_id": "libero-kitchen-scene",
+        "status": "DISTINCT"
+      },
+      {
+        "expected_status": "SAME_FAMILY",
+        "family_key": "scene:3333333333333333",
+        "kind": "SCENE",
+        "merged_with": "libero-kitchen-scene",
+        "reason": "scene_key is derived from the room fixture layout only",
+        "record_id": "libero-plus-same-layout",
+        "status": "SAME_FAMILY"
+      },
+      {
+        "expected_status": "VARIANT",
+        "family_key": "geometry:aaaaaaaaaaaaaaaa",
+        "kind": "VARIANT",
+        "merged_with": null,
+        "reason": "variant opens no object lineage",
+        "record_id": "libero-plus-texture",
+        "status": "VARIANT"
+      },
+      {
+        "expected_status": "OVERLAY",
+        "family_key": "scene:3333333333333333",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "overlay opens no scene lineage",
+        "record_id": "libero-language-seed",
+        "status": "OVERLAY"
+      },
+      {
+        "expected_status": "DISTINCT",
+        "family_key": "scene:5555555555555555",
+        "kind": "SCENE",
+        "merged_with": null,
+        "reason": "scene_key is derived from the room fixture layout only",
+        "record_id": "rlbench-room",
+        "status": "DISTINCT"
+      },
+      {
+        "expected_status": "OVERLAY",
+        "family_key": "scene:5555555555555555",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "overlay opens no scene lineage",
+        "record_id": "peract-task",
+        "status": "OVERLAY"
+      },
+      {
+        "expected_status": "OVERLAY",
+        "family_key": "scene:5555555555555555",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "overlay opens no scene lineage",
+        "record_id": "peract2-task",
+        "status": "OVERLAY"
+      },
+      {
+        "expected_status": "OVERLAY",
+        "family_key": "RH20T-data-contract",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "rh20t-trajectories",
+        "status": "OVERLAY"
+      },
+      {
+        "expected_status": "DISTINCT",
+        "family_key": "robot:43b1abb6d6058299",
+        "kind": "ROBOT",
+        "merged_with": null,
+        "reason": "robot identity includes robot, gripper, and wrist-camera pose",
+        "record_id": "panda-wrist-a",
+        "status": "DISTINCT"
+      },
+      {
+        "expected_status": "DISTINCT",
+        "family_key": "robot:714ca2fe61d53f40",
+        "kind": "ROBOT",
+        "merged_with": null,
+        "reason": "robot identity includes robot, gripper, and wrist-camera pose",
+        "record_id": "panda-wrist-b",
+        "status": "DISTINCT"
+      },
+      {
+        "expected_status": "REFUSED",
+        "family_key": null,
+        "kind": "REAL_DATA_SCENE",
+        "merged_with": null,
+        "reason": "a real location/video/episode is not a reusable simulation scene; an explicit 3D reconstruction is required",
+        "record_id": "droid-episode-as-scene",
+        "status": "REFUSED"
+      },
+      {
+        "expected_status": "DISTINCT",
+        "family_key": "scene:6666666666666666",
+        "kind": "REAL_DATA_SCENE",
+        "merged_with": null,
+        "reason": "licensed 3D reconstruction admitted as a scene candidate; gates have not run",
+        "record_id": "licensed-reconstruction",
+        "status": "DISTINCT"
+      },
+      {
+        "expected_status": "INCOMPLETE",
+        "family_key": null,
+        "kind": "OBJECT",
+        "merged_with": null,
+        "reason": "required identity fields are absent: ['geometry_hash', 'upstream_lineage']",
+        "record_id": "missing-object-bytes",
+        "status": "INCOMPLETE"
+      },
+      {
+        "expected_status": "ERROR",
+        "family_key": null,
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "source record declared ERROR",
+        "record_id": "catalog-parse-error",
+        "status": "ERROR"
+      }
+    ]
+  },
+  "local_mesh_library": {
+    "collision_coverage": "COUNT_ONLY: collision parts were not grouped by MJCF, so no collision_hash or collision-family count is claimed.",
+    "collision_part_files": 56,
+    "input_mesh_files": 141,
+    "visual_geometry_measurement": {
+      "distinct_hashes": 72,
+      "failures": [],
+      "merged_correctly": 5,
+      "meshes": 85,
+      "needs_inspection": 4,
+      "suspect_groups": {
+        "01a2766ed5baeef9": [
+          "wooden_cabinet_bottom_handle.obj",
+          "wooden_cabinet_middle_handle.obj",
+          "wooden_cabinet_top_handle.obj"
+        ],
+        "628b1b9e4f51896b": [
+          "wooden_cabinet_base.obj",
+          "wooden_cabinet_base.obj",
+          "wooden_shelf.obj"
+        ],
+        "9e220683b42f31c8": [
+          "wooden_cabinet_bottom.obj",
+          "wooden_cabinet_middle.obj",
+          "wooden_cabinet_top.obj"
+        ],
+        "cacbd0877c359209": [
+          "drawer_high.obj",
+          "drawer_low.obj",
+          "drawer_middle.obj"
+        ]
+      },
+      "unreadable": 0
+    },
+    "visual_mesh_files": 85
+  },
+  "source_catalogs": {
+    "catalog_component_records": 31,
+    "catalog_scope": "Existing OVERLAY/DATA JSON metadata only; no upstream archives or meshes were downloaded for this audit.",
+    "catalog_verdicts": [
+      {
+        "catalog": "OVERLAY",
+        "path": "pipeline/catalogs/overlay_sources.json",
+        "status": "PASS",
+        "status_counts": {
+          "BLOCKED": 0,
+          "ERROR": 0,
+          "INCOMPLETE": 0,
+          "PASS": 11,
+          "REFUSED": 0
+        },
+        "structurally_valid": true
+      },
+      {
+        "catalog": "DATA",
+        "path": "pipeline/catalogs/data_sources.json",
+        "status": "BLOCKED",
+        "status_counts": {
+          "BLOCKED": 1,
+          "ERROR": 0,
+          "INCOMPLETE": 0,
+          "PASS": 10,
+          "REFUSED": 0
+        },
+        "structurally_valid": true
+      }
+    ],
+    "coverage_boundary": "Identity metadata/fixture audit only. It is not full-mesh dedup for any undownloaded upstream dataset, and DISTINCT is not asset-gate PASS.",
+    "dedup_statistics": {
+      "benchmark_labels_on_object_records": 3,
+      "geometry_families_after": 0,
+      "object_distinct_candidates": 0,
+      "object_incomplete": 3,
+      "object_records_before": 3,
+      "object_refused": 0,
+      "object_same_family_merges": 0,
+      "warning": "benchmark_labels_on_object_records is a counterfactual naive count, not an asset-family count"
+    },
+    "expectation_mismatches": [],
+    "input_kind_counts": {
+      "OBJECT": 3,
+      "OVERLAY": 26,
+      "SCENE": 1,
+      "VARIANT": 1
+    },
+    "input_records": 31,
+    "ledger_before": {
+      "collision_families": 1,
+      "derived_artifacts": 1,
+      "geometry_families": 4,
+      "object_ids": 2,
+      "overlays": 4,
+      "records": 34,
+      "robot_families": 2,
+      "scene_families": 3,
+      "status_counts": {
+        "DERIVED": 1,
+        "DISTINCT": 10,
+        "ERROR": 1,
+        "INCOMPLETE": 2,
+        "OVERLAY": 4,
+        "REFUSED": 3,
+        "SAME_FAMILY": 12,
+        "VARIANT": 1
+      },
+      "variants": 1
+    },
+    "ledger_delta": {
+      "collision_families": 0,
+      "derived_artifacts": 0,
+      "geometry_families": 0,
+      "object_ids": 0,
+      "overlays": 24,
+      "records": 31,
+      "robot_families": 0,
+      "scene_families": 0,
+      "status_counts": {
+        "DERIVED": 0,
+        "DISTINCT": 0,
+        "ERROR": 0,
+        "INCOMPLETE": 6,
+        "OVERLAY": 24,
+        "REFUSED": 0,
+        "SAME_FAMILY": 0,
+        "VARIANT": 1
+      },
+      "variants": 1
+    },
+    "ledger_summary": {
+      "collision_families": 1,
+      "derived_artifacts": 1,
+      "geometry_families": 4,
+      "object_ids": 2,
+      "overlays": 28,
+      "records": 65,
+      "robot_families": 2,
+      "scene_families": 3,
+      "status_counts": {
+        "DERIVED": 1,
+        "DISTINCT": 10,
+        "ERROR": 1,
+        "INCOMPLETE": 8,
+        "OVERLAY": 28,
+        "REFUSED": 3,
+        "SAME_FAMILY": 12,
+        "VARIANT": 2
+      },
+      "variants": 2
+    },
+    "schema_version": 1,
+    "verdicts": [
+      {
+        "family_key": "LIBERO",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:libero-plus:task-language-camera-light-background-sensor-robot-init",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": null,
+        "kind": "SCENE",
+        "merged_with": null,
+        "reason": "required identity fields are absent: ['scene_key']",
+        "record_id": "catalog:OVERLAY:libero-plus:layout-perturbations",
+        "status": "INCOMPLETE"
+      },
+      {
+        "family_key": "LIBERO geometry_hash",
+        "kind": "VARIANT",
+        "merged_with": null,
+        "reason": "catalog metadata declares a variant; no geometry was materialised",
+        "record_id": "catalog:OVERLAY:libero-plus:texture-perturbations",
+        "status": "VARIANT"
+      },
+      {
+        "family_key": null,
+        "kind": "OBJECT",
+        "merged_with": null,
+        "reason": "source record is BLOCKED; no identity may be minted",
+        "record_id": "catalog:OVERLAY:libero-plus:new_objects",
+        "status": "INCOMPLETE"
+      },
+      {
+        "family_key": "robosuite task XML and demonstrations",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:mimicgen:demonstration-generation-and-task-config",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": null,
+        "kind": "OBJECT",
+        "merged_with": null,
+        "reason": "source record is BLOCKED; no identity may be minted",
+        "record_id": "catalog:OVERLAY:mimicgen:objects-and-shapenet-core-mugs",
+        "status": "INCOMPLETE"
+      },
+      {
+        "family_key": "RLBench",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:peract:voxel-action-and-training-config",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "RLBench",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:peract2:bimanual-action-task-and-training-config",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "SAPIEN/ManiSkill2 evaluation environments",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:simpler:real-to-sim-evaluation-and-variant-aggregation",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": null,
+        "kind": "OBJECT",
+        "merged_with": null,
+        "reason": "source record is BLOCKED; no identity may be minted",
+        "record_id": "catalog:OVERLAY:simpler:custom-and-hab2-bench-assets",
+        "status": "INCOMPLETE"
+      },
+      {
+        "family_key": "LIBERO",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:openvla-oft-libero-eval:libero-vla-finetune-eval-interface",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "LIBERO",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:rlinf-libero:worker-rollout-optimizer-checkpoint-recipes",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "existing MuJoCo scene_key or geometry_hash",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:gaussian-splatting:radiance-field-appearance",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "existing MuJoCo scene_key or geometry_hash",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:gsplat:gaussian-rasterization-runtime",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "existing MuJoCo scene_key or geometry_hash",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:anysplat:image-to-splat-appearance",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "existing MuJoCo scene_key",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:vid2scene:video-derived-scene-appearance",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "droid",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:droid:demonstration-episodes",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": null,
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "source record is BLOCKED; no identity may be minted",
+        "record_id": "catalog:DATA:droid:platform-source-code",
+        "status": "INCOMPLETE"
+      },
+      {
+        "family_key": "bridgedata-v2",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:bridgedata-v2:widowx-demonstrations-and-rlds",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": null,
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "source record is BLOCKED; no identity may be minted",
+        "record_id": "catalog:DATA:open-x-embodiment:rlds-subsets",
+        "status": "INCOMPLETE"
+      },
+      {
+        "family_key": "agibot-world",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:agibot-world:beta-alpha-trajectories",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "rh20t",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:rh20t:commercial-subset-scene-0001-to-0005",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "rh20t",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:rh20t:noncommercial-subset-scene-0006-to-0010",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "aloha-lerobot",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:aloha-lerobot:aloha-bimanual-teleoperation",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "aloha-lerobot",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:aloha-lerobot:lerobot-dataset-interface",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "umi-dexumi",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:umi-dexumi:umi-interface",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "umi-dexumi",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:umi-dexumi:dexumi-interface",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "roboturk",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:roboturk:real-robot-demonstrations",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "YCB>DexYCB",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:dexycb:hand-object-capture-and-grasp-annotations",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "upstream ShapeNet/other object source>DexGraspNet",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:dexgraspnet:dexterous-grasp-poses",
+        "status": "OVERLAY"
+      },
+      {
+        "family_key": "graspnet-1billion",
+        "kind": "OVERLAY",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:graspnet-1billion:rgbd-grasp-annotations-and-evaluation",
+        "status": "OVERLAY"
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+diff --git a/vla-scripts/finetune.py b/vla-scripts/finetune.py
+index 940e485..43c08e0 100644
+--- a/vla-scripts/finetune.py
++++ b/vla-scripts/finetune.py
+@@ -59,7 +59,7 @@ from prismatic.vla.constants import (
+     PROPRIO_DIM,
+ )
+ from prismatic.vla.datasets import RLDSBatchTransform, RLDSDataset
+-from prismatic.vla.datasets.rlds.utils.data_utils import save_dataset_statistics
++# save_dataset_statistics is imported lazily per data-pipeline branch (rlds pulls tensorflow)
+ 
+ # Sane Defaults
+ os.environ["TOKENIZERS_PARALLELISM"] = "false"
+@@ -75,6 +75,9 @@ class FinetuneConfig:
+     dataset_name: str = "aloha_scoop_x_into_bowl"    # Name of fine-tuning dataset (e.g., `aloha_scoop_x_into_bowl`)
+     run_root_dir: Path = Path("runs")                # Path to directory to store logs & checkpoints
+     shuffle_buffer_size: int = 100_000               # Dataloader shuffle buffer size (can reduce if OOM errors occur)
++    use_torch_dataset: bool = False                  # Opt-in HF LIBERO parquet variant (NO tensorflow, but not sample-equivalent
++                                                     #   to OpenVLA's modified_libero_rlds); set data_root_dir or LIBERO_HF_LOCAL
++    data_num_workers: int = 8                        # (torch dataset only) DataLoader workers for image decode
+ 
+     # Algorithm and architecture
+     use_l1_regression: bool = True                   # If True, trains continuous action head with L1 regression objective
+@@ -87,7 +90,7 @@ class FinetuneConfig:
+     # Training configuration
+     batch_size: int = 8                              # Batch size per device (total batch size = batch_size * num GPUs)
+     learning_rate: float = 5e-4                      # Learning rate
+-    lr_warmup_steps: int = 0                         # Number of steps to warm up learning rate (from 10% to 100%)
++    lr_warmup_steps: int = 0                         # Number of steps to warm up learning rate (from 10 percent to 100 percent)
+     num_steps_before_decay: int = 100_000            # Number of steps before LR decays by 10x
+     grad_accumulation_steps: int = 1                 # Number of gradient accumulation steps
+     max_steps: int = 200_000                         # Max number of training steps
+@@ -615,7 +618,8 @@ def save_training_checkpoint(
+     if distributed_state.is_main_process:
+         os.makedirs(checkpoint_dir, exist_ok=True)
+         os.makedirs(adapter_dir, exist_ok=True)
+-        save_dataset_statistics(train_dataset.dataset_statistics, checkpoint_dir)
++        from prismatic.vla.datasets.torch_libero import save_dataset_statistics as _sds
++        _sds(train_dataset.dataset_statistics, checkpoint_dir)
+         print(f"Saving Model Checkpoint for Step {log_step}")
+ 
+     # Wait for directories to be created
+@@ -975,7 +979,11 @@ def finetune(cfg: FinetuneConfig) -> None:
+         use_wrist_image=use_wrist_image,
+         use_proprio=cfg.use_proprio,
+     )
+-    train_dataset = RLDSDataset(
++    dataset_cls = RLDSDataset
++    if cfg.use_torch_dataset:
++        from prismatic.vla.datasets import TorchLIBERODataset
++        dataset_cls = TorchLIBERODataset
++    train_dataset = dataset_cls(
+         cfg.data_root_dir,
+         cfg.dataset_name,
+         batch_transform,
+@@ -984,7 +992,7 @@ def finetune(cfg: FinetuneConfig) -> None:
+         image_aug=cfg.image_aug,
+     )
+     if cfg.use_val_set:
+-        val_dataset = RLDSDataset(
++        val_dataset = dataset_cls(
+             cfg.data_root_dir,
+             cfg.dataset_name,
+             batch_transform,
+@@ -996,6 +1004,10 @@ def finetune(cfg: FinetuneConfig) -> None:
+ 
+     # [Important] Save dataset statistics so that we can unnormalize actions during inference
+     if distributed_state.is_main_process:
++        if cfg.use_torch_dataset:
++            from prismatic.vla.datasets.torch_libero import save_dataset_statistics
++        else:
++            from prismatic.vla.datasets.rlds.utils.data_utils import save_dataset_statistics
+         save_dataset_statistics(train_dataset.dataset_statistics, run_dir)
+ 
+     # Create collator and dataloader
+@@ -1007,7 +1019,11 @@ def finetune(cfg: FinetuneConfig) -> None:
+         batch_size=cfg.batch_size,
+         sampler=None,
+         collate_fn=collator,
+-        num_workers=0,  # Important: Set to 0 if using RLDS, which uses its own parallelism
++        # RLDS does its own threading (must be 0); the torch dataset needs
++        # workers for parallel PNG decode.
++        num_workers=(cfg.data_num_workers if cfg.use_torch_dataset else 0),
++        pin_memory=cfg.use_torch_dataset,
++        persistent_workers=(cfg.use_torch_dataset and cfg.data_num_workers > 0),
+     )
+     if cfg.use_val_set:
+         val_batch_size = cfg.batch_size

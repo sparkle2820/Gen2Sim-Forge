@@ -1,0 +1,103 @@
+{
+  "schema": "gen2sim_submission_v1",
+  "id": "scene_policy",
+  "templates": {
+    "evaluate": {
+      "schema": "gen2sim_job_v1",
+      "execution": {
+        "policy_worker_lifetime": "job"
+      },
+      "resources": {
+        "runtime": {
+          "$binding": "policy_runtime"
+        }
+      },
+      "producer_budget": {
+        "max_create_requests": 0,
+        "max_plan_requests": 0
+      },
+      "workflow": {
+        "schema": "gen2sim_workflow_v1",
+        "use": "physics_diagnostic",
+        "nodes": [
+          {
+            "id": "scene",
+            "op": "import_bundle",
+            "inputs": {},
+            "parameters": {
+              "source": {
+                "$input": "scene"
+              }
+            }
+          },
+          {
+            "id": "evaluation",
+            "op": "evaluate_scene_policy",
+            "inputs": {
+              "bundle": "scene"
+            },
+            "parameters": {
+              "runtime": {
+                "$resource": "runtime"
+              },
+              "cases": {
+                "$parameter": "cases"
+              }
+            }
+          }
+        ]
+      },
+      "outputs": {
+        "evaluation": "evaluation"
+      },
+      "evaluation": {
+        "output": "evaluation",
+        "file": "evaluation.json",
+        "success_key": "task_success"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "policy",
+      "template": "evaluate",
+      "items": [
+        {
+          "id": "user_scene",
+          "inputs": {
+            "scene": {
+              "kind": "manifest",
+              "path": {
+                "$data": [
+                  "scenes",
+                  "bundle.json"
+                ]
+              }
+            }
+          },
+          "parameters": {
+            "cases": [
+              {
+                "id": "episode",
+                "arm": "base",
+                "suite": "libero_10",
+                "task_index": 0,
+                "initial_state": 2,
+                "seed": 7,
+                "env_seed": 0,
+                "observation_backend": "native_mujoco"
+              }
+            ]
+          }
+        }
+      ],
+      "depends_on": [],
+      "requires": [
+        "mujoco313",
+        "native_rgb",
+        "oft_l10"
+      ],
+      "memory_mib": 15200
+    }
+  ]
+}

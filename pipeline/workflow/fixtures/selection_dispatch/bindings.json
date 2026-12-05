@@ -1,0 +1,28 @@
+{
+  "defaults": {
+    "suite": "libero_object",
+    "horizon": 280,
+    "initial_state": 0,
+    "seed": 7,
+    "env_seed": 0,
+    "runtime": {
+      "schema": "gen2sim_oft_runtime_v1",
+      "base_ref": "moojink/openvla-7b-oft-finetuned-libero-object@4c89574e1c538b6c102f43f0526d60a9d3650148",
+      "unnorm_key": "libero_object_no_noops",
+      "image_transform": "libero_rot180",
+      "host": "local",
+      "device_index": 0,
+      "python": "/opt/gen2sim-forge/local-vla-20261027/.venv/bin/python",
+      "checkpoint_dir": "/workspace/.cache/gen2sim2real/checkpoints/openvla-7b-oft-finetuned-libero-object/4c89574e1c538b6c102f43f0526d60a9d3650148",
+      "hf_metadata": "/opt/gen2sim-forge/local-vla-20261027/hf-metadata.json",
+      "openvla_root": "/opt/gen2sim-forge/linux-production-20261027/upstream/openvla-oft",
+      "libero_root": "/opt/gen2sim-forge/linux-production-20261027/upstream/LIBERO",
+      "pipeline_root": "/opt/gen2sim-forge/linux-production-20261027/pipeline"
+    }
+  },
+  "groups": {
+    "milk": {
+      "task_index": 7
+    }
+  }
+}

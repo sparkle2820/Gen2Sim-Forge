@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "catalog": "OVERLAY",
+  "accessed_utc": "2026-08-23",
+  "sources": [
+    {
+      "source_id": "libero-plus",
+      "scope": "OVERLAY",
+      "status": "PASS",
+      "licenses": {
+        "code": "UNDECLARED",
+        "overlay_data": "MIT (pinned Hugging Face dataset card)",
+        "assets": "MIT (dataset-level card; per-asset coverage not yet audited)"
+      },
+      "official_evidence": [
+        {
+          "url": "https://github.com/sylvestf/LIBERO-plus/blob/4976dc30028e805ff8094b55501d532c48fec182/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "4976dc30028e805ff8094b55501d532c48fec182",
+          "sha256": "9d06a91f7e7043c7b7cb633eebbe91dd793376a6662aa444033b5f7620f62ef5",
+          "claim": "official README identifies seven perturbation axes and links the asset dataset"
+        },
+        {
+          "url": "https://huggingface.co/datasets/Sylvest/LIBERO-plus/blob/dd2bd61b7d9a6fef1abc52d606e983b41886a149/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "dd2bd61b7d9a6fef1abc52d606e983b41886a149",
+          "sha256": "148e53b08eab53d5f35a02ec8a64391d91c1acaf9e3e24ab2cbe2df3fb33df68",
+          "claim": "pinned first-party dataset card declares MIT and lists layout, camera, robot-init, language, light, background, and sensor perturbations"
+        }
+      ],
+      "components": [
+        {
+          "name": "task-language-camera-light-background-sensor-robot-init",
+          "layer": "OVERLAY",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "overlay_data",
+          "content_kinds": ["task_config", "language_config", "camera_config", "perturbation_config", "evaluation_config"],
+          "geometry_policy": "no_new_geometry",
+          "base": "LIBERO",
+          "evidence_refs": [0, 1]
+        },
+        {
+          "name": "layout-perturbations",
+          "layer": "SCENE",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "overlay_data",
+          "content_kinds": ["scene_layout_config"],
+          "geometry_policy": "scene_key_required",
+          "evidence_refs": [0, 1]
+        },
+        {
+          "name": "texture-perturbations",
+          "layer": "VARIANT",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "overlay_data",
+          "content_kinds": ["texture_variant"],
+          "geometry_policy": "no_new_geometry",
+          "base": "LIBERO geometry_hash",
+          "evidence_refs": [0, 1]
+        },
+        {
+          "name": "new_objects",
+          "layer": "ROOT",
+          "counts_toward_scope": false,
+          "status": "BLOCKED",
+          "blocker": "physical assets have not been deduplicated and have not passed the eight MuJoCo-Warp asset gates",
+          "unblock_action": "fetch the pinned asset manifest, preserve per-file licence lineage, then run geometry dedup, CoACD/declared collision checks, and all eight gates",
+          "license_scope": "assets",
+          "content_kinds": ["physical_geometry"],
+          "geometry_policy": "requires_root_ingest",
+          "evidence_refs": [0, 1]
+        }
+      ]
+    },
+    {
+      "source_id": "mimicgen",
+      "scope": "OVERLAY",
+      "status": "PASS",
+      "licenses": {
+        "code": "NVIDIA Source Code License (non-commercial use restriction)",
+        "datasets": "CC-BY-4.0",
+        "assets": "SPLIT: repository objects plus ShapeNet-derived mugs; per-file terms required"
+      },
+      "official_evidence": [
+        {
+          "url": "https://github.com/NVlabs/mimicgen/blob/72bd767c255545f462e7ccfb2731f2e5d4c1d9bb/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "72bd767c255545f462e7ccfb2731f2e5d4c1d9bb",
+          "sha256": "d9981b21399fa6d3bd08a4bc98e9dfd005e2308b17b761cbc95dfae2f1b559f2",
+          "claim": "official README describes demonstration generation and split code/dataset licensing"
+        }
+      ],
+      "components": [
+        {
+          "name": "demonstration-generation-and-task-config",
+          "layer": "OVERLAY",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "code",
+          "content_kinds": ["task_config", "trajectory_generation_config", "evaluation_config"],
+          "geometry_policy": "no_new_geometry",
+          "base": "robosuite task XML and demonstrations",
+          "evidence_refs": [0]
+        },
+        {
+          "name": "objects-and-shapenet-core-mugs",
+          "layer": "ROOT",
+          "counts_toward_scope": false,
+          "status": "BLOCKED",
+          "blocker": "the repository contains physical object meshes and ShapeNet-derived mugs; they are not overlay and have not passed lineage, licence, dedup, or eight-gate admission",
+          "unblock_action": "split repository-native objects from ShapeNet mugs, pin each licence lineage, and run the ROOT ingest path",
+          "license_scope": "assets",
+          "content_kinds": ["physical_geometry"],
+          "geometry_policy": "requires_root_ingest",
+          "evidence_refs": [0]
+        }
+      ]
+    },
+    {
+      "source_id": "peract",
+      "scope": "OVERLAY",
+      "status": "PASS",
+      "licenses": {
+        "code": "Apache-2.0",
+        "runtime": "RLBench custom non-commercial internal/academic research licence"
+      },
+      "official_evidence": [
+        {
+          "url": "https://github.com/peract/peract/blob/02fb87681c5a47be9dbf20141bedb836ee2d3ef9/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "02fb87681c5a47be9dbf20141bedb836ee2d3ef9",
+          "sha256": "a5d5179e5eed9ddd5185724c02a102fcb3a31fad4249a94d170d130fd1d6ec1d",
+          "claim": "official README states that PerAct reproduces RLBench results and uses an RLBench fork"
+        }
+      ],
+      "components": [
+        {
+          "name": "voxel-action-and-training-config",
+          "layer": "OVERLAY",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "runtime",
+          "content_kinds": ["action_representation", "training_config", "evaluation_config"],
+          "geometry_policy": "no_new_geometry",
+          "base": "RLBench",
+          "evidence_refs": [0]
+        }
+      ]
+    },
+    {
+      "source_id": "peract2",
+      "scope": "OVERLAY",
+      "status": "PASS",
+      "licenses": {
+        "code": "Apache-2.0",
+        "runtime": "RLBench custom non-commercial internal/academic research licence"
+      },
+      "official_evidence": [
+        {
+          "url": "https://github.com/markusgrotz/peract_bimanual/blob/bb0232a6ba3fe116566e9568f0c7af980ed6703d/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "bb0232a6ba3fe116566e9568f0c7af980ed6703d",
+          "sha256": "fe5744bceff9724a6fe2ec21a04c535bd167e7a4aa801438bd68bb766a82085b",
+          "claim": "official README identifies bimanual RLBench tasks, cameras, and train/eval configuration"
+        }
+      ],
+      "components": [
+        {
+          "name": "bimanual-action-task-and-training-config",
+          "layer": "OVERLAY",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "runtime",
+          "content_kinds": ["action_representation", "bimanual_task_graph", "training_config", "evaluation_config"],
+          "geometry_policy": "no_new_geometry",
+          "base": "RLBench",
+          "evidence_refs": [0]
+        }
+      ]
+    },
+    {
+      "source_id": "simpler",
+      "scope": "OVERLAY",
+      "status": "PASS",
+      "licenses": {
+        "code": "MIT",
+        "assets": "MIT repository declaration; upstream component lineage still required"
+      },
+      "official_evidence": [
+        {
+          "url": "https://github.com/simpler-env/SimplerEnv/blob/06accaca93535902d408da4855f21cece12bceb7/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "06accaca93535902d408da4855f21cece12bceb7",
+          "sha256": "81aaa39d59e41c6b60d6ccdf09c17b1f0ca284ce7cb780b62b908afac6c0dc28",
+          "claim": "official README defines visual-matching and variant-aggregation evaluation and documents custom assets"
+        }
+      ],
+      "components": [
+        {
+          "name": "real-to-sim-evaluation-and-variant-aggregation",
+          "layer": "OVERLAY",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "code",
+          "content_kinds": ["evaluation_config", "camera_config", "appearance_perturbation_config"],
+          "geometry_policy": "no_new_geometry",
+          "base": "SAPIEN/ManiSkill2 evaluation environments",
+          "evidence_refs": [0]
+        },
+        {
+          "name": "custom-and-hab2-bench-assets",
+          "layer": "ROOT",
+          "counts_toward_scope": false,
+          "status": "BLOCKED",
+          "blocker": "custom object/scene assets are physical geometry in a SAPIEN stack and have not been converted or gated for MuJoCo-Warp",
+          "unblock_action": "extract source meshes and lineage, convert to MJCF without task semantics, then run the eight ROOT gates",
+          "license_scope": "assets",
+          "content_kinds": ["physical_geometry"],
+          "geometry_policy": "requires_root_ingest",
+          "evidence_refs": [0]
+        }
+      ]
+    },
+    {
+      "source_id": "openvla-oft-libero-eval",
+      "scope": "OVERLAY",
+      "status": "PASS",
+      "licenses": {"code": "MIT"},
+      "official_evidence": [
+        {
+          "url": "https://github.com/moojink/openvla-oft/blob/e4287e94541f459edc4feabc4e181f537cd569a8/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "e4287e94541f459edc4feabc4e181f537cd569a8",
+          "sha256": "46edf12db33742c6b303135cccc925e1499de2fd30a38bf731ea2a133dc38ae3",
+          "claim": "official README documents LIBERO model evaluation and action interfaces"
+        }
+      ],
+      "components": [
+        {
+          "name": "libero-vla-finetune-eval-interface",
+          "layer": "OVERLAY",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "code",
+          "content_kinds": ["training_config", "evaluation_config", "action_adapter"],
+          "geometry_policy": "no_new_geometry",
+          "base": "LIBERO",
+          "evidence_refs": [0]
+        }
+      ]
+    },
+    {
+      "source_id": "rlinf-libero",
+      "scope": "OVERLAY",
+      "status": "PASS",
+      "licenses": {"code": "Apache-2.0"},
+      "official_evidence": [
+        {
+          "url": "https://github.com/RLinf/RLinf/blob/a3816b596478dcd8a5c69a6ec1468c9519f77b5b/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "a3816b596478dcd8a5c69a6ec1468c9519f77b5b",
+          "sha256": "d97bb394f960f6d79afc6493992f87cfcdc289f33210d7914af8e88821fda728",
+          "claim": "official README documents LIBERO training/evaluation recipes and contains no asset-source claim"
+        }
+      ],
+      "components": [
+        {
+          "name": "worker-rollout-optimizer-checkpoint-recipes",
+          "layer": "OVERLAY",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "code",
+          "content_kinds": ["training_config", "worker_config", "rollout_config", "checkpoint_config", "evaluation_config"],
+          "geometry_policy": "no_new_geometry",
+          "base": "LIBERO",
+          "evidence_refs": [0]
+        }
+      ]
+    },
+    {
+      "source_id": "gaussian-splatting",
+      "scope": "OVERLAY",
+      "status": "PASS",
+      "licenses": {"code": "INRIA Gaussian Splatting research/evaluation licence"},
+      "official_evidence": [
+        {
+          "url": "https://github.com/graphdeco-inria/gaussian-splatting/blob/54c035f7834b564019656c3e3fcc3646292f727d/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "54c035f7834b564019656c3e3fcc3646292f727d",
+          "sha256": "ba31acd61a45030ed4423ca039d523b9d9e2ed853790ee8604fb511e92731e45",
+          "claim": "official README defines 3D Gaussians as a radiance-field rendering representation"
+        }
+      ],
+      "components": [
+        {
+          "name": "radiance-field-appearance",
+          "layer": "APPEARANCE",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "code",
+          "content_kinds": ["gaussian_splat"],
+          "geometry_policy": "appearance_only",
+          "base": "existing MuJoCo scene_key or geometry_hash",
+          "evidence_refs": [0]
+        }
+      ]
+    },
+    {
+      "source_id": "gsplat",
+      "scope": "OVERLAY",
+      "status": "PASS",
+      "licenses": {"code": "Apache-2.0"},
+      "official_evidence": [
+        {
+          "url": "https://github.com/nerfstudio-project/gsplat/blob/90d7b4b349e379ccf9ee6a8cef76aa40f48bb32e/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "90d7b4b349e379ccf9ee6a8cef76aa40f48bb32e",
+          "sha256": "f86d3579caff8d204086a04afb1edf4f09b7841e368a5d34eb21b9dbd54a99e6",
+          "claim": "official README describes CUDA rasterization of Gaussian appearances and camera/sensor models"
+        }
+      ],
+      "components": [
+        {
+          "name": "gaussian-rasterization-runtime",
+          "layer": "APPEARANCE",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "code",
+          "content_kinds": ["gaussian_splat"],
+          "geometry_policy": "appearance_only",
+          "base": "existing MuJoCo scene_key or geometry_hash",
+          "evidence_refs": [0]
+        }
+      ]
+    },
+    {
+      "source_id": "anysplat",
+      "scope": "OVERLAY",
+      "status": "PASS",
+      "licenses": {"code": "MIT"},
+      "official_evidence": [
+        {
+          "url": "https://github.com/InternRobotics/AnySplat/blob/5f5e208a7dd57d52e43ea0d553a95eab526e8775/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "5f5e208a7dd57d52e43ea0d553a95eab526e8775",
+          "sha256": "f28f8d21bd3d932e1603a394c65a5f7a7cf7056ba905a6b7224f70d73183b119",
+          "claim": "official README maps unconstrained images to Gaussian parameters, depth, camera poses, and rendered views"
+        }
+      ],
+      "components": [
+        {
+          "name": "image-to-splat-appearance",
+          "layer": "APPEARANCE",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "code",
+          "content_kinds": ["gaussian_splat", "video_observation"],
+          "geometry_policy": "appearance_only",
+          "base": "existing MuJoCo scene_key or geometry_hash",
+          "evidence_refs": [0]
+        }
+      ]
+    },
+    {
+      "source_id": "vid2scene",
+      "scope": "OVERLAY",
+      "status": "PASS",
+      "licenses": {"code": "Apache-2.0"},
+      "official_evidence": [
+        {
+          "url": "https://github.com/samuelm2/vid2scene/blob/04559366ce7b3bb4a2ef261f364379c9761623b6/README.md",
+          "accessed_utc": "2026-08-23",
+          "revision": "04559366ce7b3bb4a2ef261f364379c9761623b6",
+          "sha256": "f32dc3cc84bc221855a8be492a3a4d5805a466559acbdc7b18ed46c278450dd0",
+          "claim": "official README describes phone-video to SfM to gsplat appearance artifacts"
+        }
+      ],
+      "components": [
+        {
+          "name": "video-derived-scene-appearance",
+          "layer": "APPEARANCE",
+          "counts_toward_scope": true,
+          "status": "PASS",
+          "license_scope": "code",
+          "content_kinds": ["generated_video", "gaussian_splat", "video_observation"],
+          "geometry_policy": "appearance_only",
+          "base": "existing MuJoCo scene_key",
+          "evidence_refs": [0]
+        }
+      ],
+      "notes": "Generic unnamed video-generation models are not admitted by this umbrella entry; each model must add its own pinned source record and licence."
+    }
+  ]
+}

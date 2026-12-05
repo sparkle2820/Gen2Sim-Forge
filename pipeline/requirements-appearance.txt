@@ -1,0 +1,26 @@
+# appearance GPU profile — Gen2Sim2Real 外观线路（S0/A_GS 实跑环境的独立重建清单）
+#
+# 与 requirements-main.txt 无关：S0 的边界结论（results/gen2sim2real_s0/README.md
+# 「环境边界」）指出主清单不能重建 GPU 环境，本文件是该缺口的补口。
+#
+# 已验证组合（2026-09-06，GPU 机 conda env `appearance`，单张 RTX 3090）：
+#   conda create -n appearance python=3.10
+#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+#   pip install -r requirements-appearance.txt
+#
+# ⚠️ gsplat 1.5.3 的 pip 包不含预编译 CUDA 扩展，本机无 nvcc，JIT 会失败。
+#    当前用 GPU 机上的缓存扩展
+#    /root/.cache/torch_extensions/py310_cu121/gsplat_cuda/gsplat_cuda.so
+#    （sha256 b3636c6f3ca141b8e3e7871845560042f9ff2e320e656eef077b0ac21bf71d4a，
+#    由 stage1a_gs_r0.ensure_gsplat_cuda 预加载并记录）。
+#    注意：它 ≠ S0 PASS run 记录的 485ca037...（缓存已被后来的构建覆盖）。
+#    要一键重建：安装 cuda-nvcc 12.1（如 conda -c nvidia cuda-nvcc=12.1）后
+#    删除该缓存目录，让 gsplat 自己 JIT 编译，然后重算并回填 sha256。
+torch==2.5.1+cu121
+gsplat==1.5.3
+numpy==1.26.4
+scipy==1.15.3
+pillow==12.3.0
+imageio==2.37.4
+plyfile==1.1.3
+mujoco==3.9.0

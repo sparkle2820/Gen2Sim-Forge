@@ -1,0 +1,34 @@
+{
+  "schema": "gen2sim_deployment_v1",
+  "slots": [
+    {
+      "id": "local",
+      "transport": "local",
+      "python": "/REPLACE/runtime/bin/python",
+      "pipeline_root": "/REPLACE/source/pipeline",
+      "workspace_root": "/REPLACE/run/workers",
+      "device_index": 0,
+      "capabilities": [
+        "mujoco313",
+        "native_rgb",
+        "oft_l10"
+      ],
+      "env": {
+        "MUJOCO_GL": "osmesa",
+        "PYOPENGL_PLATFORM": "osmesa",
+        "OMP_NUM_THREADS": "1"
+      },
+      "bindings": {
+        "policy_runtime": "/REPLACE/policy-runtime.json",
+        "task_python": "/REPLACE/runtime/bin/python",
+        "gaussian_python": "/REPLACE/appearance/bin/python",
+        "blender": "/REPLACE/blender/blender"
+      },
+      "data_roots": {
+        "scenes": "/REPLACE/scene_bundle",
+        "assets": "/REPLACE/user_assets",
+        "plans": "/REPLACE/plans"
+      }
+    }
+  ]
+}

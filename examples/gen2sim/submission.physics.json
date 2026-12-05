@@ -1,0 +1,72 @@
+{
+  "schema": "gen2sim_submission_v1",
+  "id": "scene_inputs",
+  "templates": {
+    "physics": {
+      "schema": "gen2sim_job_v1",
+      "producer_budget": {
+        "max_create_requests": 0,
+        "max_plan_requests": 0
+      },
+      "workflow": {
+        "schema": "gen2sim_workflow_v1",
+        "use": "physics_diagnostic",
+        "nodes": [
+          {
+            "id": "scene",
+            "op": "import_bundle",
+            "inputs": {},
+            "parameters": {
+              "source": {
+                "$input": "scene"
+              }
+            }
+          },
+          {
+            "id": "physics",
+            "op": "check_mujoco",
+            "inputs": {
+              "bundle": "scene"
+            },
+            "parameters": {
+              "physics_substeps": 2
+            }
+          }
+        ]
+      },
+      "outputs": {
+        "physics": "physics"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "physics_smoke",
+      "template": "physics",
+      "items": [
+        {
+          "id": "user_scene",
+          "inputs": {
+            "scene": {
+              "kind": "manifest",
+              "path": {
+                "$data": [
+                  "scenes",
+                  "bundle.json"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "depends_on": [],
+      "requires": [
+        "mujoco313"
+      ],
+      "memory_mib": 0,
+      "slots": [
+        "local"
+      ]
+    }
+  ]
+}

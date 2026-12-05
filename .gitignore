@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+*.pyo
+*.msh
+inputs/
+.DS_Store
+.ipynb_checkpoints/
+*.egg-info/
+
+# VSCode 工作区：`browse.vc.db*` 是 C/C++ 扩展的 IntelliSense 符号缓存，
+# 本机实测 1.2 GB 且可再生。配置文件本身很小但属于个人环境，不入库。
+.vscode/
+
+# 源码旁的 `.bak_*` 是改动时的安全网，不是可交付物。保留在
+# ~/Desktop/notes/code_backups/，不进仓库 —— 它们会让 diff 噪声翻倍，
+# 而且极易在半年后被误读成「另一个版本的实现」。
+*.bak_*
+
+# Stage1 A run_dir：批量渲染与深度缓冲留本机（联系表/清单/manifests 已入库，
+# manifests.sha256 覆盖包括未入库文件在内的全部交付物）
+results/gen2sim2real_s1/**/conditioning/*/orig/rgb/
+results/gen2sim2real_s1/**/conditioning/*/orig/depth/
+results/gen2sim2real_s1/**/conditioning/*/orig/mask/
+results/gen2sim2real_s1/**/conditioning/*/gref/
+results/gen2sim2real_s1/**/conditioning/*/coll/
+results/gen2sim2real_s1/**/conditioning/*/proctruth/
+results/gen2sim2real_s1/**/controls/

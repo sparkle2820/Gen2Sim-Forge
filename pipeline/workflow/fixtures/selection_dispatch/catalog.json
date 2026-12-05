@@ -1,0 +1,27 @@
+{
+  "schema": "gen2sim_proxy_catalog_v1",
+  "allowed_uses": [
+    "physics_diagnostic"
+  ],
+  "task_group": "milk",
+  "candidates": [
+    {
+      "id": "p0_blender_box_new",
+      "cost": 1.0,
+      "features": {
+        "visual_slenderness": 2.153846153846154,
+        "support_span_to_height": 0.4285714285714285
+      },
+      "visual_distance": 0.0,
+      "scene": "/opt/gen2sim-forge/collision-route-20261112/run/items/p0_blender_box_new_candidate/job/items/p0_blender_box_new_candidate/graph/nodes/bound/aeb77375eb274bcd87496cc7b2131abe",
+      "producer": "Blender bounded procedural mesh",
+      "model_family": "not_applicable_procedural",
+      "channel": "local",
+      "diagnostics": {
+        "feature_source": "frozen bounded plan: 0.060 x 0.065 x 0.140 m rectangular proxy; source geometry ratios, not transformed task-size claims",
+        "semantic_binding": "explicit milk proxy for unchanged LIBERO-object task7; not API-generated real milk",
+        "p0_source_freeze": "/opt/gen2sim-forge/collision-route-20261112/source-freeze.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1201 @@
+{
+  "collision_families": {
+    "collision:aaaaaaaaaaaaaaaa": {
+      "collision_hash": "aaaaaaaaaaaaaaaa",
+      "first_record_id": "coacd-collision",
+      "geometry_family_keys": [
+        "geometry:aaaaaaaaaaaaaaaa"
+      ],
+      "sources": [
+        "pipeline",
+        "LIBERO"
+      ]
+    }
+  },
+  "derived_artifacts": {
+    "derived:1111111111111111": {
+      "artifact_hash": "1111111111111111",
+      "derivation": "coacd",
+      "derived_from": "geometry:aaaaaaaaaaaaaaaa",
+      "first_record_id": "coacd-derived",
+      "root_family_key": "geometry:aaaaaaaaaaaaaaaa"
+    }
+  },
+  "geometry_families": {
+    "geometry:aaaaaaaaaaaaaaaa": {
+      "benchmarks": [
+        "YCB",
+        "DexYCB",
+        "Bi-DexHands",
+        "DexGraspNet",
+        "GraspNet-1Billion"
+      ],
+      "canonical_object_ids": [
+        "YCB:003_cracker_box",
+        "YCB:003_cracker_box_legacy"
+      ],
+      "first_record_id": "ycb-003",
+      "geometry_hash": "aaaaaaaaaaaaaaaa",
+      "object_aliases": [
+        {
+          "canonical_object_id": "003_cracker_box",
+          "source": "YCB",
+          "source_object_id": "003_cracker_box"
+        },
+        {
+          "canonical_object_id": "003_cracker_box",
+          "source": "DexYCB",
+          "source_object_id": "master_chef_can_slot_03"
+        },
+        {
+          "canonical_object_id": "003_cracker_box",
+          "source": "Bi-DexHands",
+          "source_object_id": "ycb_obj_003"
+        },
+        {
+          "canonical_object_id": "003_cracker_box",
+          "source": "DexGraspNet",
+          "source_object_id": "object_003"
+        },
+        {
+          "canonical_object_id": "003_cracker_box",
+          "source": "GraspNet-1Billion",
+          "source_object_id": "scene_object_003"
+        },
+        {
+          "canonical_object_id": "003_cracker_box_legacy",
+          "source": "DexYCB",
+          "source_object_id": "legacy_slot_03"
+        }
+      ],
+      "sources": [
+        "YCB",
+        "DexYCB",
+        "Bi-DexHands",
+        "DexGraspNet",
+        "GraspNet-1Billion"
+      ],
+      "upstream_lineages": [
+        [
+          "YCB"
+        ],
+        [
+          "YCB",
+          "DexYCB"
+        ],
+        [
+          "YCB",
+          "Bi-DexHands"
+        ],
+        [
+          "YCB",
+          "DexGraspNet"
+        ],
+        [
+          "YCB",
+          "GraspNet-1Billion"
+        ]
+      ]
+    },
+    "geometry:cccccccccccccccc": {
+      "benchmarks": [
+        "AI2-THOR",
+        "BEHAVIOR",
+        "OmniGibson"
+      ],
+      "canonical_object_ids": [],
+      "first_record_id": "ai2thor-cabinet",
+      "geometry_hash": "cccccccccccccccc",
+      "object_aliases": [],
+      "sources": [
+        "AI2-THOR",
+        "BEHAVIOR",
+        "OmniGibson"
+      ],
+      "upstream_lineages": [
+        [
+          "AI2-THOR"
+        ],
+        [
+          "AI2-THOR",
+          "BEHAVIOR"
+        ],
+        [
+          "AI2-THOR",
+          "BEHAVIOR",
+          "OmniGibson"
+        ]
+      ]
+    },
+    "geometry:eeeeeeeeeeeeeeee": {
+      "benchmarks": [
+        "ReplicaCAD",
+        "ManiSkill"
+      ],
+      "canonical_object_ids": [],
+      "first_record_id": "replicacad-table",
+      "geometry_hash": "eeeeeeeeeeeeeeee",
+      "object_aliases": [],
+      "sources": [
+        "ReplicaCAD",
+        "ManiSkill"
+      ],
+      "upstream_lineages": [
+        [
+          "ReplicaCAD"
+        ],
+        [
+          "ReplicaCAD",
+          "ManiSkill"
+        ]
+      ]
+    },
+    "geometry:ffffffffffffffff": {
+      "benchmarks": [
+        "RLBench",
+        "PerAct",
+        "PerAct2"
+      ],
+      "canonical_object_ids": [],
+      "first_record_id": "rlbench-drawer",
+      "geometry_hash": "ffffffffffffffff",
+      "object_aliases": [],
+      "sources": [
+        "RLBench",
+        "PerAct",
+        "PerAct2"
+      ],
+      "upstream_lineages": [
+        [
+          "RLBench"
+        ],
+        [
+          "RLBench",
+          "PerAct"
+        ],
+        [
+          "RLBench",
+          "PerAct2"
+        ]
+      ]
+    }
+  },
+  "object_ids": {
+    "YCB:003_cracker_box": "geometry:aaaaaaaaaaaaaaaa",
+    "YCB:003_cracker_box_legacy": "geometry:aaaaaaaaaaaaaaaa"
+  },
+  "overlay_records": {
+    "overlay-meta:02fd4c47bfa593d4": {
+      "base": "aloha-lerobot",
+      "benchmark": "aloha-lerobot",
+      "catalog_layer": "DATA",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:DATA:aloha-lerobot:lerobot-dataset-interface",
+      "source": "aloha-lerobot"
+    },
+    "overlay-meta:425c2abd5ce68d48": {
+      "base": "aloha-lerobot",
+      "benchmark": "aloha-lerobot",
+      "catalog_layer": "DATA",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:DATA:aloha-lerobot:aloha-bimanual-teleoperation",
+      "source": "aloha-lerobot"
+    },
+    "overlay-meta:4869c119f887c861": {
+      "base": "RLBench",
+      "benchmark": "peract2",
+      "catalog_layer": "OVERLAY",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:OVERLAY:peract2:bimanual-action-task-and-training-config",
+      "source": "peract2"
+    },
+    "overlay-meta:4ab32c64aff8c42c": {
+      "base": "agibot-world",
+      "benchmark": "agibot-world",
+      "catalog_layer": "DATA",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:DATA:agibot-world:beta-alpha-trajectories",
+      "source": "agibot-world"
+    },
+    "overlay-meta:4ddb28363abf9335": {
+      "base": "bridgedata-v2",
+      "benchmark": "bridgedata-v2",
+      "catalog_layer": "DATA",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:DATA:bridgedata-v2:widowx-demonstrations-and-rlds",
+      "source": "bridgedata-v2"
+    },
+    "overlay-meta:57a32dda39849211": {
+      "base": "LIBERO",
+      "benchmark": "openvla-oft-libero-eval",
+      "catalog_layer": "OVERLAY",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:OVERLAY:openvla-oft-libero-eval:libero-vla-finetune-eval-interface",
+      "source": "openvla-oft-libero-eval"
+    },
+    "overlay-meta:831536e11681452a": {
+      "base": "YCB>DexYCB",
+      "benchmark": "dexycb",
+      "catalog_layer": "DATA",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:DATA:dexycb:hand-object-capture-and-grasp-annotations",
+      "source": "dexycb"
+    },
+    "overlay-meta:8c0e54880752e09d": {
+      "base": "umi-dexumi",
+      "benchmark": "umi-dexumi",
+      "catalog_layer": "DATA",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:DATA:umi-dexumi:dexumi-interface",
+      "source": "umi-dexumi"
+    },
+    "overlay-meta:8c5343cbf787b28e": {
+      "base": "SAPIEN/ManiSkill2 evaluation environments",
+      "benchmark": "simpler",
+      "catalog_layer": "OVERLAY",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:OVERLAY:simpler:real-to-sim-evaluation-and-variant-aggregation",
+      "source": "simpler"
+    },
+    "overlay-meta:96ec5da798da3654": {
+      "base": "rh20t",
+      "benchmark": "rh20t",
+      "catalog_layer": "DATA",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:DATA:rh20t:commercial-subset-scene-0001-to-0005",
+      "source": "rh20t"
+    },
+    "overlay-meta:9885f46a2a913e67": {
+      "base": "RLBench",
+      "benchmark": "peract",
+      "catalog_layer": "OVERLAY",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:OVERLAY:peract:voxel-action-and-training-config",
+      "source": "peract"
+    },
+    "overlay-meta:9bd51459b25f2b6e": {
+      "base": "robosuite task XML and demonstrations",
+      "benchmark": "mimicgen",
+      "catalog_layer": "OVERLAY",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:OVERLAY:mimicgen:demonstration-generation-and-task-config",
+      "source": "mimicgen"
+    },
+    "overlay-meta:9c569c4f399e5c57": {
+      "base": "existing MuJoCo scene_key or geometry_hash",
+      "benchmark": "gsplat",
+      "catalog_layer": "APPEARANCE",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:OVERLAY:gsplat:gaussian-rasterization-runtime",
+      "source": "gsplat"
+    },
+    "overlay-meta:a93a32180a79f512": {
+      "base": "rh20t",
+      "benchmark": "rh20t",
+      "catalog_layer": "DATA",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:DATA:rh20t:noncommercial-subset-scene-0006-to-0010",
+      "source": "rh20t"
+    },
+    "overlay-meta:b0dcf3a0b03495c7": {
+      "base": "LIBERO",
+      "benchmark": "libero-plus",
+      "catalog_layer": "OVERLAY",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:OVERLAY:libero-plus:task-language-camera-light-background-sensor-robot-init",
+      "source": "libero-plus"
+    },
+    "overlay-meta:b3d2c4769db16073": {
+      "base": "existing MuJoCo scene_key",
+      "benchmark": "vid2scene",
+      "catalog_layer": "APPEARANCE",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:OVERLAY:vid2scene:video-derived-scene-appearance",
+      "source": "vid2scene"
+    },
+    "overlay-meta:c3986bc74476078f": {
+      "base": "umi-dexumi",
+      "benchmark": "umi-dexumi",
+      "catalog_layer": "DATA",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:DATA:umi-dexumi:umi-interface",
+      "source": "umi-dexumi"
+    },
+    "overlay-meta:c8e13d0366973c2a": {
+      "base": "upstream ShapeNet/other object source>DexGraspNet",
+      "benchmark": "dexgraspnet",
+      "catalog_layer": "DATA",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:DATA:dexgraspnet:dexterous-grasp-poses",
+      "source": "dexgraspnet"
+    },
+    "overlay-meta:ce3065fdbc5d344f": {
+      "base": "existing MuJoCo scene_key or geometry_hash",
+      "benchmark": "anysplat",
+      "catalog_layer": "APPEARANCE",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:OVERLAY:anysplat:image-to-splat-appearance",
+      "source": "anysplat"
+    },
+    "overlay-meta:d290f68e3d05069c": {
+      "base": "roboturk",
+      "benchmark": "roboturk",
+      "catalog_layer": "DATA",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:DATA:roboturk:real-robot-demonstrations",
+      "source": "roboturk"
+    },
+    "overlay-meta:d3f87e1e9ceecbc6": {
+      "base": "RH20T-data-contract",
+      "expected_status": "OVERLAY",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "rh20t-trajectories",
+      "source": "RH20T"
+    },
+    "overlay-meta:dbca120385759d8f": {
+      "base": "droid",
+      "benchmark": "droid",
+      "catalog_layer": "DATA",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:DATA:droid:demonstration-episodes",
+      "source": "droid"
+    },
+    "overlay-meta:e68a54d68247db5c": {
+      "base": "existing MuJoCo scene_key or geometry_hash",
+      "benchmark": "gaussian-splatting",
+      "catalog_layer": "APPEARANCE",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:OVERLAY:gaussian-splatting:radiance-field-appearance",
+      "source": "gaussian-splatting"
+    },
+    "overlay-meta:eb5741e9aab41ff3": {
+      "base": "LIBERO",
+      "benchmark": "rlinf-libero",
+      "catalog_layer": "OVERLAY",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:OVERLAY:rlinf-libero:worker-rollout-optimizer-checkpoint-recipes",
+      "source": "rlinf-libero"
+    },
+    "overlay-meta:eba15f4ce13481a8": {
+      "base": "graspnet-1billion",
+      "benchmark": "graspnet-1billion",
+      "catalog_layer": "DATA",
+      "declared_status": "PASS",
+      "kind": "OVERLAY",
+      "metadata_only": true,
+      "record_id": "catalog:DATA:graspnet-1billion:rgbd-grasp-annotations-and-evaluation",
+      "source": "graspnet-1billion"
+    },
+    "overlay:13af758e92e527ab": {
+      "attributes": {
+        "language": "pick up the box",
+        "seed": 7
+      },
+      "base_family_key": "scene:3333333333333333",
+      "first_record_id": "libero-language-seed",
+      "source": "LIBERO-plus"
+    },
+    "overlay:4e0134cb30788218": {
+      "attributes": {
+        "reward": "rlbench",
+        "seed": 1,
+        "task": "open drawer"
+      },
+      "base_family_key": "scene:5555555555555555",
+      "first_record_id": "peract-task",
+      "source": "PerAct"
+    },
+    "overlay:ccfc44e1f10a025a": {
+      "attributes": {
+        "reward": "rlbench",
+        "seed": 2,
+        "task": "open drawer bimanual"
+      },
+      "base_family_key": "scene:5555555555555555",
+      "first_record_id": "peract2-task",
+      "source": "PerAct2"
+    }
+  },
+  "records": {
+    "ai2thor-cabinet": {
+      "payload_sha256": "ee46dae8a5c71f2bbe0528ce35295326844cf958f2d04d67bb7eaef15ee3cbfa",
+      "verdict": {
+        "family_key": "geometry:cccccccccccccccc",
+        "merged_with": null,
+        "reason": "new geometry_hash candidate; asset gates have not run",
+        "record_id": "ai2thor-cabinet",
+        "status": "DISTINCT"
+      }
+    },
+    "behavior-ai2thor-cabinet": {
+      "payload_sha256": "2f570d39cd728844bbae2ad092427f5f78401e5f67293eee9730f89aeb90125d",
+      "verdict": {
+        "family_key": "geometry:cccccccccccccccc",
+        "merged_with": "ai2thor-cabinet",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "behavior-ai2thor-cabinet",
+        "status": "SAME_FAMILY"
+      }
+    },
+    "bidexhands-003": {
+      "payload_sha256": "994e89b7897bb7f8bfeaaa83931eb47632c93bb9ea035ee4f360550724c5d9b7",
+      "verdict": {
+        "family_key": "geometry:aaaaaaaaaaaaaaaa",
+        "merged_with": "ycb-003",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "bidexhands-003",
+        "status": "SAME_FAMILY"
+      }
+    },
+    "catalog-parse-error": {
+      "payload_sha256": "cfb9d1ebbb48ae691ef43b427e4a4a706d366560f3f25079b38f8987390c84a1",
+      "verdict": {
+        "family_key": null,
+        "merged_with": null,
+        "reason": "source record declared ERROR",
+        "record_id": "catalog-parse-error",
+        "status": "ERROR"
+      }
+    },
+    "catalog:DATA:agibot-world:beta-alpha-trajectories": {
+      "payload_sha256": "4ab32c64aff8c42cd7b4f33884be4957479f59d41e46dba2acbb8a8e2b76f5c9",
+      "verdict": {
+        "family_key": "agibot-world",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:agibot-world:beta-alpha-trajectories",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:DATA:aloha-lerobot:aloha-bimanual-teleoperation": {
+      "payload_sha256": "425c2abd5ce68d488e1b958de77b704cadad0e55e0e2dc4d9c01b3c20b74398d",
+      "verdict": {
+        "family_key": "aloha-lerobot",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:aloha-lerobot:aloha-bimanual-teleoperation",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:DATA:aloha-lerobot:lerobot-dataset-interface": {
+      "payload_sha256": "02fd4c47bfa593d446e478cb21c95c300a5179158d88723b3ac15919591985fb",
+      "verdict": {
+        "family_key": "aloha-lerobot",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:aloha-lerobot:lerobot-dataset-interface",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:DATA:bridgedata-v2:widowx-demonstrations-and-rlds": {
+      "payload_sha256": "4ddb28363abf9335e927585224979e885d633ae40cad41f4d67cd56991973ca5",
+      "verdict": {
+        "family_key": "bridgedata-v2",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:bridgedata-v2:widowx-demonstrations-and-rlds",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:DATA:dexgraspnet:dexterous-grasp-poses": {
+      "payload_sha256": "c8e13d0366973c2a566b3211c5857553dd051dd14ba72bce7fa24e43381e4bde",
+      "verdict": {
+        "family_key": "upstream ShapeNet/other object source>DexGraspNet",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:dexgraspnet:dexterous-grasp-poses",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:DATA:dexycb:hand-object-capture-and-grasp-annotations": {
+      "payload_sha256": "831536e11681452a581d4ce63e27fe287ff3eb694b06f5e1fa53be3220216619",
+      "verdict": {
+        "family_key": "YCB>DexYCB",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:dexycb:hand-object-capture-and-grasp-annotations",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:DATA:droid:demonstration-episodes": {
+      "payload_sha256": "dbca120385759d8fc0feaa815a412a1c3debfd53f9f66c4bcba02bc929d8ddbb",
+      "verdict": {
+        "family_key": "droid",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:droid:demonstration-episodes",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:DATA:droid:platform-source-code": {
+      "payload_sha256": "8a820adc716d049aaa6a61a7074d048411b37b604a2f61a57443fcfc78129e25",
+      "verdict": {
+        "family_key": null,
+        "merged_with": null,
+        "reason": "source record is BLOCKED; no identity may be minted",
+        "record_id": "catalog:DATA:droid:platform-source-code",
+        "status": "INCOMPLETE"
+      }
+    },
+    "catalog:DATA:graspnet-1billion:rgbd-grasp-annotations-and-evaluation": {
+      "payload_sha256": "eba15f4ce13481a821da9c487561313a260d928cd7e25377bdddbc0f650ed411",
+      "verdict": {
+        "family_key": "graspnet-1billion",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:graspnet-1billion:rgbd-grasp-annotations-and-evaluation",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:DATA:open-x-embodiment:rlds-subsets": {
+      "payload_sha256": "9577ab5d359ce932c1140c35d0a099aa0042d37e5eb00b78065843020ab4fe0e",
+      "verdict": {
+        "family_key": null,
+        "merged_with": null,
+        "reason": "source record is BLOCKED; no identity may be minted",
+        "record_id": "catalog:DATA:open-x-embodiment:rlds-subsets",
+        "status": "INCOMPLETE"
+      }
+    },
+    "catalog:DATA:rh20t:commercial-subset-scene-0001-to-0005": {
+      "payload_sha256": "96ec5da798da365482421e16b1971a12797a78ceffdc7246c7c1f3a550aaa83c",
+      "verdict": {
+        "family_key": "rh20t",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:rh20t:commercial-subset-scene-0001-to-0005",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:DATA:rh20t:noncommercial-subset-scene-0006-to-0010": {
+      "payload_sha256": "a93a32180a79f512d725f260574e4396d4a6076577c9f68d9cd83949746b545f",
+      "verdict": {
+        "family_key": "rh20t",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:rh20t:noncommercial-subset-scene-0006-to-0010",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:DATA:roboturk:real-robot-demonstrations": {
+      "payload_sha256": "d290f68e3d05069c4bdd37a2b1b64b601d9ba742cbdc58720c0f125bc5b14b2b",
+      "verdict": {
+        "family_key": "roboturk",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:roboturk:real-robot-demonstrations",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:DATA:umi-dexumi:dexumi-interface": {
+      "payload_sha256": "8c0e54880752e09dbd37e5f511ea57d7c18c15d48ec782feef6a7e753cbb5e2d",
+      "verdict": {
+        "family_key": "umi-dexumi",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:umi-dexumi:dexumi-interface",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:DATA:umi-dexumi:umi-interface": {
+      "payload_sha256": "c3986bc74476078f4a59b21efb240f7ccdaaa67307345001a93acb93c24fc121",
+      "verdict": {
+        "family_key": "umi-dexumi",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:DATA:umi-dexumi:umi-interface",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:OVERLAY:anysplat:image-to-splat-appearance": {
+      "payload_sha256": "ce3065fdbc5d344fb3e77ffbfb7d87609287ea91603f0bfa2b92d6320c8aff36",
+      "verdict": {
+        "family_key": "existing MuJoCo scene_key or geometry_hash",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:anysplat:image-to-splat-appearance",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:OVERLAY:gaussian-splatting:radiance-field-appearance": {
+      "payload_sha256": "e68a54d68247db5c0d67506049f36d4e0451d35413193b739dce8126bd5008ec",
+      "verdict": {
+        "family_key": "existing MuJoCo scene_key or geometry_hash",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:gaussian-splatting:radiance-field-appearance",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:OVERLAY:gsplat:gaussian-rasterization-runtime": {
+      "payload_sha256": "9c569c4f399e5c5708ba0b47f9e45cecff2451df5aa5e7aef52e8b1db4532294",
+      "verdict": {
+        "family_key": "existing MuJoCo scene_key or geometry_hash",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:gsplat:gaussian-rasterization-runtime",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:OVERLAY:libero-plus:layout-perturbations": {
+      "payload_sha256": "5537f5b979f195077e7598e9fa6c8525ab1ff783c4eeb896b0c983eb898484fa",
+      "verdict": {
+        "family_key": null,
+        "merged_with": null,
+        "reason": "required identity fields are absent: ['scene_key']",
+        "record_id": "catalog:OVERLAY:libero-plus:layout-perturbations",
+        "status": "INCOMPLETE"
+      }
+    },
+    "catalog:OVERLAY:libero-plus:new_objects": {
+      "payload_sha256": "d30231ad87a4ffbb9587b6d62576c0a35628ec4b514642c13b37558a13c1875f",
+      "verdict": {
+        "family_key": null,
+        "merged_with": null,
+        "reason": "source record is BLOCKED; no identity may be minted",
+        "record_id": "catalog:OVERLAY:libero-plus:new_objects",
+        "status": "INCOMPLETE"
+      }
+    },
+    "catalog:OVERLAY:libero-plus:task-language-camera-light-background-sensor-robot-init": {
+      "payload_sha256": "b0dcf3a0b03495c744a385e7ad95d2bfb7b5829bc152849fbfd09458736dac47",
+      "verdict": {
+        "family_key": "LIBERO",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:libero-plus:task-language-camera-light-background-sensor-robot-init",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:OVERLAY:libero-plus:texture-perturbations": {
+      "payload_sha256": "effe64570155ac5cdfe2e526efdd6dc409eac85f96f98ff1cf95e92784c92a9c",
+      "verdict": {
+        "family_key": "LIBERO geometry_hash",
+        "merged_with": null,
+        "reason": "catalog metadata declares a variant; no geometry was materialised",
+        "record_id": "catalog:OVERLAY:libero-plus:texture-perturbations",
+        "status": "VARIANT"
+      }
+    },
+    "catalog:OVERLAY:mimicgen:demonstration-generation-and-task-config": {
+      "payload_sha256": "9bd51459b25f2b6ebded9c3bea64600e19e58ab5d64105208f60cb2e0a49612e",
+      "verdict": {
+        "family_key": "robosuite task XML and demonstrations",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:mimicgen:demonstration-generation-and-task-config",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:OVERLAY:mimicgen:objects-and-shapenet-core-mugs": {
+      "payload_sha256": "4e9de91cb30c48dae5acfd3c3359f76fda9919ea9262c024a7fd6d3a70974c09",
+      "verdict": {
+        "family_key": null,
+        "merged_with": null,
+        "reason": "source record is BLOCKED; no identity may be minted",
+        "record_id": "catalog:OVERLAY:mimicgen:objects-and-shapenet-core-mugs",
+        "status": "INCOMPLETE"
+      }
+    },
+    "catalog:OVERLAY:openvla-oft-libero-eval:libero-vla-finetune-eval-interface": {
+      "payload_sha256": "57a32dda398492110c134f3a2edc0369efd72f94055dda706da89e268efff6e9",
+      "verdict": {
+        "family_key": "LIBERO",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:openvla-oft-libero-eval:libero-vla-finetune-eval-interface",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:OVERLAY:peract2:bimanual-action-task-and-training-config": {
+      "payload_sha256": "4869c119f887c8616163f924483d660712ef79ad2944bc2a8be2cb04d3fd11d5",
+      "verdict": {
+        "family_key": "RLBench",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:peract2:bimanual-action-task-and-training-config",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:OVERLAY:peract:voxel-action-and-training-config": {
+      "payload_sha256": "9885f46a2a913e67515349bb47559c5b47daec885bc5e077e67e8a64f338cd28",
+      "verdict": {
+        "family_key": "RLBench",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:peract:voxel-action-and-training-config",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:OVERLAY:rlinf-libero:worker-rollout-optimizer-checkpoint-recipes": {
+      "payload_sha256": "eb5741e9aab41ff31748b41581cf62167ddb2f036bc64dd75678e1cce07f5fa3",
+      "verdict": {
+        "family_key": "LIBERO",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:rlinf-libero:worker-rollout-optimizer-checkpoint-recipes",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:OVERLAY:simpler:custom-and-hab2-bench-assets": {
+      "payload_sha256": "ab8015667dc816f682cb1f6c7aedbae7f59085a57016f751bc1da58033e19150",
+      "verdict": {
+        "family_key": null,
+        "merged_with": null,
+        "reason": "source record is BLOCKED; no identity may be minted",
+        "record_id": "catalog:OVERLAY:simpler:custom-and-hab2-bench-assets",
+        "status": "INCOMPLETE"
+      }
+    },
+    "catalog:OVERLAY:simpler:real-to-sim-evaluation-and-variant-aggregation": {
+      "payload_sha256": "8c5343cbf787b28e892c105c7bf4b1be73457920bba4219cc9a4506422878c60",
+      "verdict": {
+        "family_key": "SAPIEN/ManiSkill2 evaluation environments",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:simpler:real-to-sim-evaluation-and-variant-aggregation",
+        "status": "OVERLAY"
+      }
+    },
+    "catalog:OVERLAY:vid2scene:video-derived-scene-appearance": {
+      "payload_sha256": "b3d2c4769db160730bd2b7ab0a4d672d3f14155ed2406f557098d5bb59dd3eaa",
+      "verdict": {
+        "family_key": "existing MuJoCo scene_key",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "catalog:OVERLAY:vid2scene:video-derived-scene-appearance",
+        "status": "OVERLAY"
+      }
+    },
+    "coacd-collision": {
+      "payload_sha256": "df27422a7013ced9de926deb89fd5ed140462bf8a8fb2d4432378d81de9f7f95",
+      "verdict": {
+        "family_key": "collision:aaaaaaaaaaaaaaaa",
+        "merged_with": null,
+        "reason": "collision_hash namespace is independent from visual geometry",
+        "record_id": "coacd-collision",
+        "status": "DISTINCT"
+      }
+    },
+    "coacd-collision-copy": {
+      "payload_sha256": "a8a1a10eeea3a01dbaefa05656807d359ab5cee8999c9e2c00ce65e7ec61bacd",
+      "verdict": {
+        "family_key": "collision:aaaaaaaaaaaaaaaa",
+        "merged_with": "coacd-collision",
+        "reason": "collision_hash namespace is independent from visual geometry",
+        "record_id": "coacd-collision-copy",
+        "status": "SAME_FAMILY"
+      }
+    },
+    "coacd-derived": {
+      "payload_sha256": "5afb8764edf82ce70c34073722cce4ce57ccfbf6bfc41bbebcb522658ab38b53",
+      "verdict": {
+        "family_key": "geometry:aaaaaaaaaaaaaaaa",
+        "merged_with": "geometry:aaaaaaaaaaaaaaaa",
+        "reason": "coacd is a derived artifact and opens no object lineage",
+        "record_id": "coacd-derived",
+        "status": "DERIVED"
+      }
+    },
+    "dexgraspnet-003": {
+      "payload_sha256": "58af2ac1b56ab7107a8223361fce43457af1cbe8e2d4c2be74d6626b43104e7f",
+      "verdict": {
+        "family_key": "geometry:aaaaaaaaaaaaaaaa",
+        "merged_with": "ycb-003",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "dexgraspnet-003",
+        "status": "SAME_FAMILY"
+      }
+    },
+    "dexycb-003": {
+      "payload_sha256": "bad92b18af074c2d1875d21b1b34988ce4af1c5c6b096c427b418704793bd605",
+      "verdict": {
+        "family_key": "geometry:aaaaaaaaaaaaaaaa",
+        "merged_with": "ycb-003",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "dexycb-003",
+        "status": "SAME_FAMILY"
+      }
+    },
+    "droid-episode-as-scene": {
+      "payload_sha256": "0dae4e0fb02ac0d0d3f0fb66837a8aec7bf5adfd999b67bfc87edd6b690cad49",
+      "verdict": {
+        "family_key": null,
+        "merged_with": null,
+        "reason": "a real location/video/episode is not a reusable simulation scene; an explicit 3D reconstruction is required",
+        "record_id": "droid-episode-as-scene",
+        "status": "REFUSED"
+      }
+    },
+    "graspnet-003": {
+      "payload_sha256": "5c7a7c9a177927085f6ec360fceb0acfe081a09debaa3f8965ed55cf04a5fca6",
+      "verdict": {
+        "family_key": "geometry:aaaaaaaaaaaaaaaa",
+        "merged_with": "ycb-003",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "graspnet-003",
+        "status": "SAME_FAMILY"
+      }
+    },
+    "libero-kitchen-scene": {
+      "payload_sha256": "db6850da55aff537c880cca85a09e2b3b1ac629170ed76a5d63f354853f4d2c6",
+      "verdict": {
+        "family_key": "scene:3333333333333333",
+        "merged_with": null,
+        "reason": "scene_key is derived from the room fixture layout only",
+        "record_id": "libero-kitchen-scene",
+        "status": "DISTINCT"
+      }
+    },
+    "libero-language-seed": {
+      "payload_sha256": "6db803e9a2220d97c3aae9fa60d5721514366e06261a0deadb7f6a8f74d6a877",
+      "verdict": {
+        "family_key": "scene:3333333333333333",
+        "merged_with": null,
+        "reason": "overlay opens no scene lineage",
+        "record_id": "libero-language-seed",
+        "status": "OVERLAY"
+      }
+    },
+    "libero-plus-same-layout": {
+      "payload_sha256": "51dc5e0b71fede5b717bec1f4fb0a813c1bd7eeadee4f1446e30a84d38414fba",
+      "verdict": {
+        "family_key": "scene:3333333333333333",
+        "merged_with": "libero-kitchen-scene",
+        "reason": "scene_key is derived from the room fixture layout only",
+        "record_id": "libero-plus-same-layout",
+        "status": "SAME_FAMILY"
+      }
+    },
+    "libero-plus-texture": {
+      "payload_sha256": "9e9a5a30354256fc769e3c050930518c533de3135e52434ae252a794f918180b",
+      "verdict": {
+        "family_key": "geometry:aaaaaaaaaaaaaaaa",
+        "merged_with": null,
+        "reason": "variant opens no object lineage",
+        "record_id": "libero-plus-texture",
+        "status": "VARIANT"
+      }
+    },
+    "licensed-reconstruction": {
+      "payload_sha256": "7f61b0e00bc494323ff94732871fc50c907ce7c77efd388399b210465f47a65f",
+      "verdict": {
+        "family_key": "scene:6666666666666666",
+        "merged_with": null,
+        "reason": "licensed 3D reconstruction admitted as a scene candidate; gates have not run",
+        "record_id": "licensed-reconstruction",
+        "status": "DISTINCT"
+      }
+    },
+    "maniskill-replicacad-table": {
+      "payload_sha256": "c6169a433da36e7236b0baab48df136f4265848fe088e572d93c6bb4594f0a08",
+      "verdict": {
+        "family_key": "geometry:eeeeeeeeeeeeeeee",
+        "merged_with": "replicacad-table",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "maniskill-replicacad-table",
+        "status": "SAME_FAMILY"
+      }
+    },
+    "missing-object-bytes": {
+      "payload_sha256": "696c37e2a8ef1d211232d58df26a4f006f88b6ca7ea9bec1cfc650205ddc14e6",
+      "verdict": {
+        "family_key": null,
+        "merged_with": null,
+        "reason": "required identity fields are absent: ['geometry_hash', 'upstream_lineage']",
+        "record_id": "missing-object-bytes",
+        "status": "INCOMPLETE"
+      }
+    },
+    "omnigibson-ai2thor-cabinet": {
+      "payload_sha256": "b826e173a345a32feeaba896a79ecd348fa294dc58e82d7115b4a663eec74db6",
+      "verdict": {
+        "family_key": "geometry:cccccccccccccccc",
+        "merged_with": "ai2thor-cabinet",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "omnigibson-ai2thor-cabinet",
+        "status": "SAME_FAMILY"
+      }
+    },
+    "omnigibson-as-root": {
+      "payload_sha256": "9323c7f2c95f77223d3da7b881cea4ce2ad2d59737f6b3247f5fc2b143a60c93",
+      "verdict": {
+        "family_key": null,
+        "merged_with": null,
+        "reason": "OmniGibson: upstream_lineage starts at 'OmniGibson', which RE-PACKAGES ['AI2-THOR', 'ReplicaCAD', 'upstream asset source'] rather than producing geometry. Record the original root first, e.g. ['AI2-THOR', 'OmniGibson'] -- otherwise dedup happens per packager instead of per geometry (docs/14 §2).",
+        "record_id": "omnigibson-as-root",
+        "status": "REFUSED"
+      }
+    },
+    "panda-wrist-a": {
+      "payload_sha256": "0a4b199f50387f1f4b984276068e77577a3f4fe62511af10acd876f93e76e3d9",
+      "verdict": {
+        "family_key": "robot:43b1abb6d6058299",
+        "merged_with": null,
+        "reason": "robot identity includes robot, gripper, and wrist-camera pose",
+        "record_id": "panda-wrist-a",
+        "status": "DISTINCT"
+      }
+    },
+    "panda-wrist-b": {
+      "payload_sha256": "c7e1f0de3a4e4c2fed03956b43cd0065d0e233818b1b2f04c1494af5df0b6a1d",
+      "verdict": {
+        "family_key": "robot:714ca2fe61d53f40",
+        "merged_with": null,
+        "reason": "robot identity includes robot, gripper, and wrist-camera pose",
+        "record_id": "panda-wrist-b",
+        "status": "DISTINCT"
+      }
+    },
+    "peract-rlbench-drawer": {
+      "payload_sha256": "7da9113aead7c3c30beda55bc78125e69b1b4c6dfe0dfc2eade5323fe21c92d3",
+      "verdict": {
+        "family_key": "geometry:ffffffffffffffff",
+        "merged_with": "rlbench-drawer",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "peract-rlbench-drawer",
+        "status": "SAME_FAMILY"
+      }
+    },
+    "peract-task": {
+      "payload_sha256": "05defa731c7baa409e2e8cfc2773888f2e127fe74edd94dc1a098c54f0740d3f",
+      "verdict": {
+        "family_key": "scene:5555555555555555",
+        "merged_with": null,
+        "reason": "overlay opens no scene lineage",
+        "record_id": "peract-task",
+        "status": "OVERLAY"
+      }
+    },
+    "peract2-rlbench-drawer": {
+      "payload_sha256": "675db5d5604453a81b4974f56af1762f7dd4c4becf42cafe3991f39d1f8ef91b",
+      "verdict": {
+        "family_key": "geometry:ffffffffffffffff",
+        "merged_with": "rlbench-drawer",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "peract2-rlbench-drawer",
+        "status": "SAME_FAMILY"
+      }
+    },
+    "peract2-task": {
+      "payload_sha256": "137e6ee288b00991baa5246748278438f4bf0a58e331d65a72af2b1627fbd40c",
+      "verdict": {
+        "family_key": "scene:5555555555555555",
+        "merged_with": null,
+        "reason": "overlay opens no scene lineage",
+        "record_id": "peract2-task",
+        "status": "OVERLAY"
+      }
+    },
+    "replicacad-table": {
+      "payload_sha256": "18f51de40b55203ab48dbdca3826d861c78009be52e03393f67bc1b8d90b55b6",
+      "verdict": {
+        "family_key": "geometry:eeeeeeeeeeeeeeee",
+        "merged_with": null,
+        "reason": "new geometry_hash candidate; asset gates have not run",
+        "record_id": "replicacad-table",
+        "status": "DISTINCT"
+      }
+    },
+    "rh20t-trajectories": {
+      "payload_sha256": "d3f87e1e9ceecbc61fd73c6b6e6ea040dcae47da55fbfa33ca6e1f1687647a68",
+      "verdict": {
+        "family_key": "RH20T-data-contract",
+        "merged_with": null,
+        "reason": "catalog task/data/appearance metadata opens no asset lineage",
+        "record_id": "rh20t-trajectories",
+        "status": "OVERLAY"
+      }
+    },
+    "rlbench-drawer": {
+      "payload_sha256": "102026a9c78e3b19d33770f5cd6042c4b4ac0a9d3470c49fc65b4f318232b40c",
+      "verdict": {
+        "family_key": "geometry:ffffffffffffffff",
+        "merged_with": null,
+        "reason": "new geometry_hash candidate; asset gates have not run",
+        "record_id": "rlbench-drawer",
+        "status": "DISTINCT"
+      }
+    },
+    "rlbench-room": {
+      "payload_sha256": "ff9038daeb988662446999992f56557dc3064a481d721d4f4f826bc66c6dd720",
+      "verdict": {
+        "family_key": "scene:5555555555555555",
+        "merged_with": null,
+        "reason": "scene_key is derived from the room fixture layout only",
+        "record_id": "rlbench-room",
+        "status": "DISTINCT"
+      }
+    },
+    "simplified-without-parent": {
+      "payload_sha256": "64937e5981b086b1986f7b600e515d6d50299815c249773250df43e69eb12f81",
+      "verdict": {
+        "family_key": null,
+        "merged_with": null,
+        "reason": "required identity fields are absent: ['derived_from']",
+        "record_id": "simplified-without-parent",
+        "status": "INCOMPLETE"
+      }
+    },
+    "ycb-003": {
+      "payload_sha256": "58d1755d61527022fbf9713cae8d120b8fece67449bb6b6dbe659b529b0fbb7f",
+      "verdict": {
+        "family_key": "geometry:aaaaaaaaaaaaaaaa",
+        "merged_with": null,
+        "reason": "new geometry_hash candidate; asset gates have not run",
+        "record_id": "ycb-003",
+        "status": "DISTINCT"
+      }
+    },
+    "ycb-explicit-canonical-alias": {
+      "payload_sha256": "70fa005291b5c78593068d280879ab77cf575a8508d3b4a3aa48f65524f2e888",
+      "verdict": {
+        "family_key": "geometry:aaaaaaaaaaaaaaaa",
+        "merged_with": "ycb-003",
+        "reason": "geometry_hash hit; benchmark/source recorded as provenance only",
+        "record_id": "ycb-explicit-canonical-alias",
+        "status": "SAME_FAMILY"
+      }
+    },
+    "ycb-id-hash-conflict": {
+      "payload_sha256": "358e9d07349872d1d461476343e501daf4411a51f9709b9ff277770779fd3913",
+      "verdict": {
+        "family_key": "geometry:bbbbbbbbbbbbbbbb",
+        "merged_with": "geometry:aaaaaaaaaaaaaaaa",
+        "reason": "canonical object id 'YCB:003_cracker_box' already maps to geometry:aaaaaaaaaaaaaaaa; different geometry_hash 'bbbbbbbbbbbbbbbb' conflicts",
+        "record_id": "ycb-id-hash-conflict",
+        "status": "REFUSED"
+      }
+    }
+  },
+  "robot_families": {
+    "robot:43b1abb6d6058299": {
+      "first_record_id": "panda-wrist-a",
+      "gripper": "panda_gripper",
+      "robot": "panda",
+      "robot_key": "43b1abb6d6058299",
+      "sources": [
+        "robosuite"
+      ],
+      "wrist_camera_pose": [
+        0.1,
+        0.0,
+        0.05,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "robot:714ca2fe61d53f40": {
+      "first_record_id": "panda-wrist-b",
+      "gripper": "panda_gripper",
+      "robot": "panda",
+      "robot_key": "714ca2fe61d53f40",
+      "sources": [
+        "robosuite"
+      ],
+      "wrist_camera_pose": [
+        0.1,
+        0.0,
+        0.09,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "scene_families": {
+    "scene:3333333333333333": {
+      "first_record_id": "libero-kitchen-scene",
+      "scene_key": "3333333333333333",
+      "sources": [
+        "LIBERO",
+        "LIBERO-plus"
+      ]
+    },
+    "scene:5555555555555555": {
+      "first_record_id": "rlbench-room",
+      "scene_key": "5555555555555555",
+      "sources": [
+        "RLBench"
+      ]
+    },
+    "scene:6666666666666666": {
+      "first_record_id": "licensed-reconstruction",
+      "scene_key": "6666666666666666",
+      "sources": [
+        "licensed-capture"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "variant_records": {
+    "variant-meta:effe64570155ac5c": {
+      "base": "LIBERO geometry_hash",
+      "benchmark": "libero-plus",
+      "catalog_layer": "VARIANT",
+      "declared_status": "PASS",
+      "kind": "VARIANT",
+      "metadata_only": true,
+      "record_id": "catalog:OVERLAY:libero-plus:texture-perturbations",
+      "source": "libero-plus"
+    },
+    "variant:99661e354ea5ad40": {
+      "attributes": {
+        "texture_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "base_family_key": "geometry:aaaaaaaaaaaaaaaa",
+      "first_record_id": "libero-plus-texture",
+      "source": "LIBERO-plus"
+    }
+  }
+}
